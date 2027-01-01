@@ -160,6 +160,8 @@
     void box.offsetWidth; dots[at].classList.add("on");
     if (say.textContent !== step.say) { say.textContent = step.say; say.classList.remove("in"); void say.offsetWidth; say.classList.add("in"); }
     code.textContent = step.code;
+    // each command leads to its reference page, as everywhere on the site
+    code.innerHTML = code.innerHTML.replace(/\btx (llm|[a-z]+)/g, '<a class="cmdlink" href="reference/$1.html">$&</a>');
     box.classList.toggle("held", !auto);
     box.style.setProperty("--len", step.len + "ms");
     const last = step.frames.length - 1;

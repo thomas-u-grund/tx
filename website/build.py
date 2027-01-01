@@ -342,6 +342,36 @@ def models_table():
     return "\n".join(out) + "</table>"
 
 
+def link_commands(body, prefix, own=None):
+    """Every tx command written as code leads to its reference page: "tx dtm" in <code> or <pre> becomes a link.
+    Left alone: headings, links, buttons, drawings, scripts, and a command page's own command."""
+    def one(m):
+        name = m.group(1).split()[0]
+        if name not in COMMANDS or name == own:
+            return m.group(0)
+        return f'<a class="cmdlink" href="{prefix}{name}.html">{m.group(0)}</a>'
+
+    out = []
+    for block in re.split(r"(<(?:script|style|svg)\b.*?</(?:script|style|svg)>|<!--.*?-->)", body, flags=re.S):
+        if re.match(r"<(script|style|svg|!--)", block):
+            out.append(block)
+            continue
+        code = skip = 0
+        for i, part in enumerate(re.split(r"(<[^<>]*>)", block)):
+            if i % 2:
+                m = re.match(r"<(/?)(\w+)", part)
+                if m and not part.endswith("/>"):
+                    step, tag = -1 if m.group(1) else 1, m.group(2).lower()
+                    if tag in ("code", "pre"):
+                        code += step
+                    elif tag in ("a", "button", "textarea", "select", "h1", "h2", "h3", "h4"):
+                        skip += step
+            elif code and not skip:
+                part = re.sub(r"\btx (llm (?:code|extract)|[a-z]+)\b", one, part)
+            out.append(part)
+    return "".join(out)
+
+
 def front(title, permalink, **more):
     lines = ["---", "layout: default", f'title: "{title}"', f"permalink: {permalink}"]
     lines += [f"{k}: {v}" for k, v in more.items()]
@@ -413,10 +443,11 @@ def write_sources():
             more["has_children"] = "true"
             more["has_toc"] = "false"
         permalink = "/" if name == "index" else f"/{name}.html"
+        body = link_commands(body, "reference/")
         open(os.path.join(src, name + ".html"), "w", encoding="utf-8").write(front(title, permalink, **more) + body + "\n{% endraw %}\n")
     for c in COMMANDS:
         head = front(command_name(c), f"/reference/{c}.html", parent='"Command reference"', nav_exclude="true", tab="reference.html")
-        open(os.path.join(src, "reference", c + ".html"), "w", encoding="utf-8").write(head + command_page(c) + "\n{% endraw %}\n")
+        open(os.path.join(src, "reference", c + ".html"), "w", encoding="utf-8").write(head + link_commands(command_page(c), "", own=c) + "\n{% endraw %}\n")
     check_links(src)
     spare = {os.path.basename(f)[:-4] for f in glob.glob(os.path.join(HERE, "output", "*.txt"))} - used
     print(f"{len(PAGES)} pages and {len(COMMANDS)} command pages; {len(used)} example outputs shown"
