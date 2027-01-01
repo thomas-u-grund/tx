@@ -33,9 +33,9 @@
     const found = mine.filter((v, i) => v === 1 && machine[i] === 1).length, n = mine.filter(v => v === 1).length;
     box.hidden = true; res.hidden = false;
     res.innerHTML = "<h2>You agreed with the word list on " + agree + " of 10, with the classifier on " + mine.filter((v, i) => v === trained[i]).length + " of 10</h2><p>You saw " + n + " complaints. The word list found " + found +
-      " of them.</p><" + "table><tr><th>Message</th><th>You</th><th>Word list</th><th>tx classifier</th><th>Language model</th></tr>" + items.map((x, i) =>
+      " of them.</p><" + "table><tr><th>Message</th><th>You</th><th>Word list</th><th>tx classifier</th><th>AI model</th></tr>" + items.map((x, i) =>
       "<tr" + (mine[i] !== machine[i] ? " class='miss'" : "") + "><td>" + x[0] + "</td><td>" + (mine[i] ? "complaint" : "no") + "</td><td>" + (machine[i] ? "complaint" : "no") + "</td><td>" + (trained[i] ? "complaint" : "no") + "</td><td>" + (llama[i] ? "complaint" : "no") + "</td></tr>").join("") +
-      "</" + "table><p>Polite complaints use none of the words, and messages that mention <i>broken</i> or <i>refund</i> need not be complaints. Counting words is not reading.</p><p><b>The better way:</b> <code>tx train</code> learns from messages coded by hand. It gets far closer, but it still counts words: the cable message fools it too. A language model (<code>tx llm code</code>) reads the meaning and gets these ten as intended, yet on 2,000 messages it missed many complaints. See <a href='tutorial-trust.html#better'>the better methods</a>.</p><p><button type='button' id='again'>Once more</button></p>";
+      "</" + "table><p>Polite complaints use none of the words, and messages that mention <i>broken</i> or <i>refund</i> need not be complaints. Counting words is not reading.</p><p><b>The better way:</b> <code>tx train</code> learns from messages coded by hand. It gets far closer, but it still counts words: the cable message fools it too. An AI model (<code>tx llm code</code>) reads the meaning and gets these ten as intended, yet on 2,000 messages it missed many complaints. See <a href='tutorial-trust.html#better'>the better methods</a>.</p><p><button type='button' id='again'>Once more</button></p>";
     document.getElementById("again").onclick = () => { mine = []; res.hidden = true; box.hidden = false; show(); };
   });
   show();

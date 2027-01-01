@@ -37,7 +37,7 @@ TUTORIALS = [  # slug, title, blurb; the pages are in tutorials/
     ("exercises", "Language exercises", "Cloze tests, C-tests, jumbled words."),
     ("study", "A whole study, start to finish", "One question about real speeches, every step, and what can be said."),
     ("petitions", "From a website to results", "Collect with tx gleanly, check what came back, analyse it."),
-    ("local-models", "Local models, step by step", "Your own categories, explanations, training, places on a map."),
+    ("local-models", "Local AI models, step by step", "Your own categories, explanations, training, places on a map."),
 ]
 
 # The one numbered series, in reading order: "tutorial-..." are the pages of TUTORIALS, the others are in pages/.
@@ -55,7 +55,7 @@ OTHER = {  # title and blurb of the series pages that are not in TUTORIALS
     "collect-social": ("Social media and reviews", "Collect, clean and read posts and reviews; limits, biases, terms."),
     "collect-examples": ("Parliaments, news and research", "A worked example for each of these sources."),
     "models": ("Local AI models", "Embeddings and classifiers on your computer."),
-    "llm": ("Coding with language models", "A codebook, a model, a column of codes."),
+    "llm": ("Coding with AI models", "A codebook, a model, a column of codes."),
     "annotate": ("Lemmas, tagging, names and other languages", "Look closer at the words."),
     "workflows": ("Workflows, start to finish", "Whole projects from raw text to result."),
 }

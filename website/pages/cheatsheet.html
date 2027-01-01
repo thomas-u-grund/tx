@@ -50,7 +50,7 @@ tx plot ca, frame(words)
 tx plot dispersion "war" "peace", tokens(w)
 tx map d1-d10, generate(x y)
 tx plot map x y, over(group)</pre></section>
-<section><h3>Local models</h3><pre>tx setup
+<section><h3>Local AI models</h3><pre>tx setup
 tx setup nli_en, download
 tx classify, model(nli_en) ///
   categories("a" "b") generate(z_)

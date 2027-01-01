@@ -29,9 +29,9 @@
 <tr><td>Parts of speech, names</td><td><code>tx annotate</code>: ready-made part-of-speech taggers and lemmas for 12 languages; an English dependency parser and name recogniser</td><td>udpipe, spacyr (ready models, many languages)</td></tr>
 <tr><td>Word clouds and text plots, maps</td><td><code>tx plot</code>, <code>tx map</code> (UMAP, t-SNE)</td><td>quanteda.textplots, wordcloud, LDAvis, Rtsne (more control over each picture)</td></tr>
 <tr><td>Transformer models</td><td>BERT-family embeddings and classifiers, no Python</td><td>text (uses Python; many more models and tasks)</td></tr>
-<tr><td>Language models</td><td>assign a category or extract several fields (<code>tx llm code</code>, <code>extract</code>), with cache, dry run and retries</td><td>ellmer (general purpose: chat, extraction, many providers)</td></tr>
+<tr><td>AI models</td><td>assign a category or extract several fields (<code>tx llm code</code>, <code>extract</code>), with cache, dry run and retries</td><td>ellmer (general purpose: chat, extraction, many providers)</td></tr>
 <tr><td>Correct estimates for machine error</td><td><code>tx ppi</code>, <code>tx dsl</code>, with <code>tx gold</code> and <code>tx validate</code></td><td>ipd (PPI and other methods), dsl (by its authors, on GitHub; richer than <code>tx dsl</code>)</td></tr>
-<tr><td>Categories you name, without training</td><td><code>tx classify, categories()</code> with a model on your own computer</td><td>through Python (transformers) or a language model with ellmer</td></tr>
+<tr><td>Categories you name, without training</td><td><code>tx classify, categories()</code> with a model on your own computer</td><td>through Python (transformers) or an AI model with ellmer</td></tr>
 <tr><td>Translation and summaries</td><td><code>tx llm extract</code> with a free-text field, on your computer (ollama) or with a provider</td><td>ellmer; polyglotr and deeplr call online services</td></tr>
 <tr><td>Comparison and commonality clouds</td><td><code>tx plot cloud, by()</code>, <code>common</code></td><td>wordcloud, quanteda.textplots</td></tr>
 <tr><td>Keyword phrases</td><td><code>tx summarize, keywords</code></td><td>udpipe (RAKE)</td></tr>
@@ -89,7 +89,7 @@
 <tr><td>Structural topic model, 10 topics with covariates</td><td>compared with stm with <code>recoverEG=FALSE</code>: same 141 iterations; topic shares differ by 0.00005 on average and at most 0.004; same most probable words; 97% of the FREX words</td></tr>
 </table></div>
 <p>Content covariates, compared with <code>stm</code>: with the Jeffreys prior, word probabilities differ by 0.005 (0.000001 with <code>stm</code>'s optimiser run to the end); with the lasso, by 0.017 at <code>stm</code>'s default settings and 0.001 with its solver tightened.</p>
-<p>Outside R: sentiment matched the Python package vaderSentiment 3.3.2 on 25,454 test texts (tx has since come to read more emoji, a few more emoticons and drawn-out words, where it differs on purpose), the local models match the Python library <code>transformers</code>, and <code>tx ppi</code> and <code>tx dsl</code> match independent reference calculations. <code>tx dsl</code> has not been compared with the R package <code>dsl</code>.</p>
+<p>Outside R: sentiment matched the Python package vaderSentiment 3.3.2 on 25,454 test texts (tx has since come to read more emoji, a few more emoticons and drawn-out words, where it differs on purpose), the local AI models match the Python library <code>transformers</code>, and <code>tx ppi</code> and <code>tx dsl</code> match independent reference calculations. <code>tx dsl</code> has not been compared with the R package <code>dsl</code>.</p>
 
 <h2 id="code">The same tasks in both languages</h2>
 <div class="two"><div><b>Stata</b><pre class="plain">tx set speech, id(docid)

@@ -8,7 +8,7 @@
 <tr><td>you want to see what subjects there are, without a list</td><td><a href="models.html#topics"><code>tx topics</code></a></td></tr>
 <tr><td>a list of words captures your concept</td><td><code>tx dict</code> (recipe B)</td></tr>
 <tr><td>you want tone in short informal English</td><td><code>tx sentiment</code></td></tr>
-<tr><td>your concept needs judgement ("is this a threat?")</td><td>a language model (recipe C)</td></tr>
+<tr><td>your concept needs judgement ("is this a threat?")</td><td>an AI model (recipe C)</td></tr>
 <tr><td>you have open answers or submissions, maybe copied</td><td>recipe D</td></tr>
 </table>
 <p>Whatever you choose, finish with a hand-coded random sample (recipes B and C).</p>
@@ -45,7 +45,7 @@ tx validate machine hand if gold, probability(gold_p)
 tx dsl logit machine x1 x2, gold(hand)</pre>
 <p>Worked example: <a href="tutorial-trust.html">Tutorial {{tut:trust}}</a>.</p>
 
-<h2 id="c">C. Coding with a language model</h2>
+<h2 id="c">C. Coding with an AI model</h2>
 <div class="flow"><span>codebook</span><i>&rarr;</i><span>hand-code a sample</span><i>&rarr;</i><span>try on the sample</span><i>&rarr;</i><span>revise codebook</span><i>&rarr;</i><span>code everything</span><i>&rarr;</i><span>validate on a <b>fresh</b> sample</span></div>
 <pre class="plain">tx set body, id(docid)
 
@@ -69,7 +69,7 @@ generate byte is_yes = code == 1 if !missing(code)
 generate byte hand_yes = hand == 1 if !missing(hand)
 tx dsl logit is_yes x1 x2, gold(hand_yes)</pre>
 <div class="note"><p>The development documents were used to write the codebook, so leave them out of the final analysis (<code>keep if !dev</code> in the code above).</p></div>
-<p>Worked example: <a href="llm.html">Coding with language models</a>.</p>
+<p>Worked example: <a href="llm.html">Coding with AI models</a>.</p>
 
 <h2 id="d">D. Open answers and public comments</h2>
 <pre class="plain">tx set comment, id(id)

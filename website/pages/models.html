@@ -72,7 +72,7 @@ tabulate z_class</pre>
 <div class="warn"><p><b>Topics are for exploring.</b> Another model, other settings or another seed can group the same texts differently. <code>stability()</code> repeats the run with other seeds and says how much the grouping changes: 1 means not at all. Try a few values of <code>minsize()</code>, and before using a topic as a measurement, check it against hand codes.</p></div>
 
 <h2 id="finetune">Your own categories, learnt: <code>tx finetune</code></h2>
-<p>With a few hundred documents coded by hand you can <b>fine-tune</b> a small language model on your categories. Keep some coded documents out, to check the model and to correct regressions:</p>
+<p>With a few hundred documents coded by hand you can <b>fine-tune</b> a small AI model on your categories. Keep some coded documents out, to check the model and to correct regressions:</p>
 <pre><code>tx finetune code if forcheck == 0, model(minilm) saving(mycodes.gguf) cluster(speaker) generate(used)
 tx classify text, model(mycodes.gguf) generate(ft_)
 tx explain text in 1/5, model(mycodes.gguf)</code></pre>

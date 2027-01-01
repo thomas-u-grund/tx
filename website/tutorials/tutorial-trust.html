@@ -2,11 +2,11 @@
 <p class="lead">Test a machine measure against hand codes, and correct the regression. Read this before you report a number.</p>
 
 <h2 id="use">What this is good for</h2>
-<p>Any automatic measure, whether a word list, a classifier or a language model, makes mistakes. If the mistakes are more frequent in one group than another, your regression can give the wrong answer, even the wrong sign, with a small standard error. This tutorial shows how to find out, and what to do.</p>
+<p>Any automatic measure, whether a word list, a classifier or an AI model, makes mistakes. If the mistakes are more frequent in one group than another, your regression can give the wrong answer, even the wrong sign, with a small standard error. This tutorial shows how to find out, and what to do.</p>
 <div class="note"><p><b>The example is simulated</b>, built to show the problem clearly: 2,000 invented customer messages. Premium customers complain more often (the truth, which in real research you do not know) but word their complaints politely. The question: do premium customers complain more?</p></div>
 
 <h2 id="measure">A simple machine measure</h2>
-<p>We call a message a complaint when it contains one of six words. Any method could stand here: a classifier or a language model.</p>
+<p>We call a message a complaint when it contains one of six words. Any method could stand here: a classifier or an AI model.</p>
 {{log:t11-machine}}
 {{log:t11-sample}}
 <p>Two steps: make the machine code for every document, then draw a random sample for hand coding with <code>tx gold</code>. <code>gold</code> marks the 300 drawn messages; <code>gold_p</code> records the chance each had of being drawn (300/2000), which the later commands need. Do not replace drawn documents with ones you find more interesting. Here the hand codes are filled in from the known truth of the invented data.</p>
@@ -54,10 +54,10 @@
 <p><code>tx dictlearn</code> (<a href="tutorial-classify.html#dictionary">Tutorial {{tut:classify}}</a>) picks words and weights from the hand codes. A list is easy to show in a paper. The first lines of the output say that Stata's cross-validation found no best penalty, so the command chose one by another rule.</p>
 {{log:t11-learned}}
 <p>Here it keeps only 7 words and finds 10 of 100 complaints: a list, however it is made, can be too short. Check before you prefer it.</p>
-<h3>Embeddings and language models</h3>
+<h3>Embeddings and AI models</h3>
 <p><code>tx embed</code> turns each message into numbers that reflect its meaning, using a model on your computer (see <a href="models.html">Local AI models</a>). Stata's <code>elasticnet</code> then learns from your hand codes:</p>
 {{log:t11-embed}}
-<p><code>tx llm code</code> needs no training. You describe the categories in a codebook, and a language model reads each message. The commands below are a pattern to adapt; we show no results for them on this page. Test what you get against your hand codes like any other measure.</p>
+<p><code>tx llm code</code> needs no training. You describe the categories in a codebook, and an AI model reads each message. The commands below are a pattern to adapt; we show no results for them on this page. Test what you get against your hand codes like any other measure.</p>
 <pre class="plain">. tx llm code message, provider(ollama) model(llama3.1:8b-instruct-q4_0) ///
       codebook(codebook.txt) categories(other complaint) generate(c)
 . generate byte auto6 = c == 2

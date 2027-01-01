@@ -1,5 +1,5 @@
-<h1>Coding with language models</h1>
-<p class="lead">Describe your categories in words, and let a large language model (LLM) assign one to every document, much as you would instruct a research assistant.</p>
+<h1>Coding with AI models</h1>
+<p class="lead">Describe your categories in words, and let an AI model (a large language model, LLM) assign one to every document, much as you would instruct a research assistant.</p>
 
 <h2 id="translate">Translating and summarising</h2>
 <p><code>tx llm extract</code> fills fields you name. A field with no list of allowed words takes free text, so a field called <code>english</code> holds a translation and one called <code>summary</code> a summary. The codebook, a plain text file, says what to put there, for example:</p>
@@ -18,7 +18,7 @@
 <div class="warn"><p>Before sending research data to a company, check your consent forms, data agreements and ethics rules.</p></div>
 
 <h2 id="ollama">Setting up Ollama (the free way)</h2>
-<p><a href="https://ollama.com">Ollama</a> is a free program, separate from Stata and from <code>tx</code>, that runs a language model on your own computer. A <b>model</b> is one large file that you download once. Ollama then waits quietly in the background, Stata sends it one document at a time, and it sends back a category. No account, no key, no bill.</p>
+<p><a href="https://ollama.com">Ollama</a> is a free program, separate from Stata and from <code>tx</code>, that runs an AI model on your own computer. A <b>model</b> is one large file that you download once. Ollama then waits quietly in the background, Stata sends it one document at a time, and it sends back a category. No account, no key, no bill.</p>
 <p><code>tx llm code</code> needs macOS or Linux. Ollama itself needs macOS 14 or later.</p>
 
 <p><b>1. Install Ollama.</b> Download it from <a href="https://ollama.com/download">ollama.com/download</a>, drag it into <i>Applications</i> and open it once. It may ask to install its command line tool: agree. You can skip signing in.</p>

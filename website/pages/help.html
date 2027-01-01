@@ -19,7 +19,7 @@
 <ul>
 <li>Mostly English. Stop words, stems, lemmas and part-of-speech tags also cover eleven other languages; sentiment, names, parsing and spelling are English only.</li>
 <li>Used mainly on macOS; the tests also pass on Linux and Windows. The Break key has not been tested.</li>
-<li>Local models: BERT family only; on a Mac, Apple silicon only.</li>
+<li>Local AI models: BERT family only; on a Mac, Apple silicon only.</li>
 <li>Claude and OpenAI have been imitated in tests, not called.</li>
 <li>PDF files: macOS 13 or later, or Windows; scanned pages give no text without the OCR add-on (Mac with Apple silicon).</li>
 <li><code>tx plot dendrogram</code> and <code>heatmap</code> take at most 200 documents.</li>
@@ -36,6 +36,6 @@
 <h3>Is my text sent anywhere?</h3>
 <p>Only by <code>tx llm code</code> with a remote provider. All other commands work entirely on your computer.</p>
 <h3>Are results reproducible?</h3>
-<p>Counting methods give the same result every time. Set <code>seed()</code> for samples. Keep the cache file for language models.</p>
+<p>Counting methods give the same result every time. Set <code>seed()</code> for samples. Keep the cache file for AI models.</p>
 <h3>Where do the examples' data come from?</h3>
 <p>The inaugural addresses are public domain texts, taken from the R package quanteda. Everything else is invented or simulated. The <a href="examples/measure.do">do-files</a> are with the site: <a href="examples/make_data.py">data generator</a>, <a href="examples/start.do">start</a>, <a href="examples/prepare.do">prepare</a>, <a href="examples/describe.do">describe</a>, <a href="examples/validate.do">validate</a>, <a href="examples/models.do">models</a>, <a href="examples/llm.do">llm</a>.</p>

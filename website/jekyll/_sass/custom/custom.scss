@@ -502,3 +502,7 @@ html.search-active .main { position: static !important; }
 /* commands written as code lead to their reference page; they keep the colour of the code around them */
 .main-content code a.cmdlink, .main-content pre a.cmdlink, .walk .wcmd a.cmdlink { color: inherit !important; background-image: none !important; text-decoration: underline dotted !important; text-decoration-thickness: 1px !important; text-underline-offset: 0.22em; }
 .main-content code a.cmdlink:hover, .main-content pre a.cmdlink:hover, .walk .wcmd a.cmdlink:hover { text-decoration-style: solid !important; }
+/* the sixty speeches, one tile each */
+.walk .it.tile { display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 0.75em; font-weight: 700; white-space: nowrap; }
+/* on phones the picture sits below the command and has a question above it: a little more room */
+@media (max-width: 640px) { .walk .stage, .walk .wend { height: 38rem; } }

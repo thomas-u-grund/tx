@@ -1,6 +1,6 @@
 <h1>Exercises</h1>
 <p class="lead">For a class or for practice. Try each question before you open the solution. All but the last use the example data.</p>
-<p><a href="#counting">Counting</a> · <a href="#comparing">Comparing</a> · <a href="#measuring">Measuring</a> · <a href="#topics">Topics</a> · <a href="#checking">Checking</a> · <a href="#models">Local models</a> · <a href="#names">Names and networks</a> · <a href="#collecting">Collecting</a></p>
+<p><a href="#counting">Counting</a> · <a href="#comparing">Comparing</a> · <a href="#measuring">Measuring</a> · <a href="#topics">Topics</a> · <a href="#checking">Checking</a> · <a href="#models">Local AI models</a> · <a href="#names">Names and networks</a> · <a href="#collecting">Collecting</a></p>
 <h2 id="counting">Counting</h2>
 <p>1. Which five words are most frequent in the inaugural addresses once stopwords are removed?</p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
 tx dtm, name(m) stopwords(english)
@@ -74,7 +74,7 @@ tx gold sample, n(300) generate(gold) seed(1)
 generate byte hand = truth if gold
 regress auto premium, vce(robust)
 tx ppi regress auto premium, gold(hand) nocompare</pre><p><b>What you should find.</b> With the word list alone, premium customers seem to complain 13 points <i>less</i>. Corrected with hand codes they complain about 12 points <i>more</i>. The word list misses their way of complaining.</p></details>
-<h2 id="models">Local models</h2>
+<h2 id="models">Local AI models</h2>
 <p>Needs the model packages and downloads a model (167 MB).</p>
 <p>16. Sort the comments of residents into categories that you name, without coding any by hand. Check ten of them.</p><details><summary>Solution</summary><pre class="plain">tx setup nli_en, download
 tx webuse residents, clear
