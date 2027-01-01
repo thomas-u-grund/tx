@@ -5,8 +5,9 @@ type: software
 authors:
   - family-names: Grund
     given-names: Thomas
+    orcid: "https://orcid.org/0000-0001-6751-5429"
 version: 0.9.0
-date-released: "2026-12-31"
+date-released: "2027-01-01"
 license: GPL-3.0-or-later
 url: "https://txcommands.org/"
 repository-code: "https://github.com/thomas-u-grund/tx"

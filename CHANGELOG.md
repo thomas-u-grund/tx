@@ -1,7 +1,7 @@
 # Changelog
 
 ## [0.9.0] - 2026-12-31
-A beta: syntax and results may still change. (Test copies before this date called themselves 1.0.0.) The Stata tests were run on macOS; this version has not been run on Linux or Windows.
+A beta: syntax and results may still change. (Test copies before this date called themselves 1.0.0.) The Stata tests pass on macOS. Before `tx view` was added they also passed on Windows; on Linux the installation and first steps were checked, and the full tests last passed there on the version of 28 December. `tx view` has been tried on macOS only.
 
 - New: `tx view` opens the texts in the browser, marks search words, dictionary categories, sentiment, names, keyness and topics, and lets you code passages by hand; codes come back with `tx gold import`, and the page exports REFI-QDA projects (`.qdpx`) for MAXQDA, NVivo and ATLAS.ti.
 - New: install from `https://txcommands.org/net/`.

@@ -13,7 +13,7 @@ tx install
 
 **A beta, experimental:** syntax and results may still change, so check results before you rely on them. Licence: GPL-3 or later, with a linking permission for Stata (`LICENSE`, `COPYING.exception`). Version 0.9.0, a beta (31 December 2026), covers reading and preparing text, description, dictionaries, sentiment, similarity, duplicates, hand coding, validation and
 corrected regression, topic models, topics from embeddings, word vectors and text networks (embeddings, classifiers and language model coding are separate packages,
-`txnn` and `txllm`). Used mainly on macOS; the tests also pass on Linux (Ubuntu 22.04) and Windows. PDF import needs macOS or Windows, OCR import macOS. The package `gleanly` (collecting texts) has its own repository, `thomas-u-grund/gleanly`; `tx install` takes it from a `gleanly` folder beside this one.
+`txnn` and `txllm`). Used mainly on macOS, where the tests pass. Before `tx view` was added they also passed on Windows; on Linux (Ubuntu 22.04) the installation and first steps were checked, and the full tests last passed on the version of 28 December 2026. PDF import needs macOS or Windows, OCR import macOS. The package `gleanly` (collecting texts) has its own repository, `thomas-u-grund/gleanly`; `tx install` installs it from there.
 
 
 ## Website
