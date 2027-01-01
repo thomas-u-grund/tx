@@ -444,6 +444,8 @@ def jekyll(serve):
     if os.path.isdir(os.path.join(HERE, "vendor")):
         env["BUNDLE_PATH"] = os.path.join(HERE, "vendor")
     what = ["serve"] if serve else ["build"]
+    if os.environ.get("TX_BASEURL"):  # the published site lives below a folder, the local preview does not
+        what += ["--baseurl", os.environ["TX_BASEURL"]]
     subprocess.run(["bundle", "exec", "jekyll", *what, "--source", os.path.join(HERE, "src"),
                     "--destination", os.path.join(HERE, "site")], env=env, cwd=HERE, check=True)
 

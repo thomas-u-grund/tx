@@ -400,3 +400,10 @@ html .main-header .search-results { background: #fff; z-index: 5; }
 @media (max-width: 50rem) { .topbar .tabs { margin-right: 2.9rem; } .topbar .wn { flex: 0 0 auto; } }
 // the theme pins the page while searching, which would put the box underneath the top bar
 html.search-active .main { position: static !important; }
+
+// Commands to type look like the commands in the Stata output blocks: pale and bold
+.main-content pre.plain, .main-content figure.highlight pre, .main-content figure.highlight, .hero pre.plain, .main-content .walk code.wcmd, .main-content .row2 pre.cloudcode { color: #d8ffd8 !important; font-weight: 700; }
+// the install line with the full address has to fit on one line
+.hero .plainbox { max-width: 46rem; }
+.main-content .hero pre.plain, .hero pre.plain, #install ~ .plainbox pre.plain { font-size: 0.7rem; }
+@media (min-width: 50rem) { .hero .plainbox { width: 47rem; max-width: calc(100vw - 6rem); } }
