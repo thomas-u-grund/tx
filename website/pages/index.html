@@ -2,7 +2,7 @@
 <canvas id="rain" aria-hidden="true"></canvas>
 <div class="wrap">
 <div class="hero-text">
-<h1>Text analysis<br><em>for Stata.</em></h1>
+<h1>Fast text analysis<br><em>in Stata.</em></h1>
 <p class="hint"><strong>Free software</strong> (<a href="licences.html">GPL-3 or later</a>). <strong>0.9 beta, experimental.</strong> Check results before you rely on them.</p>
 <p class="lead">Read thousands of texts, count them, find their topics, place them on a scale, code them by hand or with a model, and put the result into a regression you can defend. All inside Stata.</p>
 <p><a class="btn btn-primary" href="install.html">Start here</a> <a class="btn" href="tutorials.html">Tutorials</a> <a class="btn" href="reference.html">Reference</a></p>
@@ -13,16 +13,7 @@
 </div>
 </div>
 </div>
-<div class="bandfull speed"><div class="wrap">
-<p class="kicker">Speed</p>
-<h2 id="speed">About four times faster than quanteda at building a word matrix.</h2>
-<div class="speedrow">
-<div><b>4&times;</b><span>Word matrix<br><small>2.61 s against 10.81 s</small></span></div>
-<div><b>4.7&times;</b><span>Dictionary counts<br><small>2.28 s against 10.81 s</small></span></div>
-<div><b>2.4&times;</b><span>Readability<br><small>8.16 s against 19.96 s</small></span></div>
-</div>
-<p class="hint">100,000 documents of about 100 words, one thread each, quanteda (R) with its default settings, on one Mac. With 8 threads <code>tx</code> builds the matrix in 1.05 s. Once the matrix exists, the two are about equally fast. <a href="r.html#speed">All timings, and where R is quicker &rarr;</a></p>
-</div></div>
+<p class="plainstats"><code>tx</code> builds a word matrix about <b>4&times;</b> faster than quanteda in R with its default settings; the <a href="r.html#speed">comparison page</a> gives all timings, including where R is quicker.</p>
 <div class="bandfull tint inaug"><div class="wrap" id="walk">
 <p class="inaug-note"><strong>60 inaugural addresses</strong> of US presidents,<br>Washington 1789 onwards</p>
 <div class="walk showcode" id="story">

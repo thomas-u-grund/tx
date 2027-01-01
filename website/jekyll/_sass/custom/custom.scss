@@ -442,11 +442,8 @@ html.search-active .main { position: static !important; }
 // the first line of a code box stays below its "Stata" bar, also inside the full-width bands
 .main-content .row2 .plainbox pre.cloudcode, .main-content .bandfull .row2 pre.cloudcode { padding-top: 2.4rem !important; }
 
-// speed, up front on the landing page
-.bandfull.speed h2 { margin-top: 0.3rem; }
-.speed .kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #00780e; margin: 0; }
-.speedrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 1.2rem 0; }
-.speedrow b { display: block; font-size: 3.4rem; line-height: 1.05; color: #0b5d1e; letter-spacing: -0.03em; }
-.speedrow span { font-weight: 600; }
-.speedrow small { font-weight: 400; color: #55555f; font-size: 0.85rem; }
-@media (max-width: 40rem) { .speedrow { grid-template-columns: 1fr; gap: 1rem; } .speedrow b { font-size: 2.8rem; } }
+// speed, said once under the top banner, as on nwcommands.org
+.main-content p.plainstats { max-width: 46rem; margin: 2rem auto; padding: 0 1.5rem; text-align: center; font-size: 1.05rem; }
+
+// "Fast text analysis" stays on one line where there is room
+@media (min-width: 52rem) { .main-content .hero h1 { white-space: nowrap; } }
