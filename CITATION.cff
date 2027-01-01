@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use tx, please cite it as below."
+title: "tx: Text analysis in Stata"
+type: software
+authors:
+  - family-names: Grund
+    given-names: Thomas
+version: 0.9.0
+date-released: "2026-12-31"
+license: GPL-3.0-or-later
+url: "https://txcommands.org/"
+repository-code: "https://github.com/thomas-u-grund/tx"
+abstract: "Text analysis in Stata: reading and preparing text, dictionaries, sentiment, topic models, scaling, classification, hand coding, language models and corrected regressions."
+keywords:
+  - Stata
+  - text analysis
+  - text as data
