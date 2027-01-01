@@ -9,11 +9,36 @@ tx embed, model(granite_en) name(v)</pre>
 <p>It states where the file comes from, its size and its licence, checks the file after the download, and continues an interrupted one when you run the command again. Your texts are not sent anywhere.</p>
 {{models}}
 <p>The files are conversions that others publish on Hugging Face. The licence is that of the model's weights; the training data can have other terms. These downloads are new and have not all been tried.</p>
-<p>You can also install a file of your own with <code>from()</code>.</p>
+<h2 id="choose">Choosing and using a model</h2>
+<p>The column of the table that says what a model is for also says which command takes it:</p>
+<table>
+<tr><th>Kind of model</th><th>Use it with</th></tr>
+<tr><td>document vectors (embedding)</td><td><code>tx embed</code>, then <code>tx topics</code> or <code>tx sim</code>; also the starting point of <code>tx finetune</code></td></tr>
+<tr><td>your own categories without training (zero-shot)</td><td><code>tx classify, categories()</code></td></tr>
+<tr><td>a classifier with its own categories</td><td><code>tx classify</code></td></tr>
+</table>
+<p>Give a model by the name you installed it under, or by the path of its file, in <code>model()</code>. Start with a small English one. Take a multilingual one if your texts are not all English, and a larger one only if the small one does not do well enough on texts you have checked by hand.</p>
+<pre class="plain">tx setup e5_multi, download
+tx embed, model(e5_multi) name(v)
+
+tx setup, installed
+tx setup e5_multi, remove</pre>
+<p>Different models give different results. Report which one you used; <code>help tx setup</code> has the details.</p>
+
+<h2 id="own">A model that is not in the list</h2>
+<p><code>tx</code> reads models of the <b>BERT family</b> (BERT, DistilBERT, RoBERTa and their sentence-embedding versions) in GGUF format. Chat models such as Llama or Mistral are not of this kind: for those, see <code>tx llm</code>.</p>
+<p><b>If someone already offers a GGUF file</b> of the model (look through <a href="https://huggingface.co/models?library=gguf">the GGUF models on Hugging Face</a>; most are chat models, so search for the model's name or for "bert"), download it in your browser and install it:</p>
+<pre class="plain">tx setup mymodel, from("path/to/mymodel.gguf")
+tx embed, model(mymodel) name(v)</pre>
+<p><b>If there is none</b>, convert it yourself. This needs Python and git, typed in a terminal, not in Stata:</p>
+<pre class="plain">git clone https://github.com/ggml-org/llama.cpp
+pip install -r llama.cpp/requirements/requirements-convert_hf_to_gguf.txt
+pip install huggingface_hub
+hf download ORGANISATION/MODEL --local-dir mymodel
+python llama.cpp/convert_hf_to_gguf.py mymodel --outtype f16 --outfile mymodel.gguf</pre>
+<p>Replace <code>ORGANISATION/MODEL</code> with the name shown on the model's page. Then install the file with <code>from()</code> as above. The tools of llama.cpp change often; if a step fails, follow the instructions in its repository. A DistilBERT <i>classifier</i> converted this way does not work correctly, as it needs a small correction that is part of <code>tx</code>'s own build.</p>
+<p>Check a model you installed yourself on a few texts whose answer you know before you rely on it.</p>
 <div class="warn"><p><b>Licences.</b> A model has its own licence, and so does the data it was trained on. The two examples below were used for testing only: all-MiniLM-L6-v2 was trained partly on MS MARCO, which is restricted to non-commercial research, and the training data of the sentiment model (SST-2) has no clear licence that we found. Check before you use a model for your purpose.</p></div>
-<p>Converting a model from the Hugging Face site takes one command of llama.cpp (needs Python):</p>
-<pre class="plain">python convert_hf_to_gguf.py /path/to/all-MiniLM-L6-v2 --outtype f32 --outfile minilm.gguf</pre>
-<p>Use the converter from the copy of llama.cpp that the build downloaded (<code>build-nn/_deps/llama-src</code>); one type of classifier (DistilBERT) needs its small correction.</p>
 {{log:models-setup}}
 
 <h2 id="embed">Meaning as numbers: <code>tx embed</code></h2>

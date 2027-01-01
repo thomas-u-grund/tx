@@ -8,6 +8,9 @@
 <p>You need the packages once (<code>tx install</code>). Then fetch a model for document vectors and one for categories you name yourself.</p>
 {{log:t22-setup}}
 
+<h3>Other models</h3>
+<p><code>tx setup</code> on its own lists all models <code>tx</code> can download. To use another one, fetch it and change the name in <code>model()</code>; the rest of the command stays the same. Tutorial {{tut:models}} shows <a href="models.html#get">the list</a>, <a href="models.html#choose">how to choose</a> and <a href="models.html#own">how to use a model that is not on it</a>.</p>
+
 <h2 id="zero">2. Categories without training: <code>tx classify</code></h2>
 <p>This is called <b>zero-shot</b> classification. Write the categories in plain words, and a <code>template()</code> that turns each into a sentence.</p>
 {{log:t22-zero}}
