@@ -401,9 +401,16 @@ html .main-header .search-results { background: #fff; z-index: 5; }
 // the theme pins the page while searching, which would put the box underneath the top bar
 html.search-active .main { position: static !important; }
 
-// Commands to type look like the commands in the Stata output blocks: pale and bold
-.main-content pre.plain, .main-content figure.highlight pre, .main-content figure.highlight, .hero pre.plain, .main-content .walk code.wcmd, .main-content .row2 pre.cloudcode { color: #d8ffd8 !important; font-weight: 700; }
-// the install line with the full address has to fit on one line
-.hero .plainbox { max-width: 46rem; }
-.main-content .hero pre.plain, .hero pre.plain, #install ~ .plainbox pre.plain { font-size: 0.7rem; }
-@media (min-width: 50rem) { .hero .plainbox { width: 47rem; max-width: calc(100vw - 6rem); } }
+// Boxes with commands to type: a slightly lighter ground than the black output blocks
+.main-content pre.plain, .main-content figure.highlight, .main-content figure.highlight pre, .hero pre.plain, .main-content .walk code.wcmd, .main-content .row2 pre.cloudcode { background: #11240f !important; border: 1px solid #356b2f !important; }
+.main-content figure.highlight pre { border: 0 !important; }
+.main-content .plainbox pre.plain { font-size: 0.75rem; padding-top: 2.5rem !important; padding-right: 1rem !important; }
+.main-content .bandfull .plainbox pre.plain { padding-top: 0.9rem !important; padding-right: 4.5rem !important; }
+.hero pre.plain, .main-content .hero .plainbox pre.plain { font-size: 0.86rem; line-height: 1.7; padding: 0.9rem 4.8rem 0.9rem 1rem !important; }
+@media (min-width: 58rem) { .hero .plainbox { width: 52rem; max-width: calc(100vw - 6rem); } }
+// link to the source code, at the right end of the top bar
+.topbar .gh { flex: 0 0 auto; display: flex; width: 1.9rem; height: 1.9rem; margin-left: -0.7rem; align-items: center; justify-content: center; color: #14141c; }
+.topbar .gh:hover { color: #00780e; }
+.topbar .gh svg { width: 1.45rem; height: 1.45rem; fill: currentColor; }
+@media (min-width: 50.01rem) { .main-header { right: 12.2rem !important; } }
+@media (max-width: 50rem) { .main-header { right: 9.9rem !important; } .main-header:focus-within { right: 0.5rem !important; } }
