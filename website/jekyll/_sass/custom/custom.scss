@@ -445,5 +445,5 @@ html.search-active .main { position: static !important; }
 // speed, said once under the top banner, as on nwcommands.org
 .main-content p.plainstats { max-width: 46rem; margin: 2rem auto; padding: 0 1.5rem; text-align: center; font-size: 1.05rem; }
 
-// "Fast text analysis" stays on one line where there is room
-@media (min-width: 52rem) { .main-content .hero h1 { white-space: nowrap; } }
+// on phones the speed line reads as ordinary text, lined up with the rest of the page
+@media (max-width: 40rem) { .main-content p.plainstats { text-align: left; border: 0; margin: 1.4rem 0; padding: 0 21px; font-size: 0.95rem; } }
