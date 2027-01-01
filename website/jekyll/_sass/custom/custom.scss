@@ -487,3 +487,5 @@ html.search-active .main { position: static !important; }
   .main-content .hero .hero-text pre.plain, .main-content .hero .hero-text .plainbox, .main-content .hero .hero-text div.highlighter-rouge { width: max-content !important; max-width: none !important; }
   .main-content .hero .hero-text pre.plain { padding-right: 5.5rem !important; }
 }
+/* "What's new" as a plain link */
+.topbar .wn { border: 0; }
