@@ -4,6 +4,8 @@
 
 Website: <https://txcommands.org/>
 
+Cite: [doi:10.5281/zenodo.25881315](https://doi.org/10.5281/zenodo.25881315)
+
 Install in Stata 17 or later:
 
 ```
