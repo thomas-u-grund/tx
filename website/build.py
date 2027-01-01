@@ -219,6 +219,9 @@ def command_page(c):
         if title == "Title":
             body = body.split("{hline 2}")[-1].replace("{p_end}", "")
             out.append("<p class='lead'>" + smcl_inline(body.strip()) + "</p>")
+            if c == "view":  # the page the command makes, to try in the browser
+                out.append('<p><a class="btn btn-primary" href="../tx-view-demo.html">Try the demo</a> '
+                           'A <code>tx view</code> page with the US inaugural addresses. Nothing to install.</p>')
             continue
         ident = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
         out.append(f'<h2 id="{ident}">{html.escape(title)}</h2>')
