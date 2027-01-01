@@ -496,3 +496,6 @@ html.search-active .main { position: static !important; }
 @media (max-width: 50rem) { .topbar .disc { display: none; } .topbar .disc + .wn { margin-left: auto; } }
 @media (min-width: 50.01rem) { .main-header { right: 18rem !important; } }
 @media (min-width: 50.01rem) and (max-width: 68rem) { .topbar .disc { display: none; } .topbar .disc + .wn { margin-left: auto; } .main-header { right: 12.2rem !important; } }
+/* a small drawing on each box of "What is in tx" */
+.main-content .startlist.pics svg.pic { width: 2.4rem; height: 2.4rem; flex: 0 0 auto; margin-bottom: 0.35rem; fill: none; stroke: #0b5d1e; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.startlist.pics svg.pic .f { fill: #0b5d1e; stroke: none; }

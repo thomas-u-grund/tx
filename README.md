@@ -1,3 +1,5 @@
+<p align="center"><a href="https://txcommands.org/"><img src="website/jekyll/assets/logo.svg" alt="tx" width="140" height="140"></a></p>
+
 # tx: text analysis for Stata
 
 Website: <https://txcommands.org/>
