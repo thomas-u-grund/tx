@@ -1,0 +1,20 @@
+. tx dtm, name(sm) stopwords(english) numbers(drop) stem mindocfreq(5)
+dtm sm: 60 documents, 1888 terms,  74.6% empty cells (from speech)
+
+. tx stm, dtm(sm) k(4) generate(t_) frame(topicwords)
+documents: 60   words: 1888   iterations: 29   (from speech)
+
+  topic  share  words
+      1  0.153  constitut govern state power peopl upon
+      2  0.202  upon govern peopl nation law must
+      3  0.411  us nation world america peopl can
+      4  0.234  govern nation state countri power peopl
+
+. tx plot topics, frame(topicwords) top(8) name(topics, replace)
+
+. graph export topicwords.svg, name(topics) replace
+(file topicwords.svg not found)
+file topicwords.svg saved as SVG format
+
+. tx plot browser using topicbrowser.html, frame(topicwords) theta(t_) label(who) replace
+written to topicbrowser.html

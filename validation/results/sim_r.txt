@@ -1,0 +1,19 @@
+Warning message:
+package ‘quanteda’ was built under R version 4.6.1 
+peak MB 229, half-seconds 3
+cosine           largest difference 5.00e-15
+correlation      largest difference 1.54e-13
+jaccard          largest difference 4.97e-15
+dice             largest difference 4.91e-15
+euclidean        largest difference 2.84e-14
+manhattan        largest difference 0.00e+00
+hellinger        largest difference 1.14e-14
+jensenshannon    largest difference 4.05e-15
+prop             largest difference 2.55e-15
+binary           largest difference 2.78e-17
+log              largest difference 6.11e-16
+augmented        largest difference 6.11e-16
+tfidf            largest difference 3.61e-16
+bm25             largest difference 3.89e-16
+nearest          largest difference 0.00e+00
+[exit 0]

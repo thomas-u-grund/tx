@@ -1,0 +1,66 @@
+// plot_dispersion - Where words occur (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_plot")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 170
+
+SCRIPT PREINIT
+BEGIN
+  program initialize
+END
+
+DIALOG main, title("tx plot dispersion - Where words occur") tabtitle("Main")
+BEGIN
+  TEXT tx_0_0 20 17 245 ., label("Words, each in quotes *")
+  EDIT ed_0_0 270 14 310 .
+  TEXT tx_0_1 20 43 245 ., label("Tokens (from tx token) *")
+  COMBOBOX cb_0_1 270 40 310 ., dropdown contents(toks) option(tokens)
+  TEXT tx_0_2 20 69 245 ., label("How many to show")
+  EDIT ed_0_2 270 66 310 ., option(top)
+END
+
+DIALOG cond, tabtitle("if/in")
+BEGIN
+  TEXT tx_if 20 20 540 ., label("if: keep observations for which this holds")
+  EDIT ed_if 20 44 540 .
+  TEXT tx_in 20 84 540 ., label("in: a range of observations, such as 1/100")
+  EDIT ed_in 20 108 200 .
+END
+
+LIST toks
+BEGIN
+  ""
+END
+
+PROGRAM initialize
+BEGIN
+  put "_tx_dialog tx_plot_dispersion"
+  stata hidden immediate
+END
+
+PROGRAM command
+BEGIN
+  require main.ed_0_0
+  require main.cb_0_1
+  put "tx plot dispersion"
+  if !main.ed_0_0.iseq("") {
+    put " "
+    put main.ed_0_0
+  }
+  if !cond.ed_if.iseq("") {
+    put " if "
+    put cond.ed_if
+  }
+  if !cond.ed_in.iseq("") {
+    put " in "
+    put cond.ed_in
+  }
+  beginoptions
+    optionarg main.cb_0_1
+    optionarg main.ed_0_2
+  endoptions
+END

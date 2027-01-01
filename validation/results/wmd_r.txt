@@ -1,0 +1,4 @@
+peak MB 228, half-seconds 3
+wmd: largest difference 2.963707e-08 
+rwmd: largest difference 3.114039e-08 
+[exit 0]

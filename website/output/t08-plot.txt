@@ -1,0 +1,6 @@
+. tx plot scale position, se(position_se) label(docid) title("Wordfish positions of speeches since 1
+> 945")
+
+. graph export t08-scale.svg, replace
+(file t08-scale.svg not found)
+file t08-scale.svg saved as SVG format

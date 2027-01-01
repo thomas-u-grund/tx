@@ -1,0 +1,21 @@
+. tx stats, words sentences syllables flesch fk ttr mattr(100) generate(s_)
+documents: 60 (from speech)
+  mean s_words               2342.78
+  mean s_sentences             90.85
+  mean s_syllables           3744.60
+  mean s_flesch                43.80
+  mean s_fk                    14.32
+  mean s_ttr                    0.36
+  mean s_mattr                  0.69
+
+. summarize s_words s_sentences s_flesch s_fk s_ttr s_mattr
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+     s_words |         60    2342.783    1360.796        135       8446
+ s_sentences |         60       90.85     51.1017          4        227
+    s_flesch |         60    43.80031    17.19915    1.01789   73.53752
+        s_fk |         60    14.32303    5.120097   5.598227   28.68102
+       s_ttr |         60    .3577087    .0671322    .213829   .6666667
+-------------+---------------------------------------------------------
+     s_mattr |         60    .6873743    .0185885   .6399648   .7274626

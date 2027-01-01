@@ -1,0 +1,39 @@
+. tx webuse reviews, clear
+(Invented product reviews)
+data: 15 observations, 4 variables
+
+. tx set review, id(id)
+text variable: review
+  document id: id
+    documents: 15  (blank: 0)
+
+. tx sentiment
+documents: 15 (from review)
+  mean sent_compound           0.1242
+  mean sent_pos                0.2117
+  mean sent_neu                0.6166
+  mean sent_neg                0.1716
+
+. list stars sent_compound review, noobs string(55)
+
+  +--------------------------------------------------------------------------------+
+  | stars   sent_com~d   review                                                    |
+  |--------------------------------------------------------------------------------|
+  |     5    .63516407   Absolutely wonderful kettle. It boils fast and looks gr.. |
+  |     1   -.32390578   Stopped working after two weeks. A complete waste of mo.. |
+  |     3            0   The box contains the kettle, a manual and a spare filter. |
+  |     4    .64855665   Good value and the delivery was quick.                    |
+  |     2   -.40731745   Not very happy. The lid is loose and the handle gets hot. |
+  |--------------------------------------------------------------------------------|
+  |     5    .43164895   I love this lamp. The light is warm and soft.             |
+  |     4    .69560834   Not bad at all, rather pleased with it.                   |
+  |     1   -.47665761   Terrible. It arrived broken and nobody answered my emai.. |
+  |     2            0   I expected more; the switch feels cheap.                  |
+  |     3            0   It arrived on Tuesday. I have not used it yet.            |
+  |--------------------------------------------------------------------------------|
+  |     5    .83132212   Very comfortable chair, the best purchase I made this y.. |
+  |     1   -.50057881   The screws were missing and support was rude. Awful exp.. |
+  |     4     .5061593   Sturdy and easy to assemble. Happy with it.               |
+  |     2   -.22869035   It squeaks constantly. Annoying!                          |
+  |     3    .05157106   The seat is 45 cm high and the fabric is grey.            |
+  +--------------------------------------------------------------------------------+

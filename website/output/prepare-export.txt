@@ -1,0 +1,16 @@
+. tx export, dtm(m) frame(cells)
+frame cells: 30812 rows
+
+. frame cells: list in 1/6, noobs
+
+  +------------------------------------------+
+  |           docid             term   count |
+  |------------------------------------------|
+  | 1789-Washington   fellow-citizen       1 |
+  | 1789-Washington            senat       1 |
+  | 1789-Washington             hous       2 |
+  | 1789-Washington           repres       2 |
+  | 1789-Washington            among       1 |
+  |------------------------------------------|
+  | 1789-Washington       vicissitud       1 |
+  +------------------------------------------+

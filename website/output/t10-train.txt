@@ -1,0 +1,16 @@
+. tx dtm, name(m) stopwords(english) stem
+dtm m: 2000 documents, 82 terms,  92.4% empty cells (from message)
+
+. tx train hand if gold, dtm(m) name(c) method(logit) cv(5)
+logistic regression: 400 documents, 2 classes, 82 words
+share right on the documents learnt from: 1.000 (flattering; see cv())
+5-fold cross-validation: share right 1.000, macro F1 1.000
+
+true class (rows) by predicted class (columns):
+  c1 = no
+  c2 = yes
+
+             |       c1        c2 
+-------------+-------------------
+          c1 |      230           
+          c2 |        0       170

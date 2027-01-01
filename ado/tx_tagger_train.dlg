@@ -1,0 +1,49 @@
+// tagger_train - Train a tagger (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_tagger")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 248
+
+DIALOG main, title("tx tagger train - Train a tagger") tabtitle("Main")
+BEGIN
+  TEXT tx_0_0 20 17 245 ., label("Training file *")
+  FILE fi_0_0 270 14 310 ., label("Browse...")
+  TEXT tx_0_1 20 43 245 ., label("File to save the tagger *")
+  FILE fi_0_1 270 40 310 ., label("Save as...") save option(saving)
+  TEXT tx_0_2 20 69 245 ., label("Own starting tagger")
+  FILE fi_0_2 270 66 310 ., label("Browse...") option(tagger)
+  TEXT tx_0_3 20 95 245 ., label("Column of the words")
+  EDIT ed_0_3 270 92 310 ., option(wordcolumn)
+  TEXT tx_0_4 20 121 245 ., label("Column of the tags")
+  EDIT ed_0_4 270 118 310 ., option(tagcolumn)
+  TEXT tx_0_5 20 147 245 ., label("Most iterations")
+  EDIT ed_0_5 270 144 310 ., option(maxiter)
+  TEXT tx_0_6 20 173 245 ., label("Random number seed")
+  EDIT ed_0_6 270 170 310 ., option(seed)
+  CHECKBOX ck_0_7 270 196 310 ., label("Replace what already has that name") option(replace)
+END
+
+PROGRAM command
+BEGIN
+  require main.fi_0_0
+  require main.fi_0_1
+  put "tx tagger train"
+  if !main.fi_0_0.iseq("") {
+    put " "
+    put "using "
+    put /smartquote main.fi_0_0
+  }
+  beginoptions
+    optionarg /quoted main.fi_0_1
+    optionarg /quoted main.fi_0_2
+    optionarg main.ed_0_3
+    optionarg main.ed_0_4
+    optionarg main.ed_0_5
+    optionarg main.ed_0_6
+    option main.ck_0_7
+  endoptions
+END

@@ -1,0 +1,14 @@
+Swedish part-of-speech tagger (tx_sv.txtagger) and lemmatiser (tx_sv.txlemma) of tx
+
+Made from the training set of Universal Dependencies Swedish-Talbanken,
+https://github.com/UniversalDependencies/UD_Swedish-Talbanken, commit 0185ae1fb4728ae501bf2a329b958e6c6acb9c8d.
+Contributors of the treebank: Nivre, Joakim; Smith, Aaron; Norrman, Victor.
+Licence of the treebank: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+These files are offered under the same licence.
+
+They hold weights on words and word features, and word forms with their lemmas, not the sentences of the treebank.
+On the treebank's test set: 20491 words, 0.9500 of parts of speech right;
+lemmas of 18272 test words: left as they are 0.6131; no tags 0.9620; true tags 0.9807; lowercase predicted tags 0.9605
+Rebuild: cmake --build build --target make_tagger make_lemmatizer, then
+make_tagger sv_talbanken-ud-train.conllu sv_talbanken-ud-test.conllu tx_sv.txtagger
+make_lemmatizer sv_talbanken-ud-train.conllu sv_talbanken-ud-test.conllu tx_sv.txlemma tx_sv.txtagger

@@ -1,0 +1,14 @@
+. tx map t_*, generate(x y) method(tsne) perplexity(10)
+placed 60 rows with tsne
+
+. generate era = cond(year < 1865, 1, cond(year < 1945, 2, 3))
+
+. label define era 1 "before 1865" 2 "1865 to 1944" 3 "1945 on"
+
+. label values era era
+
+. tx plot map x y, over(era) name(docmap, replace)
+
+. graph export map.svg, name(docmap) replace
+(file map.svg not found)
+file map.svg saved as SVG format

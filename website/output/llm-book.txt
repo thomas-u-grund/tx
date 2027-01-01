@@ -1,0 +1,8 @@
+. type tone.txt
+Code the overall tone of a short product review.
+
+positive: the writer is satisfied with the product overall.
+negative: the writer is dissatisfied overall.
+neutral: the writer only states facts and gives no judgement.
+
+Judge what the writer thinks of the product, not of the delivery alone.

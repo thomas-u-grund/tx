@@ -1,0 +1,15 @@
+. type complaint.csv
+complaint,refund
+complaint,broken
+complaint,crash*
+complaint,terrible
+complaint,useless
+complaint,angry
+complaint,nothing works
+complaint,charged twice
+
+. tx dict using complaint.csv, generate(hits_)
+documents: 2000 (from message)
+  mean hits_complaint               0.2825
+
+. generate byte machine = hits_complaint > 0

@@ -1,0 +1,44 @@
+. import delimited using reviews.csv, clear varnames(1) encoding(utf-8)
+(4 vars, 15 obs)
+
+. tx set review, id(id)
+text variable: review
+  document id: id
+    documents: 15  (blank: 0)
+
+. tx classify, model(sst2) generate(c_)
+documents: 15 (from review)
+
+       most |
+   probable |
+      class |
+     (sst2) |      Freq.     Percent        Cum.
+------------+-----------------------------------
+   negative |          9       60.00       60.00
+   positive |          6       40.00      100.00
+------------+-----------------------------------
+      Total |         15      100.00
+
+. list stars c_positive c_class review, noobs string(55)
+
+  +------------------------------------------------------------------------------------------+
+  | stars   c_posit~e    c_class   review                                                    |
+  |------------------------------------------------------------------------------------------|
+  |     5   .99983006   positive   Absolutely wonderful kettle. It boils fast and looks gr.. |
+  |     1   .00021458   negative   Stopped working after two weeks. A complete waste of mo.. |
+  |     3   .00955446   negative   The box contains the kettle, a manual and a spare filter. |
+  |     4   .99982361   positive   Good value and the delivery was quick.                    |
+  |     2   .00194131   negative   Not very happy. The lid is loose and the handle gets hot. |
+  |------------------------------------------------------------------------------------------|
+  |     5   .99987538   positive   I love this lamp. The light is warm and soft.             |
+  |     4   .99979225   positive   Not bad at all, rather pleased with it.                   |
+  |     1    .0002452   negative   Terrible. It arrived broken and nobody answered my emai.. |
+  |     2    .0002252   negative   I expected more; the switch feels cheap.                  |
+  |     3   .00679299   negative   It arrived on Tuesday. I have not used it yet.            |
+  |------------------------------------------------------------------------------------------|
+  |     5   .99984236   positive   Very comfortable chair, the best purchase I made this y.. |
+  |     1   .00040761   negative   The screws were missing and support was rude. Awful exp.. |
+  |     4   .99988218   positive   Sturdy and easy to assemble. Happy with it.               |
+  |     2   .00063567   negative   It squeaks constantly. Annoying!                          |
+  |     3   .00066385   negative   The seat is 45 cm high and the fabric is grey.            |
+  +------------------------------------------------------------------------------------------+

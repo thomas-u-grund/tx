@@ -1,0 +1,7 @@
+. * The messages are invented and the right answer is known, so we fill it in for the sample.
+. * With your own texts you code in the browser and use: tx gold import using coding_codes.csv, gene
+> rate(hand)
+. generate byte hand = truth if gold
+(1,600 missing values generated)
+
+. label values hand yesno

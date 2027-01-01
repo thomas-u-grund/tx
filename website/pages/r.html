@@ -1,0 +1,127 @@
+<h1>Coming from R</h1>
+<p class="lead">R is where most quantitative text analysis is done today. Here is an honest account: where <code>tx</code> gives the same answers, where it is faster, where it is more convenient, and where R is clearly ahead.</p>
+
+
+<h2 id="features">Feature by feature</h2>
+<div class="tablewrap"><table>
+<tr><th>Task</th><th><code>tx</code></th><th>R packages</th></tr>
+<tr><td>Read text files</td><td><code>tx import</code>: text, Word, PDF (macOS), JSON, XML</td><td>readtext (more formats; PDF on every system)</td></tr>
+<tr><td>Tokens, stop words, stemming, n-grams, word matrix</td><td>yes; stop words and stemming in 12 languages</td><td>quanteda, tidytext</td></tr>
+<tr><td>Frequencies, keywords in context, keyness</td><td>yes</td><td>quanteda, quanteda.textstats, koRpus</td></tr>
+<tr><td>Readability, lexical diversity</td><td>the common formulas, MTLD, HD-D</td><td>quanteda.textstats, koRpus (more formulas)</td></tr>
+<tr><td>Dictionaries</td><td>yes</td><td>quanteda (also nested categories)</td></tr>
+<tr><td>VADER sentiment</td><td>yes</td><td>vader (removed from CRAN in April 2026); other sentiment tools exist, e.g. sentimentr</td></tr>
+<tr><td>Similarity, near-duplicates</td><td>cosine, correlation, Jaccard, Dice, four distances, word mover's distance, duplicate groups</td><td>quanteda.textstats, textreuse, text2vec, stringdist (also character-based measures)</td></tr>
+<tr><td>Topics from embeddings</td><td><code>tx topics</code>, after BERTopic; embeddings on Apple silicon Macs, Linux or Windows</td><td>the Python package BERTopic, also through R wrappers</td></tr>
+<tr><td>LDA and structural topic models</td><td><code>tx lda</code> (variational or Gibbs, supervised, guided by seed words or keywords, with covariates), <code>tx stm</code> (prevalence and content), <code>tx effect</code>, <code>searchk</code>, <code>newdocs</code>, <code>permtest</code></td><td>stm, topicmodels, lda, mallet, seededlda, keyATM (more priors and plots)</td></tr>
+<tr><td>Relational and hierarchical topic models</td><td><code>tx rtm</code>, <code>tx hlda</code></td><td>lda, mallet</td></tr>
+<tr><td>Latent semantic and correspondence analysis, GloVe, summaries</td><td><code>tx lsa</code>, <code>ca</code>, <code>vectors</code>, <code>summarize</code></td><td>lsa, quanteda, text2vec, lexRankr</td></tr>
+<tr><td>TF-IDF, word vectors, text networks</td><td>yes</td><td>tidytext, widyr, irlba</td></tr>
+<tr><td>Discourse networks from coded statements</td><td><code>tx discourse</code></td><td>rDNA, with the Java program Discourse Network Analyzer (which also has a coding interface: <b>it is ahead</b> there)</td></tr>
+<tr><td>Scaling: Wordscores, Wordfish, class affinity, latent semantic scaling</td><td><code>tx scale</code></td><td>quanteda.textmodels, LSX</td></tr>
+<tr><td>Training classifiers</td><td><code>tx train</code>: naive Bayes, logistic regression with elastic net, linear SVM, random forest, boosted trees, nearest neighbours, with cross-validation</td><td>quanteda.textmodels, glmnet, LiblineaR, randomForest, xgboost, class (more methods, more settings)</td></tr>
+<tr><td>Text from scanned pages and pictures (OCR)</td><td><code>tx import, ocr</code></td><td>tesseract</td></tr>
+<tr><td>Noun phrases</td><td><code>tx annotate, nounphrases()</code></td><td>spacyr, udpipe</td></tr>
+<tr><td>Searching documents for patterns, with counts and positions</td><td><code>tx find</code></td><td>stringr, stringi</td></tr>
+<tr><td>Word lists grown from seed words</td><td><code>tx dictlearn, seedwords()</code></td><td>quanteda co-occurrence, by hand</td></tr>
+<tr><td>Dictionaries from an outcome, association rules</td><td><code>tx dictlearn</code>, <code>tx assoc</code></td><td>SentimentAnalysis, arules</td></tr>
+<tr><td>Lemmas, language guess, spelling</td><td><code>lemma</code>, <code>tx language</code>, <code>tx spell</code></td><td>textstem, cld2, hunspell (more languages)</td></tr>
+<tr><td>Parts of speech, names</td><td><code>tx annotate</code>: ready-made part-of-speech taggers and lemmas for 12 languages; an English dependency parser and name recogniser</td><td>udpipe, spacyr (ready models, many languages)</td></tr>
+<tr><td>Word clouds and text plots, maps</td><td><code>tx plot</code>, <code>tx map</code> (UMAP, t-SNE)</td><td>quanteda.textplots, wordcloud, LDAvis, Rtsne (more control over each picture)</td></tr>
+<tr><td>Transformer models</td><td>BERT-family embeddings and classifiers, no Python</td><td>text (uses Python; many more models and tasks)</td></tr>
+<tr><td>Language models</td><td>assign a category or extract several fields (<code>tx llm code</code>, <code>extract</code>), with cache, dry run and retries</td><td>ellmer (general purpose: chat, extraction, many providers)</td></tr>
+<tr><td>Correct estimates for machine error</td><td><code>tx ppi</code>, <code>tx dsl</code>, with <code>tx gold</code> and <code>tx validate</code></td><td>ipd (PPI and other methods), dsl (by its authors, on GitHub; richer than <code>tx dsl</code>)</td></tr>
+<tr><td>Categories you name, without training</td><td><code>tx classify, categories()</code> with a model on your own computer</td><td>through Python (transformers) or a language model with ellmer</td></tr>
+<tr><td>Translation and summaries</td><td><code>tx llm extract</code> with a free-text field, on your computer (ollama) or with a provider</td><td>ellmer; polyglotr and deeplr call online services</td></tr>
+<tr><td>Comparison and commonality clouds</td><td><code>tx plot cloud, by()</code>, <code>common</code></td><td>wordcloud, quanteda.textplots</td></tr>
+<tr><td>Keyword phrases</td><td><code>tx summarize, keywords</code></td><td>udpipe (RAKE)</td></tr>
+<tr><td>Cloze tests, C-tests, jumbled words</td><td><code>tx exercise</code></td><td>koRpus</td></tr>
+<tr><td>Hyphenation</td><td><code>tx annotate, hyphenate</code></td><td>koRpus, sylly</td></tr>
+<tr><td>Embedding regression: how a word's use differs by group</td><td><code>tx embedreg</code></td><td>conText</td></tr>
+<tr><td>String distances and fuzzy matching</td><td><code>tx strdist</code></td><td>stringdist</td></tr>
+<tr><td>Text reuse: shared passages, aligned</td><td><code>tx reuse</code></td><td>textreuse</td></tr>
+<tr><td>Sentence sentiment with negators and intensifiers, your own word list</td><td><code>tx sentiment, lexicon()</code></td><td>sentimentr</td></tr>
+<tr><td>Elastic net and lasso</td><td><code>tx train, method(logit) alpha()</code></td><td>glmnet</td></tr>
+<tr><td>Nearest neighbours</td><td><code>tx train, method(knn)</code></td><td>class</td></tr>
+<tr><td>Boosted trees</td><td><code>tx train, method(boost)</code></td><td>xgboost</td></tr>
+<tr><td>word2vec (CBOW, skip-gram)</td><td><code>tx vectors, method(cbow)</code></td><td>word2vec</td></tr>
+<tr><td>doc2vec (paragraph vectors)</td><td><code>tx vectors, method(dbow) docvectors()</code></td><td>doc2vec</td></tr>
+<tr><td>Biterm topic model for short texts</td><td><code>tx lda, method(biterm)</code></td><td>BTM</td></tr>
+<tr><td>Classification from seed words; which country a text is about</td><td><code>tx train, seeds(geography)</code></td><td>newsmap</td></tr>
+<tr><td>Reading Word, OpenDocument, Rich Text, HTML and EPUB files</td><td><code>tx import</code></td><td>readtext</td></tr>
+</table></div>
+<p>Package facts were checked on CRAN in December 2026. Stata itself also has string functions and regular expressions, and there are community-written Stata commands for some text tasks that are not covered here.</p>
+
+<h2 id="speed">Speed</h2>
+<p>100,000 documents of about 100 words each (about 10 million words), already in memory. Laptop with an Apple M5 Pro; median of three runs; seconds, shorter is better.</p>
+<p><b>The chart compares one thread with one thread.</b> The quanteda package from CRAN, as installed on this Mac, cannot use more than one. <code>tx</code> can, so the table also shows it with 8. Builds of quanteda on other systems may use several threads and would then be faster than shown here.</p>
+<div class="bars" role="img" aria-label="Run times of tx and quanteda on one thread for eight tasks; the table below has the same numbers">
+<div class="legend"><span><i class="tx"></i>tx in Stata, 1 thread</span><span><i class="r"></i>quanteda in R, 1 thread</span></div>
+<div class="row"><div>Tokenise and build word matrix</div><div><div class="b" title="tx, 1 thread: 1.80 s"><i class="tx" style="width:7.65%"></i><em>1.80 s</em></div><div class="b" title="quanteda, 1 thread: 10.96 s"><i class="r" style="width:46.58%"></i><em>10.96 s</em></div></div></div>
+<div class="row"><div>&hellip; with stop words and stemming</div><div><div class="b" title="tx, 1 thread: 2.02 s"><i class="tx" style="width:8.59%"></i><em>2.02 s</em></div><div class="b" title="quanteda, 1 thread: 11.32 s"><i class="r" style="width:48.11%"></i><em>11.32 s</em></div></div></div>
+<div class="row"><div>Dictionary counts</div><div><div class="b" title="tx, 1 thread: 2.08 s"><i class="tx" style="width:8.83%"></i><em>2.08 s</em></div><div class="b" title="quanteda, 1 thread: 10.82 s"><i class="r" style="width:45.99%"></i><em>10.82 s</em></div></div></div>
+<div class="row"><div>Flesch readability</div><div><div class="b" title="tx, 1 thread: 4.63 s"><i class="tx" style="width:19.69%"></i><em>4.63 s</em></div><div class="b" title="quanteda, 1 thread: 19.91 s"><i class="r" style="width:84.62%"></i><em>19.91 s</em></div></div></div>
+<div class="row"><div>Tokenise only</div><div><div class="b" title="tx, 1 thread: 1.77 s"><i class="tx" style="width:7.52%"></i><em>1.77 s</em></div><div class="b" title="quanteda, 1 thread: 10.29 s"><i class="r" style="width:43.73%"></i><em>10.29 s</em></div></div></div>
+<div class="row"><div>Keyness (from the matrix)</div><div><div class="b" title="tx, 1 thread: 0.30 s"><i class="tx" style="width:1.29%"></i><em>0.30 s</em></div><div class="b" title="quanteda, 1 thread: 0.21 s"><i class="r" style="width:0.90%"></i><em>0.21 s</em></div></div></div>
+<div class="row"><div>Similarity to one document</div><div><div class="b" title="tx, 1 thread: 0.27 s"><i class="tx" style="width:1.14%"></i><em>0.27 s</em></div><div class="b" title="quanteda, 1 thread: 0.16 s"><i class="r" style="width:0.67%"></i><em>0.16 s</em></div></div></div>
+<div class="row"><div>Keyword in context (from tokens)</div><div><div class="b" title="tx, 1 thread: 0.25 s"><i class="tx" style="width:1.08%"></i><em>0.25 s</em></div><div class="b" title="quanteda, 1 thread: 0.25 s"><i class="r" style="width:1.07%"></i><em>0.25 s</em></div></div></div>
+</div>
+<div class="tablewrap"><table><tr><th>Task (seconds)</th><th class="n">tx, 1 thread</th><th class="n">quanteda, 1 thread</th><th class="n">tx, 8 threads</th></tr><tr><td>Tokenise and build word matrix</td><td class="n">1.80</td><td class="n">10.96</td><td class="n">0.45</td></tr><tr><td>&hellip; with stop words and stemming</td><td class="n">2.02</td><td class="n">11.32</td><td class="n">0.50</td></tr><tr><td>Dictionary counts</td><td class="n">2.08</td><td class="n">10.82</td><td class="n">0.76</td></tr><tr><td>Flesch readability</td><td class="n">4.63</td><td class="n">19.91</td><td class="n">0.80</td></tr><tr><td>Tokenise only</td><td class="n">1.77</td><td class="n">10.29</td><td class="n">0.55</td></tr><tr><td>Keyness (from the matrix)</td><td class="n">0.30</td><td class="n">0.21</td><td class="n">0.28</td></tr><tr><td>Similarity to one document</td><td class="n">0.27</td><td class="n">0.16</td><td class="n">0.25</td></tr><tr><td>Keyword in context (from tokens)</td><td class="n">0.25</td><td class="n">0.25</td><td class="n">0.23</td></tr></table></div>
+<p><b>How to read this.</b></p>
+<ul>
+<li>The large gaps come from cutting text into words. quanteda's default tokeniser is careful about many languages. Its simpler <code>what = "fasterword"</code> tokeniser built the word matrix in 2.7 s, against 1.8 s for <code>tx</code> on one thread. It does not split text in quite the same way.</li>
+<li>Once a matrix or tokens exist, the two are about equally fast; R was a little quicker for keyness and similarity. All of these take well under a second.</li>
+<li>Sentiment, on 2,000 of the documents, one thread: <code>tx sentiment, whole</code> took 0.05 s and the archived R <code>vader</code> package 107 s. That package is plain R code; this says nothing about other R sentiment tools. The two agree closely but not exactly (correlation 0.993; 81% of documents within 0.002).</li>
+<li>One machine, one kind of text. Treat the ratios as indications. The scripts are in the <code>website/bench</code> folder of the source.</li>
+</ul>
+
+<h2 id="same">Do they give the same numbers?</h2>
+<div class="tablewrap"><table><tr><th>Compared</th><th>Result</th></tr>
+<tr><td>Word matrix: words, stop words removed, word pairs (inaugural addresses)</td><td>identical, no cell differs from quanteda</td></tr>
+<tr><td>Word matrix with stemming</td><td>189 of 37,185 cells differ (0.5% of counts): the two use different versions of the Snowball stemmer</td></tr>
+<tr><td>Default matrix of the 100,000 benchmark documents</td><td>8,758 words in <code>tx</code>, 8,766 in quanteda; small differences in how some strings are split</td></tr>
+<tr><td>Dictionary counts</td><td>identical on the three test categories</td></tr>
+<tr><td>Cosine and Jaccard similarity</td><td>largest difference 0.00000000000001</td></tr>
+<tr><td>Flesch reading ease (60 speeches)</td><td>correlation 0.9995; mean difference 0.33 points (sentences and syllables are counted slightly differently)</td></tr>
+<tr><td>TF-IDF and document ties (1,795 paragraphs)</td><td>largest difference from tidytext 0.000000000000002</td></tr>
+<tr><td>Word vectors</td><td>same words; dot products differ from tidytext, widyr and irlba by at most 0.00000000004</td></tr>
+<tr><td>LDA</td><td>from the same start as topicmodels: same iterations and alpha; topic shares differ by at most 0.00000000004</td></tr>
+<tr><td>Structural topic model, 10 topics with covariates</td><td>compared with stm with <code>recoverEG=FALSE</code>: same 141 iterations; topic shares differ by 0.00005 on average and at most 0.004; same most probable words; 97% of the FREX words</td></tr>
+</table></div>
+<p>Content covariates, compared with <code>stm</code>: with the Jeffreys prior, word probabilities differ by 0.005 (0.000001 with <code>stm</code>'s optimiser run to the end); with the lasso, by 0.017 at <code>stm</code>'s default settings and 0.001 with its solver tightened.</p>
+<p>Outside R: sentiment matched the Python package vaderSentiment 3.3.2 on 25,454 test texts (tx has since come to read more emoji, a few more emoticons and drawn-out words, where it differs on purpose), the local models match the Python library <code>transformers</code>, and <code>tx ppi</code> and <code>tx dsl</code> match independent reference calculations. <code>tx dsl</code> has not been compared with the R package <code>dsl</code>.</p>
+
+<h2 id="code">The same tasks in both languages</h2>
+<div class="two"><div><b>Stata</b><pre class="plain">tx set speech, id(docid)
+tx dtm, name(m) stopwords(english)
+tx freq, dtm(m) top(10)</pre></div>
+<div><b>R</b><pre class="plain">library(quanteda)
+library(quanteda.textstats)
+m <- dfm(tokens_remove(
+  tokens(d$speech, remove_punct = TRUE,
+         remove_symbols = TRUE),
+  stopwords("en")))
+textstat_frequency(m, n = 10)</pre></div>
+<div><pre class="plain">tx dict using topics.csv, ///
+  generate(d_) proportion</pre></div>
+<div><pre class="plain">dict <- dictionary(list(
+  economy = c("tax*", "job*")))
+tk <- tokens(d$speech, remove_punct = TRUE)
+dfm_weight(dfm(tokens_lookup(tk, dict)),
+  "count") / ntoken(tk)</pre></div>
+<div><pre class="plain">tx keyness, dtm(m) by(party) ///
+  target(Democratic) measure(lr)</pre></div>
+<div><pre class="plain">textstat_keyness(m,
+  target = d$party == "Democratic",
+  measure = "lr")</pre></div></div>
+
+<h2 id="both">Using both</h2>
+<p>You need not choose. Export the matrix from Stata as a long table and read it in R for a model <code>tx</code> does not have, then merge the results back on the identifier:</p>
+<pre class="plain">* Stata
+tx export, dtm(m) frame(cells)
+frame cells: export delimited using cells.csv, replace
+
+# R
+library(tidytext)
+cells <- read.csv("cells.csv")
+m <- cast_dfm(cells, docid, term, count)</pre>

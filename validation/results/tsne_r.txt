@@ -1,0 +1,4 @@
+peak MB 227, half-seconds 5
+divergence: tx 0.5440  Rtsne 0.5481 0.5453 0.5415
+share of 15 neighbours kept: tx tsne 0.490  Rtsne 0.485 0.492 0.492  tx umap 0.412
+[exit 0]

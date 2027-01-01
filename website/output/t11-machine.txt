@@ -1,0 +1,15 @@
+. tx webuse messages, clear
+(Invented customer messages)
+data: 2000 observations, 5 variables
+
+. generate byte auto = 0
+
+. foreach w in refund broken crash terrible useless angry {
+  2.     replace auto = 1 if strpos(lower(message), "`w'")
+  3. }
+(91 real changes made)
+(102 real changes made)
+(67 real changes made)
+(52 real changes made)
+(82 real changes made)
+(52 real changes made)

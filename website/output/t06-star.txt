@@ -1,0 +1,283 @@
+. * what would the pattern war* catch? look before you use a star
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. tx token, name(w)
+tokens w: 60 documents, 140567 tokens, 9563 types (from speech)
+
+. tx kwic "war*", tokens(w) n(500) frame(wk)
+243 matches in 52 documents
+1797-Adams   e people during the Revolutionary  war  , supplying the place of governme
+1801-Jeffers          for the first moments of  war  , till regulars may relieve them
+1805-Jeffers           is had to armaments and  wars  to bridle others. At home
+1805-Jeffers            each State. In time of  war  , if injustice by ourselves or
+1805-Jeffers  or others must sometimes produce  war  , increased as the same revenue
+1805-Jeffers            the debts of the past.  War  will then be but a
+1809-Madison    engaged in bloody and wasteful  wars  , the fruits of a just
+1809-Madison         respect of the nations at  war  by fulfilling their neutral oblig
+1813-Madison      deeply a conviction that the  war  with a powerful nation, which
+1813-Madison      the characters by which this  war  is distinguished? It was not
+1813-Madison               On the issue of the  war  are staked our national sovereign
+1813-Madison           of human nature. As the  war  was just in its origin
+1813-Madison umanity, have been infringed. The  war  has been waged on our
+1813-Madison     have retained as prisoners of  war  citizens of the United States
+1813-Madison    considered under the usages of  war  . They have refused to consider
+1813-Madison       to consider as prisoners of  war  , and threatened to punish as
+1813-Madison     country in open and honorable  war  for the maintenance of its
+1813-Madison         of the modes of honorable  warfare  , supplying the place of a
+1813-Madison Government which founded the very  war  in which it has been
+1813-Madison         render the justice of the  war  on our part the more
+1813-Madison     amply sufficient to bring the  war  to an honorable issue. Our
+1813-Madison consideration that an unavoidable  war  should have found this seasonable
+1813-Madison       the public voice called for  war  , all knew, and still know
+1813-Madison      common burden. To render the  war  short and its success sure
+1817-Monroe   seriously convulsed. Destructive  wars  ensued, which have of late
+1817-Monroe     conduct the friendship of all.  War  became at length inevitable, and
+1817-Monroe        with glory through the late  war  ? The Government has been in
+1817-Monroe           may be again involved in  war  , and it may in that
+1817-Monroe         exposed to invasion in the  wars  between other powers, and we
+1817-Monroe    all the necessary implements of  war  in a state to be
+1817-Monroe           activity in the event of  war  ; the latter, retained within the
+1817-Monroe         States with dignity in the  wars  of other powers and in
+1817-Monroe        from spoliation. In time of  war  , with the enlargement of which
+1817-Monroe      to diminish the calamities of  war  and to bring the war
+1817-Monroe               war and to bring the  war  to a speedy and honorable
+1817-Monroe         be the better prepared for  war  . With such an organization of
+1817-Monroe      dependent the sudden event of  war  , unsought and unexpected, can no
+1821-Monroe      United States had concluded a  war  with a very powerful nation
+1821-Monroe        parties. The events of that  war  are too recent and too
+1821-Monroe               debt. As soon as the  war  had terminated, the nation, admon
+1821-Monroe          be navigable for ships of  war  . By these fortifications, suppor
+1821-Monroe            protect in the event of  war  our whole coast and interior
+1821-Monroe          invasion; and even in the  wars  of other powers, in which
+1821-Monroe  tation which are inseparable from  war  when it finds us unprepared
+1821-Monroe         can be resorted to prevent  war  . I add with much pleasure
+1821-Monroe    engaged in long and destructive  wars  with each other, had concluded
+1821-Monroe       had also been concluded. The  war  between Spain and the colonies
+1821-Monroe          by my predecessor a civil  war  in which the parties were
+1821-Monroe      and export arms, munitions of  war  , and every other supply, the
+1821-Monroe        by the colonies. Should the  war  be continued, the United States
+1821-Monroe             of Mexico for ships of  war  of the largest size. It
+1821-Monroe       various kinds since the late  war  , are conclusive proofs of this
+1821-Monroe         the conclusion of the late  war  , and the revenue applied to
+1821-Monroe         exertions made in the late  war  . I made that recommendation unde
+1821-Monroe      unsettled and the prospect of  war  increasing. Should the flame ligh
+1825-Adams       the vicissitudes of peace and  war  incidental to the condition of
+1825-Adams          even to the extremities of  war  ; and, lastly, by dissensions amo
+1825-Adams   mity and error. The revolutionary  wars  of Europe, commencing precisely a
+1825-Adams          the nation was involved in  war  and the Union was shaken
+1825-Adams        the catastrophe in which the  wars  of the French Revolution terminat
+1825-Adams            peace of the defenses of  war  ; that a rigorous economy and
+1825-Adams   ace while preparing for defensive  war  ; to yield exact justice to
+1825-Adams    and indigent among the surviving  warriors  of the Revolution; the regular
+1829-Jackson         possessed of the means of  war  , can never be conquered by
+1837-VanBure    the Revolution was supposed to  warrant  the belief that the people
+1837-VanBure        Government The cost of two  wars  has been paid, not only
+1837-VanBure ortant consideration that with us  war  could never be the result
+1837-VanBure      proved their error; the last  war  , far from impairing, gave new
+1837-VanBure timents which his countrymen have  warmly  supported, and permitted to parta
+1841-Harriso        has been found powerful in  war  , and hitherto justice has been
+1841-Harriso               of each of the most  warmly  disputed questions forces upon us
+1841-Harriso                AS far as any open  warfare  may have gone, the State
+1841-Harriso        at the commencement of the  War  of the Revolution the most
+1841-Harriso  of disunion, violence, and civil  war  , and the ultimate destruction of
+1841-Harriso      understandings of men can be  warped  and their affections changed by
+1841-Harriso     name of democracy they speak,  warning  the people against the influence
+1845-Polk          the burdens and miseries of  war  , our trade and intercourse have
+1845-Polk           the fire of liberty, which  warms  and animates the hearts of
+1845-Polk        our Revolution and during the  War  of 1812 have been happily
+1845-Polk               whether in peace or in  war  , if they are so levied
+1845-Polk          the burdens and miseries of  war  , our Government can not be
+1845-Polk    hereby diminishing the chances of  war  and opening to them new
+1845-Polk       peace with Texas to occasional  wars  , which so often occur between
+1849-Taylor               the same time we are  warned  by the admonitions of history
+1853-Pierce  fore been independent. From their  wars  , their tumults, and anxieties we
+1857-Buchana         objects for which a clear  warrant  can be found in the
+1857-Buchana              both in peace and in  war  . After becoming citizens they ar
+1857-Buchana              both in peace and in  war  , have been granted, either in
+1857-Buchana           it clear that under the  war-making  power Congress may appropriate mo
+1857-Buchana     Congress has power to declare  war  , to raise and support armies
+1857-Buchana         an ample manner, with the  war-making  power, the corresponding duty is
+1857-Buchana        which men and munitions of  war  may be speedily transported from
+1857-Buchana                 In the event of a  war  with a naval power much
+1857-Buchana       advantage of the fortune of  war  against a sister republic, we
+1861-Lincoln        friends? Suppose you go to  war  , you can not fight always
+1861-Lincoln      the momentous issue of civil  war  . The Government will not assail
+1865-Lincoln    directed to an impending civil  war  . All dreaded it all sought
+1865-Lincoln       to saving the Union without  war  , urgent agents were in the
+1865-Lincoln     seeking to destroy it without  war  - seeking to dissolve the Union
+1865-Lincoln otiation. Both parties deprecated  war  , but one of them would
+1865-Lincoln            one of them would make  war  rather than let the nation
+1865-Lincoln        and the other would accept  war  rather than let it perish
+1865-Lincoln            let it perish, and the  war  came. One-eighth of the whole
+1865-Lincoln          somehow the cause of the  war  . To strengthen, perpetuate, and 
+1865-Lincoln            rend the Union even by  war  , while the Government claimed no
+1865-Lincoln    Neither party expected for the  war  the magnitude or the duration
+1865-Lincoln     North and South this terrible  war  as the woe due to
+1865-Lincoln       that this mighty scourge of  war  may speedily pass away. Yet
+1869-Grant         poverty from the effects of  war  , but soon to emerge, I
+1873-Grant       receive. The States lately at  war  with the General Government are
+1873-Grant                It is either this or  war  of extermination: Wars of extermi
+1873-Grant       this or war of extermination:  Wars  of extermination, engaged in by
+1873-Grant   withstanding this, throughout the  war  , and from my candidacy for
+1881-Garfiel        The decisive battle of the  war  for independence, whose centennia
+1881-Garfiel  the tremendous pressure of civil  war  . We ourselves are witnesses that
+1881-Garfiel              in the high court of  war  by a decree from which
+1881-Garfiel      from the perpetual danger of  war  and dissolution. It has added
+1881-Garfiel   sustained by the necessities of  war  ; but such paper should depend
+1881-Garfiel  has been sufficiently matured to  warrant  the United States in extending
+1885-Clevela    fairly and honestly treated as  wards  of the Government and their
+1889-Harriso       found afield of exercise in  war  , was energetically directed to t
+1889-Harriso   contentions in diplomacy and in  war  , ready to use our friendly
+1889-Harriso     a sufficient number of modern  war  ships and of their necessary
+1893-Clevela     the meantime, as the nation's  wards  , they should be promptly defende
+1897-McKinle       taxation, except in time of  war  . The country is clearly opposed
+1897-McKinle             who come here to make  war  upon them our gates must
+1897-McKinle            was prior to the Civil  War  . Commendable progress has been m
+1897-McKinle                due us. We want no  wars  of conquest; we must avoid
+1897-McKinle tation of territorial aggression.  War  should never be entered upon
+1897-McKinle    failed; peace is preferable to  war  in almost every contingency. Arbi
+1897-McKinle        and peace, not passion and  war  , controlling the relations betwe
+1901-McKinle             stood on the brink of  war  without the people knowing it
+1901-McKinle              be done to avert the  war  , but without avail. It became
+1901-McKinle          be spared the horrors of  war  . Intrusted by the people for
+1901-McKinle           longer be traced by the  war  maps of 1861. These old
+1901-McKinle       deceived. We are not waging  war  against the inhabitants of the
+1901-McKinle        portion of them are making  war  against the United States. By
+1901-McKinle          used when those who make  war  against us shall make it
+1909-Taft              We shall enter into any  war  with a full consciousness of
+1909-Taft          maintain peace and to avoid  war  . But we should be blind
+1909-Taft         world armed and prepared for  war  , we must be ourselves in
+1909-Taft         United States in the Spanish  war  and since has given it
+1909-Taft                     to the risk of a  war  which might be avoided if
+1909-Taft      after the recommendation of the  War  Department and the Executive upon
+1917-Wilson            the nations that are at  war  . The currents of our thoughts
+1917-Wilson           between us and them. The  war  inevitably set its mark from
+1917-Wilson        the immediate issues of the  war  itself. As some of the
+1917-Wilson        shall stand for, whether in  war  or in peace: That all
+1921-Harding      our part in making offensive  warfare  so hateful that Governments and
+1921-Harding         justice and its hatred of  war  into recommended action we are
+1921-Harding      to lessen the probability of  war  , and promote that brotherhood of
+1921-Harding       emerge from the wreckage of  war  . While the world's embittered tr
+1921-Harding  freedom never has made offensive  warfare  , never has sought territorial ag
+1921-Harding  final sacrifice of international  warfare  will have been written. Let
+1921-Harding         people just cause to make  war  upon us; we hold no
+1921-Harding owess. If, despite this attitude,  war  is again forced upon us
+1921-Harding              and not one penny of  war  profit shall inure to the
+1921-Harding    to private gain amid defensive  war  while another is fighting, sacrif
+1921-Harding    systems at home, no staggering  war  debts, no swollen fortunes to
+1921-Harding            to the tasks of today.  War  never left such an aftermath
+1921-Harding         confronts us like all the  war-torn  nations, and these obligations mu
+1921-Harding            will. We can strike at  war  taxation, and we must. We
+1921-Harding world reflects the disturbance of  war's  reaction. Herein flows the lifebl
+1921-Harding     reflect the receding fever of  war  activities. Perhaps we never shal
+1921-Harding    levels of wages again, because  war  invariably readjusts compensation
+1921-Harding         it in America. When World  War  threatened civilization we pledge
+1925-Coolidg      liberty we entered the Great  War  . When victory had been fully
+1925-Coolidg    most potent means of fomenting  war  . This policy represents a new
+1925-Coolidg advance over threatened or actual  warfare  . I am strongly in favor
+1925-Coolidg ocate the outlawing of aggressive  war  . But all these plans and
+1925-Coolidg            do not any longer need  wartime  revenues. The collection of any
+1925-Coolidg representative, that I find ample  warrant  for satisfaction and encouragemen
+1929-Hoover            the losses of the Great  War  and the reconstruction following 
+1929-Hoover     treaty for the renunciation of  war  as an instrument of national
+1929-Hoover      prosperity. While we have had  wars  in the Western Hemisphere, yet
+1933-Rooseve          treat the emergency of a  war  , but at the same time
+1933-Rooseve xpansion of territory, of foreign  wars  , of bitter internal strife, of
+1933-Rooseve         Executive power to wage a  war  against the emergency, as great
+1933-Rooseve              lie before us in the  warm  courage of the national unity
+1937-Rooseve  which followed the Revolutionary  War  ; they created a strong governmen
+1937-Rooseve          women who have more than  warm  hearts of dedication; men and
+1945-Rooseve        fight for total victory in  war  . We can and we will
+1945-Rooseve            today, in this year of  war  , 1945, we have learned lessons
+1949-Truman          by the two most frightful  wars  in history. The supreme need
+1949-Truman  ivided into opposing classes that  war  is inevitable. Democracy holds th
+1949-Truman              that we need not have  war  - that we can have peace
+1949-Truman  king. Their contributions will be  warmly  welcomed. This should be a
+1953-Eisenho urope have fought their bloodiest  wars  . Thrones have toppled and their
+1953-Eisenho    anxieties of depression and of  war  to a summit unmatched in
+1953-Eisenho              of the world. And it  warns  that any man who seeks
+1953-Eisenho         intensity in the event of  war  . So we are persuaded by
+1953-Eisenho ese principles are: (1) Abhorring  war  as a chosen way to
+1953-Eisenho        guns, easing the sorrow of  war  . More than escape from death
+1957-Eisenho  impoverished by the recent World  War  , seek to restore their means
+1957-Eisenho           it because we have been  warned  , by the power of modern
+1957-Eisenho             And they can know the  warmth  of the welcome that awaits
+1961-Kennedy      in this century, tempered by  war  , disciplined by a hard and
+1961-Kennedy      age where the instruments of  war  have far outpaced the instruments
+1961-Kennedy       the hand of mankind's final  war  . So let us begin anew
+1961-Kennedy n: tyranny, poverty, disease, and  war  itself. Can we forge against
+1965-Johnson   lifetime - in depression and in  war  - they have awaited our defeat
+1969-Nixon             the world are afraid of  war  , the times are on the
+1969-Nixon             earth. We are caught in  war  , wanting peace. We are torn
+1969-Nixon   ansferred from the destruction of  war  abroad to the urgent needs
+1973-Nixon   the prospect of seemingly endless  war  abroad and of destructive conflic
+1973-Nixon              since the end of World  War  II toward a lasting peace
+1973-Nixon      is merely an interlude between  wars  , but a peace which can
+1973-Nixon   rica's longest and most difficult  war  comes to an end, let
+1973-Nixon                 in each of the four  wars  in which we have been
+1977-Carter              and we will fight our  wars  against poverty, ignorance, and i
+1977-Carter            built not on weapons of  war  but on international policies whi
+1981-Reagan   the Founding Fathers, Dr. Joseph  Warren  , President of the Massachusetts 
+1981-Reagan       words: America must win this  war  . Therefore, I will work, I
+1985-Reagan  otalitarian darkness and into the  warm  sunlight of human freedom. My
+1985-Reagan      dark allies of oppression and  war  . Every victory for human freedom
+1989-Bush          born after the Second World  War  has come of age. I
+1989-Bush         this way since Vietnam. That  war  cleaves us still. But, friends
+1989-Bush         us still. But, friends, that  war  began in earnest a quarter
+1993-Clinton           the shadows of the Cold  War  assumes new responsibilities in a
+1993-Clinton   new responsibilities in a world  warmed  by the sunshine of freedom
+1993-Clinton       our Revolution to the Civil  War  , to the Great Depression, to
+1997-Clinton         from tyranny in two world  wars  and a long cold war
+1997-Clinton              wars and a long cold  war  ; and time and again, reached
+2001-Bush           in times of depression and  war  , when defending common dangers d
+2005-Bush                 the minds of men. It  warms  those who feel its power
+2009-Obama        understood. Our nation is at  war  , against a far-reaching network 
+2009-Obama               back the specter of a  warming  planet. We will not apologize
+2009-Obama           the bitter swill of civil  war  and segregation, and emerged from
+2013-Obama         our resilience. A decade of  war  is now ending. An economic
+2013-Obama      peace do not require perpetual  war  . Our brave men and women
+2013-Obama              peace and not just the  war  ; who turned sworn enemies into
+2021-Biden             strife, in peace and in  war  , we have come so far
+2021-Biden                lost in all of World  War  II. Millions of jobs have
+2021-Biden    never assured. Through the Civil  War  , the Great Depression, World War
+2021-Biden    War, the Great Depression, World  War  , 9/11, through struggle, sacrifi
+2021-Biden                be a cause for total  war  . And, we must reject a
+2021-Biden        was completed amid the Civil  War  , when the Union itself hung
+2021-Biden            We must end this uncivil  war  that pits red against blue
+2025-Trump                an order to stop our  warriors  from being subjected to radical
+2025-Trump                 win but also by the  wars  that we end — and perhaps
+2025-Trump   and perhaps most importantly, the  wars  we never get into. My
+2025-Trump       great highways, won two world  wars  , defeated fascism and communism,
+2025-Trump             Our power will stop all  wars  and bring a new spirit
+
+. frame wk: tabulate keyword, sort
+
+    keyword |      Freq.     Percent        Cum.
+------------+-----------------------------------
+        war |        160       65.84       65.84
+       wars |         25       10.29       76.13
+        War |         21        8.64       84.77
+    warfare |          6        2.47       87.24
+    warrant |          4        1.65       88.89
+       warm |          3        1.23       90.12
+     warmly |          3        1.23       91.36
+ war-making |          2        0.82       92.18
+      wards |          2        0.82       93.00
+      warms |          2        0.82       93.83
+     warned |          2        0.82       94.65
+   warriors |          2        0.82       95.47
+     Warren |          1        0.41       95.88
+       Wars |          1        0.41       96.30
+      war's |          1        0.41       96.71
+   war-torn |          1        0.41       97.12
+     warmed |          1        0.41       97.53
+    warming |          1        0.41       97.94
+     warmth |          1        0.41       98.35
+    warning |          1        0.41       98.77
+      warns |          1        0.41       99.18
+     warped |          1        0.41       99.59
+    wartime |          1        0.41      100.00
+------------+-----------------------------------
+      Total |        243      100.00

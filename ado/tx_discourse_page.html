@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Discourse coding</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;background:#f5f6f8;color:#222;line-height:1.55}
+header{background:#fff;border-bottom:1px solid #ddd;padding:.6em 1.2em;display:flex;gap:1.2em;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto}
+.bar{width:12em;height:.5em;background:#e2e5ea;border-radius:1em;overflow:hidden}
+.bar i{display:block;height:100%;background:#2a6fb0;width:0}
+main{max-width:52em;margin:1.2em auto;padding:0 1em}
+.card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:1.2em 1.4em;margin-bottom:1em}
+#meta{color:#666;font-size:.9em}
+#text{white-space:pre-wrap;font-size:1.08em;max-height:48vh;overflow:auto;overflow-wrap:anywhere}
+button{font:inherit;border:1px solid #bbc;background:#fff;border-radius:6px;padding:.45em .9em;cursor:pointer}
+button:hover{border-color:#2a6fb0}
+button.on{background:#2a6fb0;border-color:#2a6fb0;color:#fff}
+kbd{font:inherit;font-size:.8em;border:1px solid currentColor;border-radius:4px;padding:0 .35em;margin-right:.45em;opacity:.7}
+#cats{display:flex;gap:.6em;flex-wrap:wrap;margin-bottom:.8em}
+input[type=text]{font:inherit;width:100%;padding:.45em .6em;border:1px solid #bbc;border-radius:6px}
+.nav{display:flex;gap:.6em;margin-top:.8em;flex-wrap:wrap}
+details pre{white-space:pre-wrap;font-family:inherit}
+small{color:#666}
+.row{display:flex;gap:.6em;flex-wrap:wrap;margin-bottom:.6em}
+.row input{flex:1 1 14em;width:auto}
+#list{list-style:none;padding:0;margin:0}
+#list li{display:flex;gap:.6em;align-items:baseline;border-top:1px solid #eee;padding:.45em 0;flex-wrap:wrap}
+#list li span{flex:1 1 20em}
+#list li.maybe{color:#8a6d00}
+#list q{color:#777;font-size:.9em}
+</style></head><body>
+<header><b>Discourse coding</b><span id="count"></span><span class="bar"><i id="fill"></i></span>
+<label>Coder <input type="text" id="coder" style="width:9em"></label>
+<button id="save">Save statements</button></header>
+<main>
+<div class="card" id="book" hidden><details><summary>Codebook</summary><pre id="booktext"></pre></details></div>
+<div class="card"><div id="meta"></div><div id="text"></div></div>
+<div class="card">
+<div class="row"><input type="text" id="actor" list="actors" placeholder="Actor: who says it"><input type="text" id="concept" list="concepts" placeholder="Concept: about what"></div>
+<datalist id="actors"></datalist><datalist id="concepts"></datalist>
+<div class="row"><button id="yes">Agrees</button><button id="no">Disagrees</button><small id="hint">Mark a passage in the text to keep it with the statement.</small></div>
+<ul id="list"></ul>
+<div class="nav"><button id="prev">&larr; Back</button><button id="done">Done, next &rarr;</button><button id="next">Next &rarr;</button><button id="todo">Next not done</button></div></div>
+<small>Your work is kept in this browser as you go. <b>Save statements</b> writes a CSV file, which <code>tx discourse import</code> reads. Nothing is sent anywhere.
+To go on in another browser, <label>load a saved file: <input type="file" id="load" accept=".csv"></label></small>
+</main>
+<script>
+"use strict";
+const data = /*TXDATA*/null;
+const $ = id => document.getElementById(id);
+const key = "txdisc:" + data.page;
+// statements by document; a suggested one counts only once it has been confirmed
+let state = {made: null, done: {}, coder: data.coder, at: 0};
+try { const old = JSON.parse(localStorage.getItem(key)); if (old && old.made) state = old; } catch (e) {}
+if (!state.made) {
+  state.made = {};
+  for (const d of data.docs) state.made[d.id] = d.suggested.map(s => ({actor: s[0], concept: s[1], agree: s[2], quote: "", time: "", maybe: true}));
+}
+let unsaved = false, marked = "";
+const hint = "Mark a passage in the text to keep it with the statement.", gap = " | ";
+function keep() { try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {} }
+const doc = () => data.docs[state.at];
+function known(field, fixed) {
+  const all = new Set(fixed);
+  for (const rows of Object.values(state.made)) for (const s of rows) all.add(s[field]);
+  return [...all].filter(Boolean).sort();
+}
+function options(id, values) {
+  $(id).replaceChildren(...values.map(v => { const o = document.createElement("option"); o.value = v; return o; }));
+}
+function button(label, act) { const b = document.createElement("button"); b.textContent = label; b.onclick = act; return b; }
+function show() {
+  const d = doc(), rows = state.made[d.id] || [];
+  $("meta").textContent = "Document " + (state.at + 1) + " of " + data.docs.length + gap + d.id +
+    d.show.map(p => gap + p[0] + ": " + p[1]).join("") + (state.done[d.id] ? gap + "done" : "");
+  $("text").textContent = d.text; $("text").scrollTop = 0;
+  $("list").replaceChildren(...rows.map((s, i) => {
+    const li = document.createElement("li"), t = document.createElement("span");
+    t.textContent = (s.maybe ? "Suggested: " : "") + s.actor + (s.agree ? " agrees with " : " disagrees with ") + s.concept + " ";
+    if (s.quote) { const q = document.createElement("q"); q.textContent = s.quote; t.appendChild(q); }
+    li.appendChild(t);
+    if (s.maybe) { li.className = "maybe"; li.appendChild(button("Confirm", () => { s.maybe = false; s.time = new Date().toISOString(); changed(); })); }
+    li.appendChild(button("Change", () => { $("actor").value = s.actor; $("concept").value = s.concept; marked = s.quote; rows.splice(i, 1); changed(); }));
+    li.appendChild(button("Remove", () => { rows.splice(i, 1); changed(); }));
+    return li;
+  }));
+  options("actors", known("actor", data.actors)); options("concepts", known("concept", data.concepts));
+  const n = data.docs.filter(x => state.done[x.id]).length;
+  $("count").textContent = n + " of " + data.docs.length + " done";
+  $("fill").style.width = (100 * n / data.docs.length) + "%";
+}
+function changed() { unsaved = true; keep(); show(); }
+function go(i) { state.at = Math.max(0, Math.min(data.docs.length - 1, i)); marked = ""; $("hint").textContent = hint; keep(); show(); }
+function add(agree) {
+  const actor = $("actor").value.trim(), concept = $("concept").value.trim();
+  if (!actor || !concept) { $("hint").textContent = "Give an actor and a concept first."; return; }
+  (state.made[doc().id] = state.made[doc().id] || []).push({actor, concept, agree, quote: marked, time: new Date().toISOString(), maybe: false});
+  $("concept").value = ""; marked = ""; $("hint").textContent = hint;
+  changed();
+}
+function todo() {
+  const n = data.docs.length;
+  for (let k = 1; k <= n; k++) { const i = (state.at + k) % n; if (!state.done[data.docs[i].id]) return go(i); }
+}
+const quote = s => '"' + String(s).replace(/"/g, '""') + '"';
+function csv() {
+  const rows = [["id", "actor", "concept", "agree", "quote", "coder", "time", "length"].join(",")];
+  for (const d of data.docs) {
+    const made = (state.made[d.id] || []).filter(s => !s.maybe);
+    for (const s of made) rows.push([d.id, s.actor, s.concept, s.agree, s.quote.replace(/\s+/g, " "), state.coder, s.time, d.length].map(quote).join(","));
+    // a document read and found to hold nothing is on record too
+    if (!made.length && state.done[d.id]) rows.push([d.id, "", "", "", "", state.coder, "", d.length].map(quote).join(","));
+  }
+  return rows.join("\n") + "\n";
+}
+function save() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv()], {type: "text/csv"}));
+  a.download = data.file + (state.coder ? "_" + state.coder.replace(/[^A-Za-z0-9_-]/g, "") : "") + ".csv";
+  document.body.appendChild(a); a.click(); a.remove(); unsaved = false;
+}
+function parse(s) {
+  const rows = []; let row = [], cell = "", quoted = false;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (quoted) { if (ch === '"' && s[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') quoted = false; else cell += ch; }
+    else if (ch === '"') quoted = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (ch !== "\r") cell += ch;
+  }
+  return rows;
+}
+function load(text) {
+  const rows = parse(text), head = rows.shift() || [], at = n => head.indexOf(n);
+  if (at("actor") < 0 || at("concept") < 0) return;
+  const fresh = new Set();
+  for (const r of rows) {
+    const id = r[at("id")];
+    if (!data.docs.some(d => d.id === id)) continue;
+    if (!fresh.has(id)) { state.made[id] = []; state.done[id] = true; fresh.add(id); }
+    if (r[at("actor")]) state.made[id].push({actor: r[at("actor")], concept: r[at("concept")], agree: Number(r[at("agree")]), quote: r[at("quote")], time: r[at("time")], maybe: false});
+  }
+  keep(); show();
+}
+document.addEventListener("selectionchange", () => {
+  const s = getSelection();
+  if (s.rangeCount && !s.isCollapsed && $("text").contains(s.anchorNode) && $("text").contains(s.focusNode)) {
+    marked = s.toString().slice(0, 1000);
+    $("hint").textContent = "Passage kept: " + (marked.length > 60 ? marked.slice(0, 60) + "..." : marked);
+  }
+});
+if (data.codebook) { $("book").hidden = false; $("booktext").textContent = data.codebook; }
+$("coder").value = state.coder;
+$("coder").oninput = e => { state.coder = e.target.value; keep(); };
+$("yes").onclick = () => add(1);
+$("no").onclick = () => add(0);
+$("prev").onclick = () => go(state.at - 1);
+$("next").onclick = () => go(state.at + 1);
+$("done").onclick = () => { state.done[doc().id] = true; unsaved = true; go(state.at + 1); };
+$("todo").onclick = todo;
+$("save").onclick = save;
+$("load").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(load); };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") { if (e.key === "Escape") e.target.blur(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowLeft") go(state.at - 1);
+  else if (e.key === "ArrowRight") go(state.at + 1);
+});
+window.addEventListener("beforeunload", e => { if (unsaved) { e.preventDefault(); e.returnValue = ""; } });
+go(state.at);
+</script></body></html>

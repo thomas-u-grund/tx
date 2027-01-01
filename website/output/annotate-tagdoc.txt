@@ -1,0 +1,20 @@
+. frame copy ann adj
+
+. frame adj {
+.     generate byte adjective = tag == "ADJ"
+.     generate byte word = !inlist(tag, "PUNCT", "SYM")
+.     collapse (sum) adjective word, by(docid)
+.     generate share = adjective / word
+.     format share %4.2f
+.     list in 1/5, noobs
+
+  +---------------------------------+
+  | docid   adject~e   word   share |
+  |---------------------------------|
+  |     1          4     40    0.10 |
+  |     2          4     41    0.10 |
+  |     3          4     40    0.10 |
+  |     4          4     45    0.09 |
+  |     5          0     18    0.00 |
+  +---------------------------------+
+. }

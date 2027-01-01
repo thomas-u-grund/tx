@@ -1,0 +1,16 @@
+. tx dtm if year < 1945, name(old) stopwords(english) numbers(drop) mindocfreq(10)
+dtm old: 786 documents, 999 terms,  96.7% empty cells (from paragraph)
+
+. tx stm if year < 1945, dtm(old) k(6) name(before) generate(b)
+documents: 776   words: 999   iterations: 44   (from paragraph)
+
+  topic  share  words
+      1  0.162  government constitution power people upon may
+      2  0.192  must people can world new life
+      3  0.155  people shall citizens duties office fellow
+      4  0.163  states united great foreign rights war
+      5  0.163  public government laws shall can revenue
+      6  0.166  us nation every shall upon country
+
+. tx newdocs if year >= 1945, model(before) dtm(m) generate(after)
+documents: 1042   words the model knows: 80.2%   perplexity:    453.9

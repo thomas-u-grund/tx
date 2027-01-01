@@ -1,0 +1,11 @@
+. gsort -topic1
+
+. list comment topic1 in 1/3, noobs string(80)
+
+  +---------------------------------------------------------+
+  |                                     comment      topic1 |
+  |---------------------------------------------------------|
+  |  The dog walking area has lovely new trees.   .99994599 |
+  | The dog walking area is badly lit at night.   .99994599 |
+  |  The dog walking area is covered in litter.   .99993519 |
+  +---------------------------------------------------------+

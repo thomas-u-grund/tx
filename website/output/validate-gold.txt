@@ -1,0 +1,17 @@
+. tx gold sample, n(300) generate(gold) seed(1)
+300 of 2000 documents drawn for hand coding (gold); probabilities in gold_p
+
+. list id gold gold_p in 1/8, noobs sep(0)
+
+  +--------------------+
+  | id   gold   gold_p |
+  |--------------------|
+  |  1      1      .15 |
+  |  2      1      .15 |
+  |  3      0      .15 |
+  |  4      1      .15 |
+  |  5      0      .15 |
+  |  6      0      .15 |
+  |  7      0      .15 |
+  |  8      1      .15 |
+  +--------------------+

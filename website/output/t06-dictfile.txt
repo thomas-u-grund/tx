@@ -1,0 +1,24 @@
+. file open h using themes.csv, write replace
+(file themes.csv not found)
+
+. foreach line in "economy,econom*" "economy,job*" "economy,tax*" "economy,trade" "security,war" "se
+> curity,wars" "security,defense" "security,enem*" "security,peace" "faith,god" "faith,pray*" "faith
+> ,bless*" {
+  2.     file write h "`line'" _n
+  3. }
+
+. file close h
+
+. type themes.csv
+economy,econom*
+economy,job*
+economy,tax*
+economy,trade
+security,war
+security,wars
+security,defense
+security,enem*
+security,peace
+faith,god
+faith,pray*
+faith,bless*

@@ -1,0 +1,13 @@
+. tx lda, dtm(m) k(6) generate(l) frame(lwords) top(6)
+documents: 1841   words: 1353   iterations: 12   (from paragraph)
+
+  topic  share  words
+      1  0.167  people us government can world must
+      2  0.167  government people can us upon states
+      3  0.167  government people us can must upon
+      4  0.167  government people can us upon may
+      5  0.167  people government us can upon must
+      6  0.167  people government us can must upon
+
+note: alpha was estimated at 51.93, which spreads every document over all topics;
+      if the topics look alike, hold it low, for example alpha(0.1)

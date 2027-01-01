@@ -1,0 +1,9 @@
+. tx kwic "my fellow *" if year >= 1985, tokens(words) window(3) n(6)
+21 matches in 9 documents
+1985-Reagan                   and friends, and  my fellow citizens  : This day has
+1985-Reagan                  of human freedom.  My fellow citizens  , our Nation is
+1993-Clinton                                    My fellow citizens  , today we celebrate
+1993-Clinton                    to time. Well,  my fellow Americans  , this is our
+1993-Clinton                 itself. Yes, you,  my fellow Americans  , have forced the
+1993-Clinton               THIS mission alone.  My fellow Americans  , you, too, must
+(first 6 shown; all are in frame() if given)

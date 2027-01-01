@@ -1,0 +1,25 @@
+. tx keyness, dtm(m) by(party) target("Democratic") reference("Republican") top(12) frame(k)
+target 22 documents, reference 25, left out 0 (chi2)
+
+  +-----------------------------------------------------------------+
+  |       term    stat        p   logratio   n_target   n_reference |
+  |-----------------------------------------------------------------|
+  |  democracy   39.08   0.0000       2.43         50            14 |
+  |     fellow   20.09   0.0000       1.46         51            28 |
+  |         us   19.88   0.0000       0.60        222           220 |
+  |     spirit   16.07   0.0001       1.15         59            40 |
+  |     sacred   15.45   0.0001       2.52         19             5 |
+  |   powerful   14.13   0.0002       2.44         18             5 |
+  |     pledge   12.24   0.0005       1.79         23            10 |
+  |    ancient   11.42   0.0007       2.71         13             3 |
+  |      forth   10.78   0.0010       2.40         14             4 |
+  |   domestic   10.04   0.0015       1.66         21            10 |
+  |    journey    9.90   0.0017       2.01         16             6 |
+  | generation    9.74   0.0018       1.53         23            12 |
+  +-----------------------------------------------------------------+
+
+. tx plot keyness, frame(k) title("Democrats compared with Republicans")
+
+. graph export t04-keyness.svg, replace
+(file t04-keyness.svg not found)
+file t04-keyness.svg saved as SVG format

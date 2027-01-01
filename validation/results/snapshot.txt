@@ -1,0 +1,14 @@
+8d35ec171548fc6a8f3e95b96965e73e21c3c98f
+ M txdata/README.md
+ M validation/VALIDATION.md
+ M validation/results/snapshot.txt
+ M validation/scripts/bench.sh
+ M validation/scripts/stata.sh
+1a56f41a30f61f70aa639939c1fd8581ffa96632  ado/_tx_infer.ado
+93d76928aac22ee0f90a7b9a283690bf88bb05bc  plugins/macos/txcore.plugin
+e1db79d31a3e9b4acdfcc4de48adc6dc73885e60  plugins/macos/txllm.plugin
+bd9796b7f3df8988b92282ad02d4eed8cc653152  plugins/macos/txnn.plugin
+767f09593d623851ae76ca76010f04b482fd9b91  plugins/macos/txocr.plugin
+85450299c5d09b478b2b7ded5ec78b4ae3d7e744  plugins/macos/txpdf.plugin
+da1b736e04340e3fd31341a72fafb696b57ff5b7  plugins/macos/txpdfium.dylib
+Thu Dec 31 22:07:16 CET 2026

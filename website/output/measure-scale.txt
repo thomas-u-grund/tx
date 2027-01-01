@@ -1,0 +1,35 @@
+. tx dtm, name(sc) stopwords(english) numbers(drop) mindocfreq(5)
+dtm sc: 60 documents, 2342 terms,  79.4% empty cells (from speech)
+
+. tx scale if year >= 1945, dtm(sc) generate(position) se(position_se) frame(words) replace
+documents: 21   words: 1871   iterations: 155
+
+. sort position
+
+. list president year position position_se if year >= 1945, noobs sep(0)
+
+  +--------------------------------------------+
+  |  president   year     position   positio~e |
+  |--------------------------------------------|
+  |      Trump   2025    -1.651456   .03130674 |
+  |      Trump   2017   -1.2994268   .05401808 |
+  |      Biden   2021   -.90321983   .05319123 |
+  |    Clinton   1993   -.81014654   .06554186 |
+  |       Bush   1989    -.6999556   .05922003 |
+  |    Clinton   1997   -.62081166   .05878932 |
+  |     Reagan   1985   -.53145393   .05810637 |
+  |      Obama   2009   -.50118636   .06202895 |
+  |     Reagan   1981    -.4993779   .06216101 |
+  |      Obama   2013   -.42048291   .06649169 |
+  |       Bush   2001   -.40132015   .07431293 |
+  |      Nixon   1969    .06050026   .07103093 |
+  |      Nixon   1973     .0776509   .07370173 |
+  |    Johnson   1965    .15048228   .08709858 |
+  |       Bush   2005    .24700662   .06981476 |
+  |     Carter   1977    .46250767    .0933323 |
+  |    Kennedy   1961    .94541593   .08290272 |
+  |  Roosevelt   1945    .98117686   .13180365 |
+  | Eisenhower   1957    1.5629966   .06558451 |
+  | Eisenhower   1953    1.7092219   .05213032 |
+  |     Truman   1949    2.1418786   .04088973 |
+  +--------------------------------------------+

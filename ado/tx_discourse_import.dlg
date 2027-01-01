@@ -1,0 +1,36 @@
+// discourse_import - Read coded statements (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_discourse")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 170
+
+DIALOG main, title("tx discourse import - Read coded statements") tabtitle("Main")
+BEGIN
+  TEXT tx_0_0 20 17 245 ., label("File the page saved (.csv) *")
+  FILE fi_0_0 270 14 310 ., label("Browse...") option(using)
+  TEXT tx_0_1 20 43 245 ., label("New frame for the results *")
+  EDIT ed_0_1 270 40 310 ., option(frame)
+  TEXT tx_0_2 20 69 245 ., label("Variables to bring along")
+  VARLIST vl_0_2 270 66 310 ., label("Variables to bring along") option(keep)
+  CHECKBOX ck_0_3 270 92 310 ., label("Replace what already has that name") option(replace)
+END
+
+PROGRAM command
+BEGIN
+  require main.fi_0_0
+  require main.ed_0_1
+  put "tx discourse import"
+  if !main.fi_0_0.iseq("") {
+    put " using "
+    put /smartquote main.fi_0_0
+  }
+  beginoptions
+    optionarg main.ed_0_1
+    optionarg main.vl_0_2
+    option main.ck_0_3
+  endoptions
+END

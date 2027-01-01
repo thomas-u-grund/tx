@@ -1,0 +1,19 @@
+. tx hlda, dtm(m) frame(tree) depth(3) top(6)
+documents: 1841   words: 1353   topics: 161   (frame tree)
+
+. frame tree: list node parent level documents words if documents >= 100, noobs
+
+  +-------------------------------------------------------------------------------------+
+  | node   parent   level   docume~s                                              words |
+  |-------------------------------------------------------------------------------------|
+  |    1        0       1       1841                people can government must us great |
+  |    2        1       2        400         states government shall public may country |
+  |    3        1       2        286                         today us now day years new |
+  |    4        1       2        245           america world freedom together know work |
+  |    5        1       2        218              world nations peace freedom free help |
+  |-------------------------------------------------------------------------------------|
+  |    6        1       2        184   one nation america citizens responsibility today |
+  |    7        1       2        169                         us let new old america way |
+  |   52        3       3        120         america american nation dream promise make |
+  |   60        4       3        103                      us let forward unity never go |
+  +-------------------------------------------------------------------------------------+

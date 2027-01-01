@@ -1,0 +1,21 @@
+. tx token, name(pairs) ngrams(1 2)
+tokens pairs: 3 documents, 79 tokens, 76 types (from text)
+
+. tx export, tokens(pairs) frame(c)
+frame c: 79 rows
+
+. frame c: list position token in 1/9, noobs sep(0)
+
+  +--------------------+
+  | position     token |
+  |--------------------|
+  |        1      dear |
+  |        2   council |
+  |        3       the |
+  |        4      park |
+  |        5    lights |
+  |        6      have |
+  |        7      been |
+  |        8       off |
+  |        9       for |
+  +--------------------+

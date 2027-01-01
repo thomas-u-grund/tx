@@ -1,0 +1,34 @@
+. tx webuse reviews, clear
+(Invented product reviews)
+data: 15 observations, 4 variables
+
+. tx sentiment review
+documents: 15 (from review)
+  mean sent_compound           0.1242
+  mean sent_pos                0.2117
+  mean sent_neu                0.6166
+  mean sent_neg                0.1716
+
+. list stars sent_compound review in 1/8, noobs string(60)
+
+  +-------------------------------------------------------------------------------------+
+  | stars   sent_com~d   review                                                         |
+  |-------------------------------------------------------------------------------------|
+  |     5    .63516407   Absolutely wonderful kettle. It boils fast and looks great o.. |
+  |     1   -.32390578   Stopped working after two weeks. A complete waste of money.    |
+  |     3            0   The box contains the kettle, a manual and a spare filter.      |
+  |     4    .64855665   Good value and the delivery was quick.                         |
+  |     2   -.40731745   Not very happy. The lid is loose and the handle gets hot.      |
+  |-------------------------------------------------------------------------------------|
+  |     5    .43164895   I love this lamp. The light is warm and soft.                  |
+  |     4    .69560834   Not bad at all, rather pleased with it.                        |
+  |     1   -.47665761   Terrible. It arrived broken and nobody answered my emails.     |
+  +-------------------------------------------------------------------------------------+
+
+. correlate stars sent_compound
+(obs=15)
+
+             |    stars sent_c~d
+-------------+------------------
+       stars |   1.0000
+sent_compo~d |   0.9344   1.0000

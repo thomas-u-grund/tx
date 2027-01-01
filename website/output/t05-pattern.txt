@@ -1,0 +1,9 @@
+. tx kwic "immigra*", tokens(w) n(6) window(4)
+11 matches in 9 documents
+1885-Clevela       enforced which prohibit the  immigration  of a servile class
+1889-Harriso               to be hospitable to  immigration  , but we should cease
+1897-McKinle    effect. Our naturalization and  immigration  laws should be further
+1909-Taft             The admission of Asiatic  immigrants  who cannot be amalgamated
+1909-Taft                   to arise from such  immigration  without unnecessary friction and
+1925-Coolidg helpful influences of restrictive  immigration  and a protective tariff
+(first 6 shown; all are in frame() if given)

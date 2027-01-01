@@ -1,0 +1,17 @@
+Copyright (C) 2026 Thomas Grund
+
+tx is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
+version. tx is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+details.
+
+Additional permission under GNU GPL version 3 section 7
+
+If you modify this Program, or any covered work, by linking or combining it with Stata (or a modified version of
+Stata), or with the Stata Plugin Interface files stplugin.c and stplugin.h of StataCorp, which are covered by their
+own terms, the licensors of this Program grant you additional permission to convey the resulting work.
+
+Third-party code, data and models keep their own licences: see NOTICE.md and the tx_thirdparty*.txt files.
+
+The full text of the GNU General Public License: https://www.gnu.org/licenses/gpl-3.0.html

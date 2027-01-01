@@ -1,0 +1,21 @@
+v 3
+d tx: text analysis (development version)
+p tx  Text analysis for Stata
+p txhelp help files of tx
+p txmenu menu and dialog boxes of tx
+p txnn models for tx
+p txllm coding with language models
+p txen  English part-of-speech tagger
+p txpdf reading PDF files
+p txocr reading scanned pages and pictures
+p txde German part-of-speech tagger and lemmas
+p txfr French part-of-speech tagger and lemmas
+p txes Spanish part-of-speech tagger and lemmas
+p txit Italian part-of-speech tagger and lemmas
+p txpt Portuguese part-of-speech tagger and lemmas
+p txnl Dutch part-of-speech tagger and lemmas
+p txsv Swedish part-of-speech tagger and lemmas
+p txno Norwegian (Bokmaal) part-of-speech tagger and lemmas
+p txda Danish part-of-speech tagger and lemmas
+p txfi Finnish part-of-speech tagger and lemmas
+p txru Russian part-of-speech tagger and lemmas

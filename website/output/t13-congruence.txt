@@ -1,0 +1,26 @@
+. tx discourse, actor(actor) concept(claim) agree(agrees) network(subtract) frame(ties) replace
+frame ties: 15 ties (subtract network of actors) from 90 statements by 6 actors on 3 concepts
+
+. frame ties: gsort -weight
+
+. frame ties: list, noobs sep(0)
+
+  +---------------------------------------------+
+  |             from                to   weight |
+  |---------------------------------------------|
+  | Climate Alliance            Greens        3 |
+  |       Coal Lobby     Miners' Union        3 |
+  |         Liberals   Science Council        1 |
+  |           Greens   Science Council        1 |
+  |       Coal Lobby          Liberals        1 |
+  | Climate Alliance   Science Council        1 |
+  |         Liberals     Miners' Union        1 |
+  |       Coal Lobby   Science Council       -1 |
+  |    Miners' Union   Science Council       -1 |
+  | Climate Alliance          Liberals       -1 |
+  |           Greens          Liberals       -1 |
+  |       Coal Lobby            Greens       -3 |
+  |           Greens     Miners' Union       -3 |
+  | Climate Alliance     Miners' Union       -3 |
+  | Climate Alliance        Coal Lobby       -3 |
+  +---------------------------------------------+

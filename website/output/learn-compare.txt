@@ -1,0 +1,18 @@
+. tx train complaint, dtm(coded) name(model) method(logit) weighting(tfidf) unit lambda(.01 .1 1) cv
+> (10) frame(weights)
+logistic regression: 300 documents, 2 classes, 123 words
+share right on the documents learnt from: 1.000 (flattering; see cv())
+  lambda(.01): 1.000
+  lambda(.1): 1.000
+  lambda(1): 1.000
+chosen: lambda(0.01)
+10-fold cross-validation: share right 1.000, macro F1 1.000
+
+true class (rows) by predicted class (columns):
+  c1 = other
+  c2 = complaint
+
+             |       c1        c2 
+-------------+-------------------
+          c1 |      184           
+          c2 |        0       116 

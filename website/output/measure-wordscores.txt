@@ -1,0 +1,20 @@
+. generate expert = cond(president == "Reagan" & year == 1981, 1, cond(president == "Obama" & year =
+> = 2009, -1, .))
+(58 missing values generated)
+
+. tx scale if year >= 1945, dtm(sc) reference(expert) generate(score) rescaled(score_lbg)
+documents: 21   words: 1871   reference documents: 2
+
+. list president year score score_lbg if year >= 2000, noobs sep(0)
+
+  +-------------------------------------------+
+  | presid~t   year        score    score_lbg |
+  |-------------------------------------------|
+  |    Trump   2025    .00359539    .94893477 |
+  |    Trump   2017   -.00004203    .85396133 |
+  |    Biden   2021   -.05393964   -.55331322 |
+  |    Obama   2009   -.52274019            . |
+  |    Obama   2013    -.1036385   -1.8509578 |
+  |     Bush   2001   -.06060009   -.72721854 |
+  |     Bush   2005   -.03636403   -.09441133 |
+  +-------------------------------------------+

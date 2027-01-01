@@ -1,0 +1,122 @@
+// gleanly - collect texts (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_gleanly")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 330
+
+DIALOG main, title("tx gleanly - Collect texts from the web")
+BEGIN
+  TEXT tx_s 20 17 245 ., label("Source *")
+  COMBOBOX cb_s 270 14 310 ., dropdownlist contents(sources)
+  TEXT tx_w 20 43 245 ., label("What to get *")
+  COMBOBOX cb_w 270 40 310 ., dropdownlist contents(what)
+  TEXT tx_v 20 69 245 ., label("Name, words or link (if needed)")
+  EDIT ed_v 270 66 310 .
+  TEXT tx_l 20 95 245 ., label("At most this many")
+  EDIT ed_l 270 92 310 ., option(limit)
+  TEXT tx_a 20 121 245 ., label("From day, such as 2026-03-01")
+  EDIT ed_a 270 118 310 ., option(since)
+  TEXT tx_b 20 147 245 ., label("Until day")
+  EDIT ed_b 270 144 310 ., option(until)
+  TEXT tx_h 20 173 245 ., label("Server (Mastodon, Lemmy, Discourse)")
+  EDIT ed_h 270 170 310 ., option(server)
+  CHECKBOX ck_p 270 196 310 ., label("Hide account names") option(pseudonymize)
+  CHECKBOX ck_c 270 222 310 ., label("Replace the data in memory") option(clear)
+  CHECKBOX ck_ap 270 248 310 ., label("Add to the data in memory") option(append)
+END
+
+LIST sources
+BEGIN
+  bluesky
+  mastodon
+  hackernews
+  lemmy
+  youtube
+  github
+  stackexchange
+  wikipedia
+  steam
+  bundestag
+  hansard
+  riksdag
+  manifold
+  europarl
+  congress
+  canada
+  austria
+  switzerland
+  norway
+  finland
+  parlamint
+  regulations
+  federalregister
+  ungd
+  manifesto
+  centralbanks
+  petitions
+  gdelt
+  rss
+  openalex
+  crossref
+  arxiv
+  pubmed
+  discourse
+  podcast
+  sec
+  courtlistener
+END
+
+LIST what
+BEGIN
+  search
+  latest
+  account
+  thread
+  hashtag
+  public
+  home
+  frontpage
+  community
+  repository
+  history
+  product
+  movie
+  tv
+  sitting
+  party
+  folder
+  feed
+  company
+  followers
+  following
+  reposters
+  likers
+END
+
+PROGRAM command
+BEGIN
+  require main.cb_s
+  require main.cb_w
+  put "tx gleanly "
+  put main.cb_s
+  beginoptions
+    put " "
+    put main.cb_w
+    if !main.ed_v.iseq("") {
+      put "("
+      put main.ed_v
+      put ")"
+    }
+    optionarg main.ed_l
+    optionarg main.ed_a
+    optionarg main.ed_b
+    optionarg main.ed_h
+    option main.ck_p
+    option main.ck_c
+    option main.ck_ap
+  endoptions
+END

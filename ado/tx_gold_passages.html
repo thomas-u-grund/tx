@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Coding passages</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;background:#f5f6f8;color:#222;line-height:1.55}
+header{background:#fff;border-bottom:1px solid #ddd;padding:.6em 1.2em;display:flex;gap:1.2em;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto}
+.bar{width:12em;height:.5em;background:#e2e5ea;border-radius:1em;overflow:hidden}
+.bar i{display:block;height:100%;background:#2a6fb0;width:0}
+main{max-width:52em;margin:1.2em auto;padding:0 1em}
+.card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:1.2em 1.4em;margin-bottom:1em}
+#meta{color:#666;font-size:.9em}
+#text{white-space:pre-wrap;font-size:1.08em;max-height:48vh;overflow:auto;overflow-wrap:anywhere}
+button{font:inherit;border:1px solid #bbc;background:#fff;border-radius:6px;padding:.45em .9em;cursor:pointer}
+button:hover{border-color:#2a6fb0}
+mark{border-radius:3px;cursor:pointer;color:inherit}
+mark sup{font-size:.62em;color:#444;margin-left:.15em;user-select:none}
+mark sup::after{content:attr(data-name)}
+kbd{font:inherit;font-size:.8em;border:1px solid currentColor;border-radius:4px;padding:0 .35em;margin-right:.45em;opacity:.7}
+#cats{display:flex;gap:.6em;flex-wrap:wrap;margin-bottom:.8em}
+input[type=text]{font:inherit;width:100%;padding:.45em .6em;border:1px solid #bbc;border-radius:6px}
+.nav{display:flex;gap:.6em;margin-top:.8em;flex-wrap:wrap}
+details pre{white-space:pre-wrap;font-family:inherit}
+small{color:#666}
+</style></head><body>
+<header><b>Coding passages</b><span id="count"></span><span class="bar"><i id="fill"></i></span>
+<label>Coder <input type="text" id="coder" style="width:9em"></label>
+<button id="save">Save codes</button></header>
+<main>
+<div class="card" id="book" hidden><details><summary>Codebook</summary><pre id="booktext"></pre></details></div>
+<div class="card"><div id="meta"></div><div id="text"></div></div>
+<div class="card"><div id="cats"></div><input type="text" id="note" placeholder="Note on this document (optional). Press Enter to leave the box.">
+<div class="nav"><button id="prev">&larr; Back</button><button id="done"><kbd>Enter</kbd>Done with this text</button><button id="next">Next &rarr;</button><button id="todo">Next not done</button></div></div>
+<small>Mark a passage with the mouse, then press the number of a category or click its button. A selection is widened to
+whole words; a new passage replaces any it overlaps. Click a marked passage to remove it. Press <b>Done with this text</b>
+when you have read it, also if you marked nothing: only texts that are done count as read. Your work is kept in this
+browser as you go. <b>Save codes</b> writes a CSV file, which <code>tx gold import</code> reads. Nothing is sent anywhere.
+To go on in another browser, <label>load a saved file: <input type="file" id="load" accept=".csv"></label></small>
+</main>
+<script>
+"use strict";
+const data = /*TXDATA*/null;
+const $ = id => document.getElementById(id);
+const key = "txpass:" + data.page;
+let state = {marks: {}, done: {}, notes: {}, coder: data.coder, at: 0};
+try { const old = JSON.parse(localStorage.getItem(key)); if (old && old.marks) state = old; } catch (e) {}
+let unsaved = false, pending = null;
+function keep() { try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {} }
+const colours = ["#ffe08a", "#b9e3a8", "#aed4f5", "#f5c0d4", "#d8c5f2", "#ffc9a3", "#a9e4de", "#e3e3a1", "#d5d8de"];
+// Positions count characters as Stata does (Unicode code points), from 0 here; end is one past the last.
+function snap(chars, a, b) {
+  const space = c => /\s/u.test(c);
+  while (a < b && space(chars[a])) a++;
+  while (b > a && space(chars[b - 1])) b--;
+  if (a >= b) return null;
+  while (a > 0 && !space(chars[a - 1])) a--;
+  while (b < chars.length && !space(chars[b])) b++;
+  return [a, b];
+}
+function add(marks, a, b, code) {
+  return marks.filter(m => m.end <= a || m.start >= b).concat([{start: a, end: b, code, time: new Date().toISOString()}])
+    .sort((x, y) => x.start - y.start);
+}
+function show() {
+  const d = data.docs[state.at], chars = Array.from(d.text), box = $("text");
+  pending = null;
+  $("meta").textContent = "Document " + (state.at + 1) + " of " + data.docs.length + "   ·   " + d.id +
+    d.show.map(p => "   ·   " + p[0] + ": " + p[1]).join("") + (state.done[d.id] ? "   ·   done" : "");
+  box.textContent = "";
+  let at = 0;
+  for (const m of state.marks[d.id] || []) {
+    box.appendChild(document.createTextNode(chars.slice(at, m.start).join("")));
+    const mark = document.createElement("mark"), tag = document.createElement("sup");
+    mark.style.background = colours[(m.code - 1) % colours.length];
+    mark.appendChild(document.createTextNode(chars.slice(m.start, m.end).join("")));
+    // the name is drawn by the style sheet, so that it is no part of the text
+    tag.setAttribute("data-name", data.categories[m.code - 1]);
+    mark.appendChild(tag);
+    mark.title = "Click to remove";
+    mark.onclick = () => { if (!String(window.getSelection())) remove(m.start); };
+    box.appendChild(mark);
+    at = m.end;
+  }
+  box.appendChild(document.createTextNode(chars.slice(at).join("")));
+  box.scrollTop = 0;
+  $("note").value = state.notes[d.id] || "";
+  const done = data.docs.filter(x => state.done[x.id]).length;
+  $("count").textContent = done + " of " + data.docs.length + " done" + (done === data.docs.length ? ". All done: save the codes." : "");
+  $("fill").style.width = (100 * done / data.docs.length) + "%";
+}
+function go(i) { state.at = Math.max(0, Math.min(data.docs.length - 1, i)); keep(); show(); }
+function remove(start) {
+  const id = data.docs[state.at].id, box = $("text"), top = box.scrollTop;
+  state.marks[id] = (state.marks[id] || []).filter(m => m.start !== start);
+  unsaved = true; keep(); show(); box.scrollTop = top;
+}
+// The selection as positions in the text, or null when it is not inside the text.
+function selected() {
+  const sel = window.getSelection(), box = $("text");
+  if (!sel.rangeCount || sel.isCollapsed) return null;
+  const r = sel.getRangeAt(0);
+  if (!box.contains(r.startContainer) || !box.contains(r.endContainer)) return null;
+  const before = (node, offset) => {
+    const part = document.createRange();
+    part.setStart(box, 0); part.setEnd(node, offset);
+    return Array.from(part.toString()).length;
+  };
+  return snap(Array.from(data.docs[state.at].text), before(r.startContainer, r.startOffset), before(r.endContainer, r.endOffset));
+}
+function code(n) {
+  const span = selected() || pending;
+  if (!span) return;
+  const id = data.docs[state.at].id, box = $("text"), top = box.scrollTop;
+  state.marks[id] = add(state.marks[id] || [], span[0], span[1], n);
+  window.getSelection().removeAllRanges();
+  unsaved = true; keep(); show(); box.scrollTop = top;
+}
+function done() { state.done[data.docs[state.at].id] = new Date().toISOString(); unsaved = true; go(state.at + 1); }
+function todo() {
+  const n = data.docs.length;
+  for (let k = 1; k <= n; k++) { const i = (state.at + k) % n; if (!state.done[data.docs[i].id]) return go(i); }
+}
+const quote = s => '"' + String(s).replace(/"/g, '""') + '"';
+function csv() {
+  const rows = [["id", "start", "end", "code", "category", "passage", "note", "coder", "time", "length", "done", "categories"].join(",")];
+  for (const d of data.docs) {
+    const marks = state.marks[d.id] || [], note = (state.notes[d.id] || "").replace(/\s+/g, " "), read = state.done[d.id] ? 1 : 0;
+    const chars = Array.from(d.text), tail = [d.length, read, data.categories.join(" ")];
+    for (const m of marks)
+      rows.push([d.id, m.start + 1, m.end, m.code, data.categories[m.code - 1],
+        chars.slice(m.start, m.end).join("").replace(/\s+/g, " "), note, state.coder, m.time, ...tail].map(quote).join(","));
+    if (!marks.length && (read || note))
+      rows.push([d.id, "", "", "", "", "", note, state.coder, state.done[d.id] || "", ...tail].map(quote).join(","));
+  }
+  return rows.join("\n") + "\n";
+}
+function save() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv()], {type: "text/csv"}));
+  a.download = data.file + (state.coder ? "_" + state.coder.replace(/[^A-Za-z0-9_-]/g, "") : "") + ".csv";
+  document.body.appendChild(a); a.click(); a.remove(); unsaved = false;
+}
+function parse(s) {
+  const rows = []; let row = [], cell = "", quoted = false;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (quoted) { if (ch === '"' && s[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') quoted = false; else cell += ch; }
+    else if (ch === '"') quoted = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (ch !== "\r") cell += ch;
+  }
+  return rows;
+}
+function load(text) {
+  const rows = parse(text), head = rows.shift() || [], at = n => head.indexOf(n);
+  if (at("id") < 0 || at("start") < 0) return;
+  const known = new Set(data.docs.map(d => d.id));
+  for (const r of rows) {
+    const id = r[at("id")], c = data.categories.indexOf(r[at("category")]) + 1;
+    if (!known.has(id)) continue;
+    if (c) state.marks[id] = add(state.marks[id] || [], Number(r[at("start")]) - 1, Number(r[at("end")]), c);
+    if (r[at("done")] === "1") state.done[id] = state.done[id] || r[at("time")] || "yes";
+    if (r[at("note")]) state.notes[id] = r[at("note")];
+  }
+  keep(); show();
+}
+data.categories.forEach((name, i) => {
+  const b = document.createElement("button"), k = document.createElement("kbd");
+  if (i < 9) { k.textContent = i + 1; b.appendChild(k); }
+  b.appendChild(document.createTextNode(name));
+  b.style.borderBottom = "4px solid " + colours[i % colours.length];
+  // the selection is remembered before the click takes it away
+  b.onmousedown = e => { pending = selected(); e.preventDefault(); };
+  b.onclick = () => code(i + 1);
+  $("cats").appendChild(b);
+});
+if (data.codebook) { $("book").hidden = false; $("booktext").textContent = data.codebook; }
+$("coder").value = state.coder;
+$("coder").oninput = e => { state.coder = e.target.value; keep(); };
+$("note").oninput = e => { state.notes[data.docs[state.at].id] = e.target.value; unsaved = true; keep(); };
+$("prev").onclick = () => go(state.at - 1);
+$("next").onclick = () => go(state.at + 1);
+$("done").onclick = done;
+$("todo").onclick = todo;
+$("save").onclick = save;
+$("load").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(load); };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") { if (e.key === "Enter" || e.key === "Escape") e.target.blur(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const n = Number(e.key);
+  if (n >= 1 && n <= Math.min(9, data.categories.length)) code(n);
+  else if (e.key === "Enter") { e.preventDefault(); done(); }
+  else if (e.key === "ArrowLeft") go(state.at - 1);
+  else if (e.key === "ArrowRight") go(state.at + 1);
+});
+window.addEventListener("beforeunload", e => { if (unsaved) { e.preventDefault(); e.returnValue = ""; } });
+go(state.at);
+</script></body></html>

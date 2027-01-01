@@ -1,0 +1,27 @@
+peak MB 357, half-seconds 4
+congruence_none      ties   780  same pairs TRUE  largest difference 0.0e+00
+conflict_none        ties   780  same pairs TRUE  largest difference 0.0e+00
+subtract_none        ties   542  same pairs TRUE  largest difference 0.0e+00
+congruence_average   ties   780  same pairs TRUE  largest difference 2.2e-16
+conflict_average     ties   780  same pairs TRUE  largest difference 2.2e-16
+subtract_average     ties   542  same pairs TRUE  largest difference 5.6e-17
+congruence_cosine    ties   780  same pairs TRUE  largest difference 1.1e-16
+conflict_cosine      ties   780  same pairs TRUE  largest difference 1.1e-16
+subtract_cosine      ties   542  same pairs TRUE  largest difference 2.8e-17
+congruence_jaccard   ties   780  same pairs TRUE  largest difference 1.1e-16
+concepts             ties  1225  same pairs TRUE  largest difference 0.0e+00
+decay                ties   780  same pairs TRUE  largest difference 3.6e-15
+window 0             ties   590  same pairs TRUE  largest difference 0.0e+00
+window 30            ties   598  same pairs TRUE  largest difference 0.0e+00
+window 60            ties   609  same pairs TRUE  largest difference 0.0e+00
+window 90            ties   620  same pairs TRUE  largest difference 0.0e+00
+window 120           ties   607  same pairs TRUE  largest difference 0.0e+00
+window 150           ties   551  same pairs TRUE  largest difference 0.0e+00
+window 180           ties   569  same pairs TRUE  largest difference 0.0e+00
+window 210           ties   543  same pairs TRUE  largest difference 0.0e+00
+window 240           ties   566  same pairs TRUE  largest difference 0.0e+00
+window 270           ties   577  same pairs TRUE  largest difference 0.0e+00
+window 300           ties   484  same pairs TRUE  largest difference 0.0e+00
+window 330           ties   265  same pairs TRUE  largest difference 0.0e+00
+window 360           ties    26  same pairs TRUE  largest difference 0.0e+00
+[exit 0]

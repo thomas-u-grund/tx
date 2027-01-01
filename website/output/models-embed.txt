@@ -1,0 +1,10 @@
+. import delimited using comments.csv, clear varnames(1) encoding(utf-8)
+(2 vars, 14 obs)
+
+. tx set comment, id(id)
+text variable: comment
+  document id: id
+    documents: 14  (blank: 0)
+
+. tx embed, model(minilm) name(v) maxlength(256)
+documents: 14   dimensions: 384   (from comment)

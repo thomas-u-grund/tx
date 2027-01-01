@@ -1,0 +1,25 @@
+// drop - Drop objects (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_drop")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 170
+
+DIALOG main, title("tx drop - Drop objects") tabtitle("Main")
+BEGIN
+  TEXT tx_0_0 20 17 245 ., label("Names, or _all *")
+  EDIT ed_0_0 270 14 310 .
+END
+
+PROGRAM command
+BEGIN
+  require main.ed_0_0
+  put "tx drop"
+  if !main.ed_0_0.iseq("") {
+    put " "
+    put main.ed_0_0
+  }
+END

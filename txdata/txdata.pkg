@@ -1,0 +1,14 @@
+v 3
+d txdata. Example datasets for tx, loaded with: tx webuse name
+d Version: 0.9.0
+d Distribution-Date: 28dec2026
+d The inaugural addresses are public domain texts. housing and housing_sample contain Parliamentary information
+d licensed under the Open Parliament Licence v3.0. Everything else is invented.
+F tx_inaugural.txdta
+F tx_reviews.txdta
+F tx_comments.txdta
+F tx_messages.txdta
+F tx_residents.txdta
+F tx_statements.txdta
+F tx_housing.zip
+F tx_housing_sample.txdta

@@ -1,0 +1,5 @@
+. tx plot cloud, dtm(m) top(90) vertical(30) name(cloud, replace)
+
+. graph export cloud.svg, name(cloud) replace
+(file cloud.svg not found)
+file cloud.svg saved as SVG format

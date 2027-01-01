@@ -1,0 +1,61 @@
+. tx gleanly bluesky, thread(at://bsky.app/app.bsky.feed.post/3n25midjy722x) pseudon
+> ymize clear
+  page 1: 172 posts, 172 in all
+(the mapping from names to pseudonyms is not kept)
+(pseudonymized: names of accounts replaced in  author replyto_author repost_of_author quote_of_autho
+> r mentions; links, display names and account ids dropped. The text of posts, if kept, can still na
+> me people: use notext to drop it)
+gleanly: 172 from bluesky; 172 rows in the data
+
+. count
+  172
+
+. list id date author likes text in 1/6, string(52) abbreviate(10)
+
+     +--------------------------------------------------------+
+  1. |     id  |                 date  |   author  |  likes   |
+     |  post1  |  2026-11-12 23:24:22  |  p000012  |   2853   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | The moderation inbox is now available to all users! .. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  2. |     id  |                 date  |   author  |  likes   |
+     |  post2  |  2026-11-12 23:26:54  |  p000028  |      4   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | Finally, a way to see why posts get buried without d.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  3. |     id  |                 date  |   author  |  likes   |
+     |  post3  |  2026-11-12 23:26:56  |  p000051  |     14   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | I beta tested this a week or so ago and was pretty p.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  4. |     id  |                 date  |   author  |  likes   |
+     |  post4  |  2026-11-12 23:30:21  |  p000090  |      2   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | @someone                                               |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  5. |     id  |                 date  |   author  |  likes   |
+     |  post5  |  2026-11-12 23:31:27  |  p000037  |      2   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | Looks Good !!                                          |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  6. |     id  |                 date  |   author  |  likes   |
+     |  post6  |  2026-11-12 23:33:24  |  p000054  |     24   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | A great place to find all of your legitimate reports.. |
+     +--------------------------------------------------------+

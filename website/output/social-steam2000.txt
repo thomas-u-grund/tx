@@ -1,0 +1,8 @@
+. tx gleanly steam, product(949230) limit(2000) pseudonymize clear
+(the mapping from names to pseudonyms is not kept)
+(pseudonymized: names of accounts replaced in  author; links, display names and account ids dropped.
+>  The text of posts, if kept, can still name people: use notext to drop it)
+gleanly: 2000 from steam; 2000 rows in the data
+
+. count
+  2,000

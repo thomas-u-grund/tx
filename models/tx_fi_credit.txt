@@ -1,0 +1,14 @@
+Finnish part-of-speech tagger (tx_fi.txtagger) and lemmatiser (tx_fi.txlemma) of tx
+
+Made from the training set of Universal Dependencies Finnish-TDT,
+https://github.com/UniversalDependencies/UD_Finnish-TDT, commit 32b508c0600056003d998ac18b7b463005c79ff9.
+Contributors of the treebank: Ginter, Filip; Kanerva, Jenna; Laippala, Veronika; Miekka, Niko; Missilä, Anna; Ojala, Stina; Pyysalo, Sampo.
+Licence of the treebank: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+These files are offered under the same licence.
+
+They hold weights on words and word features, and word forms with their lemmas, not the sentences of the treebank.
+On the treebank's test set: 21414 words, 0.9188 of parts of speech right;
+lemmas of 17955 test words: left as they are 0.3636; no tags 0.8595; true tags 0.8759; lowercase predicted tags 0.8269
+Rebuild: cmake --build build --target make_tagger make_lemmatizer, then
+make_tagger fi_tdt-ud-train.conllu fi_tdt-ud-test.conllu tx_fi.txtagger
+make_lemmatizer fi_tdt-ud-train.conllu fi_tdt-ud-test.conllu tx_fi.txlemma tx_fi.txtagger

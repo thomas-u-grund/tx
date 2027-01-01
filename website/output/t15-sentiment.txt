@@ -1,0 +1,19 @@
+. * tx sentiment reads emoticons, emoji and drawn-out words as they stand
+. tx sentiment post
+documents: 5 (from post)
+  mean sent_compound           0.2139
+  mean sent_pos                0.3256
+  mean sent_neu                0.4697
+  mean sent_neg                0.2047
+
+. list sent_compound post, noobs sep(0) string(70)
+
+  +-------------------------------------------------------------------------------+
+  | sent_com~d                                                               post |
+  |-------------------------------------------------------------------------------|
+  | -.84299964                        idk tbh, the new timetable is sooooo bad :( |
+  |  .87476532                      Gr8 job on the bike lanes! 👍👍 #SaferStreets |
+  | -.58588177                can't believe the bus is late again 😡 @citytransit |
+  |  .72127086     LOL the app crashed... thx for nothing https://example.com/app |
+  |  .90217452   Loooove the new library ❤️ w/o a doubt the best thing this year |
+  +-------------------------------------------------------------------------------+

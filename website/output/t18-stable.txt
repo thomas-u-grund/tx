@@ -1,0 +1,63 @@
+. * other starting points, with the same pairs
+. forvalues s = 2/4 {
+  2.     quietly tx blockmodel from to if weight >= 2, k(2) undirected seed(`s') frame(n`s') replace
+  3.     frame n`s': list node block, noobs sep(0)
+  4. }
+
+  +--------------------------+
+  |             node   block |
+  |--------------------------|
+  | Climate Alliance       2 |
+  |           Greens       2 |
+  |  Science Council       2 |
+  |       Coal Lobby       1 |
+  |         Liberals       1 |
+  |    Miners' Union       1 |
+  +--------------------------+
+
+  +--------------------------+
+  |             node   block |
+  |--------------------------|
+  | Climate Alliance       1 |
+  |           Greens       1 |
+  |  Science Council       1 |
+  |       Coal Lobby       2 |
+  |         Liberals       2 |
+  |    Miners' Union       2 |
+  +--------------------------+
+
+  +--------------------------+
+  |             node   block |
+  |--------------------------|
+  | Climate Alliance       2 |
+  |           Greens       2 |
+  |  Science Council       2 |
+  |       Coal Lobby       1 |
+  |         Liberals       1 |
+  |    Miners' Union       1 |
+  +--------------------------+
+
+. * and with every pair, also those who agree on one claim only
+. tx blockmodel from to, k(2) undirected frame(all) replace
+nodes: 6   links: 11   log likelihood:       -8.6
+
+probability of a link from a block (row) to a block (column)
+
+        block1  block2
+block1   0.548
+block2   0.745   0.621
+
+shares of the blocks are in frame all
+
+. frame all: list node block share1 share2, noobs sep(0)
+
+  +--------------------------------------------------+
+  |             node   block      share1      share2 |
+  |--------------------------------------------------|
+  | Climate Alliance       1   .57307692   .42692308 |
+  |           Greens       1   .64615385   .35384615 |
+  |         Liberals       2   .46153846   .53846154 |
+  |  Science Council       2          .3          .7 |
+  |       Coal Lobby       1   .87307692   .12692308 |
+  |    Miners' Union       1   .73846154   .26153846 |
+  +--------------------------------------------------+

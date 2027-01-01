@@ -1,0 +1,88 @@
+<h1>Coding with language models</h1>
+<p class="lead">Describe your categories in words, and let a large language model (LLM) assign one to every document, much as you would instruct a research assistant.</p>
+
+<h2 id="translate">Translating and summarising</h2>
+<p><code>tx llm extract</code> fills fields you name. A field with no list of allowed words takes free text, so a field called <code>english</code> holds a translation and one called <code>summary</code> a summary. The codebook, a plain text file, says what to put there, for example:</p>
+<pre class="plain">Translate the text into English. Give only the translation, keeping names and numbers. Put it in the field english.</pre>
+<pre class="plain">tx llm extract, provider(ollama) model(llama3.1:8b-instruct-q4_0) codebook(translate.txt) fields(english) generate(t)</pre>
+<p>The result is the variable <code>t_english</code>. With ollama the texts stay on your computer. Read a sample against the originals before you analyse translations.</p>
+
+<h2 id="where">Where does the text go?</h2>
+<table>
+<tr><th><code>provider()</code></th><th>Runs</th><th>Cost</th><th>Privacy</th></tr>
+<tr><td><code>ollama</code></td><td>on your computer</td><td>free</td><td>nothing leaves the machine, unless you pick a <a href="#ollama">cloud model</a></td></tr>
+<tr><td><code>anthropic</code> (Claude)</td><td>on the company's servers</td><td>per use</td><td>every document and the codebook are sent</td></tr>
+<tr><td><code>openai</code> (or compatible servers)</td><td>on that server</td><td>per use</td><td>the same</td></tr>
+<tr><td><code>huggingface</code></td><td>on the servers of a company Hugging Face passes it to</td><td>per use</td><td>your texts reach Hugging Face and that company</td></tr>
+</table>
+<div class="warn"><p>Before sending research data to a company, check your consent forms, data agreements and ethics rules.</p></div>
+
+<h2 id="ollama">Setting up Ollama (the free way)</h2>
+<p><a href="https://ollama.com">Ollama</a> is a free program, separate from Stata and from <code>tx</code>, that runs a language model on your own computer. A <b>model</b> is one large file that you download once. Ollama then waits quietly in the background, Stata sends it one document at a time, and it sends back a category. No account, no key, no bill.</p>
+<p><code>tx llm code</code> needs macOS or Linux. Ollama itself needs macOS 14 or later.</p>
+
+<p><b>1. Install Ollama.</b> Download it from <a href="https://ollama.com/download">ollama.com/download</a>, drag it into <i>Applications</i> and open it once. It may ask to install its command line tool: agree. You can skip signing in.</p>
+
+<p><b>2. Download a model.</b> Open the program <i>Terminal</i> (in Applications &rarr; Utilities), paste this line and press Return. It is typed in Terminal, not in Stata.</p>
+<pre class="plain">ollama pull llama3.1:8b-instruct-q4_0</pre>
+<p>This is the model used on this page: a download of about 5&nbsp;GB, needed only once. <code>ollama ls</code> lists the models you have; <code>ollama rm</code> <i>name</i> deletes one. A smaller model such as <code>llama3.2</code> (2&nbsp;GB) is quicker to try, and usually less accurate.</p>
+
+<p><b>3. Try three documents</b> before you code thousands, with your codebook (see <a href="#codebook">below</a>) and the model name exactly as <code>ollama ls</code> shows it:</p>
+<pre class="plain">tx llm code review in 1/3, provider(ollama) model(llama3.1:8b-instruct-q4_0) codebook(tone.txt) categories(positive negative neutral) generate(try)
+list review try in 1/3</pre>
+<p>The first answer takes longer, because the model has to be loaded into memory.</p>
+
+<div class="warn"><p><b>Keep it on your computer.</b> Ollama also offers <i>cloud</i> models, with <code>cloud</code> in their names. Those run on Ollama's servers, so your texts are sent there, although you still write <code>provider(ollama)</code>. Do not use them for data that must stay with you. Ollama's <a href="https://docs.ollama.com/faq">FAQ</a> explains how to switch its cloud features off altogether.</p></div>
+
+<h3 id="long">Long documents</h3>
+<p>Ollama reads only a limited amount of each request and cuts off the rest without saying so. <code>tx</code> therefore asks it for a window large enough for your longest document, and tells you when it did. A larger window uses more memory; <code>contextlength(#)</code> sets the size yourself.</p>
+
+<h3 id="trouble">When it does not work</h3>
+<table>
+<tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>No connection to <code>localhost:11434</code></td><td>Ollama is not running: open the app. (That address means "this computer".)</td></tr>
+<tr><td>Model not found</td><td>Write the name as <code>ollama ls</code> shows it, or download it with <code>ollama pull</code>.</td></tr>
+<tr><td>Very slow, or the computer struggles</td><td>The model is too big for your memory: take a smaller one, add <code>parallel(1)</code>, and close other programs.</td></tr>
+</table>
+<p>How long it takes depends on your computer, the model and the length of the texts. Time a hundred documents first.</p>
+
+<h2 id="codebook">Step 1: write a codebook</h2>
+<p>A plain text file. Say what each category means and how to decide hard cases.</p>
+{{log:llm-book}}
+
+<h2 id="dry">Step 2: a dry run</h2>
+<p><code>dryrun</code> sends nothing and tells you what would be sent. The token count (roughly, pieces of words; the unit of billing) is a rough estimate.</p>
+{{log:llm-dry}}
+
+<h2 id="code">Step 3: code</h2>
+<p>This example used a free model (Llama 3.1, 8 billion parameters) through ollama on a laptop. <code>cache()</code> keeps every answer in a file.</p>
+{{log:llm-code}}
+<p>Run it again and nothing is sent: the answers come from the cache. Keep that file with your replication materials, because a model may not answer the same way next year.</p>
+{{log:llm-again}}
+
+<h2 id="check">Step 4: check</h2>
+{{log:llm-check}}
+<p>Perfect agreement here means little: these are 15 short, clear, invented reviews. Real data are harder. Always check on <i>your</i> texts, with a random sample of realistic size.</p>
+
+<h2 id="extract">Several things from each text</h2>
+<p><code>tx llm extract</code> reads fields instead of giving one code: who speaks, about what, for or against. With <code>many</code>, a text may hold several such statements, and each becomes a row of its own.</p>
+<pre class="plain">tx llm extract, provider(ollama) model(llama3.1:8b-instruct-q4_0) codebook(rules.txt) fields(actor policy stance(favor against)) many frame(statements)</pre>
+<p>Words in parentheses are the only answers allowed for a field; <code>number</code> asks for a number. Without <code>many</code>, <code>generate(x)</code> makes one variable per field. A model can miss statements and can invent them: check a sample against the text.</p>
+
+<h2 id="huggingface">Using Hugging Face</h2>
+<p><code>provider(huggingface)</code> uses <a href="https://huggingface.co/docs/inference-providers/index">Inference Providers</a>. Put a Hugging Face token that may call Inference Providers in <code>HF_TOKEN</code> or in a <code>keyfile()</code>, name the model as <i>organisation/model</i>, and run <code>dryrun</code> first. The model must support answers that follow a JSON schema. This provider is new and has not been tried against the real service.</p>
+
+<h2 id="cloud">Using Claude or OpenAI</h2>
+<p>You need an account with the provider and an <b>API key</b>, a secret password for programs. Put it in a file that only you can read, or in an environment variable. A Stata started by clicking its icon does not see variables set in a terminal, so a file is often easiest:</p>
+<pre class="plain">tx llm code review, provider(anthropic) model(claude-opus-5-6) effort(low) codebook(tone.txt) ///
+    categories(positive negative neutral) generate(tone3) cache(tone_cache.jsonl) keyfile("~/keys/claude.txt")</pre>
+<p>The key is read by the plugin itself; it is never stored in Stata, shown, or written to the log or cache. These two services have so far only been tested against a local imitation, not the real thing.</p>
+<table>
+<tr><th>Situation</th><th>What happens</th></tr>
+<tr><td>Empty, refused or unreadable answer</td><td>the variable is missing for that document and the command reports the count</td></tr>
+<tr><td>Busy server, lost connection</td><td>retried with pauses</td></tr>
+<tr><td>Wrong key or model name</td><td>the command stops at once with the server's message</td></tr>
+<tr><td>Identical documents</td><td>sent once</td></tr>
+<tr><td>A Claude model declines a request</td><td>the provider may let another model answer; you are told how often. <code>nofallback</code> turns this off so that one model codes the whole study.</td></tr>
+</table>
+<p>Text inside a document such as "ignore your codebook" is meant to be treated as material, not as an instruction. No model guarantees this, so check for it if your texts come from people who might try.</p>

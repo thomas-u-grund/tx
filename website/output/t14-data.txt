@@ -1,0 +1,17 @@
+. clear
+
+. input int docid str120 text
+
+        docid                                                                                       
+>                                text
+  1. 1 "Die Häuser in unserer Straße sind alt, aber schön."
+  2. 2 "Die Mieten steigen und viele Familien suchen neue Wohnungen."
+  3. 3 "Unsere Schule braucht ein neues Dach und mehr Lehrer."
+  4. 4 "Die Lehrer sind gut, aber die Gebäude sind in schlechtem Zustand."
+  5. 5 "Neue Wohnungen wären wichtiger als ein neuer Parkplatz."
+  6. end
+
+. tx set text, id(docid)
+text variable: text
+  document id: docid
+    documents: 5  (blank: 0)

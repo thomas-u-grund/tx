@@ -1,0 +1,18 @@
+. tx sim, dtm(m) frame(near) top(2) weighting(tfidf) replace
+frame near: 120 pairs
+
+. frame near: list if docid == "1961-Kennedy" | docid == "1981-Reagan" | docid == "2009-Obama", noob
+> s sepby(docid)
+
+  +------------------------------------------------+
+  |        docid          other   similar~y   rank |
+  |------------------------------------------------|
+  | 1961-Kennedy    1981-Reagan   .16517921      1 |
+  | 1961-Kennedy     1969-Nixon    .1604357      2 |
+  |------------------------------------------------|
+  |  1981-Reagan    1985-Reagan   .21823017      1 |
+  |  1981-Reagan   1961-Kennedy   .16517921      2 |
+  |------------------------------------------------|
+  |   2009-Obama     2013-Obama   .24698107      1 |
+  |   2009-Obama   1993-Clinton   .22114647      2 |
+  +------------------------------------------------+

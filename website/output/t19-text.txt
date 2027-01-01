@@ -1,0 +1,12 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. keep if year == 1961
+(59 observations deleted)
+
+. replace speech = substr(speech, strpos(speech, "The world is very different"), 600)
+(1 real change made)
+
+. replace speech = substr(speech, 1, strrpos(speech, "."))
+(1 real change made)

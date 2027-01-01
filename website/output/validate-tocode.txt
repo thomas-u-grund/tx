@@ -1,0 +1,14 @@
+. preserve
+
+. keep if gold
+(1,700 observations deleted)
+
+. keep id message
+
+. generate hand = .
+(300 missing values generated)
+
+. export excel using to_code.xlsx, firstrow(variables) replace
+file to_code.xlsx saved
+
+. restore

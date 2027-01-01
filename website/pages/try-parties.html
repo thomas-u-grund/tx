@@ -1,0 +1,30 @@
+<h1>Who said it?</h1>
+<p class="lead">US inaugural addresses, Democrats against Republicans. Which party used each word more often than the other would lead you to expect?</p>
+<div class="play" id="guess"><p class="play-count"></p><p class="big"></p>
+<p><button type="button" data-v="D">Democrats</button> <button type="button" data-v="R">Republicans</button></p><p class="say" aria-live="polite"></p>
+<p><button type="button" class="next" hidden>Next word</button></p></div>
+<p>The numbers come from <code>tx keyness</code> on the 47 addresses by presidents of the two parties: <a href="tutorial-counting.html">Tutorial {{tut:counting}}</a>.</p>
+<script>
+(function () {
+  const items = [["democracy","D",50,14],["law","R",0,0],["journey","D",16,6],["congress","R",0,0],["pledge","D",23,10],["tax","R",0,0],["sacred","D",19,5],["business","R",0,0],["generation","D",23,12],["enforcement","R",0,0]];
+  const box = document.getElementById("guess"), say = box.querySelector(".say"), next = box.querySelector(".next");
+  let i = 0, right = 0, done = false;
+  function show() {
+    done = false; say.textContent = ""; next.hidden = true;
+    box.querySelector(".play-count").textContent = "Word " + (i + 1) + " of " + items.length;
+    box.querySelector(".big").textContent = items[i][0];
+  }
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b === next) { i = (i + 1) % items.length; if (!i) right = 0; return show(); }
+    if (done) return;
+    done = true;
+    const [w, party, d, r] = items[i], ok = b.dataset.v === party;
+    if (ok) right++;
+    say.textContent = (ok ? "Right. " : "No. ") + "Typical of " + (party === "D" ? "Democrats" : "Republicans") +
+      (d ? ": " + d + " uses against " + r + "." : ".") + " Your score: " + right + " of " + (i + 1) + ".";
+    next.hidden = false; next.textContent = i + 1 < items.length ? "Next word" : "Start again";
+  });
+  show();
+})();
+</script>

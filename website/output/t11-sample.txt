@@ -1,0 +1,5 @@
+. tx gold sample, n(300) generate(gold) seed(1)
+300 of 2000 documents drawn for hand coding (gold); probabilities in gold_p
+
+. generate byte hand = truth if gold
+(1,700 missing values generated)

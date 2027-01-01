@@ -1,0 +1,4 @@
+. tx set speech, id(docid)
+text variable: speech
+  document id: docid
+    documents: 60  (blank: 0)

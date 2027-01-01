@@ -1,0 +1,61 @@
+. tx gleanly hackernews, thread(https://news.ycombinator.com/item?id=51079983) pseud
+> onymize clear
+  page 1: 54 posts, 54 in all
+(the mapping from names to pseudonyms is not kept)
+(pseudonymized: names of accounts replaced in  author replyto_author repost_of_author quote_of_autho
+> r; links, display names and account ids dropped. The text of posts, if kept, can still name people
+> : use notext to drop it)
+gleanly: 54 from hackernews; 54 rows in the data
+
+. count
+  54
+
+. list id date author likes replies text in 1/6, string(44) abbreviate(10)
+
+     +---------------------------------------------------------+
+  1. |    id |                date |  author | likes | replies |
+     | post1 | 2026-12-28 00:46:43 | p000021 |   142 |       . |
+     |---------------------------------------------------------|
+     |     text                                                |
+     |     Ansible Galaxy down over 24 hours, no ETA fo..      |
+     +---------------------------------------------------------+
+
+     +---------------------------------------------------------+
+  2. |    id |                date |  author | likes | replies |
+     | post2 | 2026-12-28 01:37:12 | p000023 |     . |       . |
+     |---------------------------------------------------------|
+     |     text                                                |
+     |     Links through eventually to [1] which is the..      |
+     +---------------------------------------------------------+
+
+     +---------------------------------------------------------+
+  3. |    id |                date |  author | likes | replies |
+     | post3 | 2026-12-28 01:41:15 | p000014 |     . |       . |
+     |---------------------------------------------------------|
+     |     text                                                |
+     |     Maintenance is announced ahead of time, with..      |
+     +---------------------------------------------------------+
+
+     +---------------------------------------------------------+
+  4. |    id |                date |  author | likes | replies |
+     | post4 | 2026-12-28 01:45:53 | p000003 |     . |       . |
+     |---------------------------------------------------------|
+     |     text                                                |
+     |     At this rate 2027 will officially be the yea..      |
+     +---------------------------------------------------------+
+
+     +---------------------------------------------------------+
+  5. |    id |                date |  author | likes | replies |
+     | post5 | 2026-12-28 01:56:17 | p000002 |     . |       . |
+     |---------------------------------------------------------|
+     |     text                                                |
+     |     Maybe it’s just me, but I’d rather see a pla..      |
+     +---------------------------------------------------------+
+
+     +---------------------------------------------------------+
+  6. |    id |                date |  author | likes | replies |
+     | post6 | 2026-12-28 02:00:15 | p000032 |     . |       . |
+     |---------------------------------------------------------|
+     |     text                                                |
+     |     All software written prior to 2027 will be t..      |
+     +---------------------------------------------------------+

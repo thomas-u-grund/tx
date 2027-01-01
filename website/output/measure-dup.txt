@@ -1,0 +1,32 @@
+. tx webuse comments, clear
+(Invented comments to a council)
+data: 14 observations, 2 variables
+
+. tx set comment, id(id)
+text variable: comment
+  document id: id
+    documents: 14  (blank: 0)
+
+. tx dup, generate(copy)
+3 of 14 documents fall in 1 groups of duplicates (from comment)
+
+. list id copy comment, noobs string(60) sep(0)
+
+  +----------------------------------------------------------------------------+
+  | id   copy   comment                                                        |
+  |----------------------------------------------------------------------------|
+  |  1      1   I am writing to oppose the plan to close the public library .. |
+  |  2      .   I am writing to oppose the plan to close the public library .. |
+  |  3      1   I am writing to oppose the plan to close the public library .. |
+  |  4      .   I am writing to oppose the plan to close the public library .. |
+  |  5      .   Please keep the library. My daughter learned to read there a.. |
+  |  6      .   Closing the branch saves very little money. Cut the consulta.. |
+  |  7      .   I am writing to oppose the plan to close the public library .. |
+  |  8      .   I support the closure. Very few people use the building and .. |
+  |  9      .   The nearest other library is two bus rides away, which is to.. |
+  | 10      1   I am writing to oppose the plan to close the public library .. |
+  | 11      .   Sell the building and put the money into the new sports cent.. |
+  | 12      .   A library is more than books. It is heating, internet and he.. |
+  | 13      .   Road repairs matter more to me than a half empty reading room. |
+  | 14      .   Could the council share the building with the health clinic .. |
+  +----------------------------------------------------------------------------+

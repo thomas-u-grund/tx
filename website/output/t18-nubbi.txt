@@ -1,0 +1,76 @@
+. * invented notes: some about one country, some about two
+. frame change default
+
+. clear
+
+. set seed 3
+
+. input str8 (a b) str80 words
+
+             a          b                                                                           
+>   words
+  1. "north" "" "wheat farm harvest cattle soil tractor"
+  2. "south" "" "wheat cattle soil farm harvest tractor"
+  3. "east" "" "steel factory engine machine export mill"
+  4. "west" "" "engine steel mill factory machine export"
+  5. "north" "south" "treaty trade partner aid visit friendship"
+  6. "north" "east" "border troops dispute protest warning sanctions"
+  7. "east" "west" "treaty partner visit trade friendship aid"
+  8. "south" "west" "dispute sanctions troops border warning protest"
+  9. end
+
+. expand 25
+(192 observations created)
+
+. generate int docid = _n
+
+. generate str200 text = ""
+(200 missing values generated)
+
+. * each note draws twelve words from what its countries, or their relation, are known for
+. generate str200 pool = words
+
+. forvalues e = 1/4 {
+  2.     local c : word `e' of north south east west
+  3.     local list = words[`e']
+  4.     replace pool = pool + " " + "`list'" if b != "" & (a == "`c'" | b == "`c'")
+  5. }
+(50 real changes made)
+(50 real changes made)
+(50 real changes made)
+(50 real changes made)
+
+. forvalues i = 1/12 {
+  2.     replace text = text + " " + word(pool, 1 + int(runiform() * wordcount(pool)))
+  3. }
+(200 real changes made)
+(200 real changes made)
+(200 real changes made)
+(200 real changes made)
+(200 real changes made)
+(200 real changes made)
+(200 real changes made)
+(200 real changes made)
+(200 real changes made)
+(200 real changes made)
+(200 real changes made)
+(200 real changes made)
+
+. tx set text, id(docid)
+text variable: text
+  document id: docid
+    documents: 200  (blank: 0)
+
+. tx dtm, name(n) replace
+dtm n: 200 documents, 24 terms,  71.9% empty cells (from text)
+
+. tx nubbi, dtm(n) entities(a b) k(2) frame(countries) pairs(relations)
+documents: 200   words: 24   entities: 4   pairs: 4
+
+  topics of entities
+      1  factory machine mill engine steel export
+      2  cattle farm tractor soil harvest wheat
+
+  topics of relations
+      1  dispute border warning sanctions troops protest
+      2  aid friendship visit partner treaty trade

@@ -1,0 +1,17 @@
+. tx summarize if year == 1961, sentences(1) generate(key)
+documents: 27   sentences: 52   kept: 27
+
+. keep if year == 1961
+(1,840 observations deleted)
+
+. list key in 1/5, noobs string(90)
+
+  +----------------------------------------------------------------------------------------------+
+  | key                                                                                          |
+  |----------------------------------------------------------------------------------------------|
+  | Vice President Johnson, Mr. Speaker, Mr. Chief Justice, President Eisenhower, Vice Preside.. |
+  | The world is very different now.                                                             |
+  | We dare not forget today that we are the heirs of that first revolution.                     |
+  | Let every nation know, whether it wishes us well or ill, that we shall pay any price, bear.. |
+  | This much we pledge  -  and more.                                                            |
+  +----------------------------------------------------------------------------------------------+

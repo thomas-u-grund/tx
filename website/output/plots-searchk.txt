@@ -1,0 +1,14 @@
+. tx searchk, dtm(sm) k(3 4 5 6 8) frame(fits)
+  topics   held-out  perplexity  coherence  exclusivity  iterations
+       3     -6.655       776.3      -7.29         7.54          18
+       4     -6.729       836.0      -7.85         7.92          43
+       5     -6.858       951.5      -8.80         8.12          37
+       6     -7.114      1228.8      -8.26         8.02          41
+       8     -7.318      1506.8     -10.76         8.28          50
+higher is better, except for perplexity; then read the topics
+
+. tx plot searchk, frame(fits) name(searchk, replace)
+
+. graph export searchk.svg, name(searchk) replace
+(file searchk.svg not found)
+file searchk.svg saved as SVG format

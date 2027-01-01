@@ -1,0 +1,30 @@
+. clear
+
+. input str2 id str80 answer
+
+            id                                                                            answer
+  1. "a" "The goverment should seperate these two departments."
+  2. "b" "I did not recieve any answer untill Friday."
+  3. end
+
+. tx set answer, id(id)
+text variable: answer
+  document id: id
+    documents: 2  (blank: 0)
+
+. tx token, name(typed)
+tokens typed: 2 documents, 15 tokens, 15 types (from answer)
+
+. tx spell, tokens(typed) frame(slips)
+words not listed: 4 of 15 (frame slips)
+
+. frame slips: list word count suggestion distance, noobs
+
+  +-------------------------------------------+
+  |      word   count   suggestion   distance |
+  |-------------------------------------------|
+  | goverment       1   government          1 |
+  |   recieve       1      receive          1 |
+  |  seperate       1     separate          1 |
+  |    untill       1        until          1 |
+  +-------------------------------------------+

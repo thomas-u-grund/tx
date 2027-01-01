@@ -1,0 +1,8 @@
+v 3
+d txsv. Swedish part-of-speech tagger and lemmas for tx
+d Version: 0.9.0
+d Distribution-Date: 31dec2026
+d Made from UD Swedish-Talbanken, CC BY-SA 4.0. See the file tx_sv_credit.txt.
+F models/tx_sv.txtagger
+F models/tx_sv.txlemma
+F models/tx_sv_credit.txt

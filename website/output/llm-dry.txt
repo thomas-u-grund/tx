@@ -1,0 +1,13 @@
+. import delimited using reviews.csv, clear varnames(1) encoding(utf-8)
+(4 vars, 15 obs)
+
+. tx set review, id(id)
+text variable: review
+  document id: id
+    documents: 15  (blank: 0)
+
+. tx llm code, provider(ollama) model(llama3.1:8b-instruct-q4_0) codebook(tone.txt) categories(posit
+> ive negative neutral) dryrun
+nothing was sent. A run would send 15 documents to http://localhost:11434: 5106 characters with the 
+> codebook,
+roughly 1277 input tokens. 0 documents are already in the cache; 0 are empty.

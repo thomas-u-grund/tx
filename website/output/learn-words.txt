@@ -1,0 +1,29 @@
+. frame weights: gsort -weight
+
+. frame weights: list term weight in 1/6, noobs
+
+  +----------------------+
+  |     term      weight |
+  |----------------------|
+  |     want   5.2322052 |
+  |    order   4.4530242 |
+  |   update   4.2760856 |
+  |  arrived   3.7486493 |
+  |    keeps   3.3150181 |
+  |----------------------|
+  | crashing   3.3150181 |
+  +----------------------+
+
+. frame weights: list term weight in -6/l, noobs
+
+  +---------------------+
+  |   term       weight |
+  |---------------------|
+  |  looks   -3.5487565 |
+  | please   -4.0278944 |
+  |   your     -4.14273 |
+  |    new   -4.4091746 |
+  |  quick   -4.5774473 |
+  |---------------------|
+  |  reply   -4.5774473 |
+  +---------------------+

@@ -1,0 +1,70 @@
+<h1>Tutorial {{tut:words}}: From text to words</h1>
+<p class="lead">Tokens, stopwords, stemming and word pairs: the choices that shape every later number.</p>
+<div class="note"><p><b>Try it first.</b> <a href="try-words.html">Switch stopwords and stemming on and off</a> and watch the counts change. No Stata needed.</p></div>
+
+<h2 id="use">What this is good for</h2>
+<p>Almost every method after this one works on counts of words, so what you call a word decides what the method can see. These choices are yours, they are often made without thought, and reviewers ask about them. Here you make each one and see its effect.</p>
+
+<h2 id="tokens">Tokens</h2>
+<p>A <b>token</b> is a word or number as it stands in the text. <code>tx token</code> splits every document and stores the result under a name of your choice, outside your dataset.</p>
+{{log:t03-token}}
+<p>To look at it, copy it into a frame:</p>
+{{log:t03-look}}
+<p>Read the line <code>tokens</code> returns: <i>tokens</i> are all occurrences, <i>types</i> are the different words. The list shows that text is split at spaces and punctuation, that capitals are lowered and that a hyphenated word stays one token. Each token keeps its document and its position, so you can always go back.</p>
+
+<h3 id="options">The options that decide what a token is</h3>
+<table>
+<tr><th>Option of <code>tx token</code></th><th>Effect</th></tr>
+<tr><td><code>nolower</code></td><td>keep capital letters</td></tr>
+<tr><td><code>punct</code></td><td>keep punctuation as tokens</td></tr>
+<tr><td><code>numbers(drop)</code>, <code>urls(drop)</code></td><td>remove numbers, web and e-mail addresses</td></tr>
+<tr><td><code>hyphens(split)</code></td><td>cut hyphenated words apart</td></tr>
+<tr><td><code>stopwords(english)</code> or a file</td><td>remove common words, or your own list</td></tr>
+<tr><td><code>stem</code></td><td>reduce words to stems</td></tr>
+<tr><td><code>ngrams(1 2)</code></td><td>single words and pairs</td></tr>
+<tr><td><code>skip(1)</code></td><td>adds pairs that skip a word</td></tr>
+<tr><td><code>characters(3)</code></td><td>cuts into runs of three characters</td></tr>
+<tr><td><code>minlength()</code>, <code>maxlength()</code></td><td>drop short or long words</td></tr>
+<tr><td><code>keep()</code>, <code>drop()</code></td><td>patterns such as <code>tax*</code></td></tr>
+<tr><td><code>phrases()</code></td><td>reads a file of expressions to keep as one token</td></tr>
+</table>
+<p>Stop words and stemming also work for other languages.</p>
+
+<h2 id="stopwords">Stopwords</h2>
+<p>Count the most frequent words with and without very common words.</p>
+{{log:t03-stop}}
+<p>Without the option, the list says nothing about politics. With it, <i>people</i> and <i>government</i> lead. Look at your stopword list before you trust it: for some questions <i>we</i> and <i>our</i> are the interesting words.</p>
+<p>A <b>document-term matrix</b>, built by <code>tx dtm</code>, is the table behind most methods: one row per document, one column per word, the number of occurrences in the cell. "Empty cells" says how many words a typical document does not use at all, usually the great majority. <code>docfreq</code> in the list is the number of documents that contain the word.</p>
+<h3 id="removed">What a removed word leaves behind</h3>
+<p>Here are three invented letters, one file each, read with <code>tx import</code> and declared with <code>tx set text, id(filename)</code>. One version of the tokens is plain, one has English stop words removed and words stemmed.</p>
+{{log:prepare-token}}
+{{log:prepare-tokens_look}}
+<p>Note the gaps in <code>position</code> in the second list: the removed words leave their places, and stems such as <i>pleas</i> are not dictionary words.</p>
+
+<h2 id="stem">Stemming</h2>
+<p>Stemming cuts endings, so that <i>nation</i> and <i>nations</i> count as one. The results, such as <i>peopl</i>, are labels, not English words.</p>
+{{log:t03-stem}}
+<p>Stemming makes the matrix smaller and pools evidence that belongs together. It can also join words you would rather keep apart, as when a rule cuts two different words down to the same stem. If single words matter for your argument, look at them unstemmed, or use lemmas (the <code>lemma</code> option of <code>tx token</code>).</p>
+
+<h2 id="pairs">Word pairs</h2>
+{{log:t03-ngrams}}
+<p><code>ngrams(1 2)</code> keeps single words and pairs together, here on the letters again:</p>
+{{log:prepare-ngrams}}
+<p><code>ngrams(2)</code> counts two neighbouring words as one term. Names and set expressions such as <i>united states</i> or <i>fellow citizens</i> then stay whole. The price is many more columns, each of them rarer.</p>
+<p>Word pairs do <b>not</b> rescue negation here. The English stopword list removes <i>not</i> before the pairs are built, so <i>not good</i> becomes <i>good</i>. If negation matters for your question, build the pairs without removing stopwords, or with a stopword list of your own that keeps <i>not</i> and <i>no</i>.</p>
+
+<h2 id="trim">Leaving out rare and universal words</h2>
+<p>Words in only a few documents, or in nearly all, rarely help to tell documents apart.</p>
+{{log:t03-trim}}
+<p><code>tx dir</code> lists what you have built. Names let you keep several versions side by side and compare results.</p>
+<p>Trimming here removes most of the columns, and it changes the frequent words too. <code>maxdocprop(.9)</code> drops every word found in more than 90 percent of the speeches, so <i>nation</i>, <i>govern</i> and <i>peopl</i>, the three most frequent stems before, are gone. For inaugural addresses that may be exactly what you do not want. Look at the list after trimming, and report the thresholds you used. A good habit is to repeat your main result with and without stemming and trimming, and to say whether it survives.</p>
+
+<h2 id="export">Your own analysis on the counts</h2>
+<p><code>tx dtm</code> can also build the matrix straight from the texts, with the same options as <code>tx token</code>. To run your own analysis on the counts, export them. <code>mindocfreq(3)</code> below keeps words that occur in at least 3 documents, <code>maxdocprop(.9)</code> drops words found in more than 90% of them, and "empty cells" is the share of zeros. Each exported row is one word in one document:</p>
+{{log:prepare-dtm}}
+{{log:prepare-export}}
+
+<h2 id="manage">Manage what you have built: <code>tx dir, describe, save, use, drop</code></h2>
+<p>Lists of words and word matrices are <i>objects</i>. They are stored outside the dataset and last for the Stata session. <code>clear</code> does not remove them. Save them if you want to keep them.</p>
+{{log:prepare-manage}}
+<div class="note"><p><code>tx</code> matches objects to your data by identifier <i>and</i> text, never by row order. You can sort freely; if a text has changed, you are told. A saved <code>.txdta</code> file contains information from your texts, so protect it like the texts.</p></div>

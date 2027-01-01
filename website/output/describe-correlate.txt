@@ -1,0 +1,15 @@
+. tx dtm, name(all) stopwords(english)
+dtm all: 60 documents, 9420 terms,  92.8% empty cells (from speech)
+
+. tx similar union, dtm(all) top(8)
+
+Most correlated with union
+
+           confederation     0.7730
+                    soil     0.7656
+                 compact     0.7566
+                extended     0.7537
+                consists     0.7493
+            extinguished     0.7438
+             intercourse     0.7376
+              incidental     0.7336

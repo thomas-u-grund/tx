@@ -1,0 +1,82 @@
+// vectors - Word vectors (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_vectors")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 300
+
+SCRIPT PREINIT
+BEGIN
+  program initialize
+END
+
+DIALOG main, title("tx vectors - Word vectors") tabtitle("Main")
+BEGIN
+  TEXT tx_0_0 20 17 245 ., label("Tokens (from tx token) *")
+  COMBOBOX cb_0_0 270 14 310 ., dropdown contents(toks) option(tokens)
+  TEXT tx_0_1 20 43 245 ., label("New frame for the results *")
+  EDIT ed_0_1 270 40 310 ., option(frame)
+  TEXT tx_0_2 20 69 245 ., label("Dimensions")
+  EDIT ed_0_2 270 66 310 ., option(dim)
+  TEXT tx_0_3 20 95 245 ., label("Window")
+  EDIT ed_0_3 270 92 310 ., option(window)
+  TEXT tx_0_4 20 121 245 ., label("Fewest occurrences")
+  EDIT ed_0_4 270 118 310 ., option(mincount)
+  TEXT tx_0_5 20 147 245 ., label("Method")
+  EDIT ed_0_5 270 144 310 ., option(method)
+  TEXT tx_0_6 20 173 245 ., label("Name for document vectors")
+  EDIT ed_0_6 270 170 310 ., option(docvectors)
+  CHECKBOX ck_0_7 270 196 310 ., label("Map the words") option(map)
+  TEXT tx_0_8 20 225 245 ., label("Random number seed")
+  EDIT ed_0_8 270 222 310 ., option(seed)
+  CHECKBOX ck_0_9 270 248 310 ., label("Replace what already has that name") option(replace)
+END
+
+DIALOG t1, tabtitle("Options")
+BEGIN
+  TEXT tx_1_0 20 17 245 ., label("Most iterations")
+  EDIT ed_1_0 270 14 310 ., option(maxiter)
+  TEXT tx_1_1 20 43 245 ., label("Negative samples")
+  EDIT ed_1_1 270 40 310 ., option(negative)
+  TEXT tx_1_2 20 69 245 ., label("Learning rate")
+  EDIT ed_1_2 270 66 310 ., option(rate)
+  TEXT tx_1_3 20 95 245 ., label("Sampling of frequent words")
+  EDIT ed_1_3 270 92 310 ., option(sample)
+END
+
+LIST toks
+BEGIN
+  ""
+END
+
+PROGRAM initialize
+BEGIN
+  put "_tx_dialog tx_vectors"
+  stata hidden immediate
+END
+
+PROGRAM command
+BEGIN
+  require main.cb_0_0
+  require main.ed_0_1
+  put "tx vectors"
+  beginoptions
+    optionarg main.cb_0_0
+    optionarg main.ed_0_1
+    optionarg main.ed_0_2
+    optionarg main.ed_0_3
+    optionarg main.ed_0_4
+    optionarg main.ed_0_5
+    optionarg main.ed_0_6
+    option main.ck_0_7
+    optionarg main.ed_0_8
+    option main.ck_0_9
+    optionarg t1.ed_1_0
+    optionarg t1.ed_1_1
+    optionarg t1.ed_1_2
+    optionarg t1.ed_1_3
+  endoptions
+END

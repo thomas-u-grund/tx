@@ -1,0 +1,14 @@
+Danish part-of-speech tagger (tx_da.txtagger) and lemmatiser (tx_da.txlemma) of tx
+
+Made from the training set of Universal Dependencies Danish-DDT,
+https://github.com/UniversalDependencies/UD_Danish-DDT, commit 179e9ae3aa9fb644a6fc7a846a0adc10ef631bc1.
+Contributors of the treebank: Johannsen, Anders; Martínez Alonso, Héctor; Plank, Barbara.
+Licence of the treebank: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+These files are offered under the same licence.
+
+They hold weights on words and word features, and word forms with their lemmas, not the sentences of the treebank.
+On the treebank's test set: 10126 words, 0.9440 of parts of speech right;
+lemmas of 8579 test words: left as they are 0.6670; no tags 0.9447; true tags 0.9791; lowercase predicted tags 0.9400
+Rebuild: cmake --build build --target make_tagger make_lemmatizer, then
+make_tagger da_ddt-ud-train.conllu da_ddt-ud-test.conllu tx_da.txtagger
+make_lemmatizer da_ddt-ud-train.conllu da_ddt-ud-test.conllu tx_da.txlemma tx_da.txtagger

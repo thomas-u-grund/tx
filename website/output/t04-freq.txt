@@ -1,0 +1,33 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. keep if inlist(party, "Democratic", "Republican")
+(13 observations deleted)
+
+. tx dtm, name(m) stopwords(english) numbers(drop)
+dtm m: 47 documents, 8211 terms,  91.9% empty cells (from speech)
+
+. tx freq, dtm(m) by(party) top(8)
+
+  +--------------------------------------------------+
+  |      group         term   count   docfreq   rank |
+  |--------------------------------------------------|
+  | Democratic           us     222        21      1 |
+  | Democratic       people     199        22      2 |
+  | Democratic          can     173        21      3 |
+  | Democratic   government     143        17      4 |
+  | Democratic         must     138        21      5 |
+  | Democratic       nation     126        20      6 |
+  | Democratic        world     118        20      7 |
+  | Democratic          new     113        18      8 |
+  |--------------------------------------------------|
+  | Republican       people     272        24      1 |
+  | Republican   government     251        24      2 |
+  | Republican          can     230        24      3 |
+  | Republican           us     220        24      4 |
+  | Republican         must     202        24      5 |
+  | Republican         upon     192        20      6 |
+  | Republican        world     190        24      7 |
+  | Republican        great     169        25      8 |
+  +--------------------------------------------------+

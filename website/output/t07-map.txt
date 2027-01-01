@@ -1,0 +1,14 @@
+. tx lsa, dtm(m) k(10) generate(d)
+documents: 60   words: 5464   dimensions: 10
+
+. tx map d1-d10, generate(x y) method(tsne) perplexity(10)
+placed 60 rows with tsne
+
+. keep if year >= 1900
+(28 observations deleted)
+
+. tx plot map x y, over(party) label(president) title("Speeches that use similar words lie close")
+
+. graph export t07-map.svg, replace
+(file t07-map.svg not found)
+file t07-map.svg saved as SVG format

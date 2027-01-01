@@ -1,0 +1,16 @@
+. import delimited using paragraphs.csv, clear varnames(1) encoding(utf-8) bindquote(strict)
+(4 vars, 1,867 obs)
+
+. generate byte modern = year >= 1945
+
+. label define modern 0 "before 1945" 1 "since 1945"
+
+. label values modern modern
+
+. tx set paragraph, id(docid)
+text variable: paragraph
+  document id: docid
+    documents: 1867  (blank: 17)
+
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(10) replace
+dtm m: 1867 documents, 1353 terms,  98.4% empty cells (from paragraph)

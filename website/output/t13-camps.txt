@@ -1,0 +1,12 @@
+. frame change ties
+
+. nwfromedge from to weight, name(camps) undirected
+
+. nwplot camps, lab layout(stress)
+Calculating node coordinates...
+Plotting network...
+
+. graph export t13-camps.svg, replace
+file t13-camps.svg saved as SVG format
+
+. frame change default

@@ -1,0 +1,10 @@
+. tx stm, dtm(m) k(6) prevalence(i.era) name(s) frame(words) top(6) replace
+documents: 1841   words: 1353   iterations: 82   (from paragraph)
+
+  topic  share  words
+      1  0.306  world america new nation freedom one
+      2  0.124  states united nations peace war great
+      3  0.116  government public laws congress shall upon
+      4  0.091  government people upon union power every
+      5  0.139  citizens country fellow may president god
+      6  0.224  us can must people let every

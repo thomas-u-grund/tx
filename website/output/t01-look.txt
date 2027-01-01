@@ -1,0 +1,13 @@
+. list docid president party in -6/l, noobs
+
+  +------------------------------------+
+  |      docid   presid~t        party |
+  |------------------------------------|
+  |  2005-Bush       Bush   Republican |
+  | 2009-Obama      Obama   Democratic |
+  | 2013-Obama      Obama   Democratic |
+  | 2017-Trump      Trump   Republican |
+  | 2021-Biden      Biden   Democratic |
+  |------------------------------------|
+  | 2025-Trump      Trump   Republican |
+  +------------------------------------+

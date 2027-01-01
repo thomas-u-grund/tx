@@ -1,0 +1,18 @@
+. tx normalize post, generate(words) urls mentions hashtags emoji drop
+texts changed: 4
+           emoji  4
+        hashtags  1
+            urls  1
+        mentions  1
+
+. list words, noobs sep(0) string(90)
+
+  +--------------------------------------------------------------+
+  |                                                        words |
+  |--------------------------------------------------------------|
+  |                  idk tbh, the new timetable is sooooo bad :( |
+  |                     Gr8 job on the bike lanes! Safer Streets |
+  |                          can't believe the bus is late again |
+  |                       LOL the app crashed... thx for nothing |
+  | Loooove the new library w/o a doubt the best thing this year |
+  +--------------------------------------------------------------+

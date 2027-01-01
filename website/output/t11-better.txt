@@ -1,0 +1,36 @@
+. tx validate auto2 truth if !gold & premium
+documents with both codes: 704
+  agreement                1.0000
+  Cohen's kappa            1.0000
+  Krippendorff's alpha     1.0000
+  macro F1                 1.0000
+
+By category
+
+             | precision     recall         F1          n 
+-------------+-------------------------------------------
+          no |         1          1          1        367 
+         yes |         1          1          1        337 
+
+Hand code (rows) by machine code (columns)
+
+             |        no        yes 
+-------------+---------------------
+          no |       367            
+         yes |         0        337 
+
+. regress auto2 premium, vce(robust)
+
+Linear regression                               Number of obs     =      2,000
+                                                F(1, 1998)        =      45.37
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0227
+                                                Root MSE          =     .48309
+
+------------------------------------------------------------------------------
+             |               Robust
+       auto2 | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     premium |   .1494836   .0221938     6.74   0.000     .1059581    .1930091
+       _cons |    .331637   .0137182    24.17   0.000     .3047334    .3585405
+------------------------------------------------------------------------------

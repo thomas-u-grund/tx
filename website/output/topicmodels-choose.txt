@@ -1,0 +1,9 @@
+. foreach k in 4 6 10 {
+  2.     quietly tx stm, dtm(m) k(`k') generate(t`k'_) heldout
+  3.     matrix c = r(coherence)
+  4.     mata: st_numscalar("c", mean(st_matrix("c")))
+  5.     display "k = `k'   coherence " %8.2f c "   held-out " %8.4f r(heldout)
+  6. }
+k = 4   coherence   -82.51   held-out  -6.4751
+k = 6   coherence   -88.00   held-out  -6.5061
+k = 10   coherence   -91.51   held-out  -6.4788

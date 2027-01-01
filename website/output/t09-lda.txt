@@ -1,0 +1,38 @@
+. tx lda, dtm(m) k(4) method(gibbs) frame(words) generate(topic) alpha(0.1) seed(3)
+documents: 120   words: 77   iterations: 1000   (from comment)
+
+  topic  share  words
+      1  0.250  new love tree green river footbal
+      2  0.250  bus never arriv time stop new
+      3  0.250  librari book close far earli local
+      4  0.250  pavement street flood everi rain cycl
+
+. frame words: list topic rank prob frex if rank <= 5, noobs sepby(topic)
+
+  +------------------------------------+
+  | topic   rank       prob       frex |
+  |------------------------------------|
+  |     1      1        new       love |
+  |     1      2       love       tree |
+  |     1      3       tree      green |
+  |     1      4      green      river |
+  |     1      5      river    footbal |
+  |------------------------------------|
+  |     2      1        bus        bus |
+  |     2      2      never      never |
+  |     2      3      arriv      arriv |
+  |     2      4       time       time |
+  |     2      5       stop       stop |
+  |------------------------------------|
+  |     3      1    librari    librari |
+  |     3      2       book       book |
+  |     3      3      close      close |
+  |     3      4        far        far |
+  |     3      5      earli      earli |
+  |------------------------------------|
+  |     4      1   pavement   pavement |
+  |     4      2     street     street |
+  |     4      3      flood      flood |
+  |     4      4      everi      everi |
+  |     4      5       rain       rain |
+  +------------------------------------+

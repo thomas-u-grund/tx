@@ -1,0 +1,7 @@
+. import delimited using comments.csv, clear varnames(1) encoding(utf-8) bindquote(strict)
+(2 vars, 14 obs)
+
+. tx set comment, id(id)
+text variable: comment
+  document id: id
+    documents: 14  (blank: 0)

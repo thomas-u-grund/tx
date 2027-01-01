@@ -1,0 +1,17 @@
+. tx webuse messages, clear
+(Invented customer messages)
+data: 2000 observations, 5 variables
+
+. list id message in 1/6, noobs string(80)
+
+  +------------------------------------------------------------------------+
+  | id                                                             message |
+  |------------------------------------------------------------------------|
+  |  1          Hello. Can I add a second user to my account? Best wishes. |
+  |  2   Hello. I asked for a refund by mistake, please ignore it. Cheers. |
+  |  3               Dear team, What are your opening hours? Kind regards. |
+  |  4                           Hello. The new design looks nice. Thanks. |
+  |  5                              Hi, The new design looks nice. Cheers. |
+  |------------------------------------------------------------------------|
+  |  6                      Hi there. Thanks for the quick reply. Regards. |
+  +------------------------------------------------------------------------+

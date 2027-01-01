@@ -1,0 +1,58 @@
+. tx gleanly wikipedia, thread(Stata) pseudonymize clear
+(the mapping from names to pseudonyms is not kept)
+(pseudonymized: names of accounts replaced in  author; links, display names and account ids dropped.
+>  The text of posts, if kept, can still name people: use notext to drop it)
+gleanly: 13 from wikipedia; 13 rows in the data
+
+. count
+  13
+
+. list id date author likes text in 1/6, string(52) abbreviate(10)
+
+     +--------------------------------------------------------+
+  1. |     id  |                 date  |   author  |  likes   |
+     |  post1  |  2005-04-28 00:00:00  |  p000009  |      .   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | I set up the page with some basic information from t.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  2. |     id  |                 date  |   author  |  likes   |
+     |  post2  |  2005-05-07 14:34:00  |  p000008  |      .   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | On April 28, this article was nominated for deletion.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  3. |     id  |                 date  |   author  |  likes   |
+     |  post3  |  2008-09-01 18:16:00  |  p000001  |      .   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | but it still is a joke of a stat system                |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  4. |     id  |                 date  |   author  |  likes   |
+     |  post4  |  2008-09-13 09:06:00  |  p000010  |      .   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | What makes you say that? Im learning it now and I am.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  5. |     id  |                 date  |   author  |  likes   |
+     |  post5  |  2007-04-07 13:00:00  |  p000011  |      .   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | I've removed the links, both external and wiki to Pa.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  6. |     id  |                 date  |   author  |  likes   |
+     |  post6  |  2007-04-07 13:03:00  |  p000011  |      .   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | [(link) PanelWhiz] - A Panel Data Front-End for Extr.. |
+     +--------------------------------------------------------+

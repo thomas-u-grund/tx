@@ -1,0 +1,40 @@
+// plot_zipf - Zipf plot (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_plot")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 170
+
+SCRIPT PREINIT
+BEGIN
+  program initialize
+END
+
+DIALOG main, title("tx plot zipf - Zipf plot") tabtitle("Main")
+BEGIN
+  TEXT tx_0_0 20 17 245 ., label("Word matrix (from tx dtm) *")
+  COMBOBOX cb_0_0 270 14 310 ., dropdown contents(dtms) option(dtm)
+END
+
+LIST dtms
+BEGIN
+  ""
+END
+
+PROGRAM initialize
+BEGIN
+  put "_tx_dialog tx_plot_zipf"
+  stata hidden immediate
+END
+
+PROGRAM command
+BEGIN
+  require main.cb_0_0
+  put "tx plot zipf"
+  beginoptions
+    optionarg main.cb_0_0
+  endoptions
+END

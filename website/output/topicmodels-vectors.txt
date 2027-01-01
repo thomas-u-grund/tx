@@ -1,0 +1,27 @@
+. tx token, name(t) stopwords(english) numbers(drop)
+tokens t: 1867 documents, 67078 tokens, 9345 types (from paragraph)
+
+. tx vectors, tokens(t) frame(vec) dim(50) window(8) mincount(20)
+frame vec: 3514 words, 50 dimensions
+
+. tx similar war, vectors(vec) top(6)
+
+Closest to war
+
+                     war     1.0000
+              depression     0.9843
+                   event     0.9841
+                    late     0.9836
+               honorable     0.7938
+              revolution     0.7621
+
+. tx similar peace - war, vectors(vec) top(6)
+
+Closest to peace - war
+
+               permanent     0.4956
+                  merely     0.4928
+                  safety     0.4909
+                 lasting     0.4746
+              increasing     0.4731
+                  treaty     0.4501

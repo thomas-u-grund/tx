@@ -1,0 +1,47 @@
+. * needs the package txnn and the model file minilm.gguf (see the page on local AI models)
+. tx embed message, model(minilm.gguf) generate(e) maxlength(256)
+documents: 2000   dimensions: 384   (from message)
+
+. quietly elasticnet logit hand e*, alpha(0) rseed(1)
+
+. predict p, pr
+(option penalized assumed; Pr(hand) with penalized coefficients)
+
+. generate byte auto5 = p > .5
+
+. tx validate auto5 truth if !gold & premium
+documents with both codes: 704
+  agreement                0.9801
+  Cohen's kappa            0.9602
+  Krippendorff's alpha     0.9602
+  macro F1                 0.9801
+
+By category
+
+             | precision     recall         F1          n 
+-------------+-------------------------------------------
+          no |         1      .9619      .9806        367 
+         yes |     .9601          1      .9797        337 
+
+Hand code (rows) by machine code (columns)
+
+             |        no        yes 
+-------------+---------------------
+          no |       353         14 
+         yes |         0        337 
+
+. regress auto5 premium if !gold, vce(robust)
+
+Linear regression                               Number of obs     =      1,700
+                                                F(1, 1698)        =      43.64
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0255
+                                                Root MSE          =     .48493
+
+------------------------------------------------------------------------------
+             |               Robust
+       auto5 | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     premium |   .1592221   .0241016     6.61   0.000     .1119501    .2064941
+       _cons |   .3393574    .015012    22.61   0.000     .3099135    .3688014
+------------------------------------------------------------------------------

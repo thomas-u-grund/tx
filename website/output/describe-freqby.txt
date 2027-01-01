@@ -1,0 +1,23 @@
+. generate byte recent = year >= 1945
+
+. label define recent 0 "before 1945" 1 "1945 on"
+
+. label values recent recent
+
+. tx freq, dtm(m) by(recent) top(5)
+
+  +---------------------------------------------------+
+  |       group         term   count   docfreq   rank |
+  |---------------------------------------------------|
+  | before 1945   government     480        37      1 |
+  | before 1945       people     415        37      2 |
+  | before 1945         upon     332        34      3 |
+  | before 1945          can     307        36      4 |
+  | before 1945       states     305        34      5 |
+  |---------------------------------------------------|
+  |     1945 on           us     291        21      1 |
+  |     1945 on        world     206        21      2 |
+  |     1945 on          can     182        21      3 |
+  |     1945 on       people     177        21      4 |
+  |     1945 on      america     166        19      5 |
+  +---------------------------------------------------+

@@ -1,0 +1,20 @@
+  G     coded ppi_tx.x ppi_paper.x dsl_tx_dfall.x dsl_dfcoded.x width_ppi_tx.x
+ 20 documents    0.912       0.888          0.925         0.925          0.407
+ width_ppi_paper.x rmse_ppi_tx rmse_ppi_paper
+             0.373      0.1102         0.1094
+   G     coded ppi_tx.x ppi_paper.x dsl_tx_dfall.x dsl_dfcoded.x width_ppi_tx.x
+ 100 documents    0.946       0.945          0.956         0.956          0.232
+ width_ppi_paper.x rmse_ppi_tx rmse_ppi_paper
+             0.228      0.0597          0.059
+  G coded ppi_tx.x ppi_paper.x dsl_tx_dfall.x dsl_dfcoded.x width_ppi_tx.x
+ 40 whole    0.943       0.886          0.944         0.994          0.692
+ width_ppi_paper.x rmse_ppi_tx rmse_ppi_paper
+             0.454      0.1397         0.1255
+   G coded ppi_tx.x ppi_paper.x dsl_tx_dfall.x dsl_dfcoded.x width_ppi_tx.x
+ 100 whole    0.946       0.936          0.952         0.977          0.411
+ width_ppi_paper.x rmse_ppi_tx rmse_ppi_paper
+             0.355      0.0932         0.0901
+   G coded ppi_tx.x ppi_paper.x dsl_tx_dfall.x dsl_dfcoded.x width_ppi_tx.x
+ 400 whole    0.948       0.953          0.952         0.959          0.235
+ width_ppi_paper.x rmse_ppi_tx rmse_ppi_paper
+             0.228      0.0582         0.0573

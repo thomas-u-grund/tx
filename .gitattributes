@@ -1,0 +1,4 @@
+# files that are read byte for byte: git must not change their line endings
+models/** -text
+plugins/** binary
+tests/** -text

@@ -1,0 +1,196 @@
+// dtm - Word matrix (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_dtm")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 404
+
+SCRIPT PREINIT
+BEGIN
+  program initialize
+END
+
+DIALOG main, title("tx dtm - Word matrix") tabtitle("Main")
+BEGIN
+  TEXT tx_0_0 20 17 245 ., label("Text variable (empty: as set by tx set)")
+  VARNAME vn_0_0 270 14 310 ., label("Text variable (empty: as set by tx set)")
+  TEXT tx_0_1 20 43 245 ., label("Name for the matrix *")
+  EDIT ed_0_1 270 40 310 ., option(name)
+  TEXT tx_0_2 20 69 245 ., label("Tokens (empty: cut the text now)")
+  COMBOBOX cb_0_2 270 66 310 ., dropdown contents(toks) option(tokens)
+  TEXT tx_0_3 20 95 245 ., label("Drop terms used fewer than # times")
+  EDIT ed_0_3 270 92 310 ., option(mintermfreq)
+  TEXT tx_0_4 20 121 245 ., label("Drop terms in fewer than # documents")
+  EDIT ed_0_4 270 118 310 ., option(mindocfreq)
+  TEXT tx_0_5 20 147 245 ., label("Drop terms in more than this share")
+  EDIT ed_0_5 270 144 310 ., option(maxdocprop)
+  TEXT tx_0_6 20 173 245 ., label("Keep the # most frequent terms")
+  EDIT ed_0_6 270 170 310 ., option(maxterms)
+  TEXT tx_0_7 20 199 245 ., label("At most # columns (hashing)")
+  EDIT ed_0_7 270 196 310 ., option(hash)
+  CHECKBOX ck_0_8 270 222 310 ., label("Replace what already has that name") option(replace)
+END
+
+DIALOG t1, tabtitle("Options")
+BEGIN
+  CHECKBOX ck_1_0 270 14 310 ., label("Keep capital letters") option(nolower)
+  CHECKBOX ck_1_1 270 40 310 ., label("Keep punctuation") option(punct)
+  TEXT tx_1_2 20 69 245 ., label("Numbers")
+  COMBOBOX cb_1_2 270 66 310 ., dropdown contents(list_1_2) option(numbers)
+  TEXT tx_1_3 20 95 245 ., label("Web addresses")
+  COMBOBOX cb_1_3 270 92 310 ., dropdown contents(list_1_3) option(urls)
+  TEXT tx_1_4 20 121 245 ., label("Hyphenated words")
+  COMBOBOX cb_1_4 270 118 310 ., dropdown contents(list_1_4) option(hyphens)
+  TEXT tx_1_5 20 147 245 ., label("Stopwords (language, file or none)")
+  COMBOBOX cb_1_5 270 144 310 ., dropdown contents(list_1_5) option(stopwords)
+  TEXT tx_1_6 20 173 245 ., label("Language of the texts")
+  COMBOBOX cb_1_6 270 170 310 ., dropdown contents(list_1_6) option(language)
+  CHECKBOX ck_1_7 270 196 310 ., label("Reduce words to stems") option(stem)
+  CHECKBOX ck_1_8 270 222 310 ., label("Dictionary form of words") option(lemma)
+  TEXT tx_1_9 20 251 245 ., label("n-grams, such as 1 2")
+  EDIT ed_1_9 270 248 310 ., option(ngrams)
+  TEXT tx_1_10 20 277 245 ., label("Skipped words, such as 0 1")
+  EDIT ed_1_10 270 274 310 ., option(skip)
+  TEXT tx_1_11 20 303 245 ., label("Runs of # characters instead of words")
+  EDIT ed_1_11 270 300 310 ., option(characters)
+  TEXT tx_1_12 20 329 245 ., label("Shortest word")
+  EDIT ed_1_12 270 326 310 ., option(minlength)
+  TEXT tx_1_13 20 355 245 ., label("Longest word")
+  EDIT ed_1_13 270 352 310 ., option(maxlength)
+END
+
+DIALOG t2, tabtitle("Options (more)")
+BEGIN
+  TEXT tx_2_0 20 17 245 ., label("Keep only words matching")
+  EDIT ed_2_0 270 14 310 ., option(keep)
+  TEXT tx_2_1 20 43 245 ., label("Drop words matching")
+  EDIT ed_2_1 270 40 310 ., option(drop)
+  TEXT tx_2_2 20 69 245 ., label("File of phrases")
+  FILE fi_2_2 270 66 310 ., label("Browse...") option(phrases)
+  TEXT tx_2_3 20 95 245 ., label("File of words to replace")
+  FILE fi_2_3 270 92 310 ., label("Browse...") option(substitute)
+END
+
+DIALOG cond, tabtitle("if/in")
+BEGIN
+  TEXT tx_if 20 20 540 ., label("if: keep observations for which this holds")
+  EDIT ed_if 20 44 540 .
+  TEXT tx_in 20 84 540 ., label("in: a range of observations, such as 1/100")
+  EDIT ed_in 20 108 200 .
+END
+
+LIST list_1_2
+BEGIN
+  ""
+  keep
+  drop
+END
+
+LIST list_1_3
+BEGIN
+  ""
+  keep
+  drop
+END
+
+LIST list_1_4
+BEGIN
+  ""
+  keep
+  split
+END
+
+LIST list_1_5
+BEGIN
+  ""
+  none
+  english
+  german
+  french
+  spanish
+  italian
+  portuguese
+  dutch
+  swedish
+  norwegian
+  danish
+  finnish
+  russian
+END
+
+LIST list_1_6
+BEGIN
+  ""
+  english
+  german
+  french
+  spanish
+  italian
+  portuguese
+  dutch
+  swedish
+  norwegian
+  danish
+  finnish
+  russian
+END
+
+LIST toks
+BEGIN
+  ""
+END
+
+PROGRAM initialize
+BEGIN
+  put "_tx_dialog tx_dtm"
+  stata hidden immediate
+END
+
+PROGRAM command
+BEGIN
+  require main.ed_0_1
+  put "tx dtm"
+  if !main.vn_0_0.iseq("") {
+    put " "
+    put main.vn_0_0
+  }
+  if !cond.ed_if.iseq("") {
+    put " if "
+    put cond.ed_if
+  }
+  if !cond.ed_in.iseq("") {
+    put " in "
+    put cond.ed_in
+  }
+  beginoptions
+    optionarg main.ed_0_1
+    optionarg main.cb_0_2
+    optionarg main.ed_0_3
+    optionarg main.ed_0_4
+    optionarg main.ed_0_5
+    optionarg main.ed_0_6
+    optionarg main.ed_0_7
+    option main.ck_0_8
+    option t1.ck_1_0
+    option t1.ck_1_1
+    optionarg t1.cb_1_2
+    optionarg t1.cb_1_3
+    optionarg t1.cb_1_4
+    optionarg t1.cb_1_5
+    optionarg t1.cb_1_6
+    option t1.ck_1_7
+    option t1.ck_1_8
+    optionarg t1.ed_1_9
+    optionarg t1.ed_1_10
+    optionarg t1.ed_1_11
+    optionarg t1.ed_1_12
+    optionarg t1.ed_1_13
+    optionarg t2.ed_2_0
+    optionarg t2.ed_2_1
+    optionarg /quoted t2.fi_2_2
+    optionarg /quoted t2.fi_2_3
+  endoptions
+END

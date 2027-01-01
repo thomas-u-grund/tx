@@ -1,0 +1,5 @@
+. tx plot searchk, frame(fits)
+
+. graph export t09-searchk.svg, replace
+(file t09-searchk.svg not found)
+file t09-searchk.svg saved as SVG format

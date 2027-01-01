@@ -1,0 +1,18 @@
+. tx compose american people, vectors(v) method(predication)
+
+words: american people   put together by predication
+neighbours taken along: hearts hands degree
+length    1.0385   density    0.7680   entropy   11.2665
+
+closest words
+
+                  hearts     0.8423
+             aspirations     0.7598
+               liberties     0.7598
+                  became     0.7598
+                 officer     0.7598
+                  master     0.7597
+               intrusted     0.7597
+              leadership     0.7597
+                    read     0.7597
+              understand     0.7597

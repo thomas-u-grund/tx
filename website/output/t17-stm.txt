@@ -1,0 +1,51 @@
+. tx dtm, name(st) stopwords(english) numbers(drop) stem mindocfreq(3) replace
+dtm st: 60 documents, 2639 terms,  80.2% empty cells (from speech)
+
+. encode party, generate(pty)
+
+. tx stm, dtm(st) k(5) prevalence(i.pty c.year) gammaprior(l1) sigmaprior(0.5) generate(g) frame(sw)
+>  replace
+documents: 60   words: 2639   iterations: 27   (from speech)
+
+  topic  share  words
+      1  0.118  govern constitut state power peopl can
+      2  0.191  nation peopl world can must peac
+      3  0.208  govern nation state countri power everi
+      4  0.318  us nation america world american peopl
+      5  0.165  govern peopl upon law state nation
+
+. frame sw: list if rank <= 5, noobs sepby(topic)
+
+  +------------------------------------------------------------------------------+
+  | topic   rank        prob        beta        frex          lift         score |
+  |------------------------------------------------------------------------------|
+  |     1      1      govern   .01691865       grant      previous      previous |
+  |     1      2   constitut   .01580129   constitut         maxim    legislatur |
+  |     1      3       state   .01427349     exercis       anarchi     expressli |
+  |     1      4       power   .01352628        case     affection       magistr |
+  |     1      5       peopl   .01211699       minor       auspici   confederaci |
+  |------------------------------------------------------------------------------|
+  |     2      1      nation   .01657936      econom        upward        upward |
+  |     2      2       peopl   .01211289        task        intens          help |
+  |     2      3       world   .01123859        life        critic        vision |
+  |     2      4         can   .01013036        help         covet         ideal |
+  |     2      5        must   .00923592     problem      readjust    leadership |
+  |------------------------------------------------------------------------------|
+  |     3      1      govern   .01147555       happi        offens        offens |
+  |     3      2      nation   .01144019      improv       burthen       commenc |
+  |     3      3       state   .01118118    internal        exempt        indulg |
+  |     3      4     countri   .00764878     commerc        pardon      occasion |
+  |     3      5       power   .00718425      extend       explain        termin |
+  |------------------------------------------------------------------------------|
+  |     4      1          us   .01793283     america      forebear          role |
+  |     4      2      nation   .01438242       thank      hardship         stori |
+  |     4      3     america   .01268018       today         match         today |
+  |     4      4       world   .01105631       dream       endless           job |
+  |     4      5    american   .01037746    challeng         drift        weapon |
+  |------------------------------------------------------------------------------|
+  |     5      1      govern   .01224088      tariff       employe      twenty-f |
+  |     5      2       peopl   .01116052        busi      twenty-f        method |
+  |     5      3        upon   .01088741       south         april       elector |
+  |     5      4         law   .00995401      method          coin          busi |
+  |     5      5       state   .00866343        race   congression       appoint |
+  +------------------------------------------------------------------------------+

@@ -1,0 +1,6 @@
+. tx searchk, dtm(m) k(4 6 8)
+  topics   held-out  perplexity  coherence  exclusivity  iterations
+       4     -6.475       648.8     -82.51         8.82          29
+       6     -6.506       669.2     -88.00         9.05          24
+       8     -6.468       644.5     -88.67         9.26          46
+higher is better, except for perplexity; then read the topics

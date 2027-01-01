@@ -1,0 +1,25 @@
+<h1>Tutorial {{tut:exercises}}: Language exercises from any text</h1>
+<p class="lead">Cloze tests, C-tests and jumbled words for a class, made from a text of your choice.</p>
+<h2 id="why">What this is good for</h2>
+<p>Making exercises by hand is slow: someone has to pick a text, count words, blank them out and keep an answer key. Here a command does it from any text you have, so the exercise can be about this week's topic, at the level of this class, instead of whatever a textbook offers.</p>
+<ul>
+<li><b>Language teaching.</b> A worksheet from a news article or a chapter the class has just read, and a new one for the next group.</li>
+<li><b>Placement and progress.</b> The same kind of test on texts of similar difficulty can give a rough idea of where learners stand. The commands do not check that two texts are equally hard, so a difference in scores can come from the text.</li>
+<li><b>Checking whether a text can be understood.</b> A cloze test on a leaflet, a consent form or a survey introduction shows where your readers cannot fill in what it says. It does not by itself prove that they understand the text. Formulas such as Flesch only count words and syllables.</li>
+<li><b>Research material.</b> Many items built by the same rule, so an experiment or a questionnaire can use them and others can rebuild them.</li>
+</ul>
+<p>These commands build the material. They do not judge how hard it is for your group or validate it as a test: try it on a few people before you grade with it.</p>
+<h2 id="text">A passage</h2>
+{{log:t19-text}}
+<h2 id="cloze">Cloze test</h2>
+<p>Whole words are taken out and the reader fills the gaps from the surrounding text. It asks for grammar, vocabulary and following the argument at once. Use it to check reading comprehension, to practise a set of words, or to see whether a text is understandable for its audience. The command leaves the first and the last sentence whole, so readers get the context.</p>
+{{log:t19-cloze}}
+<h2 id="ctest">C-test</h2>
+<p>The second half of every other word is left out. There are many small gaps, each with a clear answer, so it is quick to take and easy to mark. It is mostly used to estimate general proficiency, for example to sort new students into course levels. Several short texts give a steadier result than one long one.</p>
+{{log:t19-ctest}}
+<h2 id="jumble">Jumbled letters</h2>
+<p>Letters inside words are shuffled. This practises spelling and word recognition, works as a warm-up with new vocabulary, and can be used with beginners; try it with your group, as heavily mixed long words are hard to read. It is practice more than a test.</p>
+{{log:t19-jumble}}
+<h2 id="hyphen">Where words may be broken</h2>
+<p><code>tx annotate, frame() hyphenate</code> adds each word with a hyphen at every place it may be broken at the end of a line (<i>gov-ern-ment</i>), using the same method and English patterns as TeX. Splitting words at their break points helps early readers sound out long words, and shows where a layout may hyphenate. The break points come from hyphenation rules for printing; they are not always the syllables a teacher would mark.</p>
+{{log:t19-hyphen}}

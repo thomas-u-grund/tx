@@ -1,0 +1,35 @@
+// gold_import - Read the codes (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_gold")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 170
+
+DIALOG main, title("tx gold import - Read the codes") tabtitle("Main")
+BEGIN
+  TEXT tx_0_0 20 17 245 ., label("File the page saved (.csv) *")
+  FILE fi_0_0 270 14 310 ., label("Browse...") option(using)
+  TEXT tx_0_1 20 43 245 ., label("New variable for the codes")
+  EDIT ed_0_1 270 40 310 ., option(generate)
+  TEXT tx_0_2 20 69 245 ., label("Or, for passages, a new frame")
+  EDIT ed_0_2 270 66 310 ., option(frame)
+  CHECKBOX ck_0_3 270 92 310 ., label("Replace what already has that name") option(replace)
+END
+
+PROGRAM command
+BEGIN
+  require main.fi_0_0
+  put "tx gold import"
+  if !main.fi_0_0.iseq("") {
+    put " using "
+    put /smartquote main.fi_0_0
+  }
+  beginoptions
+    optionarg main.ed_0_1
+    optionarg main.ed_0_2
+    option main.ck_0_3
+  endoptions
+END

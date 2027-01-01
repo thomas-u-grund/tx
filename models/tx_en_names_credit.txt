@@ -1,0 +1,16 @@
+English name recogniser of tx (tx_en_names.txnames): people, places and organisations
+
+Learnt from, and holding lists of names taken from:
+
+1. Universal NER, UNER_English-EWT, commit 8ed072de2fd24022cc62458997fe96a8fe191ea4
+   https://github.com/UniversalNER/UNER_English-EWT  (Mayhew et al. 2024), licensed CC BY-SA 4.0
+2. Few-NERD (Ding et al. 2021), training set, from https://huggingface.co/datasets/DFKI-SLT/few-nerd
+   (revision 205f3e9c9f3577ea2561d43f2f62dc249ab92d5b), licensed CC BY-SA 4.0
+3. GeoNames (cities15000, countryInfo, admin1CodesASCII), https://www.geonames.org, licensed CC BY 4.0,
+   downloaded 2026-12-27
+
+CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/   CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+The file holds lists of names and numerical weights on words and word features, not the text of the datasets. Changes:
+only people, places and organisations are kept; names are split off from a part of the training sentences.
+Rebuild: tools/make_names_data.py, then make_names train.iob2 test.iob2 tx_en_ewt.txtagger tx_en_names.txnames lists.tsv 8

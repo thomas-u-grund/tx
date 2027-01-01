@@ -1,0 +1,23 @@
+<h1>Name that topic</h1>
+<p class="lead">A structural topic model read 60 inaugural addresses and returned five groups of words. It does not name them. You do.</p>
+<div id="topics" class="play"></div>
+<p>There are no right answers, which is the point: a topic label is your interpretation. Before you publish one, read the documents that score high on the topic: <a href="tutorial-topics.html">Tutorial {{tut:topics}}</a>.</p>
+<script>
+(function () {
+  const topics = [["government, constitution, state, power, people", "In 1821 or 1850 this was what presidents argued about: what the constitution lets the government do."],
+    ["nation, people, world, can, must, peace", "Peace and the nation's place in the world."],
+    ["nation, government, state, country, power, every", "Very close to the first topic. Models often split one theme in two; try fewer topics."],
+    ["us, nation, America, world, American, people", "The modern address: us, America, today. Its share grows with the year."],
+    ["government, people, upon, law, state, nation", "Law and administration, with words such as tariff further down the list."]];
+  const box = document.getElementById("topics");
+  topics.forEach(([words, note], i) => {
+    const d = document.createElement("div"); d.className = "topic";
+    const h = document.createElement("b"); h.textContent = "Topic " + (i + 1) + ": " + words;
+    const input = document.createElement("input"); input.type = "text"; input.placeholder = "Your name for it";
+    const btn = document.createElement("button"); btn.type = "button"; btn.textContent = "Compare";
+    const p = document.createElement("p"); p.hidden = true; p.textContent = note;
+    btn.onclick = () => { p.hidden = false; };
+    d.append(h, input, btn, p); box.append(d);
+  });
+})();
+</script>

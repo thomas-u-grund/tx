@@ -1,0 +1,40 @@
+. tx export, tokens(plain) frame(a)
+frame a: 41 rows
+
+. tx export, tokens(clean) frame(b)
+frame b: 23 rows
+
+. frame a: list if docid == "anna.txt", noobs sep(0)
+
+  +------------------------------------------+
+  |    docid   position   sentence     token |
+  |------------------------------------------|
+  | anna.txt          1          1      dear |
+  | anna.txt          2          1   council |
+  | anna.txt          3          1       the |
+  | anna.txt          4          1      park |
+  | anna.txt          5          1    lights |
+  | anna.txt          6          1      have |
+  | anna.txt          7          1      been |
+  | anna.txt          8          1       off |
+  | anna.txt          9          1       for |
+  | anna.txt         10          1         a |
+  | anna.txt         11          1     month |
+  | anna.txt         12          2    please |
+  | anna.txt         13          2    repair |
+  | anna.txt         14          2      them |
+  +------------------------------------------+
+
+. frame b: list docid position token if docid == "anna.txt", noobs sep(0)
+
+  +-------------------------------+
+  |    docid   position     token |
+  |-------------------------------|
+  | anna.txt          1      dear |
+  | anna.txt          2   council |
+  | anna.txt          4      park |
+  | anna.txt          5     light |
+  | anna.txt         11     month |
+  | anna.txt         12     pleas |
+  | anna.txt         13    repair |
+  +-------------------------------+

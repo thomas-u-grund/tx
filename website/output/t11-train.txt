@@ -1,0 +1,19 @@
+. tx dtm, name(m) stopwords(english) stem
+dtm m: 2000 documents, 82 terms,  92.4% empty cells (from message)
+
+. tx train hand, dtm(m) name(clf) method(logit) cv(10)
+logistic regression: 300 documents, 2 classes, 82 words
+share right on the documents learnt from: 1.000 (flattering; see cv())
+10-fold cross-validation: share right 1.000, macro F1 1.000
+
+true class (rows) by predicted class (columns):
+  c1 = 0
+  c2 = 1
+
+             |       c1        c2 
+-------------+-------------------
+          c1 |      167           
+          c2 |        0       133 
+
+. tx predict auto2, model(clf) dtm(m)
+predicted 2000 documents; the model knows 100.0% of their words

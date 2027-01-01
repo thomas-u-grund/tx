@@ -1,0 +1,31 @@
+// use - Use saved objects (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_use")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 170
+
+DIALOG main, title("tx use - Use saved objects") tabtitle("Main")
+BEGIN
+  TEXT tx_0_0 20 17 245 ., label("File (.txdta) *")
+  FILE fi_0_0 270 14 310 ., label("Browse...")
+  CHECKBOX ck_0_1 270 40 310 ., label("Replace objects with the same name") option(replace)
+  CHECKBOX ck_0_2 270 66 310 ., label("Replace the data in memory") option(clear)
+END
+
+PROGRAM command
+BEGIN
+  require main.fi_0_0
+  put "tx use"
+  if !main.fi_0_0.iseq("") {
+    put " "
+    put /smartquote main.fi_0_0
+  }
+  beginoptions
+    option main.ck_0_1
+    option main.ck_0_2
+  endoptions
+END

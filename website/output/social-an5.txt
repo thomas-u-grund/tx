@@ -1,0 +1,16 @@
+. generate month = mofd(dofc(date))
+
+. format month %tm
+
+. tabulate month rating, row nofreq
+
+           |  rating given with a
+           |        review
+     month |         0          1 |     Total
+-----------+----------------------+----------
+    2026m9 |     29.15      70.85 |    100.00 
+   2026m10 |     31.58      68.42 |    100.00 
+   2026m11 |     36.36      63.64 |    100.00 
+   2026m12 |     34.84      65.16 |    100.00 
+-----------+----------------------+----------
+     Total |     33.95      66.05 |    100.00

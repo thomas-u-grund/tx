@@ -1,0 +1,41 @@
+<h1>Tutorial {{tut:scaling}}: Placing documents on a line</h1>
+<p class="lead">Positions from word counts: Wordfish, Wordscores, seed words, and dimensions.</p>
+
+<h2 id="use">What this is good for</h2>
+<p>Scaling gives each document a position on one line, without you saying what the line means. Political scientists use it to place parties or speakers from their texts; it can equally order reports from cautious to bold, or reviews from one style to another. You get a variable with a standard error. You can use the positions in a regression, but <code>regress</code> treats them as exact: it ignores their standard errors, so report that the uncertainty of the results is understated.</p>
+
+<h2 id="fit">Wordfish: <code>tx scale</code></h2>
+<p><b>Wordfish</b> finds the dimension along which word use differs most, without being told anything. It does not know what the dimension means; you have to read the texts at both ends. In long series of speeches it is often time, not politics.</p>
+{{log:t08-scale}}
+{{log:t08-list}}
+{{log:t08-plot}}
+<figure><img src="t08-scale.svg" alt="Estimated positions with 95% intervals."><figcaption>Estimated positions with 95% intervals.</figcaption></figure>
+<p>Look at the order before you name the line. The two parties are mixed, and speeches from the same years lie together: here the main difference in language is <b>time</b>, not left and right. A scaling model finds the strongest dimension in the words, whatever it is.</p>
+<p>The weights of the words from this Wordfish fit are in the frame:</p>
+{{log:t08-words}}
+<p>Each row of the list is a speech with its estimated position and standard error. The direction is arbitrary: left could as well be right. What counts is the order and the distances. The intervals in the plot reflect only the sampling of words, not doubts about whether the model is appropriate, so they are narrower than your real uncertainty.</p>
+<p>To name the line, look at the words that pull documents to each end (kept by <code>frame()</code>), and read the two or three most extreme documents. If they differ in subject or period more than in position, restrict the texts to one topic and one period and fit again.</p>
+
+<h2 id="wordscores">Wordscores: you choose the dimension</h2>
+<p>When you know the positions of some documents, use <code>reference()</code> (<b>Wordscores</b>), which scales along the dimension you choose. Here two addresses are given the values 1 and &minus;1, only to show the syntax: two reference texts are far too few for research.</p>
+{{log:t08-wordscores}}
+<p><code>affinity</code> (with <code>reference()</code> naming two groups) estimates for each document the share of each group's language.</p>
+
+<h3 id="lss">A scale you name with seed words</h3>
+<p>Give a few words for each end and <code>tx scale</code> places every text between them, with no coded examples. This is latent semantic scaling (Watanabe). It first learns which words are used alike, best from sentences:</p>
+<pre class="plain">tx reshape, unit(sentence) frame(s)
+frame s: tx set
+frame s: tx dtm, name(sent) stopwords(english) numbers(drop)
+tx dtm, name(m) stopwords(english) numbers(drop)
+tx scale, dtm(m) learn(sent) high(good great peace) low(bad war danger) generate(tone) frame(words)</pre>
+<p>The frame <code>words</code> has a score for every word. Read its two ends first: they show what the scale has in fact picked up. It needs many sentences to work well.</p>
+
+<h2 id="dims">More dimensions: LSA and correspondence analysis</h2>
+<p>Latent semantic analysis (<code>tx lsa</code>) and correspondence analysis (<code>tx ca</code>) place documents and words on a few scales. The examples use the addresses cut into paragraphs.</p>
+{{log:beyond-load}}
+{{log:beyond-lsa}}
+{{log:beyond-ca}}
+<p>A picture of correspondence analysis, here for the addresses since 1945:</p>
+{{log:plots-load}}
+{{log:plots-ca}}
+<figure><img src="ca.svg" alt="Correspondence analysis of the addresses since 1945 and their most frequent words"><figcaption>Dots are addresses, the other labels words. Those that lie in the same direction from the middle go together.</figcaption></figure>

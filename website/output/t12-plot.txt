@@ -1,0 +1,16 @@
+. frame change ties
+
+. keep in 1/40
+(68,225 observations deleted)
+
+. nwfromedge from to weight, name(words) undirected
+
+. nwplot words, lab layout(stress, lgc) labelopt(mlabsize(small)) nodefactor(0.7)
+(8 observations deleted)
+Calculating node coordinates...
+Plotting network...
+
+. graph export t12-words.svg, replace
+file t12-words.svg saved as SVG format
+
+. frame change default

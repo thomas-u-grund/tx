@@ -1,0 +1,43 @@
+// plot_browser - Browse topics in a web page (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_plot")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 196
+
+DIALOG main, title("tx plot browser - Browse topics in a web page") tabtitle("Main")
+BEGIN
+  TEXT tx_0_0 20 17 245 ., label("Page to write (.html) *")
+  FILE fi_0_0 270 14 310 ., label("Save as...") save option(using)
+  TEXT tx_0_1 20 43 245 ., label("Frame of topic words *")
+  EDIT ed_0_1 270 40 310 ., option(frame)
+  TEXT tx_0_2 20 69 245 ., label("Prefix of the topic proportions *")
+  EDIT ed_0_2 270 66 310 ., option(theta)
+  TEXT tx_0_3 20 95 245 ., label("Labels")
+  VARNAME vn_0_3 270 92 310 ., label("Labels") option(label)
+  TEXT tx_0_4 20 121 245 ., label("Documents to show")
+  EDIT ed_0_4 270 118 310 ., option(documents)
+  CHECKBOX ck_0_5 270 144 310 ., label("Replace what already has that name") option(replace)
+END
+
+PROGRAM command
+BEGIN
+  require main.fi_0_0
+  require main.ed_0_1
+  require main.ed_0_2
+  put "tx plot browser"
+  if !main.fi_0_0.iseq("") {
+    put " using "
+    put /smartquote main.fi_0_0
+  }
+  beginoptions
+    optionarg main.ed_0_1
+    optionarg main.ed_0_2
+    optionarg main.vn_0_3
+    optionarg main.ed_0_4
+    option main.ck_0_5
+  endoptions
+END

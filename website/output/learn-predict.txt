@@ -1,0 +1,23 @@
+. tx predict auto, model(model) dtm(all) probability(p)
+predicted 2000 documents; the model knows 100.0% of their words
+
+. tx validate auto truth if id > 300
+documents with both codes: 1700
+  agreement                1.0000
+  Cohen's kappa            1.0000
+  Krippendorff's alpha     1.0000
+  macro F1                 1.0000
+
+By category
+
+             | precision     recall         F1          n 
+-------------+-------------------------------------------
+   complaint |         1          1          1        670 
+       other |         1          1          1       1030 
+
+Hand code (rows) by machine code (columns)
+
+             | complaint      other 
+-------------+---------------------
+   complaint |       670            
+       other |         0       1030 

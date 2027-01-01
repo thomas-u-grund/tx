@@ -1,0 +1,17 @@
+. tx compose american people, vectors(v)
+
+words: american people   put together by add
+length    0.7642   density    0.8034   entropy   10.6170
+
+closest words
+
+               dedicated     0.8043
+                   avail     0.8040
+                    read     0.8039
+                  master     0.8037
+               intrusted     0.8037
+                 officer     0.8035
+             aspirations     0.8031
+               liberties     0.8031
+                  became     0.8031
+              leadership     0.8021

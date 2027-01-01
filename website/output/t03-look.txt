@@ -1,0 +1,18 @@
+. tx export, tokens(all) frame(tok)
+frame tok: 140567 rows
+
+. frame tok: list in 1/8, noobs
+
+  +---------------------------------------------------------+
+  |           docid   position   sentence             token |
+  |---------------------------------------------------------|
+  | 1789-Washington          1          1   fellow-citizens |
+  | 1789-Washington          2          1                of |
+  | 1789-Washington          3          1               the |
+  | 1789-Washington          4          1            senate |
+  | 1789-Washington          5          1               and |
+  |---------------------------------------------------------|
+  | 1789-Washington          6          1                of |
+  | 1789-Washington          7          1               the |
+  | 1789-Washington          8          1             house |
+  +---------------------------------------------------------+

@@ -1,0 +1,19 @@
+. tx discourse, actor(actor) concept(claim) agree(agrees) network(affiliation) frame(two) replace
+frame two: 18 ties (affiliation network) from 90 statements by 6 actors on 3 concepts
+
+. frame two: list in 1/10, noobs sep(0)
+
+  +----------------------------------------------------------------------+
+  |             from                      to   weight   agree   disagree |
+  |----------------------------------------------------------------------|
+  | Climate Alliance            carbon price        4       4          0 |
+  | Climate Alliance         coal jobs first       -9       0          9 |
+  | Climate Alliance   faster wind expansion        8       8          0 |
+  |       Coal Lobby            carbon price       -8       0          8 |
+  |       Coal Lobby         coal jobs first        4       4          0 |
+  |       Coal Lobby   faster wind expansion       -6       0          6 |
+  |           Greens            carbon price        5       5          0 |
+  |           Greens         coal jobs first       -6       0          6 |
+  |           Greens   faster wind expansion        3       3          0 |
+  |         Liberals            carbon price        5       5          0 |
+  +----------------------------------------------------------------------+

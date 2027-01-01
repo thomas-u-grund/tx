@@ -1,0 +1,17 @@
+. tx stats
+documents: 60 (from speech)
+  mean tx_words              2342.78
+  mean tx_sentences            90.85
+  mean tx_flesch               43.80
+
+. list president year tx_words tx_sentences tx_flesch in -5/l, noobs abbreviate(14)
+
+  +--------------------------------------------------------+
+  | president   year   tx_words   tx_sentences   tx_flesch |
+  |--------------------------------------------------------|
+  |     Obama   2009       2390            112   60.611859 |
+  |     Obama   2013       2097             90   53.683354 |
+  |     Trump   2017       1445             89   58.683949 |
+  |     Biden   2021       2372            227   73.537521 |
+  |     Trump   2025       2913            177   55.171291 |
+  +--------------------------------------------------------+

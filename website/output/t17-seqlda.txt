@@ -1,0 +1,48 @@
+. tx set
+text variable: speech
+  document id: unit
+    documents: 5451  (blank: 0)
+
+. tx dtm, name(s) stopwords(english) numbers(drop) stem mindocfreq(5)
+dtm s: 5451 documents, 2085 terms,  99.5% empty cells (from speech)
+
+. tx lda, dtm(s) k(4) method(gibbs) sequence(docid) generate(topic) frame(t) seed(1)
+documents: 5433   words: 2085   iterations: 1000   (from speech)
+
+  topic  share  words
+      1  0.264  govern state law constitut power right
+      2  0.215  nation govern war secur must peac
+      3  0.210  peopl upon citizen countri duti shall
+      4  0.312  us world nation america new can
+
+. frame t: list if rank <= 5, noobs sepby(topic)
+
+  +----------------------------------------------------------------------------+
+  | topic   rank        prob        beta         frex         lift       score |
+  |----------------------------------------------------------------------------|
+  |     1      1      govern   .02562778          law       ordain       state |
+  |     1      2       state   .02029875        exist       esteem      govern |
+  |     1      3         law   .01470058       author     peaceabl         law |
+  |     1      4   constitut   .01432378      subject     whatsoev   constitut |
+  |     1      5       power   .01351635       legisl      inestim       right |
+  |----------------------------------------------------------------------------|
+  |     2      1      nation   .01390891       revenu      gradual         war |
+  |     2      2      govern   .01325041      product        usual       secur |
+  |     2      3         war   .01251875         busi        volum      govern |
+  |     2      4       secur   .01039693      commerc      useless    industri |
+  |     2      5        must   .01032376       econom    auxiliari      revenu |
+  |----------------------------------------------------------------------------|
+  |     3      1       peopl   .01660192       presid     benedict      presid |
+  |     3      2        upon   .01275504       fellow        model        duti |
+  |     3      3     citizen   .01260419   countrymen      benevol     citizen |
+  |     3      4     countri   .01154818        trust        dilig      fellow |
+  |     3      5        duti   .01154818      perform       amidst      confid |
+  |----------------------------------------------------------------------------|
+  |     4      1          us   .02317394      america       heroic     america |
+  |     4      2       world   .01748783          let          vow          us |
+  |     4      3      nation   .01645949         come         20th       world |
+  |     4      4     america   .01591507      centuri   impoverish         new |
+  |     4      5         new   .01325349    democraci        throw         let |
+  +----------------------------------------------------------------------------+
+
+. frame change default

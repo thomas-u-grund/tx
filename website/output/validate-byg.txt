@@ -1,0 +1,45 @@
+. tx validate machine hand if gold & premium == 0
+(probability(gold_p) assumed: all these documents were drawn by tx gold sample, gold)
+documents with both codes: 183
+(weighted by the inverse of gold_p)
+  agreement                0.8689
+  Cohen's kappa            0.7267
+  Krippendorff's alpha     0.7273  (unweighted)
+  macro F1                 0.8633
+
+By category
+
+             | precision     recall         F1          n 
+-------------+-------------------------------------------
+           0 |      .875      .9074      .8909        108 
+           1 |     .8592      .8133      .8356         75 
+
+Hand code (rows) by machine code (columns)
+
+             |         0          1 
+-------------+---------------------
+           0 |        98         10 
+           1 |        14         61 
+
+. tx validate machine hand if gold & premium == 1
+(probability(gold_p) assumed: all these documents were drawn by tx gold sample, gold)
+documents with both codes: 117
+(weighted by the inverse of gold_p)
+  agreement                0.5556
+  Cohen's kappa            0.1053
+  Krippendorff's alpha    -0.0388  (unweighted)
+  macro F1                 0.4784
+
+By category
+
+             | precision     recall         F1          n 
+-------------+-------------------------------------------
+           0 |      .534      .9322       .679         59 
+           1 |     .7143      .1724      .2778         58 
+
+Hand code (rows) by machine code (columns)
+
+             |         0          1 
+-------------+---------------------
+           0 |        55          4 
+           1 |        48         10 

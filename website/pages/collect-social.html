@@ -1,0 +1,260 @@
+<style>
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start;margin:1rem 0}.pair>div{min-width:0}
+figure.shot{margin:0}
+figure.shot img{max-width:100%;height:auto;border:1px solid #ccc}
+figure.shot figcaption{font-size:.85em;opacity:.8}
+</style>
+<h1>Social media and reviews: collect, clean and read</h1>
+<p class="lead">From a web page to rows in Stata: what each source is, how to collect it, what you get, and what you may not conclude from it.</p>
+
+<p>This tutorial is for social scientists who are new to text as data. It covers posts, comments and reviews from fourteen sources, each with a question and the lines that answer it, and how to clean such texts. It builds on <a href="collect.html">Tutorial {{tut:collect}}</a>, which explains the command, the variables, what your sample is and the rules for using it; read that first. The code and output were run on 28 December 2026. What you get on another day will differ: posts are added, edited and deleted.</p>
+
+<ul>
+<li>Posts and discussions: <a href="#bluesky">Bluesky</a>, <a href="#mastodon">Mastodon</a>, <a href="#hackernews">Hacker News</a>, <a href="#lemmy">Lemmy</a>, <a href="#youtube">YouTube</a>, <a href="#discourse">Discourse</a></li>
+<li>Work and reference: <a href="#github">GitHub</a>, <a href="#stackexchange">Stack Exchange</a>, <a href="#wikipedia">Wikipedia talk pages</a></li>
+<li>Reviews: <a href="#steam">Steam</a></li>
+<li>Prediction markets: <a href="#manifold">Manifold</a></li>
+<li><a href="#analysis">A worked analysis</a> and <a href="#clean">cleaning the text</a></li>
+</ul>
+
+<h2 id="read">How to read the examples</h2>
+<p>Each example names a public page and shows the rows collected from it. For some sources there is also a picture of the page, taken in a browser that was not signed in; for the others, open the address yourself to compare. Where a name in the picture could be matched to a row, it was replaced by the pseudonym that row has in <code>author</code>; other names show as <i>user</i> or <i>@someone</i>. Pictures and avatars were removed before saving, and long passages are sometimes cut off. So the pictures do not look exactly like the pages you will see. Counts may differ a little between picture and data: they were taken minutes to an hour apart. Select a picture to see it in full. The table under an example says which part of the web page ends up in which variable.</p>
+
+<h2 id="bluesky">Bluesky</h2>
+<table><tr><th>Who writes there</th><td>A public microblogging service on the open AT Protocol. Individuals and organisations; who is there is not representative of any population.</td></tr><tr><th>One row is</th><td>a post or reply</td></tr><tr><th>Key or login</th><td>None to read an account or a thread. Search, hashtags and your home timeline need a login.</td></tr><tr><th>Terms</th><td><a href="https://bsky.social/about/support/tos">Terms of Service</a>: users keep the rights to their posts. The terms we read do not address research. The developer guidelines did not load for us.</td></tr></table>
+<p>A thread is one post with all the replies below it. Give the ordinary <code>https://bsky.app/...</code> link of the post, or the <code>at://</code> form shown here, made of the handle and the last part of the web address.</p>
+<div class="pair">
+<div><figure class="shot"><a href="social-bluesky.jpg"><img src="social-bluesky.jpg" alt="A Bluesky post with a quoted post and three replies"></a><figcaption><a href="https://bsky.app/profile/bsky.app/post/3n25midjy722x">bsky.app/profile/bsky.app/post/3n25midjy722x</a>. Captured 28 December 2026.</figcaption></figure></div>
+<div>{{log:social-bluesky}}</div>
+</div>
+<table><tr><th>On the page</th><th>In Stata</th></tr><tr><td>name and handle above the post</td><td><code>author</code></td></tr><tr><td>post text</td><td><code>text</code></td></tr><tr><td>"00:24 · 13 Nov" (local time)</td><td><code>date</code>: 23:24 on 12 Nov, UTC</td></tr><tr><td>heart (2.8k)</td><td><code>likes</code> (2853; the page rounds)</td></tr><tr><td>a reply below</td><td>its own row, with <code>replyto</code></td></tr><tr><td>the quoted post in the box</td><td>not a row of this thread</td></tr></table>
+<p>The page says 80 replies, the data hold 172 rows: the page counts direct replies, while the thread includes replies to replies.</p>
+<p>Other things to collect: <code>account(<i>handle</i>)</code>, <code>feed()</code>, <code>quotes()</code>, lists of followers and likers.</p>
+<p>Search and hashtags need an app password: <a href="collect.html#bluesky">how to get one</a>. We had no login, so search was <b>not run</b>.</p>
+
+<h3 id="bluesky-example">A question and its analysis</h3>
+<p><b>What does an organisation post about, and which of its posts are liked most?</b> No login is needed to read an account.</p>
+<pre class="plain">. tx gleanly bluesky, account(bsky.app) limit(200) clear
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(2) replace
+. tx freq, dtm(m) top(20)
+. tx sentiment
+. gsort -likes
+. list date likes sent_compound text in 1/5, string(80)</pre>
+
+<h2 id="mastodon">Mastodon</h2>
+<table><tr><th>Who writes there</th><td>Many independently run servers that exchange posts. Each has its own rules and its own mix of people.</td></tr><tr><th>One row is</th><td>a post or reply</td></tr><tr><th>Key or login</th><td>None for hashtags, accounts and threads on most servers. A token for your home timeline and for servers that ask.</td></tr><tr><th>Terms</th><td>Each server has its own terms; read those of the server you ask. The <a href="https://docs.joinmastodon.org/api/rate-limits/">documented default limit</a> is 300 requests in 5 minutes.</td></tr></table>
+<div class="pair">
+<div><figure class="shot"><a href="social-mastodon.jpg"><img src="social-mastodon.jpg" alt="A Mastodon post about newsletters and a reply"></a><figcaption><a href="https://mastodon.social/@Mastodon/116929144390213579">mastodon.social/@Mastodon/116929144390213579</a>. Captured 28 December 2026.</figcaption></figure></div>
+<div>{{log:social-mastodon}}</div>
+</div>
+<table><tr><th>On the page</th><th>In Stata</th></tr><tr><td>account name and handle</td><td><code>author</code></td></tr><tr><td>post text</td><td><code>text</code></td></tr><tr><td>"16 Jul 2026, 12:19" (local time)</td><td><code>date</code>: 10:19 UTC</td></tr><tr><td>arrows (360)</td><td><code>reposts</code></td></tr><tr><td>heart (522)</td><td><code>likes</code></td></tr><tr><td>the next post down</td><td>a row with <code>replyto</code></td></tr></table>
+<p>A hashtag: <code>tx gleanly mastodon, hashtag(stata) server(mastodon.social) clear</code>. You get what that server knows of, not all of Mastodon.</p>
+<p>For your home timeline, and servers that ask, you need a token: <a href="collect.html#mastodon">how to get one</a>. <b>Not run</b>.</p>
+
+<h3 id="mastodon-example">A question and its analysis</h3>
+<p><b>Which themes run through the posts under one hashtag?</b> Some servers answer only with a token; then add login. Keep one language, and use <code>method(biterm)</code>, which is made for short texts.</p>
+<pre class="plain">. tx gleanly mastodon, hashtag(climate) server(mastodon.social) limit(300) clear
+. keep if language == "en"
+. tx normalize text, generate(clean) urls mentions hashtags
+. tx dtm clean, name(m) stopwords(english) numbers(drop) mindocfreq(2) replace
+. tx lda, dtm(m) k(4) method(biterm) seed(1) replace
+. tx summarize clean, keywords frame(keys) replace
+. frame keys: list in 1/15</pre>
+<p>A few hundred posts give rough themes. Read posts from each topic before naming it.</p>
+
+<h2 id="hackernews">Hacker News</h2>
+<table><tr><th>Who writes there</th><td>A news discussion site run by Y Combinator. Its subjects are mostly technology and start-ups.</td></tr><tr><th>One row is</th><td>the story, or one comment</td></tr><tr><th>Key or login</th><td>None.</td></tr><tr><th>Terms</th><td>The <a href="https://github.com/HackerNews/API">official API</a> says there is currently no rate limit. The <a href="https://www.ycombinator.com/legal/">legal page</a> forbids robots and scraping on the website: do not copy the pages by program.</td></tr></table>
+{{log:social-hn}}
+<p>To compare, open <a href="https://news.ycombinator.com/item?id=51079983">news.ycombinator.com/item?id=51079983</a>.</p>
+<table><tr><th>On the page</th><th>In Stata</th></tr><tr><td>headline</td><td><code>text</code> of the first row, and <code>title</code></td></tr><tr><td>points under the headline</td><td><code>likes</code>, story only</td></tr><tr><td>name above a comment</td><td><code>author</code></td></tr><tr><td>indentation</td><td><code>replyto</code></td></tr><tr><td>"5 hours ago"</td><td><code>date</code>, exact and in UTC</td></tr><tr><td>points of a comment</td><td>not shown on the site, empty in the data</td></tr></table>
+<p>Also <code>search(<i>words</i>)</code>, <code>account()</code> and <code>frontpage</code>. A search keeps stories and comments that hold every word as typed, newest first; longer words that start with it are left out. Check that the texts really contain your word.</p>
+
+<h3 id="hackernews-example">A question and its analysis</h3>
+<p><b>How do programmers talk about spreadsheets, and in what context does the word appear?</b> Keep the texts that really contain your word, and count how many are left.</p>
+<pre class="plain">. tx gleanly hackernews, search(spreadsheet) limit(300) clear
+. keep if ustrregexm(text, "spreadsheet", 1)
+. count
+. tx token, name(w) replace
+. tx kwic "spreadsheet", tokens(w) n(10)
+. tx token, name(c) stopwords(english) numbers(drop) replace
+. tx collocations, tokens(c) top(15)</pre>
+<p>Job advertisements are posted as comments too, and they can dominate the word pairs.</p>
+
+<h2 id="lemmy">Lemmy</h2>
+<table><tr><th>Who writes there</th><td>Federated link-sharing communities, similar in form to Reddit, on independently run servers.</td></tr><tr><th>One row is</th><td>the post, or one comment</td></tr><tr><th>Key or login</th><td>None.</td></tr><tr><th>Terms</th><td>Set by each server. The <a href="https://join-lemmy.org/docs/contributors/04-api.html">API reference</a> mentions rate limits without giving numbers.</td></tr></table>
+<p><code>limit()</code> and <code>maxtime()</code> (in minutes) bound what you ask of a server that someone else runs.</p>
+{{log:social-lemmy}}
+<p><b>No picture:</b> the two Lemmy sites we tried to open showed a check against automated visitors, and we did not try to get past it. To compare, open <a href="https://programming.dev/post/61310370">programming.dev/post/61310370</a> yourself: the question is the first row, each of the five comments is one row, the score beside each is <code>likes</code>.</p>
+<p>A community: <code>tx gleanly lemmy, community(opensource@lemmy.ml) limit(200) clear</code>.</p>
+
+<h3 id="lemmy-example">A question and its analysis</h3>
+<p><b>What do members of a community discuss?</b> </p>
+<pre class="plain">. tx gleanly lemmy, community(opensource@lemmy.ml) limit(200) clear
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(2) replace
+. tx freq, dtm(m) top(20)
+. tx sentiment</pre>
+
+<h2 id="youtube">YouTube</h2>
+<table><tr><th>Who writes there</th><td>Viewers who have an account and chose to comment, a small and particular part of all viewers.</td></tr><tr><th>One row is</th><td>a comment or a reply under one video</td></tr><tr><th>Key or login</th><td>A free API key.</td></tr><tr><th>Terms</th><td>Strict: see the <a href="https://developers.google.com/youtube/terms/developer-policies">API policies</a> and the note below.</td></tr></table>
+<p>Without a key you see this, which is what we got:</p>
+{{log:social-nokey}}
+<p>(The same output shows what Bluesky search said.)</p>
+<p><a href="collect.html#youtube">How to get a key</a>. Google's <a href="https://developers.google.com/youtube/v3/getting-started">overview</a> gives a default quota of 10,000 units a day; one request brings up to 100 comments.</p>
+<pre class="plain">. tx gleanly youtube, thread(https://www.youtube.com/watch?v=jNQXAC9IVRw) limit(500) pseudonymize clear</pre>
+<p><b>Not run with a key.</b> The picture shows the page only; we have no rows to match it with.</p>
+<figure class="shot"><a href="social-youtube.jpg"><img src="social-youtube.jpg" alt="Comments under a YouTube video"></a><figcaption><a href="https://www.youtube.com/watch?v=jNQXAC9IVRw">www.youtube.com/watch?v=jNQXAC9IVRw</a>. Captured 28 December 2026.</figcaption></figure>
+<table><tr><th>On the page</th><th>In Stata</th></tr><tr><td>name before a comment</td><td><code>author</code></td></tr><tr><td>comment text</td><td><code>text</code></td></tr><tr><td>"6 years ago"</td><td><code>date</code></td></tr><tr><td>thumbs up</td><td><code>likes</code></td></tr><tr><td>"985 replies"</td><td><code>replies</code>; each reply is a row</td></tr></table>
+<p><b>Before you use the comments,</b> read YouTube's Developer Policies. The help file of gleanly summarises them as follows: data fetched with a key may be kept for 30 days at most, after which you delete or fetch it again, and combining data and deriving new measures from it, which is what text analysis does, is restricted. For a study, apply to the <a href="https://research.youtube">YouTube Researcher Program</a> and ask your institution.</p>
+
+<h3 id="youtube-example">A question and its analysis</h3>
+<p><b>How do viewers react to a video?</b> Needs a free API key. Put the address of a video in place of the dots, and read the policies first. Not yet run against the service. <code>tx sentiment</code> is for English, so keep the English comments. It reads many emoji and drawn-out words as they stand.</p>
+<pre class="plain">. tx gleanly youtube, thread(https://www.youtube.com/watch?v=...) limit(1000) pseudonymize clear
+. tx language text, generate(lang)
+. keep if lang == "en"
+. tx sentiment text
+. summarize sent_compound, detail
+. list sent_compound text in 1/10, string(80)</pre>
+<p><code>tx language</code> often misses very short texts.</p>
+
+<h2 id="discourse">Discourse forums</h2>
+<table><tr><th>Who writes there</th><td>The software behind many support and community forums. Each forum has its own members.</td></tr><tr><th>One row is</th><td>one post in a topic</td></tr><tr><th>Key or login</th><td>None for public topics.</td></tr><tr><th>Terms</th><td>Set by each forum. The <a href="https://meta.discourse.org/tos">terms of meta.discourse.org</a>, used here, say users may not automate access to the forum, except to index it for a public search engine. <b>Ask the operator before you collect from a forum.</b></td></tr></table>
+{{log:social-discourse}}
+<p>To compare, open <a href="https://meta.discourse.org/t/try-the-experimental-mobile-footer-navigation/417307">meta.discourse.org/t/try-the-experimental-mobile-footer-navigation/417307</a>.</p>
+<table><tr><th>On the page</th><th>In Stata</th></tr><tr><td>name above a post</td><td><code>author</code></td></tr><tr><td>post text</td><td><code>text</code></td></tr><tr><td>quoted box</td><td>part of <code>text</code>, with the quoted name</td></tr><tr><td>date at the right</td><td><code>date</code></td></tr><tr><td>number beside the heart</td><td>not collected: <code>likes</code> is empty</td></tr></table>
+<p>Note the third row: the quotation of another person is part of <code>text</code>. Counting words, you count it twice. Recent topics: <code>tx gleanly discourse, latest server(<i>forum</i>) clear</code>.</p>
+
+<h3 id="discourse-example">A question and its analysis</h3>
+<p><b>What has been discussed on a forum lately?</b> Name the forum in server(). <code>since()</code> leaves out old pinned posts.</p>
+<pre class="plain">. tx gleanly discourse, latest server(meta.discourse.org) since(2026-12-01) limit(100) clear
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(2) replace
+. tx freq, dtm(m) top(20)</pre>
+<p>A small collection like this describes a few threads only.</p>
+
+<h2 id="github">GitHub</h2>
+<table><tr><th>Who writes there</th><td>Developers and users of software projects. Issues are reports and requests, not the opinions of a population.</td></tr><tr><th>One row is</th><td>the issue or pull request, or one comment on it</td></tr><tr><th>Key or login</th><td>Optional token for a higher limit.</td></tr><tr><th>Terms</th><td>Without a token <a href="https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api">60 requests an hour</a>. The <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">acceptable use policy</a> allows research on public, non-personal information if the publications are open access.</td></tr></table>
+<div class="pair">
+<div><figure class="shot"><a href="social-github.jpg"><img src="social-github.jpg" alt="A GitHub issue with two comments"></a><figcaption><a href="https://github.com/quanteda/quanteda/issues/2458">github.com/quanteda/quanteda/issues/2458</a>. Captured 28 December 2026.</figcaption></figure></div>
+<div>{{log:social-github}}</div>
+</div>
+<table><tr><th>On the page</th><th>In Stata</th></tr><tr><td>"p000002 opened on ..."</td><td><code>author</code>, <code>date</code> of the first row</td></tr><tr><td>title and description</td><td><code>text</code></td></tr><tr><td>code blocks</td><td>also <code>text</code>: program words enter your counts</td></tr><tr><td>each comment box</td><td>one row</td></tr><tr><td>"changed the title"</td><td>an event, not a row</td></tr></table>
+<p>All issues of a project: <code>tx gleanly github, repository(quanteda/quanteda) limit(200) clear</code>. The data do not say whether an issue is open. A <a href="collect.html#morekeys">token</a> is optional.</p>
+
+<h3 id="github-example">A question and its analysis</h3>
+<p><b>What do the issues and pull requests of a package talk about?</b> A token is optional and raises the limit. The data do not say which are open, so this cannot list the open problems.</p>
+<pre class="plain">. tx gleanly github, repository(quanteda/quanteda) limit(100) clear
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(2) replace
+. tx lda, dtm(m) k(4) seed(1) replace</pre>
+<p>Program code is mixed into these texts and ends up in the topics.</p>
+
+<h2 id="stackexchange">Stack Exchange</h2>
+<table><tr><th>Who writes there</th><td>A network of question-and-answer sites; Stack Overflow is for programming. Votes and moderation decide what stays visible.</td></tr><tr><th>One row is</th><td>the question, one answer, or one comment under either</td></tr><tr><th>Key or login</th><td>None; a key raises the daily limit.</td></tr><tr><th>Terms</th><td>Contributions are licensed CC BY-SA: name the source and author if you reproduce them. We could not read the terms with our tool; read <a href="https://stackoverflow.com/legal/terms-of-service">them</a> yourself.</td></tr></table>
+<div class="pair">
+<div><figure class="shot"><a href="social-stackexchange.jpg"><img src="social-stackexchange.jpg" alt="A Stack Overflow question with one comment"></a><figcaption><a href="https://stackoverflow.com/questions/78375764">stackoverflow.com/questions/78375764</a>. Question under CC BY-SA. Captured 28 December 2026.</figcaption></figure></div>
+<div>{{log:social-se}}</div>
+</div>
+<table><tr><th>On the page</th><th>In Stata</th></tr><tr><td>title and question</td><td><code>text</code> of the first row</td></tr><tr><td>box "asked ..."</td><td><code>author</code>, <code>date</code></td></tr><tr><td>number between the arrows</td><td><code>likes</code></td></tr><tr><td>small comment under the question</td><td>a row of its own, <code>replyto</code> = post1</td></tr><tr><td>answer further down (not in the picture)</td><td>a row of its own, <code>replyto</code> = post1</td></tr></table>
+<p>A thread holds the question, its answers and the comments under both. A search returns questions only. Search another site with <code>site()</code>: <code>tx gleanly stackexchange, search(panel data) site(stats) clear</code>.</p>
+
+<h3 id="stackexchange-example">A question and its analysis</h3>
+<p><b>Where do Stata users get stuck?</b> The search also returns questions about other programs, so keep those tagged <i>stata</i>.</p>
+<pre class="plain">. tx gleanly stackexchange, search(stata) site(stackoverflow) limit(100) clear
+. keep if ustrregexm(hashtags, "#stata\b", 1)
+. count
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(2) replace
+. tx freq, dtm(m) top(20)</pre>
+<p>Questions contain program code, so variable names and commands appear among the words.</p>
+
+<h2 id="wikipedia">Wikipedia talk pages</h2>
+<table><tr><th>Who writes there</th><td>Editors discussing an article. A small group, often with long experience.</td></tr><tr><th>One row is</th><td>one signed comment</td></tr><tr><th>Key or login</th><td>None.</td></tr><tr><th>Terms</th><td><a href="https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use">Terms of Use</a>: text under CC BY-SA 4.0 (attribute it); no automated use that is abusive or burdens the service.</td></tr></table>
+<div class="pair">
+<div><figure class="shot"><a href="social-wikipedia.jpg"><img src="social-wikipedia.jpg" alt="The talk page of the Wikipedia article on Stata"></a><figcaption><a href="https://en.wikipedia.org/wiki/Talk:Stata">en.wikipedia.org/wiki/Talk:Stata</a>, text under CC BY-SA 4.0. Captured 28 December 2026.</figcaption></figure></div>
+<div>{{log:social-wiki}}</div>
+</div>
+<table><tr><th>On the page</th><th>In Stata</th></tr><tr><td>a signature (name and time)</td><td>ends one row and gives <code>author</code>, <code>date</code></td></tr><tr><td>section heading</td><td><code>title</code></td></tr><tr><td>a note that a comment is unsigned</td><td>ends one row; <code>author</code> is the one the note names, <code>date</code> the day or empty</td></tr></table>
+<p><b>Check how comments are split.</b> A talk page is one long text, and comments are told apart by their signatures. Text that nobody signed, and that no note marks as unsigned, can be counted as part of the next signed comment. Read talk pages beside the data before you attribute a sentence to anyone. A talk page also omits archived discussions. <code>history(<i>page</i>)</code> gives the revisions instead.</p>
+
+<h3 id="wikipedia-example">A question and its analysis</h3>
+<p><b>Where do editors argue about sources?</b> </p>
+<pre class="plain">. tx gleanly wikipedia, thread(Climate change) limit(200) clear
+. tx token, name(w) replace
+. tx kwic "source*", tokens(w) n(10)</pre>
+<p>A talk page holds only the discussions not yet archived. Read the threads around each match.</p>
+
+<h2 id="steam">Steam reviews</h2>
+<table><tr><th>Who writes there</th><td>Owners and players of a game who chose to write a review.</td></tr><tr><th>One row is</th><td>one review</td></tr><tr><th>Key or login</th><td>None.</td></tr><tr><th>Terms</th><td>The <a href="https://store.steampowered.com/subscriber_agreement/">Subscriber Agreement</a> forbids scripts and bots on Steam in general terms; the <a href="https://steamcommunity.com/dev/apiterms">Web API terms</a> concern keyed use. Neither mentions research. Ask your institution.</td></tr></table>
+<p>Give the number in the store address (949230 is Cities: Skylines II) or the address itself. Reviews come newest first, in English unless you set <code>language()</code>.</p>
+{{log:social-steam}}
+<p>To compare, open <a href="https://steamcommunity.com/app/949230/reviews/?browsefilter=mostrecent&filterLanguage=english">steamcommunity.com/app/949230/reviews/?browsefilter=mostrecent&amp;filterLanguage=english</a>.</p>
+<table><tr><th>On the page</th><th>In Stata</th></tr><tr><td>review text</td><td><code>text</code></td></tr><tr><td>Recommended / Not Recommended</td><td><code>rating</code> 1 / 0</td></tr><tr><td>"Posted: ..." (Steam time)</td><td><code>date</code> in UTC, which can be the next day</td></tr><tr><td>"1 person found this review helpful"</td><td><code>likes</code></td></tr><tr><td>hours on record</td><td>not collected</td></tr><tr><td>name below</td><td><code>author</code></td></tr></table>
+
+<p>Look at <code>tabulate rating</code> first. When few reviews are negative, the words that set them apart can rest on a handful of uses each; <code>mincount()</code> leaves out rare words, and you should read the reviews with <code>tx kwic</code> before you report a word. The <a href="#analysis">worked analysis</a> below does this for one game.</p>
+
+<h2 id="manifold">Manifold</h2>
+<table><tr><th>Who writes there</th><td>A prediction market with play money.</td></tr><tr><th>One row is</th><td>one comment under a market</td></tr><tr><th>Key or login</th><td>None for reading.</td></tr><tr><th>Terms</th><td>The <a href="https://docs.manifold.markets/api">API documentation</a>: at most 500 requests a minute, no scraping other than through the API; academic research is named as permitted under its heading on AI training data.</td></tr></table>
+<div class="pair">
+<div><figure class="shot"><a href="social-manifold.jpg"><img src="social-manifold.jpg" alt="Three comments under a Manifold market"></a><figcaption><a href="https://manifold.markets/Tyler31/will-us-inflation-be-3-or-more-in-2">manifold.markets/Tyler31/will-us-inflation-be-3-or-more-in-2</a>. Captured 28 December 2026.</figcaption></figure></div>
+<div>{{log:social-manifold}}</div>
+</div>
+<table><tr><th>On the page</th><th>In Stata</th></tr><tr><td>name and age ("6mo")</td><td><code>author</code>, <code>date</code></td></tr><tr><td>comment</td><td><code>text</code></td></tr><tr><td>heart</td><td><code>likes</code></td></tr><tr><td>robot sign beside a name</td><td>not collected</td></tr></table>
+<p>One account here is marked on the page with a robot. The data do not carry that mark, so check for automated accounts yourself.</p>
+
+<h3 id="manifold-example">A question and its analysis</h3>
+<p><b>How often do commenters hedge?</b> A sentiment score does not measure confidence, so count hedging words.</p>
+<pre class="plain">. tx gleanly manifold, thread(https://manifold.markets/Tyler31/will-us-inflation-be-3-or-more-in-2) limit(500) pseudonymize clear
+. tx find "might" "may" "likely" "unlikely" "probably" "perhaps" "maybe" "think" "not sure", generate(hedge)
+. summarize hedge
+. list text if hedge, string(100)</pre>
+<p>A word list misses many ways of hedging, and a market may have only a handful of comments. Read them all.</p>
+
+<h2 id="analysis">A worked analysis: what do recent negative reviews of a game talk about?</h2>
+<p><b>Question:</b> among the newest reviews of Cities: Skylines II on Steam, which words and themes set the reviews that do not recommend it apart from those that do? This describes these reviews. It does not measure the quality of the game or what all players think.</p>
+<h3>Collect</h3>
+{{log:social-steam2000}}
+<h3>Look before you count</h3>
+{{log:social-an1}}
+<p>The 2,000 newest reviews reach back to 15 September. A third (679) do not recommend the game, and those are longer: a median of 37 words against 13.</p>
+<h3>Compare words</h3>
+<p><code>tx keyness</code> finds words that are more frequent in one group (<code>target(0)</code>: not recommended) than in the other. Keep one language first.</p>
+{{log:social-an2}}
+<p>The language could not be told for 341 reviews, and they were dropped together with the other languages. That removed more of the positive reviews (322 of 1,321) than of the negative ones (75 of 679), probably because positive reviews are often very short. The word <i>b</i> is a warning: Steam reviews can hold formatting codes such as <code>[b]</code> for bold. Remove them and run again.</p>
+{{log:social-an6}}
+<p>Twelve reviews had codes, and <i>b</i> is gone. The list names the publisher (<i>paradox</i>), <i>ai</i>, extra content and payment (<i>dlc</i>, <i>paid</i>, <i>money</i>), faults (<i>broken</i>, <i>launcher</i>) and <i>slop</i>.</p>
+<h3>Count themes you name yourself</h3>
+<p>Share of reviews that contain at least one word of each list. The lists are ours and rough: they miss other wordings and ignore negation ("no lag").</p>
+{{log:social-an3}}
+<p>Performance words appear in 33% of negative and 19% of positive reviews, money words in 33% and 9%.</p>
+<h3>Read some</h3>
+{{log:social-an4}}
+<p>Read them in full (<code>browse text</code>): a word such as <i>performance</i> can stand for a complaint about speed, a comparison with the first game, or praise.</p>
+<h3>Look at time</h3>
+{{log:social-an5}}
+{{log:social-an7}}
+<p>The share of negative reviews changed little from month to month (29% to 36%; September and December are part months). <b>What they talk about changed:</b> in September to November between 2% and 6% of negative reviews used the word <i>ai</i>, in December 38% (59 of 157). Some of them write that the publisher requires staff to use AI. We did not check whether that is so; the data show only that reviewers say it. Reviews are quoted as written, swearing included.</p>
+<h3>What you may conclude</h3>
+<ul>
+<li><b>Supported:</b> among the 1,603 English reviews, negative ones mention performance, money and the publisher more often; in the December reviews a new subject appears.</li>
+<li><b>Not supported:</b> that the game got worse or better; why people rated as they did; what players who wrote no review think; anything about other languages or earlier years.</li>
+</ul>
+
+<h2 id="clean">Clean the text: <code>tx normalize</code></h2>
+<p>Posts, chat messages and reviews are short and informal. A word count sees <i>sooooo</i> and <i>so</i> as different words and ignores a heart or an angry face, which may carry the whole judgement. Cleaning makes them countable, and you should know exactly what it changed. The five posts here are invented.</p>
+{{log:t15-data}}
+<p><code>tx normalize</code> writes a new variable and leaves the original alone.</p>
+{{log:t15-clean}}
+<p>Or take things out instead: addresses, <em>@names</em> and emoji, with hashtags split into their words.</p>
+{{log:t15-more}}
+<p>The report counts what was changed, by kind: emoji became words, slang was written out, drawn-out letters were shortened. List the original next to the result for a sample of your own texts. Abbreviations are ambiguous, and a rule will sometimes pick the wrong reading.</p>
+
+<h3 id="tone">Tone</h3>
+<p>The sentiment scorer reads these signs as they stand: emoticons such as <code>:(</code>, many emoji, and words drawn out with extra letters (<i>baaaad</i> counts as <i>bad</i>). So score the original posts. Which emoji count, and with what value, is in <code>help tx sentiment</code>; the values for emoji whose names hold no word of the list are the judgment of tx's author, not a finding. It is still a word list: the fourth post, which is sarcastic, comes out positive. Read a sample before you trust a score.</p>
+{{log:t15-sentiment}}
+<p>Compare each score with the post beside it. Do not use a score to judge a single post, or a person. Averages over many posts smooth out random mistakes, but they do not remove mistakes that lean one way, such as sarcasm read as praise. If one group or period writes differently, a difference in averages can come from the scorer. Check the scores against your own reading in each group you compare.</p>
+
+<p><code>tx sentiment</code> adds up the values that a word list gives to the words of each text, so a score above zero means that the positive words outweigh the negative ones.</p>
+<h3 id="count">Count</h3>
+<p>For counting words, use the cleaned variable.</p>
+{{log:t15-count}}
+<p>Counting on the cleaned variable pools spellings that belong together. Keep the original variable: quotes in a paper should show what was written.</p>
+
+<h2 id="do">The commands as a do-file</h2>
+<p>The collection commands of this page as a do-file: <a href="downloads/collect-social.do">collect-social.do</a>.</p>

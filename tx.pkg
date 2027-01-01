@@ -1,0 +1,104 @@
+v 3
+d tx. Text analysis for Stata
+d Version: 0.9.0
+d Distribution-Date: 31dec2026
+d Requires Stata 17 or later.
+f ado/tx.ado
+f ado/tx_install.ado
+f ado/_tx_data.ado
+f ado/_tx_dropvar.ado
+f ado/_tx_object.ado
+f ado/_tx_prov.ado
+f ado/_tx_sha256.ado
+f ado/_tx_options.ado
+f ado/tx_dtm.ado
+f ado/tx_thirdparty.txt
+f ado/tx_license.txt
+F ado/tx_geo_en.csv
+f ado/tx_set.ado
+f ado/tx_token.ado
+f ado/tx_version.ado
+f ado/_tx_core.ado
+f ado/_tx_frame.ado
+f ado/_tx_labels.ado
+f ado/_tx_matrix.ado
+f ado/_tx_source.ado
+f ado/_tx_table.ado
+f ado/tx_describe.ado
+f ado/tx_annotate.ado
+f ado/tx_assoc.ado
+f ado/tx_dictlearn.ado
+f ado/tx_dir.ado
+f ado/tx_drop.ado
+f ado/tx_freq.ado
+f ado/tx_geocode.ado
+f ado/tx_import.ado
+f ado/tx_keyness.ado
+f ado/tx_kwic.ado
+f ado/tx_save.ado
+f ado/tx_stats.ado
+f ado/tx_use.ado
+f ado/tx_webuse.ado
+f ado/_tx_infer.ado
+f ado/_tx_predict.ado
+f ado/tx_dsl.ado
+f ado/tx_export.ado
+f ado/tx_find.ado
+f ado/tx_gold.ado
+F ado/tx_gold_page.html
+F ado/tx_gold_passages.html
+F ado/tx_discourse_page.html
+f ado/_tx_discourse_page.ado
+f ado/tx_ppi.ado
+f ado/tx_validate.ado
+f ado/tx_dict.ado
+f ado/tx_dup.ado
+f ado/tx_exercise.ado
+f ado/tx_sim.ado
+f ado/tx_sentiment.ado
+f ado/_tx_stm.ado
+f ado/tx_stm.ado
+f ado/tx_lda.ado
+f ado/tx_effect.ado
+f ado/tx_embedreg.ado
+f ado/tx_reuse.ado
+f ado/tx_strdist.ado
+f ado/tx_predict.ado
+f ado/tx_scale.ado
+f ado/tx_reshape.ado
+f ado/tx_collocations.ado
+f ado/tx_discourse.ado
+f ado/tx_map.ado
+f ado/tx_network.ado
+f ado/tx_language.ado
+f ado/tx_plot.ado
+f ado/tx_spell.ado
+f ado/tx_tagger.ado
+f ado/tx_train.ado
+f ado/tx_newdocs.ado
+f ado/tx_searchk.ado
+f ado/tx_permtest.ado
+f ado/tx_lsa.ado
+f ado/tx_ca.ado
+f ado/tx_summarize.ado
+f ado/tx_coherence.ado
+f ado/tx_compose.ado
+f ado/tx_gleanly.ado
+f ado/tx_blockmodel.ado
+f ado/tx_nubbi.ado
+f ado/tx_normalize.ado
+f ado/_tx_language.ado
+f ado/tx_analogy.ado
+f ado/tx_rtm.ado
+f ado/tx_hlda.ado
+f ado/_tx_pdf.ado
+f ado/tx_vectors.ado
+f ado/tx_similar.ado
+f ado/tx_topics.ado
+g MACARM64 plugins/macos/txcore.plugin txcore.plugin
+g OSX.ARM64 plugins/macos/txcore.plugin txcore.plugin
+g MACINTEL64 plugins/macos/txcore.plugin txcore.plugin
+g OSX.X8664 plugins/macos/txcore.plugin txcore.plugin
+g WIN64 plugins/windows/txcore.plugin txcore.plugin
+g LINUX64 plugins/linux/txcore.plugin txcore.plugin
+h txcore.plugin

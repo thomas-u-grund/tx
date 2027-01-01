@@ -1,0 +1,17 @@
+. type answers.jsonl
+{"id": 1, "group": "control", "answer": "I \"mostly\" agree."}
+{"id": 2, "group": "treated", "answer": "Not at all.\nIt went too far."}
+
+. tx import answers.jsonl, clear
+(3 vars, 2 obs)
+imported 2 record(s)
+
+. list, noobs string(60)
+
+  +---------------------------------------------+
+  | id     group                         answer |
+  |---------------------------------------------|
+  |  1   control              I "mostly" agree. |
+  |  2   treated   Not at all.
+It went too far. |
+  +---------------------------------------------+

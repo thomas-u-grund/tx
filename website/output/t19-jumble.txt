@@ -1,0 +1,10 @@
+. tx exercise speech, generate(j) type(jumble)
+(41 words jumbled)
+
+. display j[1]
+The wrlod is vrey deenfrfit now. For man hdols in his mroatl hdans the pewor to asibolh all fmors of
+>  hmaun prvetoy and all froms of haumn lfie. And yet the smae rtuvinrlaooey bleiefs for whcih our f
+> rabereos fughot are slitl at isuse anourd the gbloe  -  the beelif taht the rigths of man cmoe not
+>  form the gesetiorny of the sttae, but form the hnad of God.
+
+We drae not fogert toady taht we are the hires of taht fisrt rloeiuvotn.

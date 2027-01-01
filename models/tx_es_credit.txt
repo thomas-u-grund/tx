@@ -1,0 +1,14 @@
+Spanish part-of-speech tagger (tx_es.txtagger) and lemmatiser (tx_es.txlemma) of tx
+
+Made from the training set of Universal Dependencies Spanish-AnCora,
+https://github.com/UniversalDependencies/UD_Spanish-AnCora, commit 3ea1f747220979d91787a6d04b85734a42bf22a4.
+Contributors of the treebank: Martínez Alonso, Héctor; Zeman, Daniel.
+Licence of the treebank: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+These files are offered under the same licence.
+
+They hold weights on words and word features, and word forms with their lemmas, not the sentences of the treebank.
+On the treebank's test set: 52550 words, 0.9801 of parts of speech right;
+lemmas of 47288 test words: left as they are 0.6711; no tags 0.9773; true tags 0.9956; lowercase predicted tags 0.9716
+Rebuild: cmake --build build --target make_tagger make_lemmatizer, then
+make_tagger es_ancora-ud-train.conllu es_ancora-ud-test.conllu tx_es.txtagger
+make_lemmatizer es_ancora-ud-train.conllu es_ancora-ud-test.conllu tx_es.txlemma tx_es.txtagger

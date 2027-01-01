@@ -1,0 +1,34 @@
+. import delimited using comments.csv, clear varnames(1) encoding(utf-8) bindquote(strict)
+(2 vars, 14 obs)
+
+. tx set comment, id(id)
+text variable: comment
+  document id: id
+    documents: 14  (blank: 0)
+
+. tx token, name(words) nolower punct
+tokens words: 14 documents, 405 tokens, 122 types (from comment)
+
+. tx annotate, tokens(words) tagger(english) frame(ann)
+frame ann: 405 tokens
+
+. frame ann: list docid sentence position token tag lemma in 1/14, noobs sepby(docid sentence)
+
+  +---------------------------------------------------------+
+  | docid   sentence   position     token     tag     lemma |
+  |---------------------------------------------------------|
+  |     1          1          1         I    PRON         i |
+  |     1          1          2        am     AUX        be |
+  |     1          1          3   writing    VERB     write |
+  |     1          1          4        to    PART        to |
+  |     1          1          5    oppose    VERB    oppose |
+  |     1          1          6       the     DET       the |
+  |     1          1          7      plan    NOUN      plan |
+  |     1          1          8        to    PART        to |
+  |     1          1          9     close    VERB     close |
+  |     1          1         10       the     DET       the |
+  |     1          1         11    public     ADJ    public |
+  |     1          1         12   library    NOUN   library |
+  |     1          1         13        on     ADP        on |
+  |     1          1         14      Mill   PROPN      Mill |
+  +---------------------------------------------------------+

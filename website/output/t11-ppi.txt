@@ -1,0 +1,13 @@
+. tx ppi regress auto premium, gold(hand) nocompare
+(sample(gold) assumed: these are the documents with a value of hand)
+
+Prediction-powered linear regression            Documents     =     2,000
+Machine codes: auto                             Hand-coded    =       300
+Hand codes:    hand                             Lambda        =    0.3372
+------------------------------------------------------------------------------
+             |               Robust
+        hand | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     premium |   .1175433   .0559885     2.10   0.036     .0078079    .2272787
+       _cons |   .3943719    .032668    12.07   0.000     .3303437    .4584001
+------------------------------------------------------------------------------

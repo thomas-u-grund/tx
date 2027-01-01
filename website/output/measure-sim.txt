@@ -1,0 +1,21 @@
+. tx dtm, name(m) stopwords(english) stem
+dtm m: 60 documents, 5539 terms,  89.4% empty cells (from speech)
+
+. tx sim, dtm(m) to("2021-Biden") weighting(tfidf) generate(like_biden)
+documents compared: 60
+
+. gsort -like_biden
+
+. list president year like_biden in 1/6, noobs
+
+  +-----------------------------+
+  | presid~t   year   like_bi~n |
+  |-----------------------------|
+  |    Biden   2021           1 |
+  |     Bush   2001   .29294074 |
+  |  Clinton   1993   .22977187 |
+  |     Bush   1989   .22215071 |
+  |    Trump   2017   .21182612 |
+  |-----------------------------|
+  |     Bush   2005   .20710017 |
+  +-----------------------------+

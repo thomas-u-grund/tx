@@ -1,0 +1,452 @@
+<h1>Parliaments, government, news and research</h1>
+<p class="lead">A question, the command that collects the texts and a few lines of analysis, for the parliaments, government, news, research and organisation sources of <code>tx gleanly</code>. Social media and reviews are in <a href="collect-social.html">Tutorial {{tut:collect-social}}</a>. Copy the lines into a do-file and change the search words to yours.</p>
+<p><b>Keys:</b> where a source needs one, type <code>tx gleanly keys</code>, paste it in the file that opens and save: <a href="collect.html#keys">step by step</a> in Tutorial {{tut:collect}}.</p>
+<p>The listings below are real output. Account names of private people are replaced (<code>pseudonymize</code>).</p>
+<div class="note"><p><b>Before you draw conclusions.</b> A search, a hashtag or a "latest" list is a sample that the service chooses, not everything that was written. Word counts, word lists, sentiment scores and topics are aids to reading: check them against the texts themselves.</p></div>
+<p>The examples were run on 27 December 2026 unless a note says otherwise. What you get depends on the day. Before you collect, read <a href="collect.html#bias">what your sample is</a> and <a href="collect.html#ethics">the rules</a>.</p>
+
+<h2 id="parl">Parliaments</h2>
+
+<h3 id="bundestag">German Bundestag</h3>
+<p><b>Which words does one party use far more than the others?</b> </p>
+<pre class="plain">. tx gleanly bundestag, latest sittings(3) clear
+. tabulate party
+. tx dtm, name(m) stopwords(german) numbers(drop) mindocfreq(2) replace
+. tx keyness, dtm(m) by(party) target("AfD") top(20)</pre>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly bundestag, latest sittings(1) clear
+. list date author party text in 1/5, string(32) abbreviate(10)
+
+     +------------------------------------------------------------------------------------------------------+
+     |                date              author                   party   text                               |
+     |------------------------------------------------------------------------------------------------------|
+  1. | 2026-12-18 00:00:00        Carmen Wegge                     SPD   Sehr geehrte Frau Präsidentin! S.. |
+  2. | 2026-12-18 00:00:00       Fabian Jacobi                     AfD   Frau Präsidentin! Meine Damen un.. |
+  3. | 2026-12-18 00:00:00       Fabian Jacobi                     AfD   – dass also der eingangs geschil.. |
+  4. | 2026-12-18 00:00:00   Dr. Günter Krings                 CDU/CSU   Frau Präsidentin! Meine sehr ver.. |
+  5. | 2026-12-18 00:00:00        Lukas Benner   BÜNDNIS 90/DIE GRÜNEN   Sehr geehrte Frau Präsidentin! L.. |
+     +------------------------------------------------------------------------------------------------------+</pre>
+
+<h3 id="hansard">UK Parliament</h3>
+<p><b>How is housing debated in the Commons and in the Lords?</b> Collect each House for the same period. Collecting takes a few minutes.</p>
+<pre class="plain">. tx gleanly hansard, search(housing) house(commons) since(2026-10-01) until(2026-12-20) limit(150) clear
+. generate str8 house = "Commons"
+. tx gleanly hansard, search(housing) house(lords) since(2026-10-01) until(2026-12-20) limit(150) append
+. replace house = "Lords" if house == ""
+. tx token, name(w) replace
+. tx kwic "rent*", tokens(w) n(10)
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(2) replace
+. tx freq, dtm(m) by(house) top(20)</pre>
+<p>Forms of address such as <i>noble lord</i> and <i>hon.</i> come high in the lists; they are manners, not content. <code>party</code> is empty for many speeches, so do not compare parties without checking how many are missing.</p>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly hansard, search(housing) limit(20) clear
+. list date author party text in 1/5, string(32) abbreviate(10)
+
+     +-----------------------------------------------------------------------------------+
+     |                date           author   party   text                               |
+     |-----------------------------------------------------------------------------------|
+  1. | 2026-12-17 00:00:00       Joe Powell     Lab   The £42 billion on housing benef.. |
+  2. | 2026-12-17 00:00:00     Bob Blackman     Con   For more than 30 years, Governme.. |
+  3. | 2026-12-17 00:00:00   Yasmin Qureshi     Lab   The Prime Minister’s 10-year pla.. |
+  4. | 2026-12-17 00:00:00      Gideon Amos      LD   If or when the Government match .. |
+  5. | 2026-12-17 00:00:00    Richard Baker     Lab   Scotland faces a housing crisis—.. |
+     +-----------------------------------------------------------------------------------+</pre>
+
+<h3 id="riksdag">Swedish Riksdag</h3>
+<p><b>What words come up in the newest debates?</b> Collecting takes a few minutes. Take out the form of address, and use Swedish stopwords and stems.</p>
+<pre class="plain">. tx gleanly riksdag, latest limit(100) clear
+. replace text = ustrregexra(text, "fru talman|herr talman", " ", 1)
+. tx token, name(w) stopwords(swedish) language(swedish) stem numbers(drop) replace
+. tx dtm, name(m) tokens(w) mindocfreq(2) replace
+. tx freq, dtm(m) top(20)</pre>
+<p>The newest speeches belong to a few debates, so this describes those debates and not the parliament.</p>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly riksdag, latest limit(20) clear
+. list date author party text in 1/5, string(32) abbreviate(10)
+
+     +-------------------------------------------------------------------------------------------------------+
+     |                date   author                               party   text                               |
+     |-------------------------------------------------------------------------------------------------------|
+  1. | 2026-12-21 00:00:00   Kultur- och demokratiministern N..       C   Fru talman! Jag håller helt med .. |
+  2. | 2026-12-21 00:00:00   Jim Svensk Larm (S)                      S   Fru talman! Jag tackar kulturmin.. |
+  3. | 2026-12-21 00:00:00   Kultur- och demokratiministern N..       C   Fru talman! Jag förstår att det .. |
+  4. | 2026-12-21 00:00:00   Jim Svensk Larm (S)                      S   Fru talman! Tack, kulturminister.. |
+  5. | 2026-12-21 00:00:00   Kultur- och demokratiministern N..       C   Fru talman! Jag tackar Jim Svens.. |
+     +-------------------------------------------------------------------------------------------------------+</pre>
+
+<h3 id="europarl">European Parliament</h3>
+<p><b>What themes did the plenary take up?</b> Leave out empty records and the words of the chair.</p>
+<pre class="plain">. tx gleanly europarl, latest sittings(2) limit(300) clear
+. drop if text == "" | inlist(author, "President", "Predsedajúci", "Przewodniczący", "Elnök")
+. replace text = ustrregexra(text, "(Mr|Madam) President", " ")
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(2) replace
+. tx lda, dtm(m) k(5) seed(1) replace</pre>
+<p>The chair is named in different languages; <code>tabulate author</code> to find the names in your collection. The topics share common words such as <i>European</i>; read speeches before naming them, and try other seeds.</p>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly europarl, latest sittings(1) limit(20) clear
+. list date author party text in 1/5, string(32) abbreviate(10)
+
+     +--------------------------------------------------------------------------------------+
+     |                date              author   party   text                               |
+     |--------------------------------------------------------------------------------------|
+  1. | 2026-12-17 08:01:03        Predsedajúci           The Chair received requests for .. |
+  2. | 2026-12-17 08:02:05   Stéphane Séjourné           Mr President, ladies and gentlem.. |
+  3. | 2026-12-17 08:05:49        Mikä Aaltola           Mr President, we all know that i.. |
+  4. | 2026-12-17 08:10:53        Irena Joveva           Mr President, Commissioner, coll.. |
+  5. | 2026-12-17 08:12:44      Hannah Neumann           Mr President, Israeli companies .. |
+     +--------------------------------------------------------------------------------------+</pre>
+
+<h3 id="congress">US Congressional Record</h3>
+<p><b>How often is China mentioned, and in which words?</b> Needs a free key from api.data.gov. Not yet run against the service. <code>limit()</code> takes only part of a sitting, so this is not a count for the whole sitting.</p>
+<pre class="plain">. tx gleanly congress, latest sittings(2) limit(100) clear
+. tx token, name(w) replace
+. tx kwic "china", tokens(w) n(10)</pre>
+
+<h3 id="canada">Canada</h3>
+<p><b>Which phrases come up in the latest debates in the House of Commons?</b> Speeches come through openparliament.ca, in English or French. Drop very short turns, such as <i>Agreed</i>, and the Chair.</p>
+<pre class="plain">. tx gleanly canada, latest limit(300) clear
+. drop if wordcount(text) &lt; 30 | author == "The Chair"
+. tx summarize text, keywords frame(keys) replace
+. frame keys: list in 1/20</pre>
+<p>Look at the counts in the list: most phrases occur only a few times, so it is a starting point for reading, not a finding.</p>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly canada, latest limit(20) clear
+. list date author party text in 1/5, string(32) abbreviate(10)
+
+     +--------------------------------------------------------------------------------------+
+     |                date              author   party   text                               |
+     |--------------------------------------------------------------------------------------|
+  1. | 2026-12-11 13:05:00           The Chair           That includes our interpreters, .. |
+  2. | 2026-12-11 13:05:00   Some hon. members           Hear, hear!                        |
+  3. | 2026-12-11 13:00:00           The Chair           Okay, I will consider that appro.. |
+  4. | 2026-12-11 13:00:00   Some hon. members           Agreed.                            |
+  5. | 2026-12-11 13:00:00           The Chair           Thank you very much, colleagues... |
+     +--------------------------------------------------------------------------------------+</pre>
+
+<h3 id="austria">Austria</h3>
+<p><b>Which words mark the speeches of one party in the Nationalrat?</b> Look at tabulate first and put the party you want in target(). Collecting takes a few minutes.</p>
+<pre class="plain">. tx gleanly austria, latest limit(300) clear
+. tabulate party
+. tx dtm, name(m) stopwords(german) numbers(drop) mindocfreq(2) replace
+. tx keyness, dtm(m) by(party) target("SPÖ") top(20)</pre>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly austria, latest limit(20) clear
+. list date author party text in 1/5, string(32) abbreviate(10)
+
+     +-----------------------------------------------------------------------------------------------+
+     |                date                       author   party   text                               |
+     |-----------------------------------------------------------------------------------------------|
+  1. | 2026-12-11 00:00:00        Dr. Alma Zadić, LL.M.   Grüne   Vielen Dank, Herr Präsident! Seh.. |
+  2. | 2026-12-11 00:00:00           Dr. Markus Tschank     FPÖ   Danke schön, Herr Präsident! Seh.. |
+  3. | 2026-12-11 00:00:00          Mag. Selma Yildirim     SPÖ   Danke sehr, Herr Präsident! Hohe.. |
+  4. | 2026-12-11 00:00:00            Ing. Thomas Elian     ÖVP   Vielen Dank, Herr Präsident! Fra.. |
+  5. | 2026-12-11 00:00:00   Mag. Sophie Marie Wotschke    NEOS   Vielen Dank, Herr Präsident! Seh.. |
+     +-----------------------------------------------------------------------------------------------+</pre>
+
+<h3 id="switzerland">Switzerland</h3>
+<p><b>How is climate policy discussed in the councils?</b> The Swiss service refused requests on 27 December 2026, so this example is untested. Keep one language.</p>
+<pre class="plain">. tx gleanly switzerland, search(Klima) limit(300) clear
+. keep if language == "de"
+. tx token, name(w) stopwords(german) language(german) stem numbers(drop) replace
+. tx dtm, name(m) tokens(w) mindocfreq(2) replace
+. tx freq, dtm(m) top(20)
+. tx token, name(c) stopwords(german) numbers(drop) replace
+. tx collocations, tokens(c) top(15)</pre>
+
+<h3 id="norway">Norway</h3>
+<p><b>What was on the agenda of the latest sittings?</b> Only the current session.</p>
+<pre class="plain">. tx gleanly norway, latest sittings(2) limit(300) clear
+. tx dtm, name(m) stopwords(norwegian) numbers(drop) mindocfreq(2) replace
+. tx freq, dtm(m) top(20)</pre>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly norway, latest sittings(1) limit(20) clear
+. list date author party text in 1/5, string(32) abbreviate(10)
+
+     +--------------------------------------------------------------------------------------------+
+     |                date                    author   party   text                               |
+     |--------------------------------------------------------------------------------------------|
+  1. | 2026-12-18 00:00:00   Marie Sneve Martinussen       R   På vegne av stortingsrepresentan.. |
+  2. | 2026-12-18 00:00:00         Ole Herman Sveian      Sp   På vegne av representantene Bjør.. |
+  3. | 2026-12-18 00:00:00      Jonas Andersen Sayed     KrF   På vegne av representantene Juli.. |
+  4. | 2026-12-18 00:00:00       Aleksander Stokkebø       H   Jeg skal holde det kort i dag (M.. |
+  5. | 2026-12-18 00:00:00              Une Bastholm     MDG   På vegne av ikke bare meg selv, .. |
+     +--------------------------------------------------------------------------------------------+</pre>
+
+<h3 id="finland">Finland</h3>
+<p><b>Which words come up most in the plenary?</b> Finnish words take many endings, so stem them.</p>
+<pre class="plain">. tx gleanly finland, latest limit(200) clear
+. keep if language == "fi"
+. tx token, name(w) stopwords(finnish) language(finnish) stem numbers(drop) replace
+. tx dtm, name(m) tokens(w) mindocfreq(2) replace
+. tx freq, dtm(m) top(20)</pre>
+<p>The list still holds forms of address and everyday words. Add your own stopwords before reading anything into it.</p>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly finland, latest limit(20) clear
+. list date author party text in 1/5, string(32) abbreviate(10)
+
+     +------------------------------------------------------------------------------------+
+     |                date            author   party   text                               |
+     |------------------------------------------------------------------------------------|
+  1. | 2026-12-17 10:02:05     Timo Heinonen     kok   Arvoisa herra puhemies, hyvä lii.. |
+  2. | 2026-12-17 10:07:47        Lulu Ranne           Arvoisa puhemies! Tämän hallitus.. |
+  3. | 2026-12-17 10:13:23   Suna Kymäläinen      sd   Arvoisa herra puhemies! Arvoisa .. |
+  4. | 2026-12-17 10:14:41    Markku Eestilä     kok   Arvoisa puhemies! Olen samaa mie.. |
+  5. | 2026-12-17 10:15:45      Jouni Ovaska    kesk   Arvoisa herra puhemies! Meillä o.. |
+     +------------------------------------------------------------------------------------+</pre>
+
+<h3 id="parlamint">ParlaMint</h3>
+<p><b>How does the language of parliament change over the years?</b> Download a country corpus first and name its folder. Not yet run against the service. <code>limit()</code> keeps only the newest texts, so set it higher than the size of the corpus, or restrict with <code>since()</code> and <code>until()</code>.</p>
+<pre class="plain">. tx gleanly parlamint, folder(ParlaMint-GB.txt) limit(10000000) clear
+. generate year = year(dofc(date))
+. tx stats, flesch
+. collapse (mean) tx_flesch (count) n=tx_flesch, by(year party)
+. list, noobs</pre>
+<p>Reading ease is meant for English and measures sentence and word length only.</p>
+
+<h2 id="gov">Government and politics</h2>
+
+<h3 id="regulations">regulations.gov</h3>
+<p><b>How many comments on one document repeat a form letter?</b> Needs a free key from api.data.gov. Not yet run against the service. A search returns comments on many rules; keep those on one (<code>replyto</code> holds the document commented on).</p>
+<pre class="plain">. tx gleanly regulations, search(water) limit(500) clear
+. bysort replyto: generate n = _N
+. gsort -n replyto
+. keep if replyto == replyto[1]
+. tx dup, generate(copy) threshold(0.8)
+. tabulate copy, missing</pre>
+<p>The sample is what the search returned, not all comments on that rule.</p>
+
+<h3 id="federalregister">Federal Register</h3>
+<p><b>What kinds of documents mention water?</b> Titles and summaries. <code>party</code> holds the type of document.</p>
+<pre class="plain">. tx gleanly federalregister, search(water) limit(300) clear
+. tabulate party
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(2) replace
+. tx lda, dtm(m) k(5) seed(1) replace</pre>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly federalregister, search(water) limit(20) clear
+. list date title in 1/5, string(70) abbreviate(10)
+
+     +------------------------------------------------------------------------------------------------+
+     |                date   title                                                                    |
+     |------------------------------------------------------------------------------------------------|
+  1. | 2026-12-28 00:00:00   South Atlantic Fishery Management Council-Public Meetings                |
+  2. | 2026-12-28 00:00:00   Public Hearing                                                           |
+  3. | 2026-12-28 00:00:00   Crystalline Silicon Photovoltaic Cells, Whether or Not Assembled into .. |
+  4. | 2026-12-28 00:00:00   Hazardous Materials: Harmonization With International Standards          |
+  5. | 2026-12-28 00:00:00   United States et al. v. General Technologies, Inc., et al.; Proposed F.. |
+     +------------------------------------------------------------------------------------------------+</pre>
+
+<h3 id="ungd">UN General Debate</h3>
+<p><b>Which themes do states raise, and how has their share moved?</b> Download the corpus from the Harvard Dataverse first. Not yet run against the service.</p>
+<pre class="plain">. tx gleanly ungd, folder(UNGDC) since(2000-01-01) limit(5000) clear
+. generate period = cond(year(dofc(date)) &lt; 2013, 1, 2)
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(2) replace
+. tx lda, dtm(m) k(10) seed(1) generate(t) replace
+. table period, statistic(mean t1-t10) nformat(%5.3f)</pre>
+<p>Name the topics from their words and from speeches, and check other seeds, before reading anything into a change.</p>
+
+<h3 id="manifesto">Manifesto Project</h3>
+<p><b>How much do two party programmes talk about welfare?</b> Needs a free account and key. Not yet run against the service. Two programmes are too few for scaling, so look at sentences with welfare words.</p>
+<pre class="plain">. tx gleanly manifesto, party(41320_202109 41521_202109) clear
+. tx reshape, unit(sentence) frame(s)
+. frame change s
+. tx find "sozial*" "rente*" "pflege*" "armut" "wohlfahrt*", generate(welfare)
+. tabulate title welfare, row
+. list text if welfare in 1/20, string(100)</pre>
+<p>This says how often a programme mentions these words, not which position it takes. Read the sentences for that.</p>
+
+<h3 id="centralbanks">Central bank speeches</h3>
+<p><b>How often do sentences about inflation use words of worry?</b> The speeches of the current year are downloaded from the BIS. A tone score for whole speeches would not tell what the speaker is worried about, so look at sentences.</p>
+<pre class="plain">. tx gleanly centralbanks, latest limit(200) clear
+. tx reshape, unit(sentence) frame(s)
+. frame change s
+. keep if ustrregexm(text, "\binflation", 1)
+. generate byte worry = ustrregexm(text, "\b(concern|worr|risk|uncertain|vigilan)", 1)
+. list text in 1/20 if worry, string(120)
+. generate month = mofd(dofc(date))
+. format month %tm
+. tabulate month, summarize(worry)</pre>
+<p>This counts words, not worry: <i>risk</i> is also a technical term, and <i>no concern</i> counts too. Read a sample. The newest 200 speeches cover only a few months.</p>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly centralbanks, latest limit(20) clear
+. list date title in 1/5, string(70) abbreviate(10)
+
+     +------------------------------------------------------------------------------------------------+
+     |                date   title                                                                    |
+     |------------------------------------------------------------------------------------------------|
+  1. | 2026-09-28 00:00:00   Quantitative tightening - the next chapter                               |
+  2. | 2026-09-28 00:00:00   An update on AI and the economy                                          |
+  3. | 2026-09-28 00:00:00   Hearing of the Committee on Economic and Monetary Affairs of the Europ.. |
+  4. | 2026-09-24 00:00:00   We are raising the policy rate to dampen inflation                       |
+  5. | 2026-09-24 00:00:00   Introductory remarks by the Governing Board, Swiss National Bank news .. |
+     +------------------------------------------------------------------------------------------------+</pre>
+
+<h3 id="petitions">Petitions</h3>
+<p><b>What do citizens ask Parliament to do about libraries?</b> </p>
+<pre class="plain">. tx gleanly petitions, search(library) limit(200) clear
+. count
+. gsort -likes
+. list likes title in 1/10, string(70)
+. tx summarize text, keywords frame(keys) replace
+. frame keys: list in 1/15</pre>
+<p><code>likes</code> holds the number of signatures. A search finds few petitions, too few for a topic model, so read them.</p>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly petitions, search(library) limit(20) clear
+. list date likes text in 1/5, string(70) abbreviate(10)
+
+     +--------------------------------------------------------------------------------------------------------+
+     |                date   likes   text                                                                     |
+     |--------------------------------------------------------------------------------------------------------|
+  1. | 2025-02-04 21:00:30    2472   Make "Stolen Valour" a Criminal Offence We would like the Government .. |
+  2. | 2026-02-07 14:17:02    1674   Make school libraries statutory in all secondary schools We think all.. |
+  3. | 2026-09-27 14:39:59     198   Fund free period products in public spaces We believe we must try our.. |
+  4. | 2026-07-26 22:44:59     185   Ban destructive scanning of books used in AI training or digitising W.. |
+  5. | 2026-08-08 13:58:06     151   Mandate that libraries must provide access to diverse and inclusive ma.. |
+     +--------------------------------------------------------------------------------------------------------+</pre>
+
+<h2 id="newsres">News and research</h2>
+
+<h3 id="gdelt">GDELT</h3>
+<p><b>What do English headlines say about an election?</b> Headlines only. GDELT turns away frequent requests; wait and try again. Keep one language and drop repeated headlines.</p>
+<pre class="plain">. tx gleanly gdelt, search(election) limit(100) clear
+. keep if language == "English"
+. duplicates drop text, force
+. count
+. list party text, string(90)</pre>
+<p><code>party</code> holds the country of the news site. When we ran this, few English headlines were left, too few for word counts, so read them.</p>
+
+<h3 id="rss">RSS and Atom</h3>
+<p><b>What is in today's news feed?</b> Any feed address works. Run it daily with append to build a corpus.</p>
+<pre class="plain">. clear
+. capture use news, clear
+. tx gleanly rss, feed(https://feeds.bbci.co.uk/news/rss.xml) append
+. save news, replace
+. tx dtm, name(m) stopwords(english) numbers(drop) replace
+. tx freq, dtm(m) top(15)</pre>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly rss, feed(https://feeds.bbci.co.uk/news/rss.xml) limit(20) clear
+. list date title in 1/5, string(70) abbreviate(10)
+
+     +------------------------------------------------------------------------------------------------+
+     |                date   title                                                                    |
+     |------------------------------------------------------------------------------------------------|
+  1. | 2026-12-27 05:08:33   England faces more water restrictions this summer unless heavy rain fa.. |
+  2. | 2026-12-27 06:48:17   Hezbollah's top military commander killed in Israeli air strike          |
+  3. | 2026-12-27 09:13:58   Scores injured as pro-Netanyahu protesters clash with Israeli police     |
+  4. | 2026-12-27 07:58:57   Police use stun grenades and water cannon to disperse demonstrators in.. |
+  5. | 2026-12-27 09:20:18   Man charged with murdering woman on Christmas Day                        |
+     +------------------------------------------------------------------------------------------------+</pre>
+
+<h3 id="openalex">OpenAlex</h3>
+<p><b>What has research on populism been about?</b> Keep one language.</p>
+<pre class="plain">. tx gleanly openalex, search(populism) limit(300) clear
+. keep if language == "en"
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(2) replace
+. tx lda, dtm(m) k(5) seed(1) replace</pre>
+<p>The search term itself is in almost every topic. These are abstracts the service chose, not all research.</p>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly openalex, search(populism) limit(20) clear
+. list date title in 1/5, string(70) abbreviate(10)
+
+     +-------------------------------------------------------------------------------------+
+     |                date                                                           title |
+     |-------------------------------------------------------------------------------------|
+  1. | 2017-08-02 00:00:00                              Populism, anti-populism and crisis |
+  2. | 2016-01-31 00:00:00                                               What Is Populism? |
+  3. | 2013-12-16 00:00:00                                                        Populism |
+  4. | 2017-10-26 00:00:00                                                   Why populism? |
+  5. | 1998-05-01 00:00:00   Populism and Neo-populism in Latin America, especially Mexico |
+     +-------------------------------------------------------------------------------------+</pre>
+
+<h3 id="crossref">Crossref</h3>
+<p><b>Which phrases recur in abstracts on social capital?</b> </p>
+<pre class="plain">. tx gleanly crossref, search(social capital) limit(200) clear
+. tx summarize text, keywords frame(keys) replace
+. frame keys: list in 1/20</pre>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly crossref, search(social capital) limit(20) clear
+. list date title in 1/5, string(70) abbreviate(10)
+
+     +------------------------------------------------------------------------------------------------+
+     |                date   title                                                                    |
+     |------------------------------------------------------------------------------------------------|
+  1. | 2000-03-27 00:00:00   Issues in the choice of supplier alliance partners                       |
+  2. | 1998-03-01 00:00:00   Is Cuba Different? Regime Stability, Social Change, and the Problem of.. |
+  3. | 1998-06-01 00:00:00   Endless Patience: Explaining Soviet and Post-Soviet Social Stability     |
+  4. | 1999-09-01 00:00:00   When the lifeboat is overloaded: social support and state enterprise r.. |
+  5. | 1999-12-01 00:00:00   The middle class in the Czech reforms: the interplay between policies .. |
+     +------------------------------------------------------------------------------------------------+</pre>
+
+<h3 id="arxiv">arXiv</h3>
+<p><b>Which preprints resemble a chosen one?</b> The search also returns preprints that have little to do with the phrase, so look at the titles.</p>
+<pre class="plain">. tx gleanly arxiv, search(text as data) limit(200) clear
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(2) replace
+. generate byte ontext = ustrregexm(title, "text", 1)
+. gsort -ontext -date
+. local first = id[1]
+. tx sim, dtm(m) to("`first'") weighting(tfidf) generate(like)
+. gsort -like
+. list like title in 1/6, string(90)</pre>
+<p>A low score means few shared words; the closest preprint need not be close. Run these lines together from a do-file, because of the local macro.</p>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly arxiv, search(text as data) limit(20) clear
+. list date title in 1/5, string(70) abbreviate(10)
+
+     +------------------------------------------------------------------------------------------------+
+     |                date   title                                                                    |
+     |------------------------------------------------------------------------------------------------|
+  1. | 2026-12-22 18:58:09   VOVR: Effective Vision-Only Video Restoration                            |
+  2. | 2026-12-07 16:52:40   Syntheto: Optimizing the Utility of Differentially Private Synthetic T.. |
+  3. | 2026-11-25 19:38:08   Trident: A Tri-LLM Architecture for Securing Dynamic Agentic AI Systems  |
+  4. | 2026-11-15 16:12:06   FRAAC: A French Multimodal Large Language Model and Dataset forPictogr.. |
+  5. | 2026-11-05 10:07:01   TDM Rights Reservations and Third-Party Republication in Common Crawl:.. |
+     +------------------------------------------------------------------------------------------------+</pre>
+
+<h3 id="pubmed">PubMed</h3>
+<p><b>How often do abstracts on loneliness name certain health outcomes?</b> </p>
+<pre class="plain">. tx gleanly pubmed, search(loneliness) limit(200) clear
+. drop if text == ""
+. generate byte depression = ustrregexm(title + " " + text, "\bdepress", 1)
+. generate byte anxiety = ustrregexm(title + " " + text, "\banxi", 1)
+. generate byte sleep = ustrregexm(title + " " + text, "\b(sleep|insomnia)", 1)
+. generate byte cognition = ustrregexm(title + " " + text, "\b(cogniti|dementia)", 1)
+. generate byte mortality = ustrregexm(title + " " + text, "\bmortality", 1)
+. summarize depression anxiety sleep cognition mortality</pre>
+<p>The means are the shares of abstracts that name each outcome. Naming is not finding: it says what is written about, not whether loneliness affects it.</p>
+<p>What arrives, one text per row:</p>
+<pre class="plain">. tx gleanly pubmed, search(loneliness) limit(20) clear
+. list date title in 1/5, string(70) abbreviate(10)
+
+     +------------------------------------------------------------------------------------------------+
+     |                date   title                                                                    |
+     |------------------------------------------------------------------------------------------------|
+  1. | 2027-06-01 00:00:00   Social determinants of health and social frailty in older adults: A sc.. |
+  2. | 2027-06-01 00:00:00   Gender differences in mental health variables between pornography user.. |
+  3. | 2027-03-01 00:00:00   Childhood Household Dysfunction, Loneliness, and Problematic Internet .. |
+  4. | 2027-03-01 00:00:00   Design and evaluation of conversational agents based on large language.. |
+  5. | 2027-03-01 00:00:00   Psychosocial Correlates of Substance-Use Risk among Justice-Involved Y.. |
+     +------------------------------------------------------------------------------------------------+</pre>
+
+<h2 id="orgs">Communities and organisations</h2>
+
+<h3 id="podcast">Podcasts</h3>
+<p><b>What is talked about in the episodes of a show?</b> Put the address of a feed that offers transcripts in place of the dots. Not yet run against the service.</p>
+<pre class="plain">. tx gleanly podcast, feed(https://...) limit(20) clear
+. tx summarize text, sentences(3) generate(summary)
+. list date title summary, string(80)</pre>
+
+<h3 id="sec">SEC filings</h3>
+<p><b>How does a company describe its risks from one year to the next?</b> The SEC wants your name and email address with each request. Not yet run against the service.</p>
+<pre class="plain">. tx gleanly sec, company(AAPL) limit(3) clear
+. tx token, name(w) replace
+. tx reuse, tokens(w) frame(same) replace
+. frame same: gsort -matched
+. frame same: list id1 id2 matched passage1 in 1/10, string(60)
+. tx kwic "risk", tokens(w) n(10)</pre>
+<p>The list shows passages that two filings share. What is new in a filing is what is not on it.</p>
+
+<h3 id="courtlistener">CourtListener</h3>
+<p><b>In what contexts do US courts speak of privacy?</b> Needs a free token. Excerpts, not whole opinions. Not yet run against the service.</p>
+<pre class="plain">. tx gleanly courtlistener, search(privacy) limit(100) clear
+. tx token, name(w) replace
+. tx kwic "privacy", tokens(w) n(10)</pre>
+

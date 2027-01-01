@@ -1,0 +1,63 @@
+. tx gleanly lemmy, thread(https://programming.dev/post/61310370) limit(100) maxtime
+> (0.5) pseudonymize clear
+  page 1: 1 posts, 1 in all
+  page 2: 5 posts, 6 in all
+  page 3: 0 posts, 6 in all
+(the mapping from names to pseudonyms is not kept)
+(pseudonymized: names of accounts replaced in  author replyto_author repost_of_author quote_of_autho
+> r; links, display names and account ids dropped. The text of posts, if kept, can still name people
+> : use notext to drop it)
+gleanly: 6 from lemmy; 6 rows in the data
+
+. count
+  6
+
+. list id date author likes text in 1/6, string(52) abbreviate(10)
+
+     +--------------------------------------------------------+
+  1. |     id  |                 date  |   author  |  likes   |
+     |  post1  |  2026-12-23 22:11:49  |  p000004  |     20   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | Using a CC-BY-SA image in a blog post - can anyone c.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  2. |     id  |                 date  |   author  |  likes   |
+     |  post2  |  2026-12-23 22:29:23  |  p000003  |     11   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | Obvious "I’m not a lawyer" disclaimer, but I’ve used.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  3. |     id  |                 date  |   author  |  likes   |
+     |  post3  |  2026-12-23 22:34:13  |  p000002  |      5   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | Not a lawyer and this is mostly based on what I've s.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  4. |     id  |                 date  |   author  |  likes   |
+     |  post4  |  2026-12-23 23:46:16  |  p000005  |      5   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | From [wikipedia on derivative work]((link) it seems .. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  5. |     id  |                 date  |   author  |  likes   |
+     |  post5  |  2026-12-24 08:59:55  |  p000006  |      3   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | > Honestly, I’m struggling to come up with an exampl.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  6. |     id  |                 date  |   author  |  likes   |
+     |  post6  |  2026-12-24 09:02:43  |  p000001  |      3   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | Images and text are separate works. If that were not.. |
+     +--------------------------------------------------------+

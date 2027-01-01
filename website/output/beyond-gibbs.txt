@@ -1,0 +1,18 @@
+. tx lda, dtm(m) k(6) method(gibbs) stability(3) generate(g) name(gm)
+documents: 1841   words: 1353   iterations: 1000   (from paragraph)
+
+  topic  share  words
+      1  0.098  shall president fellow citizens duties people
+      2  0.360  us new america nation let can
+      3  0.167  government people states constitution union may
+      4  0.088  states war united nations peace foreign
+      5  0.089  government public people can business revenue
+      6  0.197  peace world can must people free
+
+likeness to the closest topic of 2 other starts (1 is the same):
+      1  0.923
+      2  0.951
+      3  0.910
+      4  0.597
+      5  0.903
+      6  0.591

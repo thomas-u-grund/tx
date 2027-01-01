@@ -1,0 +1,16 @@
+v 3
+d txllm. Coding documents with language models
+d Version: 0.9.0
+d Distribution-Date: 31dec2026
+d Requires tx. macOS, Linux (64-bit) and Windows (64-bit). Sends text to the service you name.
+f ado/_tx_llm.ado
+f ado/tx_llm.ado
+f ado/tx_llm.sthlp
+f ado/tx_thirdparty_llm.txt
+g MACARM64 plugins/macos/txllm.plugin txllm.plugin
+g OSX.ARM64 plugins/macos/txllm.plugin txllm.plugin
+g MACINTEL64 plugins/macos/txllm.plugin txllm.plugin
+g OSX.X8664 plugins/macos/txllm.plugin txllm.plugin
+g LINUX64 plugins/linux/txllm.plugin txllm.plugin
+g WIN64 plugins/windows/txllm.plugin txllm.plugin
+h txllm.plugin

@@ -1,0 +1,5 @@
+. tx token, name(plain)
+tokens plain: 3 documents, 41 tokens, 38 types (from text)
+
+. tx token, name(clean) stopwords(english) stem
+tokens clean: 3 documents, 23 tokens, 23 types (from text)

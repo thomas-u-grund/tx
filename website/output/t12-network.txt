@@ -1,0 +1,48 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. tx token, name(w) stopwords(english) numbers(drop) replace
+tokens w: 60 documents, 67078 tokens, 9345 types (from speech)
+
+. tx dtm, name(m) tokens(w) mindocfreq(20)
+dtm m: 60 documents, 370 terms,  49.2% empty cells (from speech)
+
+. tx network, dtm(m) frame(ties) words
+frame ties: 68265 ties between words
+
+. frame ties: describe
+
+Contains data
+ Observations:        68,265                  
+    Variables:             3                  
+----------------------------------------------------------------------------------------------------
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+----------------------------------------------------------------------------------------------------
+from            str14   %14s                  
+to              str14   %14s                  
+weight          double  %10.0g                
+----------------------------------------------------------------------------------------------------
+Sorted by: 
+     Note: Dataset has changed since last saved.
+
+. frame ties: gsort -weight
+
+. frame ties: list in 1/10, noobs
+
+  +--------------------------------------+
+  |    from               to      weight |
+  |--------------------------------------|
+  | promise          century     .035951 |
+  |  moment            unity   .02601206 |
+  |     let           pledge   .02405383 |
+  |  moment          forward   .02391582 |
+  |  pledge             arms   .02387162 |
+  |--------------------------------------|
+  |    land          century   .02334168 |
+  | america        americans   .02307207 |
+  |     ask           pledge   .02293443 |
+  |     new          century   .02287789 |
+  |     let   responsibility   .02274454 |
+  +--------------------------------------+

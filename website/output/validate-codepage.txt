@@ -1,0 +1,5 @@
+. tx gold code using coding.html if gold, categories(complaint other) coder(anna) noopen replace
+300 documents ready for coding in coding.html
+code them in the browser, press Save codes, then:
+    tx gold import using "coding_codes_anna.csv", generate(hand)
+(the page holds the texts; keep it as you keep them)

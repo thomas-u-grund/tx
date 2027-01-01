@@ -1,0 +1,22 @@
+. foreach pair in "performance perform|fps|lag|optimi|stutter|crash" "traffic traffic|road" "money m
+> oney|price|refund|dlc" {
+  2.   gettoken name rx : pair
+  3.   generate byte `name' = ustrregexm(text, "\b(" + trim("`rx'") + ")", 1)
+  4. }
+
+. tabstat performance traffic money, by(rating) statistics(mean n) format(%5.3f)
+
+Summary statistics: Mean, N
+Group variable: rating (rating given with a review)
+
+  rating |  perfor~e   traffic     money
+---------+------------------------------
+       0 |     0.328     0.161     0.334
+         |   604.000   604.000   604.000
+---------+------------------------------
+       1 |     0.193     0.109     0.087
+         |   999.000   999.000   999.000
+---------+------------------------------
+   Total |     0.244     0.129     0.180
+         |  1603.000  1603.000  1603.000
+----------------------------------------

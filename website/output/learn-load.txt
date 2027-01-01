@@ -1,0 +1,20 @@
+. import delimited using messages.csv, clear varnames(1) encoding(utf-8) bindquote(strict)
+(5 vars, 2,000 obs)
+
+. tx set message, id(id)
+text variable: message
+  document id: id
+    documents: 2000  (blank: 0)
+
+. generate byte complaint = truth if id <= 300
+(1,700 missing values generated)
+
+. label define c 0 "other" 1 "complaint"
+
+. label values complaint c
+
+. tx dtm, name(all) numbers(drop)
+dtm all: 2000 documents, 123 terms,  92.3% empty cells (from message)
+
+. tx dtm if id <= 300, name(coded) numbers(drop)
+dtm coded: 300 documents, 123 terms,  92.4% empty cells (from message)

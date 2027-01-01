@@ -1,0 +1,6 @@
+. tx token, name(l) language(german) stopwords(german) lemma replace
+tokens l: 5 documents, 30 tokens, 24 types (from text)
+
+. tx kwic "Haus", tokens(l)
+1 matches in 1 documents
+1                                          Die  Häuser  in unserer Straße sind alt

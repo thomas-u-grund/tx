@@ -1,0 +1,9 @@
+peak MB 227, half-seconds 3
+wordscores vs formulas in base R: score 1.2e-15, se 3.5e-18
+affinity, own maximum likelihood (class smoothing 0.0): largest difference 0.005, correlation 1.0000
+affinity, own maximum likelihood (class smoothing 0.5): largest difference 0.002, correlation 1.0000
+affinity, own maximum likelihood (class smoothing 1.0): largest difference 0.006, correlation 1.0000
+wordfish vs own ML in base R: largest difference 0.0001, correlation 1.000000 (3000 iterations)
+recovery of the known positions: correlation wordfish -0.9994, wordscores 0.9948, affinity 0.9747
+wordfish 95% intervals that hold the true position: 59 of 60
+[exit 0]

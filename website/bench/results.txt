@@ -1,0 +1,14 @@
+Apple M5 Pro, 64 GB, macOS; 26 December 2026. 100,000 documents of about 100 words. Median of three runs, seconds.
+StataNow 19.5 MP; R 4.6.0, quanteda 4.5.1 (CRAN build, single-threaded on this Mac), vader 0.2.1 (archived).
+
+task            tx_1thread  tx_8threads  quanteda_1thread
+dtm             1.80        0.45         10.96
+dtm_stop_stem   2.02        0.50         11.32
+dictionary      2.08        0.76         10.82
+flesch          4.63        0.80         19.91
+tokenise        1.77        0.55         10.29
+keyness         0.30        0.28          0.21
+similarity      0.27        0.25          0.16
+kwic            0.25        0.23          0.25
+sentiment_2000  0.05        0.01        106.60
+dtm with quanteda what="fasterword": 2.72

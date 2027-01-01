@@ -1,0 +1,27 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. tx dtm, name(m) stopwords(english) numbers(drop) stem
+dtm m: 60 documents, 5464 terms,  89.3% empty cells (from speech)
+
+. tx sim, dtm(m) to("2021-Biden") weighting(tfidf) generate(like)
+documents compared: 60
+
+. gsort -like
+
+. list docid party like in 1/8, noobs
+
+  +---------------------------------------+
+  |        docid        party        like |
+  |---------------------------------------|
+  |   2021-Biden   Democratic           1 |
+  |    2001-Bush   Republican   .29651849 |
+  | 1993-Clinton   Democratic   .23184602 |
+  |    1989-Bush   Republican    .2253118 |
+  |   2017-Trump   Republican   .21464055 |
+  |---------------------------------------|
+  |    2005-Bush   Republican   .20896967 |
+  | 1997-Clinton   Democratic   .20824244 |
+  |   2009-Obama   Democratic    .1982241 |
+  +---------------------------------------+

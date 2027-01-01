@@ -1,0 +1,29 @@
+. tx dsl logit machine premium months, gold(hand) nocompare
+(sample(gold) assumed: these are the documents with a value of hand)
+
+Design-based logistic regression                Documents     =     2,000
+Machine codes: machine                          Hand-coded    =       300
+Hand codes:    hand
+------------------------------------------------------------------------------
+             |               Robust
+        hand | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     premium |   .7068284   .2647718     2.67   0.008     .1878853    1.225772
+      months |   -.008558   .0073848    -1.16   0.247     -.023032     .005916
+       _cons |  -.3713587   .2393059    -1.55   0.121    -.8403896    .0976723
+------------------------------------------------------------------------------
+
+. margins, dydx(premium)
+
+Average marginal effects                                 Number of obs = 2,000
+Model VCE: Robust
+
+Expression: Probability, predict()
+dy/dx wrt:  premium
+
+------------------------------------------------------------------------------
+             |            Delta-method
+             |      dy/dx   std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     premium |   .1660984   .0597638     2.78   0.005     .0489635    .2832332
+------------------------------------------------------------------------------

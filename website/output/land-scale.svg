@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- This is a Stata 19.5 generated SVG file (http://www.stata.com) -->
+
+<svg version="1.1" width="6.000in" height="5.000in" viewBox="0 0 4320 3600" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<desc>Stata Graph - Graph</desc>
+	<rect x="0" y="0" width="4320" height="3600" style="fill:#FFFFFF;stroke:none"/>
+	<rect x="0.00" y="0.00" width="4319.87" height="3600.00" style="fill:#FFFFFF"/>
+	<rect x="3.60" y="3.60" width="4312.67" height="3592.80" style="fill:none;stroke:#FFFFFF;stroke-width:7.20"/>
+	<rect x="1644.84" y="125.96" width="2549.07" height="3348.08" style="fill:#FFFFFF"/>
+	<rect x="1648.44" y="129.56" width="2541.87" height="3340.88" style="fill:none;stroke:#FFFFFF;stroke-width:7.20"/>
+	<line x1="1644.84" y1="330.22" x2="1716.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1752.84" y1="330.22" x2="1824.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1860.84" y1="330.22" x2="1932.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1968.84" y1="330.22" x2="2040.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2076.84" y1="330.22" x2="2148.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2184.84" y1="330.22" x2="2256.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2292.84" y1="330.22" x2="2364.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2400.84" y1="330.22" x2="2472.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2508.84" y1="330.22" x2="2580.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2616.84" y1="330.22" x2="2688.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2724.84" y1="330.22" x2="2796.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2832.84" y1="330.22" x2="2904.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2940.84" y1="330.22" x2="3012.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3048.84" y1="330.22" x2="3120.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3156.84" y1="330.22" x2="3228.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3264.84" y1="330.22" x2="3336.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3372.84" y1="330.22" x2="3444.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3480.84" y1="330.22" x2="3552.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3588.84" y1="330.22" x2="3660.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3696.84" y1="330.22" x2="3768.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3804.84" y1="330.22" x2="3876.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3912.84" y1="330.22" x2="3984.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4020.84" y1="330.22" x2="4092.80" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4128.84" y1="330.22" x2="4193.91" y2="330.22" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1644.84" y1="643.02" x2="1716.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1752.84" y1="643.02" x2="1824.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1860.84" y1="643.02" x2="1932.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1968.84" y1="643.02" x2="2040.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2076.84" y1="643.02" x2="2148.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2184.84" y1="643.02" x2="2256.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2292.84" y1="643.02" x2="2364.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2400.84" y1="643.02" x2="2472.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2508.84" y1="643.02" x2="2580.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2616.84" y1="643.02" x2="2688.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2724.84" y1="643.02" x2="2796.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2832.84" y1="643.02" x2="2904.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2940.84" y1="643.02" x2="3012.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3048.84" y1="643.02" x2="3120.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3156.84" y1="643.02" x2="3228.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3264.84" y1="643.02" x2="3336.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3372.84" y1="643.02" x2="3444.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3480.84" y1="643.02" x2="3552.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3588.84" y1="643.02" x2="3660.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3696.84" y1="643.02" x2="3768.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3804.84" y1="643.02" x2="3876.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3912.84" y1="643.02" x2="3984.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4020.84" y1="643.02" x2="4092.80" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4128.84" y1="643.02" x2="4193.91" y2="643.02" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1644.84" y1="955.69" x2="1716.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1752.84" y1="955.69" x2="1824.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1860.84" y1="955.69" x2="1932.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1968.84" y1="955.69" x2="2040.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2076.84" y1="955.69" x2="2148.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2184.84" y1="955.69" x2="2256.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2292.84" y1="955.69" x2="2364.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2400.84" y1="955.69" x2="2472.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2508.84" y1="955.69" x2="2580.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2616.84" y1="955.69" x2="2688.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2724.84" y1="955.69" x2="2796.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2832.84" y1="955.69" x2="2904.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2940.84" y1="955.69" x2="3012.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3048.84" y1="955.69" x2="3120.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3156.84" y1="955.69" x2="3228.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3264.84" y1="955.69" x2="3336.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3372.84" y1="955.69" x2="3444.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3480.84" y1="955.69" x2="3552.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3588.84" y1="955.69" x2="3660.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3696.84" y1="955.69" x2="3768.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3804.84" y1="955.69" x2="3876.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3912.84" y1="955.69" x2="3984.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4020.84" y1="955.69" x2="4092.80" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4128.84" y1="955.69" x2="4193.91" y2="955.69" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1644.84" y1="1268.36" x2="1716.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1752.84" y1="1268.36" x2="1824.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1860.84" y1="1268.36" x2="1932.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1968.84" y1="1268.36" x2="2040.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2076.84" y1="1268.36" x2="2148.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2184.84" y1="1268.36" x2="2256.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2292.84" y1="1268.36" x2="2364.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2400.84" y1="1268.36" x2="2472.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2508.84" y1="1268.36" x2="2580.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2616.84" y1="1268.36" x2="2688.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2724.84" y1="1268.36" x2="2796.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2832.84" y1="1268.36" x2="2904.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2940.84" y1="1268.36" x2="3012.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3048.84" y1="1268.36" x2="3120.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3156.84" y1="1268.36" x2="3228.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3264.84" y1="1268.36" x2="3336.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3372.84" y1="1268.36" x2="3444.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3480.84" y1="1268.36" x2="3552.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3588.84" y1="1268.36" x2="3660.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3696.84" y1="1268.36" x2="3768.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3804.84" y1="1268.36" x2="3876.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3912.84" y1="1268.36" x2="3984.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4020.84" y1="1268.36" x2="4092.80" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4128.84" y1="1268.36" x2="4193.91" y2="1268.36" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1644.84" y1="1581.16" x2="1716.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1752.84" y1="1581.16" x2="1824.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1860.84" y1="1581.16" x2="1932.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1968.84" y1="1581.16" x2="2040.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2076.84" y1="1581.16" x2="2148.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2184.84" y1="1581.16" x2="2256.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2292.84" y1="1581.16" x2="2364.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2400.84" y1="1581.16" x2="2472.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2508.84" y1="1581.16" x2="2580.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2616.84" y1="1581.16" x2="2688.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2724.84" y1="1581.16" x2="2796.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2832.84" y1="1581.16" x2="2904.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2940.84" y1="1581.16" x2="3012.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3048.84" y1="1581.16" x2="3120.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3156.84" y1="1581.16" x2="3228.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3264.84" y1="1581.16" x2="3336.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3372.84" y1="1581.16" x2="3444.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3480.84" y1="1581.16" x2="3552.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3588.84" y1="1581.16" x2="3660.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3696.84" y1="1581.16" x2="3768.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3804.84" y1="1581.16" x2="3876.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3912.84" y1="1581.16" x2="3984.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4020.84" y1="1581.16" x2="4092.80" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4128.84" y1="1581.16" x2="4193.91" y2="1581.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1644.84" y1="1893.83" x2="1716.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1752.84" y1="1893.83" x2="1824.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1860.84" y1="1893.83" x2="1932.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1968.84" y1="1893.83" x2="2040.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2076.84" y1="1893.83" x2="2148.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2184.84" y1="1893.83" x2="2256.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2292.84" y1="1893.83" x2="2364.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2400.84" y1="1893.83" x2="2472.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2508.84" y1="1893.83" x2="2580.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2616.84" y1="1893.83" x2="2688.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2724.84" y1="1893.83" x2="2796.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2832.84" y1="1893.83" x2="2904.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2940.84" y1="1893.83" x2="3012.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3048.84" y1="1893.83" x2="3120.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3156.84" y1="1893.83" x2="3228.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3264.84" y1="1893.83" x2="3336.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3372.84" y1="1893.83" x2="3444.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3480.84" y1="1893.83" x2="3552.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3588.84" y1="1893.83" x2="3660.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3696.84" y1="1893.83" x2="3768.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3804.84" y1="1893.83" x2="3876.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3912.84" y1="1893.83" x2="3984.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4020.84" y1="1893.83" x2="4092.80" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4128.84" y1="1893.83" x2="4193.91" y2="1893.83" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1644.84" y1="2206.50" x2="1716.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1752.84" y1="2206.50" x2="1824.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1860.84" y1="2206.50" x2="1932.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1968.84" y1="2206.50" x2="2040.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2076.84" y1="2206.50" x2="2148.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2184.84" y1="2206.50" x2="2256.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2292.84" y1="2206.50" x2="2364.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2400.84" y1="2206.50" x2="2472.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2508.84" y1="2206.50" x2="2580.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2616.84" y1="2206.50" x2="2688.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2724.84" y1="2206.50" x2="2796.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2832.84" y1="2206.50" x2="2904.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2940.84" y1="2206.50" x2="3012.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3048.84" y1="2206.50" x2="3120.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3156.84" y1="2206.50" x2="3228.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3264.84" y1="2206.50" x2="3336.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3372.84" y1="2206.50" x2="3444.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3480.84" y1="2206.50" x2="3552.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3588.84" y1="2206.50" x2="3660.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3696.84" y1="2206.50" x2="3768.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3804.84" y1="2206.50" x2="3876.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3912.84" y1="2206.50" x2="3984.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4020.84" y1="2206.50" x2="4092.80" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4128.84" y1="2206.50" x2="4193.91" y2="2206.50" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1644.84" y1="2519.16" x2="1716.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1752.84" y1="2519.16" x2="1824.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1860.84" y1="2519.16" x2="1932.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="1968.84" y1="2519.16" x2="2040.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2076.84" y1="2519.16" x2="2148.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2184.84" y1="2519.16" x2="2256.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2292.84" y1="2519.16" x2="2364.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2400.84" y1="2519.16" x2="2472.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2508.84" y1="2519.16" x2="2580.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2616.84" y1="2519.16" x2="2688.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2724.84" y1="2519.16" x2="2796.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2832.84" y1="2519.16" x2="2904.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="2940.84" y1="2519.16" x2="3012.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3048.84" y1="2519.16" x2="3120.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3156.84" y1="2519.16" x2="3228.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3264.84" y1="2519.16" x2="3336.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3372.84" y1="2519.16" x2="3444.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3480.84" y1="2519.16" x2="3552.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3588.84" y1="2519.16" x2="3660.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3696.84" y1="2519.16" x2="3768.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3804.84" y1="2519.16" x2="3876.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="3912.84" y1="2519.16" x2="3984.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4020.84" y1="2519.16" x2="4092.80" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<line x1="4128.84" y1="2519.16" x2="4193.91" y2="2519.16" style="stroke:#E0E0E0;stroke-width:10.80"/>
+	<circle cx="3971.84" cy="330.35" r="70.20" style="fill:#0B5D1E"/>
+	<circle cx="3971.84" cy="330.35" r="64.80" style="fill:none;stroke:#0B5D1E;stroke-width:10.80"/>
+	<circle cx="3871.80" cy="643.02" r="70.20" style="fill:#0B5D1E"/>
+	<circle cx="3871.80" cy="643.02" r="64.80" style="fill:none;stroke:#0B5D1E;stroke-width:10.80"/>
+	<circle cx="3054.51" cy="955.82" r="70.20" style="fill:#0B5D1E"/>
+	<circle cx="3054.51" cy="955.82" r="64.80" style="fill:none;stroke:#0B5D1E;stroke-width:10.80"/>
+	<circle cx="2515.05" cy="1268.49" r="70.20" style="fill:#0B5D1E"/>
+	<circle cx="2515.05" cy="1268.49" r="64.80" style="fill:none;stroke:#0B5D1E;stroke-width:10.80"/>
+	<circle cx="2293.25" cy="1581.16" r="70.20" style="fill:#0B5D1E"/>
+	<circle cx="2293.25" cy="1581.16" r="64.80" style="fill:none;stroke:#0B5D1E;stroke-width:10.80"/>
+	<circle cx="2227.50" cy="1893.83" r="70.20" style="fill:#0B5D1E"/>
+	<circle cx="2227.50" cy="1893.83" r="64.80" style="fill:none;stroke:#0B5D1E;stroke-width:10.80"/>
+	<circle cx="2185.38" cy="2206.63" r="70.20" style="fill:#0B5D1E"/>
+	<circle cx="2185.38" cy="2206.63" r="64.80" style="fill:none;stroke:#0B5D1E;stroke-width:10.80"/>
+	<circle cx="1851.93" cy="2519.30" r="70.20" style="fill:#0B5D1E"/>
+	<circle cx="1851.93" cy="2519.30" r="64.80" style="fill:none;stroke:#0B5D1E;stroke-width:10.80"/>
+	<text x="1723.95" y="3012.44" style="font-family:'Helvetica';font-size:158.35px;fill:#0B5D1e">← more: America, government</text>
+	<text x="4114.67" y="3356.43" style="font-family:'Helvetica';font-size:158.35px;fill:#0B5D1e" text-anchor="end">more: world, peace, free →</text>
+	<text x="1619.87" y="390.73" style="font-family:'Helvetica';font-size:172.80px;fill:#000000" text-anchor="end">Truman 1949</text>
+	<text x="1619.87" y="703.54" style="font-family:'Helvetica';font-size:172.80px;fill:#000000" text-anchor="end">Eisenhower 1953</text>
+	<text x="1619.87" y="1016.20" style="font-family:'Helvetica';font-size:172.80px;fill:#000000" text-anchor="end">Kennedy 1961</text>
+	<text x="1619.87" y="1328.87" style="font-family:'Helvetica';font-size:172.80px;fill:#000000" text-anchor="end">Nixon 1969</text>
+	<text x="1619.87" y="1641.67" style="font-family:'Helvetica';font-size:172.80px;fill:#000000" text-anchor="end">Obama 2009</text>
+	<text x="1619.87" y="1954.34" style="font-family:'Helvetica';font-size:172.80px;fill:#000000" text-anchor="end">Reagan 1981</text>
+	<text x="1619.87" y="2267.01" style="font-family:'Helvetica';font-size:172.80px;fill:#000000" text-anchor="end">Clinton 1993</text>
+	<text x="1619.87" y="2579.68" style="font-family:'Helvetica';font-size:172.80px;fill:#000000" text-anchor="end">Trump 2025</text>
+</svg>

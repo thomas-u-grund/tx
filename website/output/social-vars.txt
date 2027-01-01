@@ -1,0 +1,38 @@
+. use "~/project/data/p_mastodon", clear
+
+. describe
+
+Contains data from ~/project/data/p_mastodon.dta
+ Observations:            34                  
+    Variables:            25                  28 Dec 2026 09:35
+----------------------------------------------------------------------------------------------------
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+----------------------------------------------------------------------------------------------------
+platform        str8    %9s                   source
+id              str6    %9s                   
+author          str7    %9s                   who wrote it
+name            str1    %9s                   
+date            double  %tc..                 posted (UTC)
+text            str637  %637s                 text
+replyto         str6    %9s                   
+url             str1    %9s                   
+likes           int     %10.0g                
+reposts         int     %10.0g                
+replies         byte    %10.0g                
+language        str2    %9s                   
+repost          byte    %8.0g                 shared by the account, written by someone else
+rating          byte    %10.0g                rating given with a review
+party           str1    %9s                   party or group of the speaker
+title           str1    %9s                   what it is about: film, market, debate, review title
+category        str1    %9s                   what the source groups by (not a party)
+replyto_author  str7    %9s                   
+repost_of       str1    %9s                   
+repost_of_aut~r str1    %9s                   
+quote_of        str9    %9s                   
+quote_of_author str7    %9s                   
+mentions        str15   %15s                  
+hashtags        str1    %9s                   
+quotes          byte    %10.0g                
+----------------------------------------------------------------------------------------------------
+Sorted by:

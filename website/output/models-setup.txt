@@ -1,0 +1,5 @@
+. tx setup minilm, from(minilm.gguf) replace
+installed minilm: vectors of 384
+
+. tx setup sst2, from(sst2.gguf) replace
+installed sst2: vectors of 768, classes negative positive

@@ -1,0 +1,14 @@
+French part-of-speech tagger (tx_fr.txtagger) and lemmatiser (tx_fr.txlemma) of tx
+
+Made from the training set of Universal Dependencies French-GSD,
+https://github.com/UniversalDependencies/UD_French-GSD, commit 7110d4660ba088b630eb5928a6a1d35523898e05.
+Contributors of the treebank: de Marneffe, Marie-Catherine; Guillaume, Bruno; McDonald, Ryan; Suhr, Alane; Nivre, Joakim; Grioni, Matias; Dickerson, Carly; Perrier, Guy.
+Licence of the treebank: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+These files are offered under the same licence.
+
+They hold weights on words and word features, and word forms with their lemmas, not the sentences of the treebank.
+On the treebank's test set: 9313 words, 0.9649 of parts of speech right;
+lemmas of 8823 test words: left as they are 0.6400; no tags 0.9649; true tags 0.9930; lowercase predicted tags 0.9555
+Rebuild: cmake --build build --target make_tagger make_lemmatizer, then
+make_tagger fr_gsd-ud-train.conllu fr_gsd-ud-test.conllu tx_fr.txtagger
+make_lemmatizer fr_gsd-ud-train.conllu fr_gsd-ud-test.conllu tx_fr.txlemma tx_fr.txtagger

@@ -1,0 +1,34 @@
+. * we invented the comments, so we know each one's subject; with real texts you would not
+. generate str8 subject = "park"
+
+. replace subject = "road" if regexm(comment, "road|junction|pavement|cycle|car park")
+(30 real changes made)
+
+. replace subject = "library" if regexm(comment, "ibrary|reading|book")
+(30 real changes made)
+
+. replace subject = "bus" if regexm(comment, "bus|number 12|timetable")
+(30 real changes made)
+
+. forvalues s = 1/10 {
+  2.     quietly tx lda, dtm(m) k(4) method(gibbs) alpha(0.1) seed(`s') generate(z) replace
+  3.     quietly egen double most = rowmax(z1 z2 z3 z4)
+  4.     quietly generate main = 1 if z1 == most
+  5.     forvalues j = 2/4 {
+  6.         quietly replace main = `j' if z`j' == most & main == .
+  7.     }
+  8.     quietly egen byte pair = tag(subject main)
+  9.     quietly count if pair
+ 10.     display "seed `s': " r(N) " combinations of subject and main topic (4 is a perfect match)"
+ 11.     drop most main pair z1-z4
+ 12. }
+seed 1: 6 combinations of subject and main topic (4 is a perfect match)
+seed 2: 6 combinations of subject and main topic (4 is a perfect match)
+seed 3: 4 combinations of subject and main topic (4 is a perfect match)
+seed 4: 4 combinations of subject and main topic (4 is a perfect match)
+seed 5: 4 combinations of subject and main topic (4 is a perfect match)
+seed 6: 5 combinations of subject and main topic (4 is a perfect match)
+seed 7: 5 combinations of subject and main topic (4 is a perfect match)
+seed 8: 5 combinations of subject and main topic (4 is a perfect match)
+seed 9: 4 combinations of subject and main topic (4 is a perfect match)
+seed 10: 5 combinations of subject and main topic (4 is a perfect match)

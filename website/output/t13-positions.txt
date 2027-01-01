@@ -1,0 +1,12 @@
+. frame change two
+
+. nwfromedge from to weight, name(positions) twomode
+
+. nwplot positions, lab layout(bipartite, vertical) plotregion(margin(r+18))
+Calculating node coordinates...
+Plotting network...
+
+. graph export t13-positions.svg, replace
+file t13-positions.svg saved as SVG format
+
+. frame change default

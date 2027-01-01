@@ -1,0 +1,8 @@
+v 3
+d txes. Spanish part-of-speech tagger and lemmas for tx
+d Version: 0.9.0
+d Distribution-Date: 31dec2026
+d Made from UD Spanish-AnCora, CC BY 4.0. See the file tx_es_credit.txt.
+F models/tx_es.txtagger
+F models/tx_es.txlemma
+F models/tx_es_credit.txt

@@ -1,0 +1,6 @@
+. tx ca, dtm(m) frame(cawords) principal replace generate(axis)
+documents: 1841   words: 1353   dimensions: 2
+
+  dimension  singular value   share of inertia
+          1          0.6928             0.009
+          2          0.5713             0.006

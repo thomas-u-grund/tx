@@ -1,0 +1,14 @@
+. tx embed, model(minilm) generate(e) maxlength(256)
+documents: 14   dimensions: 384   (from comment)
+
+. describe id comment e1 e2 e3 e384
+
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+----------------------------------------------------------------------------------------------------
+id              byte    %8.0g                 
+comment         strL    %9s                   
+e1              float   %9.0g                 
+e2              float   %9.0g                 
+e3              float   %9.0g                 
+e384            float   %9.0g                 

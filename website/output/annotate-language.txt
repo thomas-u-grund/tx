@@ -1,0 +1,12 @@
+. tx language, generate(lang) share(sh)
+documents: 14   with a language: 14
+
+. tabulate lang, missing
+
+language of |
+    comment |
+(ISO 639-1) |      Freq.     Percent        Cum.
+------------+-----------------------------------
+         en |         14      100.00      100.00
+------------+-----------------------------------
+      Total |         14      100.00

@@ -1,0 +1,38 @@
+diff --git a/conversion/base.py b/conversion/base.py
+index f6fafa8..be6ee11 100644
+--- a/conversion/base.py
++++ b/conversion/base.py
+@@ -3020,7 +3020,7 @@ class TextModel(ModelBase):
+                 raise NotImplementedError(f"Unsupported classifier_pooling: {classifier_pooling}")
+             self.gguf_writer.add_classifier_pooling_type(mode_mapping[classifier_pooling])
+         if (classifier_activation := self.hparams.get("classifier_activation")) is not None:
+-            if classifier_activation not in ("gelu", "silu", "tanh"):
++            if classifier_activation not in ("gelu", "silu", "tanh", "relu"):
+                 raise NotImplementedError(f"Unsupported classifier_activation: {classifier_activation}")
+             self.gguf_writer.add_classifier_activation(classifier_activation)
+ 
+diff --git a/conversion/bert.py b/conversion/bert.py
+index f9bfe89..6f09262 100644
+--- a/conversion/bert.py
++++ b/conversion/bert.py
+@@ -288,6 +288,8 @@ class DistilBertModel(BertModel):
+     model_arch = gguf.MODEL_ARCH.BERT
+ 
+     def set_gguf_parameters(self):
++        if "classifier.weight" in self.model_tensors or "classifier.out_proj.weight" in self.model_tensors:
++            self.hparams.setdefault("classifier_activation", "relu")
+         self.gguf_writer.add_layer_norm_eps(1e-12)
+         logger.info("gguf: layer norm epsilon = 1e-12")
+         super().set_gguf_parameters()
+diff --git a/src/llama-model.cpp b/src/llama-model.cpp
+index 1264348..63651be 100644
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -1351,6 +1351,7 @@ static const std::map<std::string, ggml_unary_op> LLM_CLS_ACT_TYPES_FROM_STRING
+     { "gelu", GGML_UNARY_OP_GELU_ERF },
+     { "silu", GGML_UNARY_OP_SILU     },
+     { "tanh", GGML_UNARY_OP_TANH     },
++    { "relu", GGML_UNARY_OP_RELU     },
+ };
+ 
+ llm_ffn_op_type llm_ffn_op_type_from_string(const std::string & name, llm_ffn_op_type fallback, bool force_gated) {

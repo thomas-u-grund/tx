@@ -1,0 +1,47 @@
+. frame words: list topic rank prob frex if rank <= 6, noobs sepby(topic)
+
+  +------------------------------------------+
+  | topic   rank         prob           frex |
+  |------------------------------------------|
+  |     1      1        world        america |
+  |     1      2      america      americans |
+  |     1      3          new      america's |
+  |     1      4       nation           know |
+  |     1      5      freedom      democracy |
+  |     1      6          one          today |
+  |------------------------------------------|
+  |     2      1       states      territory |
+  |     2      2       united      relations |
+  |     2      3      nations          trade |
+  |     2      4        peace        foreign |
+  |     2      5          war       extended |
+  |     2      6        great          south |
+  |------------------------------------------|
+  |     3      1   government        revenue |
+  |     3      2       public          money |
+  |     3      3         laws           laws |
+  |     3      4     congress       business |
+  |     3      5        shall         tariff |
+  |     3      6         upon       congress |
+  |------------------------------------------|
+  |     4      1   government   institutions |
+  |     4      2       people         object |
+  |     4      3         upon      blessings |
+  |     4      4        union        opinion |
+  |     4      5        power       opinions |
+  |     4      6        every     patriotism |
+  |------------------------------------------|
+  |     5      1     citizens           oath |
+  |     5      2      country         fellow |
+  |     5      3       fellow            god |
+  |     5      4          may          thank |
+  |     5      5    president      president |
+  |     5      6          god         solemn |
+  |------------------------------------------|
+  |     6      1           us            let |
+  |     6      2          can           work |
+  |     6      3         must             us |
+  |     6      4       people           life |
+  |     6      5          let       problems |
+  |     6      6        every       economic |
+  +------------------------------------------+

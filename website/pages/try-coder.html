@@ -1,0 +1,43 @@
+<h1>Be the coder</h1>
+<p class="lead">Is it a complaint? Code ten messages. Then compare yourself with a word list and with a classifier.</p>
+<div class="play" id="coder"><p class="play-count"></p><blockquote></blockquote>
+<p><button type="button" data-v="1">Complaint</button> <button type="button" data-v="0">Not a complaint</button></p></div>
+<div id="result" hidden></div>
+<p>In <code>tx</code> the same steps are <code>tx gold sample</code>, <code>tx gold code</code> and <code>tx validate</code>: <a href="tutorial-trust.html">Tutorial {{tut:trust}}</a> shows what happens when a machine measure like this one goes into a regression.</p>
+<script>
+(function () {
+  const items = [
+    ["The update broke the export and nothing works.", 1], ["Hello, what are your opening hours?", 0],
+    ["I was charged twice this month. Please sort it out.", 1], ["I asked for a refund by mistake, please ignore it.", 0],
+    ["Could you possibly have another look at my invoice? The amount seems higher than agreed.", 1],
+    ["The new design looks nice. Thanks.", 0], ["My order still has not arrived after three weeks.", 1],
+    ["Can I add a second user to my account?", 0], ["I thought the screen was broken, but it was only the cable. All good now.", 0],
+    ["I am afraid the report has not been quite what we hoped for.", 1]];
+  const words = ["refund", "broken", "crash", "terrible", "useless", "angry"];
+  /* what a classifier trained with tx on 300 other messages said about these ten (run in Stata) */
+  const trained = [1, 0, 1, 0, 1, 0, 1, 0, 1, 1];
+  /* and Llama 3.1 8B through tx llm code */
+  const llama = [1, 0, 1, 0, 1, 0, 1, 0, 0, 1];
+  const box = document.getElementById("coder"), res = document.getElementById("result");
+  let mine = [];
+  function show() {
+    box.querySelector(".play-count").textContent = "Message " + (mine.length + 1) + " of " + items.length;
+    box.querySelector("blockquote").textContent = items[mine.length][0];
+  }
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    mine.push(Number(b.dataset.v));
+    if (mine.length < items.length) return show();
+    const machine = items.map(x => words.some(w => x[0].toLowerCase().includes(w)) ? 1 : 0);
+    const agree = mine.filter((v, i) => v === machine[i]).length;
+    const found = mine.filter((v, i) => v === 1 && machine[i] === 1).length, n = mine.filter(v => v === 1).length;
+    box.hidden = true; res.hidden = false;
+    res.innerHTML = "<h2>You agreed with the word list on " + agree + " of 10, with the classifier on " + mine.filter((v, i) => v === trained[i]).length + " of 10</h2><p>You saw " + n + " complaints. The word list found " + found +
+      " of them.</p><" + "table><tr><th>Message</th><th>You</th><th>Word list</th><th>tx classifier</th><th>Language model</th></tr>" + items.map((x, i) =>
+      "<tr" + (mine[i] !== machine[i] ? " class='miss'" : "") + "><td>" + x[0] + "</td><td>" + (mine[i] ? "complaint" : "no") + "</td><td>" + (machine[i] ? "complaint" : "no") + "</td><td>" + (trained[i] ? "complaint" : "no") + "</td><td>" + (llama[i] ? "complaint" : "no") + "</td></tr>").join("") +
+      "</" + "table><p>Polite complaints use none of the words, and messages that mention <i>broken</i> or <i>refund</i> need not be complaints. Counting words is not reading.</p><p><b>The better way:</b> <code>tx train</code> learns from messages coded by hand. It gets far closer, but it still counts words: the cable message fools it too. A language model (<code>tx llm code</code>) reads the meaning and gets these ten as intended, yet on 2,000 messages it missed many complaints. See <a href='tutorial-trust.html#better'>the better methods</a>.</p><p><button type='button' id='again'>Once more</button></p>";
+    document.getElementById("again").onclick = () => { mine = []; res.hidden = true; box.hidden = false; show(); };
+  });
+  show();
+})();
+</script>

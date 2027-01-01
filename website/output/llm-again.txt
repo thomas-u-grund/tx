@@ -1,0 +1,4 @@
+. tx llm code, provider(ollama) model(llama3.1:8b-instruct-q4_0) codebook(tone.txt) categories(posit
+> ive negative neutral) ///
+>     generate(tone2) cache(tone_cache.jsonl)
+coded now: 0   from the cache: 15   empty: 0

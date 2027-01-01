@@ -1,0 +1,15 @@
+. tabstat sent_compound, by(stars) statistics(mean n)
+
+Summary for variables: sent_compound
+Group variable: stars (stars given, 1 to 5)
+
+   stars |      Mean         N
+---------+--------------------
+       1 | -.4337141         3
+       2 | -.2120026         3
+       3 |  .0171904         3
+       4 |  .6167748         3
+       5 |  .6327117         3
+---------+--------------------
+   Total |   .124192        15
+------------------------------

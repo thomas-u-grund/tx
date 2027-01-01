@@ -1,0 +1,11 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. tx reshape, unit(sentence) frame(sent) replace
+frame sent: 5451 sentences from 60 documents (text in speech, identified by unit)
+
+. frame change sent
+
+. describe, simple
+docid      part       unit       year       president  party      speech

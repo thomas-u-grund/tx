@@ -1,0 +1,14 @@
+. tx import "minutes", pattern("*.pdf") clear
+imported 2 file(s) into text, named in filename
+
+. replace text = subinstr(text, char(10), " ", .)
+(2 real changes made)
+
+. list, noobs string(80)
+
+  +------------------------------------------------------------------------------------------------+
+  |  filename   text                                                                               |
+  |------------------------------------------------------------------------------------------------|
+  | april.pdf   Minutes of the April meeting.  The park lights will be repaired before the summe.. |
+  | march.pdf   Minutes of the March meeting.  The council voted to keep the library open on Sat.. |
+  +------------------------------------------------------------------------------------------------+

@@ -1,0 +1,23 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. tx dict using themes.csv, generate(th_) proportion
+documents: 60 (from speech)
+  mean th_economy                   0.0016
+  mean th_security                  0.0042
+  mean th_faith                     0.0019
+
+. list president year th_economy th_security th_faith in -6/l, noobs
+
+  +-----------------------------------------------------+
+  | presid~t   year   th_econ~y   th_secu~y    th_faith |
+  |-----------------------------------------------------|
+  |     Bush   2005   .00048286   .00193143   .00193143 |
+  |    Obama   2009   .00292887   .00376569   .00209205 |
+  |    Obama   2013    .0033381   .00381497    .0033381 |
+  |    Trump   2017   .00484429           0   .00346021 |
+  |    Biden   2021   .00168634   .00463744   .00379427 |
+  |-----------------------------------------------------|
+  |    Trump   2025   .00102987    .0030896   .00171644 |
+  +-----------------------------------------------------+

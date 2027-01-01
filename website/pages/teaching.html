@@ -1,0 +1,30 @@
+<h1>Exercises</h1>
+<p class="lead">For a class or for practice. Each uses the example data.</p>
+<h2 id="counting">Counting</h2>
+<p>1. Which five words are most frequent in the inaugural addresses once stopwords are removed?</p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
+tx dtm, name(m) stopwords(english)
+tx freq, dtm(m) top(5)</pre></details>
+<p>2. Find every use of <i>climate</i> with six words on either side. When does it first appear?</p><details><summary>Solution</summary><pre class="plain">tx token, name(w)
+tx kwic "climate", tokens(w) window(6) n(50)</pre></details>
+<h2 id="comparing">Comparing</h2>
+<p>3. Which words are typical of the addresses since 1945, compared with those before?</p><details><summary>Solution</summary><pre class="plain">generate post = year >= 1945
+tx dtm, name(m2) stopwords(english) numbers(drop)
+tx keyness, dtm(m2) by(post) target(1) reference(0) top(15)</pre></details>
+<p>4. Have the addresses become shorter? Draw it.</p><details><summary>Solution</summary><pre class="plain">tx stats, words
+twoway scatter tx_words year</pre></details>
+<h2 id="measuring">Measuring</h2>
+<p>5. Write a dictionary for <i>freedom</i> and <i>order</i>, and compare the two parties.</p><details><summary>Solution</summary><pre class="plain">* freedom_order.csv:  freedom,free*   freedom,liberty   order,order   order,law*
+tx dict using freedom_order.csv, generate(fo_) proportion
+tabstat fo_freedom fo_order, by(party)</pre></details>
+<p>6. Do the sentiment scores of the reviews agree with the stars? Which review is scored worst?</p><details><summary>Solution</summary><pre class="plain">tx webuse reviews, clear
+tx sentiment review
+correlate stars sent_compound
+gsort sent_compound
+list review stars sent_compound in 1</pre></details>
+<h2 id="checking">Checking</h2>
+<p>7. Draw 100 customer messages per premium group, code them, and compare a classifier with your codes.</p><details><summary>Solution</summary><pre class="plain">tx webuse messages, clear
+tx gold sample, n(100) by(premium) generate(gold) seed(1)
+tx gold code using c.html if gold, categories(complaint other)
+tx gold import using c_codes.csv, generate(hand)
+tx dtm, name(m3) stopwords(english) stem
+tx train hand, dtm(m3) name(c) cv(5)</pre></details>

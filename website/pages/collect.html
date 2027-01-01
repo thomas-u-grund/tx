@@ -1,0 +1,258 @@
+<h1>Collect posts, speeches, news and documents</h1>
+<p class="lead"><code>tx gleanly</code> reads public texts from more than forty sources into your data, one text per row, already <code>tx set</code>. Most need no account. For the others, this page shows step by step how to get the key.</p>
+<p><code>tx gleanly</code> uses a package of its own, <code>gleanly</code> (GNU General Public License, version 3; it has its own repository and also exists for R), which <code>tx install</code> installs along with <code>tx</code>. <code>help gleanly</code> describes it; it can also collect followers, likes and reposts for studying networks.</p>
+
+<p><b>Have a key already?</b> Type <code>tx gleanly keys</code>, paste it after its <code>=</code> sign and save (<a href="#keys">details</a>).</p>
+
+<p><b>New to collecting?</b> Read this page from the top: <a href="#start">before you start</a>, <a href="#row">what a row is</a> and <a href="#first">a first collection</a>. Read <a href="#bias">what your sample is</a> and <a href="#ethics">the rules</a> before you use what you collect.</p>
+
+<h2 id="start">Before you start</h2>
+<p><b>Write down your question first.</b> It decides which source, which items and which period you need. Collect no more than that. <b>Then read <a href="#ethics">ethics and terms</a></b>: some sources restrict automated collection.</p>
+<p><code>tx gleanly</code> uses the package <code>gleanly</code>, which <code>tx install</code> installs along with <code>tx</code>. In Stata it has been used on macOS only.</p>
+<p>A collection command has three parts: the source, <em>what</em> to collect (one option such as <code>thread()</code>, <code>account()</code> or <code>product()</code>) and how much and how:</p>
+<pre class="plain">. tx gleanly <i>source</i>, <i>what</i>(...) limit(500) pseudonymize clear</pre>
+<table><tr><th>Option</th><th>What it does</th></tr>
+<tr><td><code>limit(#)</code></td><td>at most # texts; the default is 100. A conversation on Bluesky, Mastodon, Hacker News, Lemmy or Stack Exchange is collected whole.</td></tr>
+<tr><td><code>since()</code>, <code>until()</code></td><td>only texts of these days (UTC), written as 2026-03-01</td></tr>
+<tr><td><code>pseudonymize</code></td><td>account names become p000001, p000002, ...; display names, links and account numbers are dropped</td></tr>
+<tr><td><code>notext</code></td><td>do not keep the text</td></tr>
+<tr><td><code>clear</code>, <code>append</code></td><td>replace the data in memory, or add to them (<code>append</code> cannot be combined with <code>pseudonymize</code>)</td></tr>
+<tr><td><code>saving(<i>folder</i>)</code>, <code>resume</code>, <code>update</code></td><td>keep a collection and <a href="#further">continue it</a></td></tr>
+<tr><td><code>maxtime(#)</code></td><td>stop after # minutes</td></tr>
+<tr><td><code>pause(#)</code></td><td>seconds between requests; the default is 1. Do not lower it.</td></tr>
+</table>
+<p><code>pseudonymize</code> is a good habit when you do not need the account names. Word counts, word lists, sentiment scores and topics are aids to reading: check them against the texts themselves.</p>
+<div class="note"><p><b>Pseudonymize cannot remove every name from the text.</b> It replaces <i>@names</i>, e-mail addresses, the names of accounts in the collection wherever they are written, and names of other people where the writing shows that they are names (a signature, a line such as "name wrote:"). A first name, a nickname or a person without an account in your data stays, and a sentence can be found again by searching for it. Treat the data as personal data.</p></div>
+
+<h2 id="row">What one row is, and the variables</h2>
+<p>One row is one text: a post, a comment, an answer or a review. A comment under a post is its own row, and <code>replyto</code> holds the <code>id</code> of the row it answers. All sources give the same variables; what a source does not give stays empty. These are the variables of a collected Mastodon thread:</p>
+{{log:social-vars}}
+<table><tr><th>Variable</th><th>Meaning, and what to watch</th></tr>
+<tr><td><code>platform</code>, <code>id</code></td><td>the source and the number of the text. With <code>pseudonymize</code>, ids are renumbered post1, post2, ...</td></tr>
+<tr><td><code>author</code>, <code>name</code></td><td>account and display name; <code>name</code> is empty after <code>pseudonymize</code></td></tr>
+<tr><td><code>date</code></td><td>date and time in <b>UTC</b>. A web page shows your local time or says "8 hours ago".</td></tr>
+<tr><td><code>text</code></td><td>the text, without pictures or videos</td></tr>
+<tr><td><code>replyto</code>, <code>replyto_author</code></td><td>what it answers, and who wrote that</td></tr>
+<tr><td><code>likes</code>, <code>reposts</code>, <code>replies</code>, <code>quotes</code></td><td>counts at the moment of collection. "Likes" are points, stars, votes or reactions, depending on the source; do not compare them across sources.</td></tr>
+<tr><td><code>rating</code></td><td>rating given with a review (on Steam, for example, 1 recommended, 0 not)</td></tr>
+<tr><td><code>title</code></td><td>headline of a story, post, issue or market</td></tr>
+<tr><td><code>url</code></td><td>address of the text; empty after <code>pseudonymize</code></td></tr>
+<tr><td><code>language</code>, <code>hashtags</code>, <code>mentions</code>, <code>repost</code>, <code>repost_of</code>, <code>quote_of</code></td><td>filled where the source says so</td></tr>
+</table>
+
+<h2 id="first">A first collection</h2>
+<p>Hacker News needs no account. These lines collect 50 comments and stories that hold the word <i>spreadsheet</i>, and show the first three:</p>
+<pre class="plain">. tx gleanly hackernews, search(spreadsheet) limit(50) pseudonymize clear
+. list author date text in 1/3, string(60)</pre>
+<p>Each row is now a text, already <code>tx set</code>, so the commands for words work on it directly. Read some rows before you count anything.</p>
+
+<h2 id="sources">What you can collect</h2>
+<table>
+<tr><th>Source</th><th>What</th><th>Command</th><th>Key or login</th></tr>
+<tr><td>Bluesky</td><td>an account, a thread; search, hashtag</td><td><code>tx gleanly bluesky, account(bsky.app)</code></td><td>only for search and hashtag</td></tr>
+<tr><td>Mastodon</td><td>hashtag, account, thread, public or home timeline</td><td><code>tx gleanly mastodon, hashtag(stata) server(mastodon.social)</code></td><td>only for home, and where a server asks</td></tr>
+<tr><td>Hacker News</td><td>search (stories and comments holding every word as typed), account, thread, front page</td><td><code>tx gleanly hackernews, search(stata)</code></td><td>no</td></tr>
+<tr><td>Lemmy</td><td>community, thread</td><td><code>tx gleanly lemmy, community(opensource@lemmy.ml)</code></td><td>no</td></tr>
+<tr><td>YouTube</td><td>comments and replies of a video</td><td><code>tx gleanly youtube, thread(<i>link</i>)</code></td><td><a href="#youtube">API key</a></td></tr>
+<tr><td>Steam</td><td>reviews of a game</td><td><code>tx gleanly steam, product(<i>link</i>)</code></td><td>no</td></tr>
+<tr><td>German Bundestag</td><td>the newest sittings, one row per speech, with party</td><td><code>tx gleanly bundestag, latest sittings(3)</code></td><td>no</td></tr>
+<tr><td>UK Parliament</td><td>contributions in the Commons and Lords</td><td><code>tx gleanly hansard, search(housing)</code></td><td>no</td></tr>
+<tr><td>Swedish Riksdag</td><td>the newest speeches, with party</td><td><code>tx gleanly riksdag, latest</code></td><td>no</td></tr>
+<tr><td>Manifold</td><td>comments under a prediction market</td><td><code>tx gleanly manifold, thread(<i>link</i>)</code></td><td>no</td></tr>
+</table>
+<p>Every source gives the same variables: who, when, the text, what it answers, likes and replies, and where they exist a <em>rating</em>, a <em>party</em> (of a speaker), a <em>category</em> (what a source groups by instead: document type, section, journal, court and so on) and a <em>title</em> (film, market, debate or review, or the headline of a story or issue). <code>limit()</code> sets how many (100 unless you say otherwise), <code>since()</code> and <code>until()</code> the days, and <code>append</code> adds to what you have.</p>
+<pre class="plain">. tx gleanly bundestag, latest sittings(2) clear
+. tx gleanly bundestag, search(Klima) sittings(10) clear
+. tx gleanly steam, product(413150) limit(2000) language(english) clear
+. tx gleanly youtube, thread(https://www.youtube.com/watch?v=...) limit(1000) clear
+. tx gleanly hansard, search(immigration) house(commons) since(2026-01-01) limit(500) clear</pre>
+
+<h2 id="parliaments">More parliaments</h2>
+<p>These are read one sitting at a time, newest first; <code>sittings()</code> says how many. The record of the last few days is often not published yet.</p>
+<table>
+<tr><th>Source</th><th>What you get</th><th>Command</th><th>Key</th></tr>
+<tr><td>European Parliament</td><td>speeches in plenary</td><td><code>tx gleanly europarl, latest</code></td><td>no</td></tr>
+<tr><td>US Congressional Record</td><td>sections of the daily record</td><td><code>tx gleanly congress, latest</code></td><td><a href="#morekeys">key</a></td></tr>
+<tr><td>Canada</td><td>House of Commons, through openparliament.ca</td><td><code>tx gleanly canada, latest</code></td><td>no</td></tr>
+<tr><td>Austria</td><td>Nationalrat or Bundesrat, with party</td><td><code>tx gleanly austria, latest</code></td><td>no</td></tr>
+<tr><td>Switzerland</td><td>both councils; German, French or Italian</td><td><code>tx gleanly switzerland, search(Klima)</code></td><td>no</td></tr>
+<tr><td>Norway</td><td>Storting</td><td><code>tx gleanly norway, latest</code></td><td>no</td></tr>
+<tr><td>Finland</td><td>Eduskunta</td><td><code>tx gleanly finland, latest</code></td><td>no</td></tr>
+<tr><td>ParlaMint (many countries)</td><td>a corpus you download</td><td><code>tx gleanly parlamint, folder(<i>folder</i>)</code></td><td>no</td></tr>
+</table>
+
+<p><b>Going back in time.</b> <code>latest</code> means start from the newest. <code>help gleanly</code> says for each parliament how to reach earlier years; for long series use ParlaMint. Except for the Bundestag you get 100 texts unless you set <code>limit()</code>.</p>
+
+<h2 id="government">Government and politics</h2>
+<table>
+<tr><th>Source</th><th>What you get</th><th>Command</th><th>Key</th></tr>
+<tr><td>regulations.gov</td><td>public comments on US rules</td><td><code>tx gleanly regulations, search(water)</code></td><td><a href="#morekeys">key</a></td></tr>
+<tr><td>Federal Register</td><td>titles and summaries of US rules and notices</td><td><code>tx gleanly federalregister, search(water)</code></td><td>no</td></tr>
+<tr><td>UN General Debate</td><td>a corpus you download</td><td><code>tx gleanly ungd, folder(<i>folder</i>)</code></td><td>no</td></tr>
+<tr><td>Manifesto Project</td><td>party manifestos</td><td><code>tx gleanly manifesto, party(41320_202109)</code></td><td><a href="#morekeys">key</a></td></tr>
+<tr><td>Central bank speeches</td><td>a year of speeches from the BIS</td><td><code>tx gleanly centralbanks, latest</code></td><td>no</td></tr>
+<tr><td>Petitions</td><td>UK Parliament petitions</td><td><code>tx gleanly petitions, search(housing)</code></td><td>no</td></tr>
+</table>
+
+<h2 id="news">News and research</h2>
+<table>
+<tr><th>Source</th><th>What you get</th><th>Command</th><th>Key</th></tr>
+<tr><td>GDELT</td><td>headlines from news worldwide</td><td><code>tx gleanly gdelt, search(climate)</code></td><td>no</td></tr>
+<tr><td>RSS and Atom</td><td>whatever a feed holds</td><td><code>tx gleanly rss, feed(<i>address</i>)</code></td><td>no</td></tr>
+<tr><td>OpenAlex</td><td>abstracts</td><td><code>tx gleanly openalex, search(populism)</code></td><td>optional</td></tr>
+<tr><td>Crossref</td><td>abstracts</td><td><code>tx gleanly crossref, search(populism)</code></td><td>no</td></tr>
+<tr><td>arXiv</td><td>abstracts of preprints</td><td><code>tx gleanly arxiv, search(text as data)</code></td><td>no</td></tr>
+<tr><td>PubMed</td><td>biomedical abstracts</td><td><code>tx gleanly pubmed, search(loneliness)</code></td><td>no</td></tr>
+</table>
+
+<h2 id="communities">Communities and organisations</h2>
+<table>
+<tr><th>Source</th><th>What you get</th><th>Command</th><th>Key</th></tr>
+<tr><td>Wikipedia</td><td>a talk page, or the edit summaries of an article</td><td><code>tx gleanly wikipedia, thread(Stata)</code></td><td>no</td></tr>
+<tr><td>Stack Exchange</td><td>questions, answers and comments</td><td><code>tx gleanly stackexchange, search(stata) site(stackoverflow)</code></td><td>no</td></tr>
+<tr><td>GitHub</td><td>issues of a repository, or one with its comments</td><td><code>tx gleanly github, repository(<i>owner/name</i>)</code></td><td>optional</td></tr>
+<tr><td>Discourse forums</td><td>topics and replies</td><td><code>tx gleanly discourse, latest server(meta.discourse.org)</code></td><td>no</td></tr>
+<tr><td>Podcasts</td><td>transcripts, where the feed offers them</td><td><code>tx gleanly podcast, feed(<i>address</i>)</code></td><td>no</td></tr>
+<tr><td>SEC filings</td><td>company reports, such as the 10-K</td><td><code>tx gleanly sec, company(AAPL)</code></td><td><a href="#morekeys">contact address</a></td></tr>
+<tr><td>CourtListener</td><td>excerpts of US court decisions</td><td><code>tx gleanly courtlistener, search(privacy)</code></td><td><a href="#morekeys">key</a></td></tr>
+</table>
+
+<h2 id="files">Collections you download yourself</h2>
+<p><b>ParlaMint:</b> get a country's plain-text corpus, with its <code>-meta.tsv</code> files, through <a href="https://www.clarin.eu/parlamint">clarin.eu/parlamint</a>, unzip it, and name the folder. <b>UN General Debate:</b> get the corpus from the <a href="https://doi.org/10.7910/DVN/0TJX8Y">Harvard Dataverse</a>. Its files give only the year, so <code>date</code> is set to 1 September; do not analyse the day or month.</p>
+
+<h2 id="morekeys">Keys for the sources above</h2>
+<ul>
+<li><code>datagov =</code> for Congress and regulations.gov: <a href="https://api.data.gov/signup">api.data.gov/signup</a>; the key arrives by email.</li>
+<li><code>manifesto =</code>: an account at <a href="https://manifesto-project.wzb.eu">manifesto-project.wzb.eu</a>.</li>
+<li><code>courtlistener =</code>: an account and API token at <a href="https://www.courtlistener.com">courtlistener.com</a>.</li>
+<li><code>sec_contact =</code>: no key, but the SEC requires your name and email address with each request. It goes to sec.gov only.</li>
+<li><code>github =</code>, <code>openalex =</code>, <code>stackexchange =</code>: optional, for higher limits. A GitHub token is made under your account's developer settings (no scopes needed).</li>
+</ul>
+<p>Every source has its own terms on keeping and sharing what you collect, and news and research texts are usually under copyright.</p>
+<p>The Swiss service was closed for maintenance when this version was written, so that source is untried against it, as are Manifesto, CourtListener, SEC and UN General Debate sources, which need a key, an address or a download of yours.</p>
+
+<h2 id="keys">Where keys go</h2>
+<p><b>All keys go into one text file, which Stata opens for you.</b></p>
+<ol>
+<li>In Stata type <code>tx gleanly keys</code>. The file opens in the Do-file Editor (the first time it is created).</li>
+<li>Find the line for your service and paste the key after the <code>=</code> sign. No quotes. For example: <code>youtube = <i>your key</i></code></li>
+<li>Save the file (Ctrl+S, on a Mac Cmd+S).</li>
+<li>Type <code>tx gleanly keys</code> again: it lists which entries are filled in.</li>
+</ol>
+<p>The file is <code>~/.gleanly/keys.txt</code>, in your home directory. Folders starting with a dot are hidden, so use the command to open it. It is plain text and readable only by you: do not share it or copy it into a project folder. Keys never appear in your commands or datasets, and each is sent only to its own service. This first version has been used on macOS only; its plugins for Linux and Windows have not been run in Stata.</p>
+<p>This is the file as it is created:</p>
+<pre class="plain"># Keys and logins of gleanly. Keep this file to yourself; see help gleanly.
+# Put the value after the = sign and save. Leave empty what you do not use.
+
+# Bluesky: Settings, Privacy and security, App passwords (never your own password)
+bluesky_handle =
+bluesky_app_password =
+
+# Mastodon: Preferences, Development, New application (scope read)
+mastodon_server =
+mastodon_token =
+
+# YouTube: console.cloud.google.com, YouTube Data API v3, Create credentials, API key
+youtube =
+
+# Optional, for higher limits. GitHub: a token without scopes; Stack Exchange: stackapps.com; OpenAlex
+github =
+stackexchange =
+openalex =
+
+# US Congressional Record and regulations.gov: api.data.gov/signup
+datagov =
+
+# Manifesto Project: manifesto-project.wzb.eu, account, API key
+manifesto =
+
+# CourtListener: courtlistener.com, account, API token
+courtlistener =
+
+# SEC filings: no key, but the SEC wants to know who asks: your name and e-mail
+sec_contact =</pre>
+
+<h2 id="youtube">YouTube: an API key (free)</h2>
+<ol>
+<li>Go to <a href="https://console.cloud.google.com">console.cloud.google.com</a> and sign in with a Google account.</li>
+<li>Create a project (the menu at the top, <em>New project</em>), for example <em>tx research</em>.</li>
+<li>Open <em>APIs &amp; Services</em>, then <em>Library</em>, search for <em>YouTube Data API v3</em> and press <em>Enable</em>.</li>
+<li>Open <em>Credentials</em>, then <em>Create credentials</em>, then <em>API key</em>.</li>
+<li>Choose <em>Restrict key</em> and allow only the YouTube Data API v3.</li>
+<li>In Stata, <code>tx gleanly keys</code>, paste it after <code>youtube =</code> and save.</li>
+</ol>
+<p>A project may make 10,000 requests a day, and one request brings up to 100 comments.</p>
+<p><strong>Before you use the comments,</strong> read YouTube's <a href="https://developers.google.com/youtube/terms/developer-policies">Developer Policies</a>. The help file of gleanly summarises them as follows: data fetched with a key may be kept for 30 days at most, after which you delete or fetch it again, and combining data and deriving new measures from it, which is what text analysis does, is restricted. For a study, apply to the <a href="https://research.youtube">YouTube Researcher Program</a> and ask your institution.</p>
+
+<h2 id="bluesky">Bluesky: an app password</h2>
+<ol>
+<li>In Bluesky open <em>Settings</em>, <em>Privacy and security</em>, <em>App passwords</em>, and add one.</li>
+<li>Fill in <code>bluesky_handle =</code> (such as <code>name.bsky.social</code>) and <code>bluesky_app_password =</code>.</li>
+</ol>
+<p>Use an app password, never your own password. You can delete it in the same place at any time.</p>
+<pre class="plain">. tx gleanly bluesky, search(climate) limit(500) clear</pre>
+
+<h2 id="mastodon">Mastodon: an access token</h2>
+<ol>
+<li>On your own server open <em>Preferences</em>, <em>Development</em>, <em>New application</em>.</li>
+<li>Name it <em>tx</em>, tick <em>read</em> only, and submit.</li>
+<li>Open the application and copy <em>Your access token</em>.</li>
+<li>Fill in <code>mastodon_server =</code> (such as <code>mastodon.social</code>) and <code>mastodon_token =</code>.</li>
+</ol>
+<pre class="plain">. tx gleanly mastodon, public server(mastodon.social) login clear
+. tx gleanly mastodon, home server(mastodon.social) clear</pre>
+
+<h2 id="not">What is not offered, and why</h2>
+<ul>
+<li><strong>Amazon product reviews:</strong> there is no public interface for them, and copying the pages is not allowed. Researchers use published review collections; bring one in with <code>tx import</code>.</li>
+<li><strong>The Guardian, TMDB, the Apple App Store and Polymarket:</strong> their terms do not allow this use.</li>
+<li><strong>New York Times:</strong> its public interfaces closed.</li>
+<li><strong>IMDb:</strong> its conditions forbid collecting from its pages.</li>
+<li><strong>Kalshi:</strong> its interface has market data, not comments, and its developer terms limit use of that data to your own trading.</li>
+<li><strong>X, Reddit, TikTok, Facebook and Instagram:</strong> access is paid, needs approval, or goes through research programmes for academics.</li>
+</ul>
+
+<h2 id="further">Going further and resuming</h2>
+<p><b>Keep a collection in a folder</b> with <code>saving()</code>. Run the command again with <code>resume</code> and a higher <code>limit()</code> to continue where it stopped:</p>
+{{log:social-first}}
+{{log:social-resume}}
+<p>The state is <i>partial</i> because the limit stopped it, not the source. <code>gleanly update <i>folder</i></code> asks again for what is new. <b>The folder holds the real names</b>, whatever you asked for in Stata: store it like other personal data and delete it when you are done.</p>
+<p>Not every source can resume. For Steam, <code>resume</code> stops with <code>a collection from steam cannot be resumed: run it again, or add update to keep what is there</code>.</p>
+<p><b>A period:</b></p>
+{{log:social-since}}
+<p>For most sources gleanly receives the newest texts and drops those outside the period afterwards, so an old period may need a large <code>limit()</code>. If you get <code>no posts found</code>, the period may also simply be empty.</p>
+<h3>Limits at a glance</h3>
+<table><tr><th>Source</th><th>Limit</th></tr>
+<tr><td>Mastodon</td><td>by default 300 requests in 5 minutes; a server may differ</td></tr>
+<tr><td>GitHub</td><td>60 requests an hour without a token</td></tr>
+<tr><td>Manifold</td><td>500 requests a minute</td></tr>
+<tr><td>YouTube</td><td>10,000 units a day by default</td></tr>
+<tr><td>Stack Exchange</td><td>a daily quota per internet address without a key (third-party reports say about 300 requests; we could not check)</td></tr>
+<tr><td>Hacker News</td><td>none stated by the official API</td></tr>
+</table>
+<p>gleanly waits when a service says that few requests are left. Do not work around a limit.</p>
+
+<h2 id="bias">What your sample is, and is not</h2>
+<ul>
+<li><b>Who writes.</b> People who use that service and chose to post. Not "the public", not "customers", not "voters".</li>
+<li><b>What the service returns.</b> A search, a hashtag or a front page is a selection made by the service's own rules, which can change.</li>
+<li><b>Newest first.</b> A limit gives you the most recent texts. An event in those weeks can dominate.</li>
+<li><b>What has gone.</b> Deleted, hidden and moderated texts are missing, and you do not know how many.</li>
+<li><b>Who writes most.</b> A few accounts may write much of the text. <code>tabulate author, sort</code> shows it.</li>
+<li><b>Threads you picked.</b> A thread chosen because it was lively says nothing about quiet ones. Decide the rule for choosing before you look. A thread used as an example is chosen to illustrate, not to represent.</li>
+<li><b>Bots and programs.</b> Some accounts are automated or post generated text.</li>
+<li><b>Counts change.</b> Likes are those of the collection moment, and older posts had longer to gather them.</li>
+</ul>
+<p>Report the source, the exact command, the date of collection, the number of rows and what you dropped.</p>
+
+<h2 id="ethics">Ethics, terms of use and data protection</h2>
+<p>Public does not mean free to use. The people who wrote these texts did not agree to take part in your study. This is orientation, not legal advice; terms were read on 28 December 2026 and change.</p>
+<ol>
+<li><b>Ask first.</b> Your ethics board and data protection officer, before you collect. In the European Union, names, handles and texts that can be traced to a person are personal data.</li>
+<li><b>Legal basis and safeguards.</b> <a href="https://gdpr-info.eu/art-89-gdpr/">Article 89 GDPR</a> asks for safeguards in research, among them data minimisation and, where the purpose allows, pseudonymisation. Political opinions, health, religion and similar (Article 9) need particular care.</li>
+<li><b>Terms of service.</b> They differ, and some forbid automated access even to public pages (read the terms of each source). A command that works is not a permission.</li>
+<li><b>Minimise.</b> Only the items, period and variables your question needs; <code>pseudonymize</code>; <code>notext</code> if you only need counts.</li>
+<li><b>Store and delete.</b> Keep data off shared drives and repositories; set a date of deletion; respect a source's retention rule.</li>
+<li><b>Publish with care.</b> Report aggregates. Do not quote a private person word for word: the quotation can be searched. Do not share the collected texts unless terms and law allow it.</li>
+<li><b>People first.</b> Do not profile individuals. Be careful with vulnerable groups and small communities.</li>
+</ol>

@@ -1,0 +1,38 @@
+. tx token, name(nostop) stopwords(english)
+tokens nostop: 60 documents, 67181 tokens, 9420 types (from speech)
+
+. tx dtm, name(a) tokens(all)
+dtm a: 60 documents, 9563 terms,  92.0% empty cells (from speech)
+
+. tx freq, dtm(a) top(8)
+
+  +--------------------------------+
+  | term    count   docfreq   rank |
+  |--------------------------------|
+  |  the   10,309        60      1 |
+  |   of    7,271        60      2 |
+  |  and    5,550        60      3 |
+  |   to    4,678        60      4 |
+  |   in    2,856        60      5 |
+  |    a    2,342        59      6 |
+  |  our    2,295        59      7 |
+  |   we    1,912        59      8 |
+  +--------------------------------+
+
+. tx dtm, name(b) tokens(nostop)
+dtm b: 60 documents, 9420 terms,  92.8% empty cells (from speech)
+
+. tx freq, dtm(b) top(8)
+
+  +-------------------------------------+
+  |       term   count   docfreq   rank |
+  |-------------------------------------|
+  |     people     592        58      1 |
+  | government     575        53      2 |
+  |         us     507        57      3 |
+  |        can     489        57      4 |
+  |       must     377        53      5 |
+  |       upon     371        47      6 |
+  |      great     354        57      7 |
+  |        may     343        54      8 |
+  +-------------------------------------+

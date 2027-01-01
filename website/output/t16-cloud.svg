@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- This is a Stata 19.5 generated SVG file (http://www.stata.com) -->
+
+<svg version="1.1" width="6.000in" height="6.000in" viewBox="0 0 4320 4320" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<desc>Stata Graph - Graph</desc>
+	<rect x="0" y="0" width="4320" height="4320" style="fill:#FFFFFF;stroke:none"/>
+	<rect x="0.00" y="0.00" width="4320.00" height="4320.00" style="fill:#FFFFFF"/>
+	<rect x="4.32" y="4.32" width="4311.36" height="4311.36" style="fill:none;stroke:#FFFFFF;stroke-width:8.64"/>
+	<rect x="12.96" y="12.96" width="4294.08" height="4294.08" style="fill:#FFFFFF"/>
+	<rect x="17.28" y="17.28" width="4285.44" height="4285.44" style="fill:none;stroke:#FFFFFF;stroke-opacity:0.00;stroke-width:8.64"/>
+	<defs>
+		<path id="path_eDJQzkSk" d="M1712.75 271.08 M1712.75 271.08 L2607.26 271.08 L2607.26 98.28 L1712.75 98.28 L1712.75 271.08 Z" stroke-linejoin="round"/>
+	</defs>
+	<defs>
+		<clipPath id="clipPath_UQFzdNcu">
+			<use xlink:href="#path_eDJQzkSk"/>
+		</clipPath>
+	</defs>
+	<use xlink:href="#path_eDJQzkSk" style="stroke:none;fill:#FFFFFF"/>
+	<use xlink:href="#path_eDJQzkSk" style="fill:none;stroke:#3B5BDB;stroke-width:17.28" clip-path="url(#clipPath_UQFzdNcu)"/>
+	<text x="2160.00" y="245.19" style="font-family:'Helvetica';font-size:172.80px;fill:#3B5Bdb" text-anchor="middle">Democratic</text>
+	<defs>
+		<path id="path_EzfQhINk" d="M1720.04 4221.72 M1720.04 4221.72 L2599.97 4221.72 L2599.97 4048.92 L1720.04 4048.92 L1720.04 4221.72 Z" stroke-linejoin="round"/>
+	</defs>
+	<defs>
+		<clipPath id="clipPath_vPIylgMH">
+			<use xlink:href="#path_EzfQhINk"/>
+		</clipPath>
+	</defs>
+	<use xlink:href="#path_EzfQhINk" style="stroke:none;fill:#FFFFFF"/>
+	<use xlink:href="#path_EzfQhINk" style="fill:none;stroke:#D6336C;stroke-width:17.28" clip-path="url(#clipPath_vPIylgMH)"/>
+	<text x="2160.00" y="4195.83" style="font-family:'Helvetica';font-size:172.80px;fill:#D6336c" text-anchor="middle">Republican</text>
+	<text x="2160.00" y="2326.35" style="font-family:'Helvetica';font-size:475.20px;fill:#3B5Bdb" text-anchor="middle">us</text>
+	<text x="2001.78" y="2660.61" style="font-family:'Helvetica';font-size:324.00px;fill:#D6336c" text-anchor="middle">law</text>
+	<text x="1973.16" y="2962.47" style="font-family:'Helvetica';font-size:302.40px;fill:#D6336c" text-anchor="middle">country</text>
+	<text x="2306.75" y="1889.76" style="font-family:'Helvetica';font-size:280.80px;fill:#3B5Bdb" text-anchor="middle">democracy</text>
+	<text x="2368.57" y="1621.11" style="font-family:'Helvetica';font-size:237.60px;fill:#3B5Bdb" text-anchor="middle">spirit</text>
+	<text x="1456.52" y="2138.03" style="font-family:'Helvetica';font-size:237.60px;fill:#3B5Bdb" text-anchor="middle">fellow</text>
+	<text x="2807.60" y="2242.11" style="font-family:'Helvetica';font-size:237.60px;fill:#3B5Bdb" text-anchor="middle">every</text>
+	<text x="2574.99" y="2605.94" style="font-family:'Helvetica';font-size:216.00px;fill:#D6336c" text-anchor="middle">laws</text>
+	<text x="1241.60" y="2376.44" style="font-family:'Helvetica';font-size:216.00px;fill:#D6336c" text-anchor="middle">freedom</text>
+	<text x="1952.24" y="3194.00" style="font-family:'Helvetica';font-size:216.00px;fill:#D6336c" text-anchor="middle">congress</text>
+	<text x="1355.40" y="2611.20" style="font-family:'Helvetica';font-size:216.00px;fill:#D6336c" text-anchor="middle">peace</text>
+	<text x="1614.06" y="1602.75" style="font-family:'Helvetica';font-size:216.00px;fill:#3B5Bdb" text-anchor="middle">power</text>
+	<text x="2360.61" y="1386.48" style="font-family:'Helvetica';font-size:216.00px;fill:#3B5Bdb" text-anchor="middle">nation</text>
+	<text x="1420.07" y="1833.74" style="font-family:'Helvetica';font-size:194.40px;fill:#3B5Bdb" text-anchor="middle">new</text>
+	<text x="1778.76" y="1390.53" style="font-family:'Helvetica';font-size:194.40px;fill:#3B5Bdb" text-anchor="middle">let</text>
+	<text x="2407.73" y="1168.19" style="font-family:'Helvetica';font-size:194.40px;fill:#3B5Bdb" text-anchor="middle">shall</text>
+	<text x="2869.83" y="2851.50" style="font-family:'Helvetica';font-size:194.40px;fill:#D6336c" text-anchor="middle">great</text>
+	<text x="3061.80" y="2511.44" style="font-family:'Helvetica';font-size:172.80px;fill:#D6336c" text-anchor="middle">upon</text>
+	<text x="2787.62" y="3036.86" style="font-family:'Helvetica';font-size:172.80px;fill:#D6336c" text-anchor="middle">make</text>
+	<text x="2076.57" y="3371.79" style="font-family:'Helvetica';font-size:172.80px;fill:#D6336c" text-anchor="middle">government</text>
+	<text x="2983.91" y="3211.82" style="font-family:'Helvetica';font-size:172.80px;fill:#D6336c" text-anchor="middle">business</text>
+	<text x="3009.29" y="1619.76" style="font-family:'Helvetica';font-size:172.80px;fill:#3B5Bdb" text-anchor="middle">time</text>
+	<text x="1714.64" y="1175.48" style="font-family:'Helvetica';font-size:172.80px;fill:#3B5Bdb" text-anchor="middle">together</text>
+	<text x="1998.00" y="3529.61" style="font-family:'Helvetica';font-size:151.20px;fill:#D6336c" text-anchor="middle">administration</text>
+	<text x="1166.81" y="2787.78" style="font-family:'Helvetica';font-size:151.20px;fill:#D6336c" text-anchor="middle">made</text>
+	<text x="3317.76" y="2340.53" style="font-family:'Helvetica';font-size:151.20px;fill:#D6336c" text-anchor="middle">one</text>
+	<text x="3175.47" y="2000.33" style="font-family:'Helvetica';font-size:151.20px;fill:#3B5Bdb" text-anchor="middle">can</text>
+	<text x="3268.08" y="1836.84" style="font-family:'Helvetica';font-size:129.60px;fill:#3B5Bdb" text-anchor="middle">change</text>
+	<text x="2989.44" y="1441.70" style="font-family:'Helvetica';font-size:129.60px;fill:#3B5Bdb" text-anchor="middle">life</text>
+	<text x="1348.25" y="1346.79" style="font-family:'Helvetica';font-size:129.60px;fill:#3B5Bdb" text-anchor="middle">people</text>
+	<text x="1089.05" y="1810.38" style="font-family:'Helvetica';font-size:129.60px;fill:#3B5Bdb" text-anchor="middle">men</text>
+	<text x="3368.52" y="2178.26" style="font-family:'Helvetica';font-size:129.60px;fill:#3B5Bdb" text-anchor="middle">still</text>
+	<text x="2960.01" y="1291.44" style="font-family:'Helvetica';font-size:129.60px;fill:#3B5Bdb" text-anchor="middle">just</text>
+	<text x="1113.21" y="1566.17" style="font-family:'Helvetica';font-size:129.60px;fill:#3B5Bdb" text-anchor="middle">land</text>
+	<text x="1009.53" y="2937.63" style="font-family:'Helvetica';font-size:129.60px;fill:#D6336c" text-anchor="middle">executive</text>
+	<text x="2261.93" y="983.10" style="font-family:'Helvetica';font-size:108.00px;fill:#3B5Bdb" text-anchor="middle">children</text>
+	<text x="1757.16" y="998.76" style="font-family:'Helvetica';font-size:108.00px;fill:#3B5Bdb" text-anchor="middle">pledge</text>
+	<text x="2924.64" y="1144.56" style="font-family:'Helvetica';font-size:108.00px;fill:#3B5Bdb" text-anchor="middle">sacred</text>
+	<text x="916.11" y="1931.75" style="font-family:'Helvetica';font-size:108.00px;fill:#3B5Bdb" text-anchor="middle">see</text>
+	<text x="2389.91" y="869.70" style="font-family:'Helvetica';font-size:108.00px;fill:#3B5Bdb" text-anchor="middle">generation</text>
+	<text x="1808.06" y="849.05" style="font-family:'Helvetica';font-size:108.00px;fill:#3B5Bdb" text-anchor="middle">powerful</text>
+	<text x="2642.09" y="2380.35" style="font-family:'Helvetica';font-size:108.00px;fill:#D6336c" text-anchor="middle">full</text>
+	<text x="3033.32" y="2663.04" style="font-family:'Helvetica';font-size:108.00px;fill:#D6336c" text-anchor="middle">force</text>
+	<text x="1259.15" y="3105.71" style="font-family:'Helvetica';font-size:108.00px;fill:#D6336c" text-anchor="middle">party</text>
+	<text x="2758.59" y="3330.35" style="font-family:'Helvetica';font-size:86.40px;fill:#D6336c" text-anchor="middle">policy</text>
+	<text x="3173.45" y="2989.20" style="font-family:'Helvetica';font-size:86.40px;fill:#D6336c" text-anchor="middle">years</text>
+	<text x="3394.71" y="2802.63" style="font-family:'Helvetica';font-size:86.40px;fill:#D6336c" text-anchor="middle">election</text>
+	<text x="3365.82" y="2655.62" style="font-family:'Helvetica';font-size:86.40px;fill:#D6336c" text-anchor="middle">earth</text>
+	<text x="1303.96" y="3309.83" style="font-family:'Helvetica';font-size:86.40px;fill:#D6336c" text-anchor="middle">enforcement</text>
+	<text x="882.63" y="2516.57" style="font-family:'Helvetica';font-size:86.40px;fill:#D6336c" text-anchor="middle">thank</text>
+	<text x="3447.63" y="2547.89" style="font-family:'Helvetica';font-size:86.40px;fill:#D6336c" text-anchor="middle">order</text>
+	<text x="2738.61" y="2008.70" style="font-family:'Helvetica';font-size:86.40px;fill:#3B5Bdb" text-anchor="middle">confidence</text>
+	<text x="1001.70" y="1668.09" style="font-family:'Helvetica';font-size:86.40px;fill:#3B5Bdb" text-anchor="middle">domestic</text>
+	<text x="850.91" y="2056.22" style="font-family:'Helvetica';font-size:86.40px;fill:#3B5Bdb" text-anchor="middle">action</text>
+	<text x="843.62" y="2171.91" style="font-family:'Helvetica';font-size:86.40px;fill:#3B5Bdb" text-anchor="middle">common</text>
+	<text x="3491.64" y="2050.28" style="font-family:'Helvetica';font-size:86.40px;fill:#3B5Bdb" text-anchor="middle">stand</text>
+	<text x="3398.63" y="1676.60" style="font-family:'Helvetica';font-size:86.40px;fill:#3B5Bdb" text-anchor="middle">today</text>
+	<text x="2656.13" y="985.26" style="font-family:'Helvetica';font-size:86.40px;fill:#3B5Bdb" text-anchor="middle">task</text>
+	<text x="3608.28" y="1944.71" style="font-family:'Helvetica';font-size:86.40px;fill:#3B5Bdb" text-anchor="middle">experience</text>
+	<text x="3398.90" y="1571.97" style="font-family:'Helvetica';font-size:86.40px;fill:#3B5Bdb" text-anchor="middle">work</text>
+</svg>

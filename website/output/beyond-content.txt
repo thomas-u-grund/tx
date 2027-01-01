@@ -1,0 +1,37 @@
+. tx stm, dtm(m) k(6) content(modern) frame(words) top(6)
+documents: 1841   words: 1353   iterations: 15   (from paragraph)
+
+  topic  share  words
+      1  0.289  world new peace freedom nations people
+      2  0.172  one american states government day people
+      3  0.180  must government americans public people believe
+      4  0.127  can nation without spirit need people
+      5  0.137  god president fellow united citizens america
+      6  0.094  us let work together war shall
+
+. frame words: list group topic rank prob if topic == 1, noobs sepby(group)
+
+  +--------------------------------------+
+  |       group   topic   rank      prob |
+  |--------------------------------------|
+  |         all       1      1     world |
+  |         all       1      2       new |
+  |         all       1      3     peace |
+  |         all       1      4   freedom |
+  |         all       1      5   nations |
+  |         all       1      6    people |
+  |--------------------------------------|
+  | before 1945       1      1      must |
+  | before 1945       1      2     peace |
+  | before 1945       1      3     world |
+  | before 1945       1      4   nations |
+  | before 1945       1      5    nation |
+  | before 1945       1      6    people |
+  |--------------------------------------|
+  |  since 1945       1      1     world |
+  |  since 1945       1      2       new |
+  |  since 1945       1      3   freedom |
+  |  since 1945       1      4     peace |
+  |  since 1945       1      5   nations |
+  |  since 1945       1      6    people |
+  +--------------------------------------+

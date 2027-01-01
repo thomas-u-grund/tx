@@ -1,0 +1,25 @@
+. tx similar freedom, vectors(v) top(8)
+
+Closest to freedom
+
+                 freedom     1.0000
+                  mighty     0.9294
+                  ballot     0.9290
+                 advance     0.9009
+                   ideal     0.8400
+               america's     0.7230
+                 secured     0.6895
+                 mankind     0.6710
+
+. tx similar economy, vectors(v) top(8)
+
+Closest to economy
+
+                 economy     1.0000
+                  strict     0.9798
+               strongest     0.9777
+             expenditure     0.9441
+                 world's     0.8888
+            expenditures     0.8597
+                  public     0.2452
+                    vote     0.1902

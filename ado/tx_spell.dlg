@@ -1,0 +1,55 @@
+// spell - Spelling suggestions (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_spell")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 196
+
+SCRIPT PREINIT
+BEGIN
+  program initialize
+END
+
+DIALOG main, title("tx spell - Spelling suggestions") tabtitle("Main")
+BEGIN
+  TEXT tx_0_0 20 17 245 ., label("Tokens (from tx token) *")
+  COMBOBOX cb_0_0 270 14 310 ., dropdown contents(toks) option(tokens)
+  TEXT tx_0_1 20 43 245 ., label("New frame for the results *")
+  EDIT ed_0_1 270 40 310 ., option(frame)
+  TEXT tx_0_2 20 69 245 ., label("Only words used at most # times")
+  EDIT ed_0_2 270 66 310 ., option(maxcount)
+  TEXT tx_0_3 20 95 245 ., label("Largest edit distance")
+  EDIT ed_0_3 270 92 310 ., option(distance)
+  TEXT tx_0_4 20 121 245 ., label("Suggestions per word")
+  EDIT ed_0_4 270 118 310 ., option(suggestions)
+  CHECKBOX ck_0_5 270 144 310 ., label("Replace what already has that name") option(replace)
+END
+
+LIST toks
+BEGIN
+  ""
+END
+
+PROGRAM initialize
+BEGIN
+  put "_tx_dialog tx_spell"
+  stata hidden immediate
+END
+
+PROGRAM command
+BEGIN
+  require main.cb_0_0
+  require main.ed_0_1
+  put "tx spell"
+  beginoptions
+    optionarg main.cb_0_0
+    optionarg main.ed_0_1
+    optionarg main.ed_0_2
+    optionarg main.ed_0_3
+    optionarg main.ed_0_4
+    option main.ck_0_5
+  endoptions
+END

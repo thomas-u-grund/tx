@@ -1,0 +1,20 @@
+. tx token, name(two) stopwords(english) ngrams(2)
+tokens two: 60 documents, 22824 tokens, 18738 types (from speech)
+
+. tx dtm, name(d) tokens(two)
+dtm d: 60 documents, 18738 terms,  98.1% empty cells (from speech)
+
+. tx freq, dtm(d) top(8)
+
+  +---------------------------------------------+
+  |               term   count   docfreq   rank |
+  |---------------------------------------------|
+  |      united_states     165        43      1 |
+  |             let_us     101        27      2 |
+  |    fellow_citizens      79        33      3 |
+  |    american_people      41        27      4 |
+  | federal_government      33        14      5 |
+  |          years_ago      28        23      6 |
+  |         four_years      26        14      7 |
+  | general_government      25        13      8 |
+  +---------------------------------------------+

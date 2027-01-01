@@ -1,0 +1,71 @@
+<h1>Tutorial {{tut:counting}}: Describe, count and compare</h1>
+<p class="lead">How long and how readable the texts are, which words are frequent, which set two groups apart, and pictures of it.</p>
+
+<div class="note"><p><b>Try it first.</b> <a href="try-parties.html">Guess which party said it</a> from a handful of words. No Stata needed.</p></div>
+
+<h2 id="use">What this is good for</h2>
+<p>Counting is the simplest method and often the most convincing one, because readers can check it. Use it to describe a corpus, to see how two groups of authors differ, and to find words that deserve a closer look. Typical questions: what do complaints from one region mention that others do not; which words separate two parties.</p>
+
+
+<h2 id="stats">Length, diversity, readability: <code>tx stats</code></h2>
+<p>Before measuring anything, look at the corpus. The examples use the inaugural addresses.</p>
+{{log:describe-load}}
+{{log:describe-stats}}
+<table>
+<tr><th>Option</th><th>Statistic</th></tr>
+<tr><td><code>words sentences syllables</code></td><td>counts</td></tr>
+<tr><td><code>flesch</code></td><td>Flesch reading ease: higher is easier (60&ndash;70 is plain English)</td></tr>
+<tr><td><code>fk</code></td><td>Flesch&ndash;Kincaid grade: the US school grade needed</td></tr>
+<tr><td><code>ttr</code></td><td>different words divided by all words. It falls as texts get longer.</td></tr>
+<tr><td><code>mattr(100)</code></td><td>the same ratio averaged over windows of 100 words; comparable across lengths</td></tr>
+</table>
+<p>There are more measures, all computed the same way:</p>
+{{log:describe-stats2}}
+<table>
+<tr><th>Options</th><th>What they are</th></tr>
+<tr><td><code>fog smog ari coleman lix rix forcast</code></td><td>other reading-difficulty formulas</td></tr>
+<tr><td><code>cttr herdan guiraud maas yulek simpson hapax entropy</code></td><td>vocabulary measures; most depend on the length of the text</td></tr>
+<tr><td><code>mtld hdd</code></td><td>vocabulary measures made to depend less on length</td></tr>
+</table>
+
+<h2 id="freq">Frequent words by group</h2>
+{{log:t04-freq}}
+<p>The two lists look almost the same. Frequency alone rarely shows what differs.</p>
+<p><code>by(party)</code> counts within each group. The shared words at the top are what this kind of text is about, a genre more than a position. In the lists of <code>tx freq</code>, <code>count</code> is the total number of occurrences and <code>docfreq</code> the number of documents that use the word.</p>
+
+<h2 id="cloud">A word cloud</h2>
+{{log:t04-cloud}}
+<figure><img src="t04-cloud.svg" alt="Size stands for how often a word occurs. Colour and direction carry no meaning."><figcaption>Larger words are more frequent and sit nearer the middle. Colour, direction and angle carry no meaning.</figcaption></figure>
+<p><code>vertical(30)</code> sets 30% of the words upright; leave it out for all words level. <code>colors()</code> picks your own colours:</p>
+{{log:t04-colors}}
+<figure><img src="t04-cloud-green.svg" alt="The same word cloud in shades of green on white."><figcaption>The same words, in greens.</figcaption></figure>
+<p>A word cloud is good for a first impression or a slide. It is poor for comparing numbers: readers judge sizes badly, and long words look bigger than short ones. Use a table or bar chart for any claim.</p>
+
+<h3 id="comparison">A comparison cloud: groups in one picture</h3>
+<p>With <code>by()</code> each word goes to the group that uses it unusually often, and each group gets its own part of the circle and colour.</p>
+{{log:t16-cloud}}
+<figure><img src="t16-cloud.svg" alt="Words that Democratic and Republican presidents use unusually often."><figcaption>Words by the party of the president.</figcaption></figure>
+<p>Unlike an ordinary cloud, size here shows how unusual a word is for its group. Words both sides use equally are absent. As with keyness, this is a lead to follow in the texts.</p>
+<p>Be careful with the reading. The speeches span more than two centuries, and the parties held the presidency in different periods. A word may mark a party's cloud because of <b>when</b> its presidents spoke, not because of the party. To compare parties, compare speeches from the same period.</p>
+<p><code>by()</code> takes 2 to 8 groups, for example eras. Add <code>common</code> to see instead the words that all the groups use.</p>
+<pre class="plain">tx webuse inaugural, clear
+generate str10 era = cond(year &lt; 1900, "1789-1899", cond(year &lt; 1990, "1900-1989", "since 1990"))
+tx dtm, name(m) stopwords(english) numbers(drop)
+tx plot cloud, dtm(m) by(era) top(90)</pre>
+
+<h2 id="keyness">Keyness: what sets a group apart</h2>
+<p><b>Keyness</b> asks which words one group uses more than you would expect from the other group.</p>
+{{log:t04-keyness}}
+<figure><img src="t04-keyness.svg" alt="Words to the right are typical of Democrats, to the left of Republicans."><figcaption>Words to the right are typical of Democrats, to the left of Republicans.</figcaption></figure>
+<p><code>measure()</code> chooses the test statistic (for example <code>measure(lr)</code>, the likelihood ratio) and <code>mincount()</code> leaves out rare words. <i>Democracy</i> stands out on one side and <i>law</i> on the other. A keyness list is a lead, not a finding: read the word in its context: <code>tx kwic</code> lists each occurrence with the words around it. The addresses span more than two centuries, and both parties changed.</p>
+<p>How to read the table: <code>n_target</code> and <code>n_reference</code> are the raw counts in the two groups; <code>logratio</code> is the base-2 logarithm of how much more often, relative to all words, the target group uses the term, so 1 means twice as often and 2 four times; <code>stat</code> and <code>p</code> say how surprising the difference would be if both groups drew words from the same pool. With thousands of words tested, some small p-values arise by chance. And one speaker who repeats a word can produce a strong result. The keyness table does not show in how many documents a word occurs, so check that with <code>tx kwic</code>, which reports the number of documents with a match.</p>
+
+<div class="note"><p>With many words tested, some will look significant by luck, and the test treats every word as an independent draw, which words in a speech are not. Read the p-values as a ranking, and check words with <code>tx kwic</code>.</p></div>
+
+<h2 id="zipf">Zipf's law</h2>
+<p>A few words are very frequent and most are rare. The plot shows it.</p>
+{{log:t04-zipf}}
+<figure><img src="t04-zipf.svg" alt="Frequency against rank, both on logarithmic scales."><figcaption>Frequency against rank, both on logarithmic scales.</figcaption></figure>
+<p>The nearly straight line is what almost every collection of texts looks like. It has a practical consequence: most words are too rare to say anything about, and a few very common ones dominate any count that is not weighted or filtered.</p>
+
+<p>The pictures of <code>tx plot</code> are ordinary Stata graphs: options such as <code>title()</code> and <code>name()</code> work, and <code>graph export</code> saves them.</p>

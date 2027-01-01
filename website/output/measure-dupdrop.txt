@@ -1,0 +1,5 @@
+. bysort copy (id): drop if _n > 1 & !missing(copy)
+(5 observations deleted)
+
+. count
+  9

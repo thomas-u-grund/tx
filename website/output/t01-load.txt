@@ -1,0 +1,21 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. describe
+
+Contains data
+ Observations:            60                  Inaugural addresses of US presidents
+    Variables:             5                  
+                                              (_dta has notes)
+----------------------------------------------------------------------------------------------------
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+----------------------------------------------------------------------------------------------------
+docid           str15   %15s                  year and name
+year            int     %8.0g                 year of the address
+president       str10   %10s                  president
+party           str21   %21s                  party
+speech          strL    %9s                   text of the inaugural address
+----------------------------------------------------------------------------------------------------
+Sorted by: 

@@ -1,0 +1,20 @@
+. tx token, name(st) stopwords(english) stem
+tokens st: 60 documents, 67181 tokens, 5539 types (from speech)
+
+. tx dtm, name(c) tokens(st)
+dtm c: 60 documents, 5539 terms,  89.4% empty cells (from speech)
+
+. tx freq, dtm(c) top(8)
+
+  +---------------------------------+
+  |   term   count   docfreq   rank |
+  |---------------------------------|
+  | nation     715        59      1 |
+  | govern     668        55      2 |
+  |  peopl     640        58      3 |
+  |     us     507        57      4 |
+  |    can     489        57      5 |
+  |  state     463        49      6 |
+  |  great     389        57      7 |
+  |  power     384        54      8 |
+  +---------------------------------+

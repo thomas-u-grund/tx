@@ -1,0 +1,54 @@
+// setup - Download or install a model (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_setup")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 352
+
+DIALOG main, title("tx setup - Download or install a model") tabtitle("Main")
+BEGIN
+  TEXT tx_0_0 20 17 245 ., label("Model (pick one, or type a name)")
+  COMBOBOX cb_0_0 270 14 310 ., dropdown contents(list_0_0)
+  CHECKBOX ck_0_1 270 40 310 ., label("Download it from Hugging Face") option(download)
+  TEXT tx_0_2 20 69 245 ., label("Or install a model file (GGUF)")
+  FILE fi_0_2 270 66 310 ., label("Browse...") option(from)
+  CHECKBOX ck_0_3 270 92 310 ., label("Remove this model") option(remove)
+  CHECKBOX ck_0_4 270 118 310 ., label("Replace what already has that name") option(replace)
+  TEXT tx_note0 20 147 560 ., label("bge_small: embedding; English; 37 MB; mit")
+  TEXT tx_note1 20 173 560 ., label("granite_en: embedding; English; 63 MB; apache-2.0")
+  TEXT tx_note2 20 199 560 ., label("granite_multi: embedding; 12 languages; 303 MB; apache-2.0")
+  TEXT tx_note3 20 225 560 ., label("e5_multi: embedding; about 100 languages; 132 MB; mit")
+  TEXT tx_note4 20 251 560 ., label("bge_m3: embedding; many languages; 635 MB; mit")
+  TEXT tx_note5 20 277 560 ., label("nli_en: zeroshot; English; 167 MB; apache-2.0")
+  TEXT tx_note6 20 303 560 ., label("lang_id: classify; 20 languages; 304 MB; mit")
+END
+
+LIST list_0_0
+BEGIN
+  ""
+  bge_small
+  granite_en
+  granite_multi
+  e5_multi
+  bge_m3
+  nli_en
+  lang_id
+END
+
+PROGRAM command
+BEGIN
+  put "tx setup"
+  if !main.cb_0_0.iseq("") {
+    put " "
+    put main.cb_0_0
+  }
+  beginoptions
+    option main.ck_0_1
+    optionarg /quoted main.fi_0_2
+    option main.ck_0_3
+    option main.ck_0_4
+  endoptions
+END

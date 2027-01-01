@@ -1,0 +1,29 @@
+. tx llm code, provider(ollama) model(llama3.1:8b-instruct-q4_0) codebook(tone.txt) categories(posit
+> ive negative neutral) ///
+>     generate(tone) cache(tone_cache.jsonl)
+coded now: 15   from the cache: 0   empty: 0
+tokens: 2274 in, 105 out
+
+. list stars tone review, noobs string(55)
+
+  +------------------------------------------------------------------------------+
+  | stars       tone   review                                                    |
+  |------------------------------------------------------------------------------|
+  |     5   positive   Absolutely wonderful kettle. It boils fast and looks gr.. |
+  |     1   negative   Stopped working after two weeks. A complete waste of mo.. |
+  |     3    neutral   The box contains the kettle, a manual and a spare filter. |
+  |     4   positive   Good value and the delivery was quick.                    |
+  |     2   negative   Not very happy. The lid is loose and the handle gets hot. |
+  |------------------------------------------------------------------------------|
+  |     5   positive   I love this lamp. The light is warm and soft.             |
+  |     4   positive   Not bad at all, rather pleased with it.                   |
+  |     1   negative   Terrible. It arrived broken and nobody answered my emai.. |
+  |     2   negative   I expected more; the switch feels cheap.                  |
+  |     3    neutral   It arrived on Tuesday. I have not used it yet.            |
+  |------------------------------------------------------------------------------|
+  |     5   positive   Very comfortable chair, the best purchase I made this y.. |
+  |     1   negative   The screws were missing and support was rude. Awful exp.. |
+  |     4   positive   Sturdy and easy to assemble. Happy with it.               |
+  |     2   negative   It squeaks constantly. Annoying!                          |
+  |     3    neutral   The seat is 45 cm high and the fabric is grey.            |
+  +------------------------------------------------------------------------------+

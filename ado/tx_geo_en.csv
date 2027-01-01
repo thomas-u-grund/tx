@@ -1,0 +1,820 @@
+category,term
+BI,burundi
+BI,burundian*
+BI,bujumbura
+DJ,djibouti
+DJ,djiboutian*
+ER,eritrea
+ER,eritrean*
+ER,asmara
+ET,ethiopia
+ET,ethiopian*
+ET,addis ababa
+KE,kenya
+KE,kenyan*
+KE,nairobi
+KM,comoros
+KM,comorian*
+KM,moroni
+MG,madagascar
+MG,madagas*
+MG,malagas*
+MG,antananarivo
+MU,mauritius
+MU,mauritian*
+MU,port louis
+MW,malawi
+MW,malawian*
+MW,lilongwe
+MZ,mozambique
+MZ,mozambican*
+MZ,maputo
+RE,reunion
+RE,réunion
+RE,réunionese
+RE,reunionese*
+RE,reunionnais
+RW,rwanda
+RW,rwandan*
+RW,kigali
+SC,seychelles
+SC,seychelloise
+SC,seychellois
+SO,somalia
+SO,somali*
+SO,somalian*
+SO,mogadishu
+TZ,tanzania
+TZ,tanzanian*
+TZ,dodoma
+TZ,dar es salaam
+UG,uganda
+UG,ugandan*
+UG,kampala
+YT,mayotte
+YT,mahoran*
+YT,mamoudzou
+ZM,zambia
+ZM,zambian*
+ZM,lusaka
+ZW,zimbabwe
+ZW,zimbabwean*
+ZW,harare
+AO,angola
+AO,angolan*
+AO,luanda
+CD,democratic republic congo
+CD,dr congo
+CD,drc
+CD,democratic republic congolese
+CD,dr congolese
+CD,kinshasa
+CF,central african republic
+CF,central african*
+CF,bangui
+CG,congo
+CG,congo republic
+CG,congolese
+CG,brazzaville
+CM,cameroon
+CM,cameroonian*
+CM,yaounde
+CM,yaoundé
+GA,gabon
+GA,gabonese
+GA,libreville
+GQ,equatorial guinea
+GQ,equatorial guinean*
+GQ,equatoguinean*
+GQ,malabo
+ST,sao tome and principe
+ST,são tomé und príncipe
+ST,sao tomean*
+TD,chad
+TD,chadian*
+TD,n'djamena
+DZ,algeria
+DZ,algerian*
+DZ,algiers
+EG,egypt
+EG,egyptian*
+EG,cairo
+EH,western sahara
+EH,western saharan*
+EH,el aaiun
+LY,libya
+LY,libyan*
+LY,tripoli
+MA,morocco
+MA,moroccan*
+MA,rabat
+SD,sudan
+SD,sudanese
+SD,khartoum
+SS,south sudan
+SS,s sudan
+SS,s sudanese
+SS,juba
+TN,tunisia
+TN,tunisian*
+TN,tunis
+BW,botswana
+BW,botswanan*
+BW,gaborone
+LS,lesotho
+LS,lesothonian*
+LS,maseru
+NA,namibia
+NA,namibian*
+NA,windhoek
+SZ,swaziland
+SZ,swazi*
+SZ,lobamba
+SZ,mbabane
+ZA,south africa
+ZA,s african
+ZA,sa
+ZA,south african*
+ZA,s african*
+ZA,cape town
+ZA,johannesburg
+ZA,pretoria
+BF,burkina faso
+BF,burkinabe*
+BF,ouagadougou
+BJ,benin
+BJ,beninese
+BJ,beninois
+BJ,porto novo
+CI,ivory coast
+CI,côte d'ivoire
+CI,i coast
+CI,ivorian*
+CI,yamoussoukro
+CI,abidjan
+CV,cape verde
+CV,cape verdean*
+CV,praia
+GH,ghana
+GH,ghanaian*
+GH,accra
+GM,gambia
+GM,gambian*
+GM,banjul
+GN,guinea
+GN,guinean*
+GN,conakry
+GW,guinea bissau
+GW,guinea bissauan*
+GW,bissau
+LR,liberia
+LR,liberian*
+LR,monrovia
+ML,mali
+ML,malian*
+ML,bamako
+MR,mauritania
+MR,mauritanian*
+MR,nouakchott
+NE,niger
+NE,nigerien*
+NE,niamey
+NG,nigeria
+NG,nigerian*
+NG,abuja
+NG,lagos
+SH,saint helena
+SH,st helena
+SH,saint helenian*
+SH,st helenian*
+SH,jamestown
+SL,sierra leone
+SL,sierra leonean*
+SL,freetown
+SN,senegal
+SN,senegalese
+SN,dakar
+TG,togo
+TG,togolese
+TG,lome
+TG,lomé
+AG,antigua and barbuda
+AG,antiguan*
+AG,barbudan*
+AI,anguilla
+AI,anguillan*
+AI,the valley
+AW,aruba
+AW,aruban*
+AW,oranjestad
+BB,barbados
+BB,barbadian*
+BB,bridgetown
+BL,saint barthelemy
+BL,saint-barthelemy
+BL,saint-barthélemy
+BL,st barthelemy
+BL,barthelemois
+BL,gustavia
+BQ,bonaire
+BQ,bonairean*
+BQ,kralendijk
+BS,bahamas
+BS,bahamian*
+BS,nassau
+CU,cuba
+CU,cuban*
+CU,havana
+CW,curacao
+CW,curacaoan*
+CW,willemstad
+DM,commonwealth of dominica
+DM,commonwealth dominican*
+DM,roseau
+DO,dominican republic
+DO,dominican*
+DO,santo domingo
+GD,grenada
+GD,grenadian*
+GD,saint george's
+GD,st george's
+GP,guadeloupe
+GP,guadeloupean*
+GP,basse-terre
+HT,haiti
+HT,haitian*
+HT,port au prince
+HT,port-au-prince
+JM,jamaica
+JM,jamaican*
+JM,kingston
+KN,saint kitts and nevis
+KN,st kitts and nevis
+KN,kittitian*
+KN,nevisian*
+KN,basseterre
+KY,cayman islands
+KY,cayman island*
+KY,caymanian*
+LC,saint lucia
+LC,st lucia
+LC,saint lucian*
+LC,st lucian*
+LC,castries
+MF,saint martin
+MF,st martin
+MF,saint martiner*
+MF,st martiner*
+MF,marigot
+MQ,martinique
+MQ,martinican*
+MS,montserrat
+MS,montserratian*
+MS,brades
+PR,puerto rico
+PR,puerto rican*
+PR,san juan
+SX,sint maarten
+SX,st maarten
+SX,sint maartener*
+SX,st maartener*
+SX,philipsburg
+TC,turks and caicos islands
+TC,turks and caicos island*
+TC,cockburn town
+TT,trinidad and tobago
+TT,trinidad
+TT,trinidadian*
+TT,tobagonian*
+TT,trinbagonian*
+TT,port of spain
+VC,saint vincent and the grenadines
+VC,st vincent and the grenadines
+VC,vincentian*
+VC,kingstown
+VG,british virgin islands
+VG,virgin island*
+VG,road town
+VI,united states virgin islands
+VI,us virgin islands
+VI,united states virgin island*
+VI,us virgin island*
+VI,charlotte amalie
+BZ,belize
+BZ,belizean*
+BZ,belmopan
+CR,costa rica
+CR,costa rican*
+CR,ticos
+CR,san jose
+GT,guatemala
+GT,guatemalan*
+GT,guatemala city
+HN,honduras
+HN,honduran*
+HN,tegucigalpa
+MX,mexico
+MX,mexican*
+MX,mexico city
+NI,nicaragua
+NI,nicaraguan*
+NI,managua
+PA,panama
+PA,panamanian*
+PA,panama city
+SV,el salvador
+SV,salvadoran*
+SV,san salvador
+AR,argentina
+AR,argentine*
+AR,argentinian*
+AR,buenos aires
+BO,bolivia
+BO,bolivian*
+BO,sucre
+BO,la paz
+BR,brazil
+BR,brazilian*
+BR,brasilia
+BR,sao paulo
+BR,rio
+CL,chile
+CL,chilean*
+CL,santiago
+CO,colombia
+CO,colombian*
+CO,bogota
+EC,ecuador
+EC,ecuadorian*
+EC,quito
+FK,falkland islands
+FK,falkland island*
+GF,french guiana
+GF,french guianese
+GY,guyana
+GY,guyanese
+PE,peru
+PE,peruvian*
+PE,lima
+PY,paraguay
+PY,paraguayan*
+PY,asuncion
+SR,suriname
+SR,surinamese
+SR,paramaribo
+UY,uruguay
+UY,uruguayan*
+UY,montevideo
+VE,venezuela
+VE,venezuelan*
+VE,caracas
+BM,bermuda
+BM,bermudan*
+CA,canada
+CA,canadian*
+CA,ottawa
+CA,toronto
+CA,quebec
+GL,greenland
+GL,greenlander*
+GL,nuuk
+PM,saint pierre and miquelon
+PM,st pierre and miquelon
+PM,saint pierrais
+PM,miquelonnais
+PM,saint pierre
+US,united states
+US,us
+US,american*
+US,washington
+US,new york
+KG,kyrgyzstan
+KG,kyrgyz*
+KG,bishkek
+KZ,kazakhstan
+KZ,kazakh*
+KZ,astana
+TJ,tajikistan
+TJ,tajiks*
+TJ,dushanbe
+TM,turkmenistan
+TM,turkmen*
+TM,ashhabad
+UZ,uzbekistan
+UZ,uzbek*
+UZ,tashkent
+CN,china
+CN,chinese
+CN,beijing
+CN,shanghai
+HK,hong kong
+HK,hongkongese
+JP,japan
+JP,japanese
+JP,tokyo
+KP,north korea
+KP,n korea
+KP,north korean*
+KP,n korean*
+KP,dprk
+KP,pyongyang
+KR,south korea
+KR,s korea
+KR,south korean
+KR,s korean*
+KR,seoul
+MN,mongolia
+MN,mongolian*
+MN,ulan bator
+MO,macao
+MO,macau
+MO,macanese
+TW,taiwan
+TW,taiwanese
+TW,taipei
+AF,afghanistan
+AF,afghan*
+AF,kabul
+BD,bangladesh
+BD,bangladeshi*
+BD,dhaka
+BD,dacca
+BT,bhutan
+BT,bhutanese
+BT,thimphu
+IN,india
+IN,indian*
+IN,mumbai
+IN,new delhi
+IR,iran
+IR,iranian*
+IR,tehran
+LK,sri lanka
+LK,sri lankan*
+LK,colombo
+MV,maldives
+MV,maldivian*
+NP,nepal
+NP,nepali
+NP,nepalese
+NP,katmandu
+NP,kathmandu
+PK,pakistan
+PK,pakistani*
+PK,islamabad
+BN,brunei
+BN,bruneian*
+ID,indonesia
+ID,indonesian*
+ID,jakarta
+KH,cambodia
+KH,cambodian*
+KH,phnom penh
+LA,laos
+LA,laotian*
+LA,vientiane
+MM,myanmar
+MM,burma
+MM,myanmarese
+MM,burmese
+MM,yangon
+MM,naypyidaw
+MY,malaysia
+MY,malaysian*
+MY,kuala lumpur
+MY,putrajaya
+PH,philippines
+PH,philippine
+PH,filipino*
+PH,filipina*
+PH,manila
+SG,singapore
+SG,singaporean*
+TH,thailand
+TH,thai
+TH,bangkok
+TL,east timor
+TL,timor leste
+TL,east timorese
+TL,dili
+VN,viet nam
+VN,vietnam
+VN,vietnamese
+VN,hanoi
+VN,ho chi minh
+VN,saigon
+AE,united arab emirates
+AE,uae
+AE,emirati*
+AE,emiri*
+AE,dubai
+AE,abu dhabi
+AM,armenia
+AM,armenian*
+AM,yerevan
+AZ,azerbaijan
+AZ,azerbaijani*
+AZ,azeri*
+AZ,baku
+BH,bahrain
+BH,bahraini*
+BH,manama
+CY,cyprus
+CY,cypriot*
+CY,nicosia
+GE,georgia
+GE,georgian*
+GE,tbilisi
+IL,israel
+IL,israeli*
+IL,jerusalem
+IQ,iraq
+IQ,iraqi*
+IQ,baghdad
+JO,jordan
+JO,jordanian*
+JO,amman
+KW,kuwait
+KW,kuwaiti*
+KW,kuwait city
+LB,lebanon
+LB,lebanese
+LB,beirut
+OM,oman
+OM,omani*
+OM,muscat
+PS,palestine
+PS,palestinian*
+PS,gaza city
+PS,gaza
+PS,west bank
+QA,qatar
+QA,qatari*
+QA,doha
+SA,saudi arabia
+SA,saudi*
+SA,riyadh
+SY,syria
+SY,syrian*
+SY,damascus
+TR,turkey
+TR,turk*
+TR,ankara
+TR,istanbul
+YE,yemen
+YE,yemeni*
+YE,sana'a
+BG,bulgaria
+BG,bulgarian*
+BG,sofia
+BY,belarus
+BY,belarusian*
+BY,minsk
+CZ,czech republic
+CZ,czech*
+CZ,prague
+HU,hungary
+HU,hungarian*
+HU,budapest
+MD,moldova
+MD,moldovan*
+MD,chisinau
+PL,poland
+PL,polish
+PL,pole*
+PL,warsaw
+RO,romania
+RO,romanian*
+RO,bucharest
+RU,russia
+RU,russian*
+RU,moscow
+SK,slovakia
+SK,slovak*
+SK,bratislava
+UA,ukraine
+UA,ukrainian*
+UA,kiev
+UA,kyiv
+AX,aland islands
+AX,aland island*
+AX,alandish
+AX,mariehamn
+DK,denmark
+DK,danish
+DK,dane*
+DK,copenhagen
+EE,estonia
+EE,estonian*
+EE,tallinn
+FI,finland
+FI,finnish
+FI,finn*
+FI,helsinki
+FO,faeroe islands
+FO,faeroe island*
+FO,faroese*
+FO,torshavn
+GB,uk
+GB,united kingdom
+GB,britain
+GB,british
+GB,briton*
+GB,brit*
+GB,london
+GG,guernsey
+GG,guernseie*
+GG,saint peter port
+GG,st peter port
+IE,ireland
+IE,irish
+IE,dublin
+IM,isle of man
+IM,manx
+IS,iceland
+IS,icelandic
+IS,icelander*
+IS,reykjavik
+JE,channel islands
+JE,channel island*
+LT,lithuania
+LT,lithuanian*
+LT,vilnius
+LV,latvia
+LV,latvian*
+LV,riga
+NO,norway
+NO,norwegian*
+NO,oslo
+SE,sweden
+SE,swedish
+SE,swede*
+SE,stockholm
+SJ,svalbard and jan mayen islands
+AD,andorra
+AD,andorran*
+AL,albania
+AL,albanian*
+AL,tirana
+BA,bosnia
+BA,bosnian*
+BA,bosnia and herzegovina
+BA,herzegovina
+BA,sarajevo
+ES,spain
+ES,spanish
+ES,spaniard*
+ES,madrid
+ES,barcelona
+GI,gibraltar
+GI,gibraltarian*
+GI,llanitos
+GR,greece
+GR,greek*
+GR,athens
+HR,croatia
+HR,croatian*
+HR,croat*
+HR,zagreb
+IT,italy
+IT,italian*
+IT,rome
+KV,kosovo
+KV,kosovan*
+KV,pristina
+ME,montenegro
+ME,montenegrin*
+ME,podgorica
+MK,macedonia
+MK,macedonian*
+MK,skopje
+MT,malta
+MT,maltese
+MT,valletta
+PT,portugal
+PT,portuguese
+PT,lisbon
+RS,serbia
+RS,serbian*
+RS,serb*
+RS,belgrade
+SI,slovenia
+SI,slovenian*
+SI,slovene*
+SI,ljubljana
+SM,san marino
+SM,sammarinese
+VA,vatican
+AT,austria
+AT,austrian*
+AT,vienna
+BE,belgium
+BE,belgian*
+BE,brussels
+CH,switzerland
+CH,swiss*
+CH,zurich
+CH,bern
+DE,germany
+DE,german*
+DE,berlin
+DE,frankfurt
+FR,france
+FR,french*
+FR,paris
+LI,liechtenstein
+LI,liechtenstein*
+LI,vaduz
+LU,luxembourg
+LU,luxembourgish
+LU,luxembourger*
+MC,monaco
+MC,monacan*
+MC,monegasque*
+NL,netherlands
+NL,holland
+NL,dutch
+NL,hollander*
+NL,amsterdam
+AU,australia
+AU,australian*
+AU,aussie*
+AU,oz
+AU,canberra
+AU,sydney
+CK,cook islands
+CK,cook island*
+CK,avarua
+NF,norfolk island
+NF,norfolk islander*
+NZ,new zealand
+NZ,n zealand
+NZ,nz
+NZ,new zealander*
+NZ,kiwi*
+NZ,wellington
+NZ,auckland
+FJ,fiji
+FJ,fijian*
+NC,new caledonia
+NC,new caledonian*
+NC,noumea
+PG,papua new guinea
+PG,papua new guinean*
+PG,papuan*
+PG,port moresby
+SB,solomon islands
+SB,solomon island*
+SB,honiara
+VU,vanuatu
+VU,vanuatuan*
+VU,port vila
+FM,micronesia
+FM,micronesian*
+FM,palikir
+GU,guam
+GU,guamanian*
+GU,hagatna
+KI,kiribati
+KI,kiribati*
+KI,tarawa
+MH,marshall islands
+MH,marshall island*
+MH,marshallese
+MH,majuro
+MP,northern mariana islands
+MP,northern mariana island*
+MP,capital hill
+NR,nauru
+NR,nauruan*
+NR,yaren
+PW,palau
+PW,palauan*
+PW,melekeok
+AS,american samoa
+AS,american samoan*
+AS,pago pago
+NU,niue
+NU,niuean*
+NU,alofi
+PF,french polynesia
+PF,french polynesian*
+PF,papeete
+PN,pitcairn islands
+PN,pitcairn island*
+PN,adamstown
+TK,tokelau
+TK,tokelauan*
+TK,nukunonu
+TO,tonga
+TO,tongan*
+TO,nuku'alofa
+TV,tuvalu
+TV,tuvaluan*
+TV,funafuti
+WF,wallis and futuna islands
+WF,wallis and futuna island*
+WF,mata utu
+WS,samoa
+WS,samoan*
+WS,apia

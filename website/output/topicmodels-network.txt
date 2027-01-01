@@ -1,0 +1,23 @@
+. tx dtm, name(speeches) stopwords(english) numbers(drop) stem mindocfreq(40)
+dtm speeches: 1867 documents, 349 terms,  95.4% empty cells (from paragraph)
+
+. tx network, dtm(speeches) words frame(ties)
+frame ties: 58630 ties between words
+
+. frame ties: gsort -weight
+
+. frame ties: list in 1/8, noobs
+
+  +--------------------------------+
+  |   from          to      weight |
+  |--------------------------------|
+  |  taken        oath    .1092554 |
+  |  bless         god     .069683 |
+  | extend   territori   .06008908 |
+  | solemn        oath   .05587071 |
+  |   race        feel   .04838914 |
+  |--------------------------------|
+  |  offic        oath   .04607725 |
+  |  build        turn    .0458397 |
+  |    law      enforc   .04329824 |
+  +--------------------------------+

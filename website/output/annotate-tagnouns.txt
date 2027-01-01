@@ -1,0 +1,23 @@
+. frame copy ann nouns
+
+. frame nouns {
+.     keep if tag == "NOUN"
+(320 observations deleted)
+.     contract lemma, freq(times)
+.     gsort -times lemma
+.     list in 1/8, noobs
+
+  +-----------------------+
+  |         lemma   times |
+  |-----------------------|
+  |       library      15 |
+  |       council       7 |
+  |         child       6 |
+  | neighbourhood       6 |
+  |         place       6 |
+  |-----------------------|
+  |          plan       6 |
+  |        school       6 |
+  |        people       4 |
+  +-----------------------+
+. }

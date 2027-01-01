@@ -1,0 +1,21 @@
+. tx validate machine hand if gold, probability(gold_p)
+documents with both codes: 300
+(weighted by the inverse of gold_p)
+  agreement                0.7467
+  Cohen's kappa            0.4672
+  Krippendorff's alpha     0.4533  (unweighted)
+  macro F1                 0.7262
+
+By category
+
+             | precision     recall         F1          n 
+-------------+-------------------------------------------
+           0 |     .7116      .9162       .801        167 
+           1 |     .8353      .5338      .6514        133 
+
+Hand code (rows) by machine code (columns)
+
+             |         0          1 
+-------------+---------------------
+           0 |       153         14 
+           1 |        62         71 

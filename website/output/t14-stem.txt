@@ -1,0 +1,18 @@
+. tx token, name(w) stopwords(german) language(german) stem
+tokens w: 5 documents, 30 tokens, 24 types (from text)
+
+. tx dtm, name(m) stopwords(german) language(german) stem replace
+dtm m: 5 documents, 24 terms,  75.8% empty cells (from text)
+
+. tx freq, dtm(m) top(6)
+
+  +----------------------------------+
+  |    term   count   docfreq   rank |
+  |----------------------------------|
+  |     neu       4         3      1 |
+  |    lehr       2         2      2 |
+  |     uns       2         2      2 |
+  | wohnung       2         2      2 |
+  |     alt       1         1      5 |
+  | braucht       1         1      5 |
+  +----------------------------------+

@@ -1,0 +1,6 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. tx token, name(all)
+tokens all: 60 documents, 140567 tokens, 9563 types (from speech)

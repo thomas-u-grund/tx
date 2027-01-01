@@ -1,0 +1,48 @@
+. tx language text, generate(lang)
+documents: 2000   with a language: 1659
+
+. tabulate lang, sort
+
+language of |
+  text (ISO |
+     639-1) |      Freq.     Percent        Cum.
+------------+-----------------------------------
+         en |      1,603       96.62       96.62
+         da |         19        1.15       97.77
+         fr |         14        0.84       98.61
+         es |          9        0.54       99.16
+         de |          8        0.48       99.64
+         ru |          4        0.24       99.88
+         fi |          1        0.06       99.94
+         pt |          1        0.06      100.00
+------------+-----------------------------------
+      Total |      1,659      100.00
+
+. keep if lang == "en"
+(397 observations deleted)
+
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(5) replace
+dtm m: 1603 documents, 1433 terms,  98.6% empty cells (from text)
+
+. tx keyness, dtm(m) by(rating) target(0) mincount(20) top(15)
+target 604 documents, reference 999, left out 0 (chi2)
+
+  +---------------------------------------------------------------+
+  |     term    stat        p   logratio   n_target   n_reference |
+  |---------------------------------------------------------------|
+  |  paradox   64.29   0.0000       2.15        140            29 |
+  |        b   54.83   0.0000       3.77         74             5 |
+  |       ai   50.07   0.0000       2.10        112            24 |
+  |      dlc   38.20   0.0000       1.69        112            32 |
+  |     even   33.07   0.0000       1.03        198            89 |
+  |     slop   23.00   0.0000       5.52         25             0 |
+  |   broken   22.69   0.0000       2.17         49            10 |
+  |    feels   22.43   0.0000       1.50         77            25 |
+  |    worse   21.24   0.0000       2.31         43             8 |
+  |  instead   18.46   0.0000       1.62         57            17 |
+  |     paid   18.20   0.0000       2.42         35             6 |
+  |    water   18.20   0.0000       2.42         35             6 |
+  |     cars   17.37   0.0000       2.38         34             6 |
+  |  without   16.72   0.0000       1.31         70            26 |
+  | launcher   16.58   0.0000       4.27         21             1 |
+  +---------------------------------------------------------------+

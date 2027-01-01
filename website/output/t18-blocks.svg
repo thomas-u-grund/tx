@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- This is a Stata 19.5 generated SVG file (http://www.stata.com) -->
+
+<svg version="1.1" width="5.500in" height="4.000in" viewBox="0 0 3960 2880" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<desc>Stata Graph - Graph</desc>
+	<rect x="0" y="0" width="3960" height="2880" style="fill:#FFFFFF;stroke:none"/>
+	<rect x="0.00" y="0.00" width="3959.88" height="2880.00" style="fill:#FFFFFF"/>
+	<rect x="2.88" y="2.88" width="3954.12" height="2874.24" style="fill:none;stroke:#FFFFFF;stroke-width:5.76"/>
+	<rect x="202.58" y="100.86" width="3554.72" height="2382.88" style="fill:#FFFFFF"/>
+	<rect x="205.46" y="103.74" width="3548.96" height="2377.12" style="fill:none;stroke:#FFFFFF;stroke-width:5.76"/>
+	<line x1="2983.12" y1="1665.23" x2="2312.02" y2="1287.91" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="855.36" y1="919.24" x2="1529.80" y2="1289.02" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="2986.09" y1="917.88" x2="2312.02" y2="1287.91" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="1529.80" y1="1289.02" x2="855.36" y2="919.24" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="1529.80" y1="1289.02" x2="858.95" y2="1666.72" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="1529.80" y1="1289.02" x2="2312.02" y2="1287.91" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="858.95" y1="1666.72" x2="1529.80" y2="1289.02" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="2312.02" y1="1287.91" x2="2983.12" y2="1665.23" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="2312.02" y1="1287.91" x2="2986.09" y2="917.88" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="2312.02" y1="1287.91" x2="1529.80" y2="1289.02" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="2983.12" y1="1665.23" x2="2312.02" y2="1287.91" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="855.36" y1="919.24" x2="1529.80" y2="1289.02" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="2986.09" y1="917.88" x2="2312.02" y2="1287.91" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="1529.80" y1="1289.02" x2="855.36" y2="919.24" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="1529.80" y1="1289.02" x2="858.95" y2="1666.72" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="1529.80" y1="1289.02" x2="2312.02" y2="1287.91" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="858.95" y1="1666.72" x2="1529.80" y2="1289.02" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="2312.02" y1="1287.91" x2="2983.12" y2="1665.23" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="2312.02" y1="1287.91" x2="2986.09" y2="917.88" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="2312.02" y1="1287.91" x2="1529.80" y2="1289.02" style="stroke:#A0A0A0;stroke-width:21.09"/>
+	<line x1="2983.12" y1="1665.23" x2="2986.09" y2="917.88" style="stroke:#A0A0A0;stroke-width:28.80"/>
+	<line x1="855.36" y1="919.24" x2="858.95" y2="1666.72" style="stroke:#A0A0A0;stroke-width:28.80"/>
+	<line x1="2986.09" y1="917.88" x2="2983.12" y2="1665.23" style="stroke:#A0A0A0;stroke-width:28.80"/>
+	<line x1="858.95" y1="1666.72" x2="855.36" y2="919.24" style="stroke:#A0A0A0;stroke-width:28.80"/>
+	<line x1="2983.12" y1="1665.23" x2="2986.09" y2="917.88" style="stroke:#A0A0A0;stroke-width:28.80"/>
+	<line x1="855.36" y1="919.24" x2="858.95" y2="1666.72" style="stroke:#A0A0A0;stroke-width:28.80"/>
+	<line x1="2986.09" y1="917.88" x2="2983.12" y2="1665.23" style="stroke:#A0A0A0;stroke-width:28.80"/>
+	<line x1="858.95" y1="1666.72" x2="855.36" y2="919.24" style="stroke:#A0A0A0;stroke-width:28.80"/>
+	<circle cx="2983.12" cy="1665.23" r="48.19" style="fill:#FF0000"/>
+	<circle cx="2983.12" cy="1665.23" r="46.04" style="fill:none;stroke:#FF0000;stroke-width:4.32"/>
+	<text x="3049.20" y="1693.24" style="font-family:'Helvetica';font-size:79.94px;fill:#000000">Climate Alliance</text>
+	<circle cx="2986.09" cy="917.88" r="48.19" style="fill:#FF0000"/>
+	<circle cx="2986.09" cy="917.88" r="46.04" style="fill:none;stroke:#FF0000;stroke-width:4.32"/>
+	<text x="3052.17" y="945.89" style="font-family:'Helvetica';font-size:79.94px;fill:#000000">Greens</text>
+	<circle cx="2312.02" cy="1287.91" r="48.19" style="fill:#FF0000"/>
+	<circle cx="2312.02" cy="1287.91" r="46.04" style="fill:none;stroke:#FF0000;stroke-width:4.32"/>
+	<text x="2378.10" y="1315.92" style="font-family:'Helvetica';font-size:79.94px;fill:#000000">Science Council</text>
+	<circle cx="855.36" cy="919.24" r="48.19" style="fill:#0000FF"/>
+	<circle cx="855.36" cy="919.24" r="46.04" style="fill:none;stroke:#0000FF;stroke-width:4.32"/>
+	<text x="921.44" y="947.26" style="font-family:'Helvetica';font-size:79.94px;fill:#000000">Coal Lobby</text>
+	<circle cx="1529.80" cy="1289.02" r="48.19" style="fill:#0000FF"/>
+	<circle cx="1529.80" cy="1289.02" r="46.04" style="fill:none;stroke:#0000FF;stroke-width:4.32"/>
+	<text x="1595.88" y="1317.03" style="font-family:'Helvetica';font-size:79.94px;fill:#000000">Liberals</text>
+	<circle cx="858.95" cy="1666.72" r="48.19" style="fill:#0000FF"/>
+	<circle cx="858.95" cy="1666.72" r="46.04" style="fill:none;stroke:#0000FF;stroke-width:4.32"/>
+	<text x="925.03" y="1694.73" style="font-family:'Helvetica';font-size:79.94px;fill:#000000">Miners' Union</text>
+	<rect x="1332.29" y="2518.27" width="1295.29" height="226.35" style="fill:#FFFFFF"/>
+	<rect x="1335.17" y="2521.15" width="1289.53" height="220.59" style="fill:none;stroke:#000000;stroke-width:5.76"/>
+	<circle cx="1404.32" cy="2611.45" r="30.99" style="fill:#FF0000"/>
+	<circle cx="1404.32" cy="2611.45" r="28.83" style="fill:none;stroke:#FF0000;stroke-width:4.32"/>
+	<circle cx="2078.75" cy="2611.45" r="30.99" style="fill:#0000FF"/>
+	<circle cx="2078.75" cy="2611.45" r="28.83" style="fill:none;stroke:#0000FF;stroke-width:4.32"/>
+	<text x="1493.04" y="2646.48" style="font-family:'Helvetica';font-size:99.99px;fill:#000000">block = 1</text>
+	<text x="2167.48" y="2646.48" style="font-family:'Helvetica';font-size:99.99px;fill:#000000">block = 2</text>
+</svg>

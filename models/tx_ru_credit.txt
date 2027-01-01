@@ -1,0 +1,14 @@
+Russian part-of-speech tagger (tx_ru.txtagger) and lemmatiser (tx_ru.txlemma) of tx
+
+Made from the training set of Universal Dependencies Russian-GSD,
+https://github.com/UniversalDependencies/UD_Russian-GSD, commit 71b92ce4c8da2b779450b0297abada721796425f.
+Contributors of the treebank: McDonald, Ryan; Nikolaev, Vitaly; Lyashevskaya, Olga.
+Licence of the treebank: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+These files are offered under the same licence.
+
+They hold weights on words and word features, and word forms with their lemmas, not the sentences of the treebank.
+On the treebank's test set: 12511 words, 0.9281 of parts of speech right;
+lemmas of 9291 test words: left as they are 0.4761; no tags 0.9225; true tags 0.9444; lowercase predicted tags 0.8999
+Rebuild: cmake --build build --target make_tagger make_lemmatizer, then
+make_tagger ru_gsd-ud-train.conllu ru_gsd-ud-test.conllu tx_ru.txtagger
+make_lemmatizer ru_gsd-ud-train.conllu ru_gsd-ud-test.conllu tx_ru.txlemma tx_ru.txtagger

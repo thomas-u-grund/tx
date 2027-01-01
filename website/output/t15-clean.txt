@@ -1,0 +1,19 @@
+. tx normalize post, generate(clean)
+texts changed: 5
+           emoji  4
+       emoticons  1
+           slang  6
+    contractions  1
+      elongation  2
+
+. list clean, noobs sep(0) string(90)
+
+  +---------------------------------------------------------------------------------+
+  |                                                                           clean |
+  |---------------------------------------------------------------------------------|
+  |                   i do not know to be honest, the new timetable is so bad frown |
+  |                  Great job on the bike lanes! thumbs up thumbs up #SaferStreets |
+  |                  cannot believe the bus is late again enraged face @citytransit |
+  | Laughing out loud the app crashed... thanks for nothing https://example.com/app |
+  |         Love the new library red heart without a doubt the best thing this year |
+  +---------------------------------------------------------------------------------+

@@ -1,0 +1,22 @@
+. tx webuse statements, clear
+(Invented claims in an energy debate)
+data: 90 observations, 4 variables
+
+. tx discourse, actor(actor) concept(claim) agree(agrees) network(congruence) frame(ties) replace
+frame ties: 11 ties (congruence network of actors) from 90 statements by 6 actors on 3 concepts
+
+. frame change ties
+
+. list in 1/6, noobs
+
+  +---------------------------------------------+
+  |             from                to   weight |
+  |---------------------------------------------|
+  | Climate Alliance            Greens        3 |
+  | Climate Alliance          Liberals        1 |
+  | Climate Alliance   Science Council        2 |
+  |       Coal Lobby          Liberals        2 |
+  |       Coal Lobby     Miners' Union        3 |
+  |---------------------------------------------|
+  |       Coal Lobby   Science Council        1 |
+  +---------------------------------------------+

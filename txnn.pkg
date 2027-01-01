@@ -1,0 +1,24 @@
+v 3
+d txnn. Models for tx: embeddings and classification
+d Version: 0.9.0
+d Distribution-Date: 31dec2026
+d Requires tx. macOS 13.3 or later on Apple silicon; also built for Linux and Windows (64-bit).
+f ado/_tx_nn.ado
+f ado/_tx_model.ado
+f ado/tx_setup.ado
+F ado/tx_models.csv
+f ado/tx_embed.ado
+f ado/tx_classify.ado
+f ado/tx_explain.ado
+f ado/tx_finetune.ado
+f ado/tx_setup.sthlp
+f ado/tx_embed.sthlp
+f ado/tx_classify.sthlp
+f ado/tx_explain.sthlp
+f ado/tx_finetune.sthlp
+f ado/tx_thirdparty_nn.txt
+g MACARM64 plugins/macos/txnn.plugin txnn.plugin
+g OSX.ARM64 plugins/macos/txnn.plugin txnn.plugin
+g LINUX64 plugins/linux/txnn.plugin txnn.plugin
+g WIN64 plugins/windows/txnn.plugin txnn.plugin
+h txnn.plugin

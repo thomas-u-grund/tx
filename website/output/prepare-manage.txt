@@ -1,0 +1,35 @@
+. tx dir
+name                             kind     documents    types/terms/dim/topics
+clean                            tokens           3             23
+pairs                            tokens           3             76
+plain                            tokens           3             38
+full                             dtm             60          9,563
+m                                dtm             60          2,633
+
+. tx describe m
+dtm m
+  documents: 60
+  terms:     2633   non-empty cells: 30812
+  command:   tx dtm, name(m) stopwords(english) stem mindocfreq(3) maxdocprop(.9)
+  effective: lower=1 punct=0 numbers=keep urls=keep hyphens=keep stem=1 lemma=0 language=english ngr
+> ams=1 skip=none characters=0 minlength=0 maxlength=0 keep=none drop=none stopwords=english phrases
+> =none substitute=none mintermfreq=1 mindocfreq=3 maxdocprop=.9 maxterms=0 hash=0
+  signature of the documents: 60:143648538-2850908096
+  observations: 60   left out (if, in, no words): 0   for missing values: 0   empty texts kept: 0   
+> cut short: 0
+  resources: Snowball stemmer for english; english stop word list built into tx;
+  seed:      none
+  made:      31 Dec 2026 22:30:16 by tx 0.9.0 (macos-arm64, Stata 19.5, Unix Mac (Apple Silicon))
+
+. tx save corpus, objects(m) replace
+saved 1 object(s) to corpus.txdta
+(the file holds data derived from the texts; treat it as you treat them)
+
+. tx drop _all
+
+. tx dir
+no objects
+
+. tx use corpus
+loaded 1 object(s): m
+saved 31 Dec 2026 22:30:17 by tx 0.9.0 (macos-arm64)

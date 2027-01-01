@@ -1,0 +1,24 @@
+title: tx
+description: >-
+  Text analysis for Stata: read and prepare text, count words and dictionaries, sentiment, topic models,
+  scaling, classification, hand coding, language models and corrected regressions.
+
+theme: just-the-docs
+plugins:
+  - jekyll-sitemap
+
+search_enabled: true
+heading_anchors: true
+
+footer_content: >-
+  tx 0.9 beta, experimental: syntax and results may still change. Licence: GPL-3 or later.
+  The software it includes is listed under <a href="licences.html">Licences and citing</a>.
+
+back_to_top: true
+back_to_top_text: "Back to top"
+
+# assets of the site itself
+keep_files: []
+exclude:
+  - Gemfile
+  - Gemfile.lock

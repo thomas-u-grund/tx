@@ -1,0 +1,62 @@
+. tx gleanly github, thread(https://github.com/quanteda/quanteda/issues/2458) pseudo
+> nymize clear
+  page 1: 1 posts, 1 in all
+  page 2: 6 posts, 7 in all
+(the mapping from names to pseudonyms is not kept)
+(pseudonymized: names of accounts replaced in  author replyto_author repost_of_author quote_of_autho
+> r; links, display names and account ids dropped. The text of posts, if kept, can still name people
+> : use notext to drop it)
+gleanly: 7 from github; 7 rows in the data
+
+. count
+  7
+
+. list id date author likes text in 1/6, string(52) abbreviate(10)
+
+     +--------------------------------------------------------+
+  1. |     id  |                 date  |   author  |  likes   |
+     |  post1  |  2025-05-18 00:35:46  |  p000002  |      0   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | fcm() might be wrong or confusing We saw instances o.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  2. |     id  |                 date  |   author  |  likes   |
+     |  post2  |  2025-05-18 02:12:31  |  p000002  |      0   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | The interaction between arguments `fcm()` difficult .. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  3. |     id  |                 date  |   author  |  likes   |
+     |  post3  |  2025-05-20 07:42:27  |  p000001  |      0   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | The first example is correct, although I can see how.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  4. |     id  |                 date  |   author  |  likes   |
+     |  post4  |  2025-05-20 11:28:58  |  p000002  |      0   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | Let's make them specialize to "document" or "window".. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  5. |     id  |                 date  |   author  |  likes   |
+     |  post5  |  2025-05-21 10:53:11  |  p000001  |      0   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | The parent class of dfm is already CsparseMatrix...    |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  6. |     id  |                 date  |   author  |  likes   |
+     |  post6  |  2025-05-21 11:23:26  |  p000002  |      0   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | I think it is dgCMatrix specifically. I hope that th.. |
+     +--------------------------------------------------------+

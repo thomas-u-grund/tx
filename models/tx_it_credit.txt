@@ -1,0 +1,14 @@
+Italian part-of-speech tagger (tx_it.txtagger) and lemmatiser (tx_it.txlemma) of tx
+
+Made from the training set of Universal Dependencies Italian-MarkIT,
+https://github.com/UniversalDependencies/UD_Italian-MarkIT, commit 40d333004758b8e390dd5eb02e95e964c2f500c7.
+Contributors of the treebank: Paccosi, Teresa; Palmero Aprosio, Alessio; Tonelli, Sara.
+Licence of the treebank: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+These files are offered under the same licence.
+
+They hold weights on words and word features, and word forms with their lemmas, not the sentences of the treebank.
+On the treebank's test set: 9943 words, 0.9200 of parts of speech right;
+lemmas of 9236 test words: left as they are 0.6470; no tags 0.9309; true tags 0.9594; lowercase predicted tags 0.9217
+Rebuild: cmake --build build --target make_tagger make_lemmatizer, then
+make_tagger it_markit-ud-train.conllu it_markit-ud-test.conllu tx_it.txtagger
+make_lemmatizer it_markit-ud-train.conllu it_markit-ud-test.conllu tx_it.txlemma tx_it.txtagger

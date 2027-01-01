@@ -1,0 +1,17 @@
+. tx webuse statements, clear
+(Invented claims in an energy debate)
+data: 90 observations, 4 variables
+
+. list in 1/6, noobs
+
+  +----------------------------------------------------------+
+  |            actor                   claim   agrees   year |
+  |----------------------------------------------------------|
+  |    Miners' Union         coal jobs first        1   2020 |
+  |  Science Council         coal jobs first        1   2020 |
+  |  Science Council   faster wind expansion        1   2020 |
+  |  Science Council   faster wind expansion        1   2020 |
+  | Climate Alliance         coal jobs first        0   2020 |
+  |----------------------------------------------------------|
+  |       Coal Lobby   faster wind expansion        0   2020 |
+  +----------------------------------------------------------+

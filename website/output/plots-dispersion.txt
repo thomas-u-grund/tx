@@ -1,0 +1,5 @@
+. tx plot dispersion "war" "peace" if year >= 1945, tokens(words) name(dispersion, replace)
+
+. graph export dispersion.svg, name(dispersion) replace
+(file dispersion.svg not found)
+file dispersion.svg saved as SVG format

@@ -1,0 +1,7 @@
+. twoway (line th_economy year) (line th_security year) (line th_faith year), legend(order(1 "econom
+> y" 2 "security" 3 "faith") rows(1) position(6)) ytitle("share of words") title("Three themes over 
+> time")
+
+. graph export t06-themes.svg, replace
+(file t06-themes.svg not found)
+file t06-themes.svg saved as SVG format

@@ -1,0 +1,77 @@
+<h1>Tutorial {{tut:classify}}: Code by hand, train a classifier</h1>
+<p class="lead">Code a sample yourself and let the computer code the rest.</p>
+
+<div class="note"><p><b>Try it first.</b> <a href="try-coder.html">Code ten messages yourself</a>. No Stata needed.</p></div>
+
+
+<h2 id="use">What this is good for</h2>
+<p>You know what you are looking for, complaints, calls for action, a particular frame, but there are too many texts to code them all by hand. Code a few hundred, let a classifier learn from them, and apply it to the rest. This is the usual route when a word list misses too much.</p>
+
+<h2 id="data">The task</h2>
+<p>2,000 invented customer messages: which are complaints?</p>
+{{log:t10-look}}
+<p>Before coding, write down what counts as a complaint, with examples of hard cases. Most disagreement between coders comes from a definition that was never written.</p>
+
+<h2 id="sample">1. Draw a random sample and code it</h2>
+{{log:t10-sample}}
+<p><code>tx gold code</code> opens a page in your browser with one message at a time. <a href="try-coder.html">Try such a page here.</a></p>
+<figure><img src="coding.png" alt="The coding page."><figcaption>The coding page.</figcaption></figure>
+<p>Because these data are invented we know the right answers, and use them in place of hand codes:</p>
+{{log:t10-pretend}}
+<p>The sample must be random, or the classifier and your estimate of its errors are tilted towards whatever you happened to choose. <code>seed()</code> makes the draw repeatable, and <code>gold_p</code> records each document's chance of being drawn, which later corrections need. If two people can each code a part of the same documents, do it and compare them: a machine cannot be expected to agree with coders more than they agree with each other.</p>
+
+<h2 id="hand">How to code the sample by hand</h2>
+<h3 id="page">In the browser: <code>tx gold code</code></h3>
+<p><code>tx gold code</code> writes a page that shows one text at a time, with a button for each category:</p>
+{{log:validate-codepage}}
+<figure><img src="coding.png" alt="The coding page: one message, the buttons complaint and other, a note box, and a progress bar"><figcaption>The page that opens in the browser.</figcaption></figure>
+<ul>
+<li>Press the number of a category to code the text and go to the next one; arrow keys move back and forth.</li>
+<li>Your work is kept in the browser, so you can close the page and go on later.</li>
+<li><b>Save codes</b> writes a small CSV file (into your downloads folder). <code>tx gold import using coding_codes.csv, generate(hand)</code> brings it back.</li>
+<li>The page works offline and sends nothing anywhere. It holds the texts, so treat it as you treat them.</li>
+<li>Two coders? Give each a copy of the page, import into two variables, compare with <code>tx validate</code>.</li>
+<li><code>codebook()</code> shows your coding rules on the page; <code>show()</code> adds variables such as the date.</li>
+</ul>
+<h3 id="sheet">Or in a spreadsheet</h3>
+{{log:validate-tocode}}
+<p>Open <code>to_code.xlsx</code>, type 1 (complaint) or 0 in the column <code>hand</code>, save, and merge the codes back:</p>
+<pre class="plain">preserve
+import excel using to_code.xlsx, firstrow clear
+save coded, replace
+restore
+merge 1:1 id using coded, keepusing(hand) nogenerate</pre>
+
+<h2 id="train">2. Train</h2>
+<p>The classifier learns which words go with which code. <b>Cross-validation</b> (<code>cv(5)</code>) tests it on documents it did not learn from.</p>
+{{log:t10-train}}
+<p>The first share, on documents the model learnt from, flatters. The cross-validated figure is the one to report: the data are split into five parts and each part is predicted by a model that has not seen it. <b>Macro F1</b> averages the success over the categories, so a rare category is not hidden behind a common one.</p>
+
+<h2 id="predict">3. Code the rest</h2>
+{{log:t10-predict}}
+<div class="warn"><p><b>A perfect score is a warning.</b> The invented messages are built from a small set of phrases, so a classifier can learn them all. With real texts expect clearly less, and always test on hand-coded documents.</p></div>
+<p>Every document now has a code and a probability. Sort by probability and read the documents near one half: they show where the categories blur. A code predicted by a model still carries error, so do not treat it as if you had coded it yourself.</p>
+
+<h2 id="methods">Methods and tuning: <code>tx train</code></h2>
+<p>There are six methods: naive Bayes (<code>nb</code>), logistic regression (<code>logit</code>, with <code>alpha()</code> for elastic net and lasso), a linear support vector machine (<code>svm</code>), a random forest (<code>forest</code>), boosted trees (<code>boost</code>) and nearest neighbours (<code>knn</code>). Give several values of a setting and <code>cv()</code> picks one.</p>
+<p>No time to code by hand? <code>tx train, seeds(mywords.csv)</code> learns from a few words per class, and <code>seeds(geography)</code> tells which country a text is about.</p>
+<p>The comparison below uses the same kind of messages; this time we pretend to have read the first 300, and <code>cv(10)</code> splits them into ten parts.</p>
+{{log:learn-load}}
+{{log:learn-train}}
+{{log:learn-compare}}
+<p>The model is not a black box. The frame holds the weight of every word; positive weights speak for a complaint.</p>
+{{log:learn-words}}
+<p>Because we know the truth for every message here, we can check the predictions for the 1,700 the model never saw. With real data you would code a second random sample by hand for this.</p>
+{{log:learn-predict}}
+<p>These messages are simple and simulated; expect much lower figures on real ones.</p>
+
+<h2 id="dictionary">A dictionary from an outcome: <code>tx dictlearn</code></h2>
+<p><code>tx dictlearn</code> runs Stata's <code>lasso</code> on the words and saves those it keeps as a dictionary, which you can read, edit and reuse with <code>tx dict</code>.</p>
+{{log:learn-dictlearn}}
+
+<h2 id="assoc">Which words come together</h2>
+<p><code>tx assoc</code> finds association rules: documents with the word on the left also have the word on the right.</p>
+{{log:learn-assoc}}
+
+<h2 id="same">Same numbers as R</h2>
+<p>On the same matrix, naive Bayes gives the probabilities of <code>quanteda.textmodels</code>, logistic regression those of <code>glmnet</code>, the support vector machine those of <code>LiblineaR</code>, a single tree the classes of <code>rpart</code>, and <code>tx assoc</code> the rules of <code>arules</code>. Random forests differ by chance, with about the same share right.</p>

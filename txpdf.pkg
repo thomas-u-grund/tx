@@ -1,0 +1,15 @@
+v 3
+d txpdf. Reading PDF files in tx import
+d Version: 0.9.0
+d Distribution-Date: 31dec2026
+d Requires tx. macOS 13 or later, or Windows (64-bit). Contains PDFium, (c) 2014 The PDFium Authors, BSD 3-clause and others;
+d see the file tx_thirdparty_pdf.txt.
+f ado/tx_thirdparty_pdf.txt
+g MACARM64 plugins/macos/txpdf.plugin txpdf.plugin
+g OSX.ARM64 plugins/macos/txpdf.plugin txpdf.plugin
+g MACINTEL64 plugins/macos/txpdf.plugin txpdf.plugin
+g OSX.X8664 plugins/macos/txpdf.plugin txpdf.plugin
+g WIN64 plugins/windows/txpdf.plugin txpdf.plugin
+h txpdf.plugin
+F plugins/macos/txpdfium.dylib
+F plugins/windows/txpdfium.dll

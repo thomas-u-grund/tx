@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Hand coding</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;background:#f5f6f8;color:#222;line-height:1.55}
+header{background:#fff;border-bottom:1px solid #ddd;padding:.6em 1.2em;display:flex;gap:1.2em;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto}
+.bar{width:12em;height:.5em;background:#e2e5ea;border-radius:1em;overflow:hidden}
+.bar i{display:block;height:100%;background:#2a6fb0;width:0}
+main{max-width:52em;margin:1.2em auto;padding:0 1em}
+.card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:1.2em 1.4em;margin-bottom:1em}
+#meta{color:#666;font-size:.9em}
+#text{white-space:pre-wrap;font-size:1.08em;max-height:48vh;overflow:auto;overflow-wrap:anywhere}
+button{font:inherit;border:1px solid #bbc;background:#fff;border-radius:6px;padding:.45em .9em;cursor:pointer}
+button:hover{border-color:#2a6fb0}
+button.on{background:#2a6fb0;border-color:#2a6fb0;color:#fff}
+kbd{font:inherit;font-size:.8em;border:1px solid currentColor;border-radius:4px;padding:0 .35em;margin-right:.45em;opacity:.7}
+#cats{display:flex;gap:.6em;flex-wrap:wrap;margin-bottom:.8em}
+input[type=text]{font:inherit;width:100%;padding:.45em .6em;border:1px solid #bbc;border-radius:6px}
+.nav{display:flex;gap:.6em;margin-top:.8em;flex-wrap:wrap}
+details pre{white-space:pre-wrap;font-family:inherit}
+small{color:#666}
+</style></head><body>
+<header><b>Hand coding</b><span id="count"></span><span class="bar"><i id="fill"></i></span>
+<label>Coder <input type="text" id="coder" style="width:9em"></label>
+<button id="save">Save codes</button></header>
+<main>
+<div class="card" id="book" hidden><details><summary>Codebook</summary><pre id="booktext"></pre></details></div>
+<div class="card"><div id="meta"></div><div id="text"></div></div>
+<div class="card"><div id="cats"></div><input type="text" id="note" placeholder="Note (optional). Press Enter to leave the box.">
+<div class="nav"><button id="prev">&larr; Back</button><button id="next">Next &rarr;</button><button id="todo">Next not coded</button></div></div>
+<small>Press the number of a category to code and go on; arrow keys move. Your work is kept in this browser as you go.
+<b>Save codes</b> writes a CSV file, which <code>tx gold import</code> reads. Nothing is sent anywhere.
+To go on in another browser, <label>load a saved file: <input type="file" id="load" accept=".csv"></label></small>
+</main>
+<script>
+"use strict";
+const data = /*TXDATA*/null;
+const $ = id => document.getElementById(id);
+const key = "txcode:" + data.page;
+let state = {codes: {}, notes: {}, times: {}, coder: data.coder, at: 0};
+try { const old = JSON.parse(localStorage.getItem(key)); if (old && old.codes) state = old; } catch (e) {}
+let unsaved = false;
+function keep() { try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {} }
+function show() {
+  const d = data.docs[state.at], code = state.codes[d.id];
+  $("meta").textContent = "Document " + (state.at + 1) + " of " + data.docs.length + "   ·   " + d.id +
+    d.show.map(p => "   ·   " + p[0] + ": " + p[1]).join("");
+  $("text").textContent = d.text;
+  $("text").scrollTop = 0;
+  $("note").value = state.notes[d.id] || "";
+  [...$("cats").children].forEach((b, i) => b.classList.toggle("on", code === i + 1));
+  const done = data.docs.filter(x => state.codes[x.id]).length;
+  $("count").textContent = done + " of " + data.docs.length + " coded" + (done === data.docs.length ? ". All done: save the codes." : "");
+  $("fill").style.width = (100 * done / data.docs.length) + "%";
+}
+function go(i) { state.at = Math.max(0, Math.min(data.docs.length - 1, i)); keep(); show(); }
+function code(n) {
+  const id = data.docs[state.at].id;
+  state.codes[id] = n; state.times[id] = new Date().toISOString(); unsaved = true;
+  go(state.at + 1);
+}
+function todo() {
+  const n = data.docs.length;
+  for (let k = 1; k <= n; k++) { const i = (state.at + k) % n; if (!state.codes[data.docs[i].id]) return go(i); }
+}
+const quote = s => '"' + String(s).replace(/"/g, '""') + '"';
+function csv() {
+  const rows = [["id", "code", "category", "note", "coder", "time", "length", "categories"].join(",")];
+  for (const d of data.docs) {
+    const c = state.codes[d.id], note = state.notes[d.id] || "";
+    if (!c && !note) continue;
+    rows.push([d.id, c || "", c ? data.categories[c - 1] : "", note.replace(/\s+/g, " "), state.coder, state.times[d.id] || "",
+      d.length, data.categories.join(" ")].map(quote).join(","));
+  }
+  return rows.join("\n") + "\n";
+}
+function save() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv()], {type: "text/csv"}));
+  a.download = data.file + (state.coder ? "_" + state.coder.replace(/[^A-Za-z0-9_-]/g, "") : "") + ".csv";
+  document.body.appendChild(a); a.click(); a.remove(); unsaved = false;
+}
+function parse(s) {
+  const rows = []; let row = [], cell = "", quoted = false;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (quoted) { if (ch === '"' && s[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') quoted = false; else cell += ch; }
+    else if (ch === '"') quoted = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (ch !== "\r") cell += ch;
+  }
+  return rows;
+}
+function load(text) {
+  const rows = parse(text), head = rows.shift() || [], at = n => head.indexOf(n);
+  if (at("id") < 0 || at("code") < 0) return;
+  const known = new Set(data.docs.map(d => d.id));
+  for (const r of rows) {
+    const id = r[at("id")], c = data.categories.indexOf(r[at("category")]) + 1;
+    if (!known.has(id)) continue;
+    if (c) { state.codes[id] = c; state.times[id] = r[at("time")]; }
+    if (r[at("note")]) state.notes[id] = r[at("note")];
+  }
+  keep(); show();
+}
+data.categories.forEach((name, i) => {
+  const b = document.createElement("button"), k = document.createElement("kbd");
+  if (i < 9) { k.textContent = i + 1; b.appendChild(k); }
+  b.appendChild(document.createTextNode(name));
+  b.onclick = () => code(i + 1);
+  $("cats").appendChild(b);
+});
+if (data.codebook) { $("book").hidden = false; $("booktext").textContent = data.codebook; }
+$("coder").value = state.coder;
+$("coder").oninput = e => { state.coder = e.target.value; keep(); };
+$("note").oninput = e => { state.notes[data.docs[state.at].id] = e.target.value; unsaved = true; keep(); };
+$("prev").onclick = () => go(state.at - 1);
+$("next").onclick = () => go(state.at + 1);
+$("todo").onclick = todo;
+$("save").onclick = save;
+$("load").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(load); };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") { if (e.key === "Enter" || e.key === "Escape") e.target.blur(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const n = Number(e.key);
+  if (n >= 1 && n <= Math.min(9, data.categories.length)) code(n);
+  else if (e.key === "ArrowLeft") go(state.at - 1);
+  else if (e.key === "ArrowRight") go(state.at + 1);
+});
+window.addEventListener("beforeunload", e => { if (unsaved) { e.preventDefault(); e.returnValue = ""; } });
+go(state.at);
+</script></body></html>

@@ -1,0 +1,6 @@
+. tx plot dispersion "war" "peace" "economy" if year >= 1929, tokens(w) title("Where three words occ
+> ur")
+
+. graph export t05-dispersion.svg, replace
+(file t05-dispersion.svg not found)
+file t05-dispersion.svg saved as SVG format

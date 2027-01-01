@@ -1,0 +1,30 @@
+<h1>Tutorial {{tut:first-session}}: Your first session</h1>
+<p class="lead">Load a corpus, look at it, and get a first result. Ten minutes.</p>
+
+<h2 id="use">What this is good for</h2>
+<p>Every project with text starts the same way: get the texts into Stata, one per row, and look at them before computing anything. In this first session you do that with 60 speeches and end with a graph. The same four steps apply to survey answers, news articles, court decisions or customer messages.</p>
+
+<h2 id="check">1. Check the installation</h2>
+<p>If you have not installed <code>tx</code> yet, do that <a href="install.html">first</a>.</p>
+{{log:t01-version}}
+<p>The version line tells you that Stata found <code>tx</code>, on which kind of computer it runs, and how many processor threads it uses. Quote the version in your paper: numbers from text analysis can change when a method is improved.</p>
+
+<h2 id="load">2. Load some texts</h2>
+<p>A <b>corpus</b> is a set of documents. Here each <b>document</b> is one inaugural address of a US president, and each is one row of a Stata dataset. The text sits in the variable <code>speech</code>.</p>
+{{log:t01-load}}
+{{log:t01-look}}
+<p><code>tx webuse</code> loads an example dataset, as <code>webuse</code> does in Stata. <code>describe</code> shows that nothing here is special: a few ordinary variables about each speech (year, president, party) and one long string, <code>strL</code>, that holds the whole text. Those other variables are what you will later compare the texts by.</p>
+
+<h2 id="set">3. Say which variable is the text</h2>
+<p><code>tx</code> needs to know two things: which variable holds the text, and which variable identifies a document. The example data already carry that declaration; with your own data you type <code>tx set speech, id(docid)</code> once.</p>
+{{log:t01-set}}
+<p>After <code>tx set</code>, you no longer name the text variable in every command. The declaration is saved with the dataset. A count of blank documents is shown too; look at it, because empty answers in a survey are easy to miss and count as documents.</p>
+
+<h2 id="measure">4. A first measurement</h2>
+<p>How long is each address, and how hard is it to read? <code>tx stats</code> adds variables to your data.</p>
+{{log:t01-stats}}
+<p>The Flesch reading ease is high for easy texts and low for hard ones. Because these are ordinary variables, ordinary Stata commands work on them:</p>
+{{log:t01-graph}}
+<figure><img src="t01-flesch.svg" alt="Reading ease of the inaugural addresses by year."><figcaption>Reading ease of the inaugural addresses by year.</figcaption></figure>
+<p>The first address (1789) scores about 5 and that of 1797 about 1: very long sentences and long words. Not all early speeches are that hard; the address of 1793 scores about 33. Since 1989 the scores lie between 53 and 74.</p>
+<p>Read the new variables as you would any measure: they are a simple rule applied to the text. Reading ease, for example, is computed from the length of sentences and words only. It knows nothing about whether an argument is hard to follow. It is still useful to compare many texts of the same kind, such as party manifestos over time or two versions of an information leaflet.</p>

@@ -1,0 +1,12 @@
+peak MB 232, half-seconds 3
+scikit-learn 1.9.1; 300 training and 100 new documents, 145 words
+nb       largest difference 1.52e-14; class differs in 0 of 100
+nbdoc    largest difference 1.77e-14; class differs in 0 of 100
+nbber    largest difference 2.54e-14; class differs in 0 of 100
+nbtf     largest difference 2.38e-14; class differs in 0 of 100
+logit2   largest difference 3.24e-07
+logit3   largest difference 3.72e-07; class differs in 0 of 100
+svm2     decision value, largest difference 9.27e-09
+svm3     largest difference 6.23e-08; class differs in 0 of 100
+tree     same class as sklearn (ties broken at random, 5 seeds) for 100-100 of 100; right: tx 0.71
+forest   share right: tx 0.84; sklearn 0.81-0.83 over five seeds

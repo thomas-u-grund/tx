@@ -1,0 +1,22 @@
+. tx import "letters", clear
+imported 3 file(s) into text, named in filename
+
+. list, noobs
+
+  +----------------------------------------------------------------------------------------------+
+  |  filename                                                                               text |
+  |----------------------------------------------------------------------------------------------|
+  |  anna.txt      Dear council,
+the park lights have been off for a month.
+Please repair them.
+ |
+  |   ben.txt   To whom it may concern: the new bus timetable is a real improvement. Thank you.
+ |
+  | chris.txt             Hello, when will the swimming pool reopen? My children ask every day.
+ |
+  +----------------------------------------------------------------------------------------------+
+
+. tx set text, id(filename)
+text variable: text
+  document id: filename
+    documents: 3  (blank: 0)

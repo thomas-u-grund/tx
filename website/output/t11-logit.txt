@@ -1,0 +1,28 @@
+. tx dsl logit auto premium, gold(hand) nocompare
+(sample(gold) assumed: these are the documents with a value of hand)
+
+Design-based logistic regression                Documents     =     2,000
+Machine codes: auto                             Hand-coded    =       300
+Hand codes:    hand
+------------------------------------------------------------------------------
+             |               Robust
+        hand | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     premium |   .5827405   .2745385     2.12   0.034     .0446549    1.120826
+       _cons |  -.5136916   .1481674    -3.47   0.001    -.8040944   -.2232889
+------------------------------------------------------------------------------
+
+. margins, dydx(premium)
+
+Average marginal effects                                 Number of obs = 2,000
+Model VCE: Robust
+
+Expression: Probability, predict()
+dy/dx wrt:  premium
+
+------------------------------------------------------------------------------
+             |            Delta-method
+             |      dy/dx   std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     premium |   .1401885    .064067     2.19   0.029     .0146195    .2657575
+------------------------------------------------------------------------------

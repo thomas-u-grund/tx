@@ -1,0 +1,17 @@
+. clear
+
+. input int id str100 post
+
+           id                                                                                       
+>            post
+  1. 1 "idk tbh, the new timetable is sooooo bad :("
+  2. 2 "Gr8 job on the bike lanes! 👍👍 #SaferStreets"
+  3. 3 "can't believe the bus is late again 😡 @citytransit"
+  4. 4 "LOL the app crashed... thx for nothing https://example.com/app"
+  5. 5 "Loooove the new library ❤️ w/o a doubt the best thing this year"
+  6. end
+
+. tx set post, id(id)
+text variable: post
+  document id: id
+    documents: 5  (blank: 0)

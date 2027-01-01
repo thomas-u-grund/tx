@@ -1,0 +1,11 @@
+<nav class="topbar" aria-label="Sections">
+  <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo.svg' | relative_url }}" alt="tx" width="34" height="34"> text analysis for Stata</a>
+  <span class="beta" title="A beta: syntax and results may still change">0.9 beta<span class="long"> · experimental</span></span>
+  <div class="tabs">
+    {%- assign tabs = "install.html:Start,tutorials.html:Tutorials,reference.html:Reference,materials.html:Teaching,help.html:Help" | split: "," -%}
+    {%- for t in tabs -%}{%- assign p = t | split: ":" -%}
+    <a href="{{ '/' | append: p[0] | relative_url }}"{% if page.tab == p[0] %} class="on"{% endif %}>{{ p[1] }}</a>
+    {%- endfor -%}
+  </div>
+  <a class="wn{% if page.tab == 'whats-new.html' %} on{% endif %}" href="{{ '/whats-new.html' | relative_url }}">What's new</a>
+</nav>

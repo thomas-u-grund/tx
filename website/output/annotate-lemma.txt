@@ -1,0 +1,33 @@
+. tx dtm, name(m) lemma stopwords(english)
+dtm m: 14 documents, 75 terms,  81.9% empty cells (from comment)
+
+. tx freq, dtm(m) top(8) frame(f)
+
+  +----------------------------------------+
+  |          term   count   docfreq   rank |
+  |----------------------------------------|
+  |       library      15         9      1 |
+  |         close       8         8      2 |
+  |       council       7         7      3 |
+  |          keep       7         7      3 |
+  |           can       6         6      5 |
+  |         child       6         6      5 |
+  |          mill       6         6      5 |
+  | neighbourhood       6         6      5 |
+  +----------------------------------------+
+
+. frame f: list in 1/8, noobs
+
+  +----------------------------------------+
+  |          term   count   docfreq   rank |
+  |----------------------------------------|
+  |       library      15         9      1 |
+  |         close       8         8      2 |
+  |       council       7         7      3 |
+  |          keep       7         7      3 |
+  |           can       6         6      5 |
+  |----------------------------------------|
+  |         child       6         6      5 |
+  |          mill       6         6      5 |
+  | neighbourhood       6         6      5 |
+  +----------------------------------------+

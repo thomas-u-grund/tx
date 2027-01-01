@@ -1,0 +1,19 @@
+. tx dtm, name(m) stopwords(english)
+dtm m: 60 documents, 9420 terms,  92.8% empty cells (from speech)
+
+. tx freq, dtm(m) top(10)
+
+  +-------------------------------------+
+  |       term   count   docfreq   rank |
+  |-------------------------------------|
+  |     people     592        58      1 |
+  | government     575        53      2 |
+  |         us     507        57      3 |
+  |        can     489        57      4 |
+  |       must     377        53      5 |
+  |       upon     371        47      6 |
+  |      great     354        57      7 |
+  |        may     343        54      8 |
+  |     states     343        48      8 |
+  |      world     329        54     10 |
+  +-------------------------------------+

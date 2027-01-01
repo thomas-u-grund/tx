@@ -1,0 +1,12 @@
+v 3
+d txen. English part-of-speech tagger, dependency parser and name recogniser for tx (tx annotate)
+d Version: 0.9.0
+d Distribution-Date: 31dec2026
+d Trained on UD English-EWT, annotations (c) The Board of Trustees of The Leland Stanford Junior University,
+d CC BY-SA 4.0. Names: also Universal NER, Few-NERD (CC BY-SA 4.0) and GeoNames (CC BY 4.0).
+d See the files tx_en_ewt_credit.txt and tx_en_names_credit.txt.
+F models/tx_en_ewt.txtagger
+F models/tx_en_ewt.txparser
+F models/tx_en_ewt_credit.txt
+F models/tx_en_names.txnames
+F models/tx_en_names_credit.txt

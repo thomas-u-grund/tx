@@ -1,0 +1,26 @@
+. * draw the pairs the model used, coloured by block
+. frame copy ties strong, replace
+(note: frame strong not found)
+
+. frame change strong
+
+. keep if weight >= 2
+(4 observations deleted)
+
+. nwfromedge from to weight, name(blocks) undirected
+
+. frlink 1:1 _nwnode, frame(nodes node)
+(all observations in frame strong matched)
+
+. frget block, from(nodes)
+(1 variable copied from linked frame)
+
+. nwplot blocks, lab layout(stress) color(block)
+Calculating node coordinates...
+Plotting network...
+
+. graph export t18-blocks.svg, replace
+(file t18-blocks.svg not found)
+file t18-blocks.svg saved as SVG format
+
+. frame change ties

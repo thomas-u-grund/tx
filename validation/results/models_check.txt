@@ -1,0 +1,14 @@
+Warning message:
+package ‘ca’ was built under R version 4.6.1 
+lsa vs base svd of log-entropy weights: singular values 3.2e-14, |document coordinates| 1.5e-14
+ca vs package ca: singular values 8.9e-16, |standard document coordinates| 1.8e-14
+summarize (LexRank) vs igraph::page_rank: largest difference of shares 2.2e-11 over 63 documents
+coherence vs the definition written out: largest difference 9.4e-09 over 500 documents
+tx lda (variational), 400 docs   correlation with true proportions 0.982, mean absolute error 0.030
+tx stm (prevalence), 400 docs    correlation with true proportions 0.982, mean absolute error 0.031
+tx newdocs from lda, 100 new     correlation with true proportions 0.981, mean absolute error 0.031
+tx newdocs from stm, 100 new     correlation with true proportions 0.980, mean absolute error 0.033
+tx lda method(gibbs): mean cosine of the true topics with the nearest estimated one 0.9979
+glove: share of 10 nearest words in the word's own group 1.000 (chance 0.24)
+sklearn 1.9.1 LDA, 5 starts: 400 docs correlation 0.982-0.982 mae 0.030-0.030; 100 new 0.980-0.981 mae 0.031-0.031
+supervised lda, 100 held-out documents, correlation with y: tx 0.986; ridge on word shares 0.985

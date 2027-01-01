@@ -1,0 +1,7 @@
+. frame words: describe, short
+
+Contains data
+ Observations:         1,315                  
+    Variables:             3                  
+Sorted by: 
+     Note: Dataset has changed since last saved.

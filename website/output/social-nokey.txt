@@ -1,0 +1,7 @@
+. tx gleanly youtube, thread(https://www.youtube.com/watch?v=jNQXAC9IVRw) clear
+YouTube needs your own API key (Google Cloud, YouTube Data API v3). Put it into the keys file
+(type gleanly keys). It is sent to Google as a header.
+
+. tx gleanly bluesky, search(climate) clear
+search on Bluesky needs your login. Put your handle and an app password into the credentials file
+(type gleanly keys); the login then happens by itself (see Logins and keys).

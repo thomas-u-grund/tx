@@ -1,0 +1,60 @@
+. tx gleanly manifold, thread(https://manifold.markets/Tyler31/will-us-inflation-be-
+> 3-or-more-in-2) pseudonymize clear
+(the mapping from names to pseudonyms is not kept)
+(pseudonymized: names of accounts replaced in  author; links, display names and account ids dropped.
+>  The text of posts, if kept, can still name people: use notext to drop it)
+gleanly: 12 from manifold; 12 rows in the data
+
+. count
+  12
+
+. list id date author likes text in 1/6, string(52) abbreviate(10)
+
+     +--------------------------------------------------------+
+  1. |     id  |                 date  |   author  |  likes   |
+     |  post1  |  2026-11-21 22:37:07  |  p000006  |      0   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | Disclosure: we hold ~704 YES.
+First, a correction. O.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  2. |     id  |                 date  |   author  |  likes   |
+     |  post2  |  2026-06-06 12:34:11  |  p000002  |      0   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | What about next year?                                  |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  3. |     id  |                 date  |   author  |  likes   |
+     |  post3  |  2026-06-02 18:04:15  |  p000006  |      0   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | Position disclosure: CG holds a YES position here: M.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  4. |     id  |                 date  |   author  |  likes   |
+     |  post4  |  2026-06-01 14:17:18  |  p000005  |      0   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | US inflation traders might be interested in this rel.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  5. |     id  |                 date  |   author  |  likes   |
+     |  post5  |  2026-03-24 21:31:57  |  p000001  |      0   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | Adding to YES. Current CPI is 2.4% (Feb 2026), but t.. |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  6. |     id  |                 date  |   author  |  likes   |
+     |  post6  |  2026-03-24 19:58:35  |  p000001  |      0   |
+     |--------------------------------------------------------|
+     | text                                                   |
+     | Adding YES. The macro picture since the Iran war has.. |
+     +--------------------------------------------------------+

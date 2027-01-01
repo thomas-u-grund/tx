@@ -1,0 +1,8 @@
+. tx searchk, dtm(m) k(2 3 4 5 6) lda method(gibbs) seed(1)
+  topics   held-out  perplexity  coherence  exclusivity  iterations
+       2     -4.323        75.4    -262.60         8.85        1000
+       3     -4.319        75.1    -255.36         8.80        1000
+       4     -4.322        75.3    -253.79         8.80        1000
+       5     -4.328        75.8    -239.83         7.85        1000
+       6     -4.329        75.9    -246.71         8.19        1000
+higher is better, except for perplexity; then read the topics

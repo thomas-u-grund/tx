@@ -1,0 +1,10 @@
+. * HERE YOU WOULD: open to_code.xlsx, type 1 (complaint) or 0 in column "hand", save, and merge it 
+> back:
+. *     preserve
+. *     import excel using to_code.xlsx, firstrow clear
+. *     save coded, replace
+. *     restore
+. *     merge 1:1 id using coded, keepusing(hand) nogenerate
+. * The data here are simulated, so we know the right answers and fill them in for the sample only.
+. generate byte hand = truth if gold
+(1,700 missing values generated)

@@ -1,0 +1,39 @@
+. tx dictlearn hand, dtm(m) saving(learned.csv) logit category(complaint) replace
+lambda not selected
+    No minimum of cross-validation function found. Change in deviance stopping tolerance not
+    reached.
+Note: No lambda selected. lassoselect can be used to select lambda.
+(using selection(plugin) instead)
+lasso logit on 300 documents and 82 words kept 7 words
+score new documents, made like m, with
+    tx dict message using learned.csv, generate(s_) proportion stem stopwords(english)
+and add the constant -.1263407 to s_complaint
+
+. local constant = r(constant)
+
+. tx dict using learned.csv, generate(learn_) proportion
+documents: 2000 (from message)
+  mean learn_complaint             -0.0552
+
+. generate byte auto4 = learn_complaint + `constant' > 0
+
+. tx validate auto4 truth if !gold & premium
+documents with both codes: 704
+  agreement                0.5682
+  Cohen's kappa            0.1017
+  Krippendorff's alpha    -0.1137
+  macro F1                 0.4428
+
+By category
+
+             | precision     recall         F1          n 
+-------------+-------------------------------------------
+          no |     .5469          1      .7071        367 
+         yes |         1     .09792      .1784        337 
+
+Hand code (rows) by machine code (columns)
+
+             |        no        yes 
+-------------+---------------------
+          no |       367          0 
+         yes |       304         33

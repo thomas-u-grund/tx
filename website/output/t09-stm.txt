@@ -1,0 +1,52 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. tx dtm, name(m) stopwords(english) numbers(drop) stem mindocfreq(3) replace
+dtm m: 60 documents, 2639 terms,  80.2% empty cells (from speech)
+
+. tx stm, dtm(m) k(5) prevalence(c.year) name(s) frame(sw) replace
+documents: 60   words: 2639   iterations: 26   (from speech)
+
+  topic  share  words
+      1  0.117  govern constitut state power peopl can
+      2  0.183  nation peopl world can must peac
+      3  0.208  nation govern state countri power everi
+      4  0.325  us nation america world american peopl
+      5  0.167  govern peopl upon law state nation
+
+. frame sw: list if rank <= 5, noobs sepby(topic)
+
+  +------------------------------------------------------------------------------+
+  | topic   rank        prob        beta        frex          lift         score |
+  |------------------------------------------------------------------------------|
+  |     1      1      govern   .01690142       grant         maxim      previous |
+  |     1      2   constitut   .01591359   constitut      previous    legislatur |
+  |     1      3       state   .01432994     exercis       anarchi   confederaci |
+  |     1      4       power   .01357574        case     affection     expressli |
+  |     1      5       peopl   .01201933       minor           fli       magistr |
+  |------------------------------------------------------------------------------|
+  |     2      1      nation   .01661596      econom        upward        upward |
+  |     2      2       peopl   .01230999        task        intens          help |
+  |     2      3       world   .01136336        life        critic    leadership |
+  |     2      4         can   .01028816        help         covet         ideal |
+  |     2      5        must   .00914883     problem      readjust        vision |
+  |------------------------------------------------------------------------------|
+  |     3      1      nation   .01151126       happi       burthen        offens |
+  |     3      2      govern    .0114906      improv        exempt       commenc |
+  |     3      3       state   .01116743    internal        pardon        indulg |
+  |     3      4     countri   .00761655     commerc        offens        fortif |
+  |     3      5       power   .00724224      extend       explain        termin |
+  |------------------------------------------------------------------------------|
+  |     4      1          us   .01795045       thank       speaker          role |
+  |     4      2      nation   .01439699     america       nuclear         stori |
+  |     4      3     america   .01251972       today        villag         today |
+  |     4      4       world   .01104216       dream         stori           job |
+  |     4      5    american   .01033365    challeng       johnson        weapon |
+  |------------------------------------------------------------------------------|
+  |     5      1      govern   .01218802      tariff      twenty-f      twenty-f |
+  |     5      2       peopl   .01110354        busi         april        method |
+  |     5      3        upon   .01085156       south   congression       elector |
+  |     5      4         law   .00985272      method        volunt          busi |
+  |     5      5       state   .00867948        race       employe         amend |
+  +------------------------------------------------------------------------------+

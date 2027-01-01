@@ -1,0 +1,15 @@
+. tx dtm if year >= 1945, name(plain) stopwords(english) numbers(drop)
+dtm plain: 21 documents, 4587 terms,  87.2% empty cells (from speech)
+
+. tx ca if year >= 1945, dtm(plain) frame(cawords) generate(ca) replace
+documents: 21   words: 4587   dimensions: 2
+
+  dimension  singular value   share of inertia
+          1          0.6101             0.072
+          2          0.5813             0.065
+
+. tx plot ca if year >= 1945, frame(cawords) generate(ca) label(who) top(20) name(ca, replace)
+
+. graph export ca.svg, name(ca) replace
+(file ca.svg not found)
+file ca.svg saved as SVG format

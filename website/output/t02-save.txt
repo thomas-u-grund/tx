@@ -1,0 +1,15 @@
+. tx save speeches, data replace
+saved the data and 0 object(s) to speeches.txdta
+(the file holds the data, texts included)
+
+. clear
+
+. tx use speeches, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+saved 31 Dec 2026 21:38:39 by tx 0.9.0 (macos-arm64)
+
+. tx set
+text variable: speech
+  document id: docid
+    documents: 60  (blank: 0)

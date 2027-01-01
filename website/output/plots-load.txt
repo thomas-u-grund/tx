@@ -1,0 +1,16 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. tx set speech, id(docid)
+text variable: speech
+  document id: docid
+    documents: 60  (blank: 0)
+
+. generate who = president + " " + string(year)
+
+. tx token, name(words) replace
+tokens words: 60 documents, 140567 tokens, 9563 types (from speech)
+
+. tx dtm, name(m) stopwords(english) numbers(drop) replace
+dtm m: 60 documents, 9345 terms,  92.7% empty cells (from speech)

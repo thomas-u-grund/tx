@@ -1,0 +1,30 @@
+. * one file per document
+. capture mkdir post
+
+. file open h using post/anna.txt, write replace
+(file post/anna.txt not found)
+
+. file write h "Dear council, the crossing by the school is dangerous." _n
+
+. file close h
+
+. file open h using post/ben.txt, write replace
+(file post/ben.txt not found)
+
+. file write h "Please keep the library open on Saturdays." _n
+
+. file close h
+
+. tx import "post", clear
+imported 2 file(s) into text, named in filename
+
+. list, noobs string(60)
+
+  +--------------------------------------------------------------------+
+  | filename                                                      text |
+  |--------------------------------------------------------------------|
+  | anna.txt   Dear council, the crossing by the school is dangerous.
+ |
+  |  ben.txt               Please keep the library open on Saturdays.
+ |
+  +--------------------------------------------------------------------+

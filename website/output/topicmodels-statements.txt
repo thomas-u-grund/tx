@@ -1,0 +1,30 @@
+. import delimited using statements.csv, clear varnames(1)
+(encoding automatically selected: ISO-8859-1)
+(4 vars, 90 obs)
+
+. list in 1/5, noobs
+
+  +----------------------------------------------------------+
+  |            actor                   claim   agrees   year |
+  |----------------------------------------------------------|
+  |    Miners' Union         coal jobs first        1   2020 |
+  |  Science Council         coal jobs first        1   2020 |
+  |  Science Council   faster wind expansion        1   2020 |
+  |  Science Council   faster wind expansion        1   2020 |
+  | Climate Alliance         coal jobs first        0   2020 |
+  +----------------------------------------------------------+
+
+. tx discourse, actor(actor) concept(claim) agree(agrees) network(affiliation) frame(positions)
+frame positions: 18 ties (affiliation network) from 90 statements by 6 actors on 3 concepts
+
+. frame positions: list in 1/5, noobs
+
+  +----------------------------------------------------------------------+
+  |             from                      to   weight   agree   disagree |
+  |----------------------------------------------------------------------|
+  | Climate Alliance            carbon price        4       4          0 |
+  | Climate Alliance         coal jobs first       -9       0          9 |
+  | Climate Alliance   faster wind expansion        8       8          0 |
+  |       Coal Lobby            carbon price       -8       0          8 |
+  |       Coal Lobby         coal jobs first        4       4          0 |
+  +----------------------------------------------------------------------+

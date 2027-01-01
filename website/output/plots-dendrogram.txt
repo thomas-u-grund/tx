@@ -1,0 +1,8 @@
+. tx dtm if year >= 1945, name(recent) stopwords(english) numbers(drop) stem
+dtm recent: 21 documents, 3122 terms,  83.3% empty cells (from speech)
+
+. tx plot dendrogram, dtm(recent) label(who) weighting(tfidf) name(tree, replace)
+
+. graph export dendrogram.svg, name(tree) replace
+(file dendrogram.svg not found)
+file dendrogram.svg saved as SVG format

@@ -1,0 +1,95 @@
+<h1>Workflows, start to finish</h1>
+<p class="lead">Pick the job closest to yours. Each recipe is a do-file skeleton: replace the file and variable names with yours.</p>
+
+<h2 id="choose">Which method should I use?</h2>
+<table>
+<tr><th>If&hellip;</th><th>start with</th></tr>
+<tr><td>you do not yet know what is in the texts</td><td>recipe A</td></tr>
+<tr><td>you want to see what subjects there are, without a list</td><td><a href="models.html#topics"><code>tx topics</code></a></td></tr>
+<tr><td>a list of words captures your concept</td><td><code>tx dict</code> (recipe B)</td></tr>
+<tr><td>you want tone in short informal English</td><td><code>tx sentiment</code></td></tr>
+<tr><td>your concept needs judgement ("is this a threat?")</td><td>a language model (recipe C)</td></tr>
+<tr><td>you have open answers or submissions, maybe copied</td><td>recipe D</td></tr>
+</table>
+<p>Whatever you choose, finish with a hand-coded random sample (recipes B and C).</p>
+
+<h2 id="a">A. Get to know a corpus</h2>
+<pre class="plain">import delimited using mytexts.csv, clear varnames(1) encoding(utf-8) bindquotes(strict)
+tx set body, id(docid)
+
+tx stats                                   // length and readability
+summarize tx_*
+tx dtm, name(m) stopwords(english)
+tx freq, dtm(m) top(30)                    // frequent words
+tx freq, dtm(m) by(group) top(10)
+tx keyness, dtm(m) by(group) target(1)     // what sets group 1 apart
+tx token, name(w)
+tx kwic "climate*", tokens(w)              // read words in context</pre>
+<p>Worked example: <a href="tutorial-counting.html">Tutorial {{tut:counting}}</a>.</p>
+
+<h2 id="b">B. A dictionary measure you can defend</h2>
+<div class="flow"><span>write the list</span><i>&rarr;</i><span>count</span><i>&rarr;</i><span>read hits in context</span><i>&rarr;</i><span>hand-code a sample</span><i>&rarr;</i><span>validate</span><i>&rarr;</i><span>corrected regression</span></div>
+<pre class="plain">tx set body, id(docid)
+tx dict using concept.csv, generate(n_)          // concept.csv: lines like  threat,attack*
+generate byte machine = n_threat > 0
+
+tx token, name(w)
+tx kwic "attack*", tokens(w)                     // are these the meanings you wanted?
+
+tx gold sample, n(300) generate(gold) seed(1)
+tx gold code using coding.html if gold, categories(yes no)     // code in the browser, then Save codes
+tx gold import using coding_codes.csv, generate(hand_category)
+generate byte hand = hand_category == 1 if !missing(hand_category)
+
+tx validate machine hand if gold, probability(gold_p)
+tx dsl logit machine x1 x2, gold(hand)</pre>
+<p>Worked example: <a href="tutorial-trust.html">Tutorial {{tut:trust}}</a>.</p>
+
+<h2 id="c">C. Coding with a language model</h2>
+<div class="flow"><span>codebook</span><i>&rarr;</i><span>hand-code a sample</span><i>&rarr;</i><span>try on the sample</span><i>&rarr;</i><span>revise codebook</span><i>&rarr;</i><span>code everything</span><i>&rarr;</i><span>validate on a <b>fresh</b> sample</span></div>
+<pre class="plain">tx set body, id(docid)
+
+* a small development sample for improving the codebook
+tx gold sample, n(100) generate(dev) seed(1)
+tx llm code if dev, provider(ollama) model(llama3.1) codebook(book.txt) categories(yes no) ///
+    generate(try1) cache(llm.jsonl)
+* ... compare with your own codes, revise book.txt, repeat ...
+
+tx llm code, provider(ollama) model(llama3.1) codebook(book.txt) categories(yes no) dryrun
+tx llm code, provider(ollama) model(llama3.1) codebook(book.txt) categories(yes no) ///
+    generate(code) cache(llm.jsonl)
+
+* the test sample must not be the one you tuned on
+tx gold sample if !dev, n(300) generate(gold) seed(2)
+tx gold code using coding.html if gold, categories(yes no)     // same categories, same order
+tx gold import using coding_codes.csv, generate(hand)
+tx validate code hand if gold, probability(gold_p)
+keep if !dev
+generate byte is_yes = code == 1 if !missing(code)
+generate byte hand_yes = hand == 1 if !missing(hand)
+tx dsl logit is_yes x1 x2, gold(hand_yes)</pre>
+<div class="note"><p>The development documents were used to write the codebook, so leave them out of the final analysis (<code>keep if !dev</code> in the code above).</p></div>
+<p>Worked example: <a href="llm.html">Coding with language models</a>.</p>
+
+<h2 id="d">D. Open answers and public comments</h2>
+<pre class="plain">tx set comment, id(id)
+tx dup, generate(copy) threshold(.7)       // campaign templates, double submissions
+bysort copy: generate copies = cond(missing(copy), 1, _N)
+
+tx sentiment comment
+tx dict using topics.csv, generate(t_)
+
+* optional, with a local model: find answers close in meaning to one you chose
+tx embed, model(minilm) name(v) maxlength(256)
+tx sim, emb(v) to(17) generate(like17)
+gsort -like17</pre>
+<p>Decide, and write down, whether copies count once or each time: it depends on whether you study opinions or submissions.</p>
+
+<h2 id="report">What to report in a paper</h2>
+<ul>
+<li>How documents were selected and cleaned, with the tokenising options (<code>tx describe</code> prints them).</li>
+<li>The dictionary, codebook or model, with version and date (<code>tx llm code</code> stores them with the variable).</li>
+<li>How the validation sample was drawn, its size, who coded it, and agreement between coders.</li>
+<li>Precision, recall and F1, also by the groups you compare.</li>
+<li>Corrected estimates, and the do-file, cache file and seed.</li>
+</ul>

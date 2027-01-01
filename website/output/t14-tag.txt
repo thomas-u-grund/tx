@@ -1,0 +1,23 @@
+. tx token, name(p) language(german) nolower punct replace
+tokens p: 5 documents, 53 tokens, 38 types (from text)
+
+. tx annotate, tokens(p) tagger(german) frame(words)
+frame words: 53 tokens
+
+. frame words: list token tag lemma if docid == 1, noobs sep(0)
+
+  +--------------------------+
+  |   token     tag    lemma |
+  |--------------------------|
+  |     Die     DET      der |
+  |  Häuser    NOUN     haus |
+  |      in     ADP       in |
+  | unserer     DET    unser |
+  |  Straße    NOUN   straße |
+  |    sind     AUX     sein |
+  |     alt     ADJ      alt |
+  |       ,   PUNCT        , |
+  |    aber   CCONJ     aber |
+  |   schön     ADJ    schön |
+  |       .   PUNCT        . |
+  +--------------------------+

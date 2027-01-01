@@ -1,0 +1,10 @@
+. tx exercise speech, generate(c) type(ctest)
+(30 gaps)
+
+. display c[1]
+The world is very different now. For m__ holds i_ his mor___ hands t__ power t_ abolish a__ forms o_
+>  human pov____ and a__ forms o_ human li__. And y__ the sa__ revolutionary bel____ for wh___ our f
+> ore_____ fought a__ still a_ issue aro___ the gl___  -  the bel___ that t__ rights o_ man co__ not
+>  fr__ the gener_____ of t__ state, b__ from t__ hand o_ God.
+
+We dare not forget today that we are the heirs of that first revolution.

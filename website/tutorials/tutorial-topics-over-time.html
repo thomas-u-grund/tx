@@ -1,0 +1,82 @@
+<h1>Tutorial {{tut:topics-over-time}}: More on topic models</h1>
+<p class="lead">Topics you name yourself, sentence order and time, how groups word a topic, new documents, and other structures.</p>
+
+<h2 id="use">What this is good for</h2>
+<p>Once a first topic model works (<a href="tutorial-topics.html">Tutorial {{tut:topics}}</a>), you may want to name the topics yourself, use the order of sentences or time, ask whether topics would come back, how groups word them, or what to do with new documents.</p>
+
+<h2 id="seeded">Topics you name yourself: <code>seeds()</code></h2>
+<p>Often you know which themes you are after. List a few words for each in a file, one line per word, and <code>tx lda</code> builds one topic around each list: <code>seeds()</code> gives those words extra weight in their topic. <code>residual()</code> adds topics without seed words, so that everything else has somewhere to go.</p>
+<pre class="plain">category,term
+war,war
+war,army
+war,enemy*
+economy,tax*
+economy,trade
+economy,debt</pre>
+<pre class="plain">tx lda, dtm(m) seeds(themes.csv) residual(3)</pre>
+<p>The topics come in the order of your file and carry its names. There are two methods. <code>method(seeded)</code>, the default, is seeded LDA. <code>method(keyword)</code> is the keyword-assisted model of Eshima, Imai and Sasaki, which also reports in <code>r(keyword_share)</code> how much of each topic came from the words you listed. It follows the R package <code>keyATM</code>.</p>
+<p><b>Check guided topics.</b> A seed word does not make a topic about that word. <code>tx lda</code> warns when none of the seed words of a topic is among its ten most probable words, and when one topic takes most of the text. No warning is not proof: try other seeds too. On small collections whose topics share many words, the keyword method can fail, and <code>keyATM</code> fails there as well.</p>
+<p>The example uses sentences as the unit, with four residual topics:</p>
+{{log:t17-seeded}}
+<p>Check first that each named topic is about what you named it: here the top words of the first three topics are about the economy, war and freedom. The seed words push them there, so this check cannot fail by much; also read sentences that score high. Seed words are a theoretical choice, so list them in your paper.</p>
+<p>To see how attention moved, average the topic shares by period:</p>
+{{log:t17-periods}}
+<p>The economy share rises from 0.043 in 1789-1861 to 0.062 in 1933-2025. The regression gives the same direction: the coefficient on <code>year</code> is positive. Standard errors are clustered on the speech, because sentences of one speech are not independent; they do not cover the uncertainty of the topic model itself. The periods are cuts we chose. The table does not tell you when a change happened.</p>
+<p>Repeat with other seeds before you report anything:</p>
+{{log:t17-seeds}}
+<p>Economy and war come out nearly the same. The share of freedom moves more: in the first period it is between 0.077 and 0.096, depending on the seed. It rises with every seed, but do not quote its size.</p>
+<div class="warn"><p>A seeded topic is what the data make of your words, not a count of them. Read its words and a few of its top documents before you give it your name, and check that it holds with another <code>seed()</code>. To count the words themselves, use a dictionary (<code>tx dict</code>, <a href="tutorial-dictionaries.html">Tutorial {{tut:dictionaries}}</a>).</p></div>
+
+<h2 id="breaks">Break points and covariates of guided topics</h2>
+<p>With <code>method(keyword)</code>, <code>time()</code> and <code>states()</code> are meant to find when the mix of topics changed, the break points, by themselves. We do not show it: on these speeches neither gives reliable topics (the seed words of some topics are not among their top words, or one topic swallows the rest, and other seeds give other topics), so the periods could not be read as periods of those topics. <code>tx</code> warns in both cases. <code>prevalence()</code> lets covariates of a document shift how much it uses each topic, with either method, and <code>r(prevalence)</code> holds the coefficients. There, a coefficient acts on the model's prior for one topic, and a topic's share depends on all the priors together, so the sign of a coefficient does not tell you whether the share goes up or down.</p>
+
+<pre class="plain">tx lda, dtm(m) seeds(themes.txt) method(keyword) prevalence(year) replace
+tx lda, dtm(m) seeds(themes.txt) method(keyword) time(year) states(3)</pre>
+
+<h2 id="sequence">Sentences that follow each other: <code>sequence()</code></h2>
+<p>Cut the speeches into sentences. A sentence then leans towards the topics of the one before it in the same speech.</p>
+{{log:t17-sequence}}
+{{log:t17-seqlda}}
+<p>Sentences are very short texts, and one sentence alone says little about its topic. Letting a sentence lean on the one before it gives it more to go on. The number of documents used is slightly smaller than the number of sentences, because some are left empty once stop words and rare words are removed.</p>
+<p>With <code>sequence()</code>, sentences or paragraphs of one text lean towards the topics of the part before them.</p>
+
+<h2 id="stm">Settings of the structural topic model</h2>
+<p><code>gammaprior(l1)</code> drops covariates that do not matter; <code>sigmaprior()</code> pulls the topics' correlations towards none. As in R's <code>stm</code>, <code>init(lda)</code> or <code>init(random)</code> give other starting points.</p>
+{{log:t17-stm}}
+<p>These settings matter when you have many covariates or many topics for few documents, where an unrestricted model fits noise. Compare the topics with those in <a href="tutorial-topics.html#year">Tutorial {{tut:topics}}</a>: they barely differ. Do not take that as proof that the topics are right: both fits start in the same way from the same texts. To test how stable they are, change the number of topics, the preparation of the text or the starting point, and see which topics come back.</p>
+
+<h2 id="content">Do groups word a topic differently? <code>content()</code></h2>
+<p>Two groups can talk about the same subject in different words. <code>prevalence()</code> asks <em>how much</em> each group talks about a topic; <code>content()</code> asks <em>which words</em> it uses when it does. Here: speeches before and since 1945, cut into paragraphs.</p>
+{{log:beyond-load}}
+{{log:beyond-content}}
+<p><b>How to read it.</b> The first table gives the topics overall. The frame then lists, for one topic at a time, the most probable words <code>all</code> together and in each group. In topic 1, both periods speak of peace and nations; before 1945 <em>must</em> and <em>nation</em> rank high, since 1945 <em>new</em> and <em>freedom</em>. Look for such differences in every topic you report, and go back to the documents before you interpret them.</p>
+<p><b>Two ways to estimate the words by group.</b> Both are from the R package <code>stm</code>:</p>
+<table>
+<tr><th>Option</th><th>What it does</th></tr>
+<tr><td><code>kappa(l1)</code> (default)</td><td>A <em>lasso</em>: a group gets its own weight for a word only where the data call for it; all other differences are exactly zero. <code>stm</code>'s default.</td></tr>
+<tr><td><code>kappa(jeffreys)</code></td><td>Every difference is estimated and pulled towards zero. <code>stm</code>'s <code>kappa.prior="Jeffreys"</code>.</td></tr>
+</table>
+<p>The variable in <code>content()</code> needs 2 to 20 values. <code>stm</code> at its default settings stops its solver early, so its proportions can differ from those of <code>tx</code> by up to about 0.1; with <code>control=list(tau.tol=1e-12, tau.maxit=1e7)</code> in R they agreed to 0.003 in our test.</p>
+
+
+<h2 id="gibbs">Would the topics come back?</h2>
+<p><code>method(gibbs)</code> fits LDA by sampling. The result depends on a random start, so <code>stability()</code> repeats it and says how like each topic the closest one of the other starts is. Distrust topics with low values.</p>
+{{log:beyond-gibbs}}
+<p>With <code>response(y)</code> the topics are chosen to also explain a number you have about each document (supervised topics).</p>
+
+<h2 id="newdocs">Topics of new documents</h2>
+<p>A model kept with <code>name()</code> can describe documents it has not seen, without changing its topics. Use this when new data arrive and should be measured on the same scale as the old: here a model learns from the speeches before 1945 and is then applied to those after.</p>
+{{log:beyond-newdocs}}
+<p><b>Words the model knows</b> is the share of the new documents' words that were in the model's vocabulary; the rest are ignored. If it is low, the new texts differ so much that the old topics may not describe them. <b>Perplexity</b> says how surprised the model is by the new words (lower is better); compare it between models on the same documents, not across collections.</p>
+<p>This works for models with <code>content()</code> too. The groups' words are then averaged, weighted by the number of documents in each group, as <code>stm</code> does by default.</p>
+
+<h2 id="hlda">A tree of topics</h2>
+<p><code>tx hlda</code> arranges topics from general to special. It chooses the number of topics itself, and on a small collection the tree changes from seed to seed.</p>
+{{log:beyond-hlda}}
+
+<h2 id="more">Also here</h2>
+<ul>
+<li><code>tx permtest</code>: is a covariate's effect on topics more than the fitting itself would produce?</li>
+<li><code>tx rtm</code>: topics of documents that cite or reply to one another, and which others they are likely to be linked with.</li>
+<li><code>tx coherence</code>: how well a text's sentences follow one another.</li>
+</ul>

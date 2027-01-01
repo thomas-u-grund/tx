@@ -1,0 +1,35 @@
+. generate day = dofc(date)
+
+. format day %td
+
+. summarize day, format
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+         day |      2,000   08nov2026    29.13737  15sep2026  28dec2026
+
+. tabulate rating
+
+     rating |
+ given with |
+   a review |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |        679       33.95       33.95
+          1 |      1,321       66.05      100.00
+------------+-----------------------------------
+      Total |      2,000      100.00
+
+. generate words = ustrwordcount(text)
+
+. tabstat words, by(rating) statistics(n median mean)
+
+Summary for variables: words
+Group variable: rating (rating given with a review)
+
+  rating |         N       p50      Mean
+---------+------------------------------
+       0 |       679        37  79.98822
+       1 |      1321        13  36.08403
+---------+------------------------------
+   Total |      2000      18.5   50.9895
+----------------------------------------

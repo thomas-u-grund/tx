@@ -1,0 +1,29 @@
+Warning message:
+package ‘quanteda’ was built under R version 4.6.1 
+peak MB 226, half-seconds 3
+Warning message:
+`nsentence()` was deprecated in quanteda 4.0.
+ℹ Please use lengths(tokens(what = "sentence")) instead. 
+counts that differ: words 0  sentences 46 (total 6900 vs 7020 ) syllables NA (total 222922 vs 216041 )
+lix from tx counts: largest difference 7.105427e-15 
+flesch from tx counts: largest difference 7.105427e-15 
+ari from tx counts: largest difference 5.329071e-15 
+ttr      largest difference 5.55e-17  mean 2.73e-17  correlation 1.00000
+cttr     largest difference 5.33e-15  mean 1.87e-15  correlation 1.00000
+herdan   largest difference 2.22e-16  mean 5.74e-17  correlation 1.00000
+guiraud  largest difference 5.33e-15  mean 2.22e-15  correlation 1.00000
+maas     largest difference 8.33e-17  mean 2.91e-17  correlation 1.00000
+yulek    largest difference 8.53e-14  mean 3.06e-14  correlation 1.00000
+simpson  largest difference 4.86e-17  mean 2.63e-17  correlation 1.00000
+fog      largest difference 6.07e-01  mean 1.27e-01  correlation 0.99540
+smog     largest difference 2.83e-01  mean 7.31e-02  correlation 0.99769
+ari      largest difference 7.58e-01  mean 1.76e-01  correlation 0.98973
+coleman  largest difference 1.07e-01  mean 2.55e-02  correlation 0.99987
+lix      largest difference 1.52e+00  mean 3.52e-01  correlation 0.99649
+rix      largest difference 2.61e-01  mean 7.95e-02  correlation 0.99614
+forcast  largest difference 6.18e-03  mean 2.46e-04  correlation 1.00000
+flesch   largest difference 1.54e+00  mean 3.05e-01  correlation 0.99900
+fk       largest difference 5.91e-01  mean 1.29e-01  correlation 0.99318
+mtld     largest difference 1.42e-14  mean 8.29e-16  correlation 1.00000
+hdd      largest difference 3.97e-14  mean 1.32e-14  correlation 1.00000
+[exit 0]

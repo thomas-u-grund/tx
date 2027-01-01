@@ -1,0 +1,7 @@
+. tx compose "the american people", vectors(v) choices("our nation" "a tax" "freedom and liberty")
+
+Closest to the american people
+
+                              our nation     0.0702
+                                   a tax    -0.0283
+                     freedom and liberty     0.0321

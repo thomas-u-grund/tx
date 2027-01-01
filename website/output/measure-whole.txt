@@ -1,0 +1,17 @@
+. tx sentiment, whole generate(w_)
+documents: 15 (from review)
+  mean w_compound              0.0920
+  mean w_pos                   0.2112
+  mean w_neu                   0.6378
+  mean w_neg                   0.1510
+
+. list sent_compound w_compound review in 1/4, noobs string(55)
+
+  +-------------------------------------------------------------------------------------+
+  | sent_com~d   w_compound   review                                                    |
+  |-------------------------------------------------------------------------------------|
+  |  .63516407    .85500271   Absolutely wonderful kettle. It boils fast and looks gr.. |
+  | -.32390578   -.57188503   Stopped working after two weeks. A complete waste of mo.. |
+  |          0            0   The box contains the kettle, a manual and a spare filter. |
+  |  .64855665    .64855665   Good value and the delivery was quick.                    |
+  +-------------------------------------------------------------------------------------+

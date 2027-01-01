@@ -1,0 +1,14 @@
+German part-of-speech tagger (tx_de.txtagger) and lemmatiser (tx_de.txlemma) of tx
+
+Made from the training set of Universal Dependencies German-GSD,
+https://github.com/UniversalDependencies/UD_German-GSD, commit f223fbc336bcbf445ccc3a9c05d5833023cb6148.
+Contributors of the treebank: Petrov, Slav; Seeker, Wolfgang; McDonald, Ryan; Nivre, Joakim; Zeman, Daniel; Boyd, Adriane; Blaschke, Verena.
+Licence of the treebank: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+These files are offered under the same licence.
+
+They hold weights on words and word features, and word forms with their lemmas, not the sentences of the treebank.
+On the treebank's test set: 16364 words, 0.9374 of parts of speech right;
+lemmas of 14133 test words: left as they are 0.6437; no tags 0.9602; true tags 0.9727; lowercase predicted tags 0.9025
+Rebuild: cmake --build build --target make_tagger make_lemmatizer, then
+make_tagger de_gsd-ud-train.conllu de_gsd-ud-test.conllu tx_de.txtagger
+make_lemmatizer de_gsd-ud-train.conllu de_gsd-ud-test.conllu tx_de.txlemma tx_de.txtagger

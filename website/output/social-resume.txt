@@ -1,0 +1,32 @@
+. tx gleanly mastodon, hashtag(stata) server(mastodon.social) limit(120) saving(stata_posts) resume 
+> pseudonymize clear
+  page 2: 40 posts, 80 in all
+  page 3: 40 posts, 120 in all
+(gleanly mastodon: 120 posts in stata_posts (80 new); limit(120) reached. Load them with gleanly rea
+> d stata_posts, clear)
+(to get more, run the same command again with resume and a higher limit())
+(the mapping from names to pseudonyms is not kept)
+(pseudonymized: names of accounts replaced in  author replyto_author repost_of_author quote_of_autho
+> r; links, display names and account ids dropped. The text of posts, if kept, can still name people
+> : use notext to drop it)
+gleanly: 120 from mastodon; 120 rows in the data
+
+. count
+  120
+
+. tx gleanly status stata_posts
+job in stata_posts
+  platform mastodon, query hashtag: stata, server mastodon.social
+  posts 120 in 3 pages, state partial, updated 28 Dec 2026 09:46:30
+  first collected 28 Dec 2026 09:46:27; options: limit=120 pause=1
+  can be updated: gleanly update stata_posts
+
+. tx gleanly read stata_posts, pseudonymize clear
+(the mapping from names to pseudonyms is not kept)
+(pseudonymized: names of accounts replaced in  author replyto_author repost_of_author quote_of_autho
+> r; links, display names and account ids dropped. The text of posts, if kept, can still name people
+> : use notext to drop it)
+gleanly: 120 rows from mastodon
+
+. count
+  120

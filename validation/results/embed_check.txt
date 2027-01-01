@@ -1,0 +1,5 @@
+peak MB 424, half-seconds 6
+sentence-transformers 6.0.1, transformers 5.17.0; 408 texts
+norms of tx vectors 1.000000-1.000000
+embed: cosine between tx and reference vector, lowest 0.99999987; largest element difference after scaling 4.58e-05
+topics on 4 themes of 100 (smoke test): 9 topics, 0 unassigned, adjusted Rand index 0.850

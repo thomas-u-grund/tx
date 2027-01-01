@@ -1,0 +1,15 @@
+. tx reshape, unit(sentence) frame(sentences) replace
+frame sentences: 6 sentences from 3 documents (text in text, identified by unit)
+
+. frame sentences: list unit text in 1/5, noobs string(70) sep(0)
+
+  +------------------------------------------------------------------------------------+
+  |        unit                                                                   text |
+  |------------------------------------------------------------------------------------|
+  |  anna.txt.1               Dear council,
+the park lights have been off for a month. |
+  |  anna.txt.2                                                    Please repair them. |
+  |   ben.txt.1   To whom it may concern: the new bus timetable is a real improvement. |
+  |   ben.txt.2                                                             Thank you. |
+  | chris.txt.1                             Hello, when will the swimming pool reopen? |
+  +------------------------------------------------------------------------------------+

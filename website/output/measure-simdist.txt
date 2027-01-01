@@ -1,0 +1,18 @@
+. tx sim, dtm(m) to("2021-Biden") measure(jensenshannon) generate(far_biden)
+documents compared: 60
+
+. sort far_biden
+
+. list president year far_biden in 1/6, noobs
+
+  +-----------------------------+
+  | presid~t   year   far_biden |
+  |-----------------------------|
+  |    Biden   2021           0 |
+  |     Bush   1989   .32831373 |
+  |  Clinton   1997   .33371366 |
+  |    Obama   2009   .33565077 |
+  |    Obama   2013   .33642027 |
+  |-----------------------------|
+  |   Reagan   1985   .34008886 |
+  +-----------------------------+

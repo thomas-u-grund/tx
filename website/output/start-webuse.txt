@@ -1,0 +1,29 @@
+. tx webuse
+  inaugural    US presidents' inaugural addresses, one per speech
+  reviews      15 invented product reviews with star ratings
+  comments     invented comments to a council, some copied from a form letter
+  messages     2,000 invented customer messages, marked as complaint or not
+  residents    invented comments of residents on four subjects
+  statements   invented claims of actors in an energy debate
+  housing      31,166 contributions in the UK Parliament that mention housing, 2019-2026
+  housing_sample   a random 3,000 of them, for trying things out
+               (contains Parliamentary information licensed under the Open Parliament Licence v3.0)
+
+load one with tx webuse name, clear
+
+. tx webuse reviews, clear
+(Invented product reviews)
+data: 15 observations, 4 variables
+
+. list product stars review in 1/3, noobs string(60)
+
+  +----------------------------------------------------------------------------------+
+  | product   stars   review                                                         |
+  |----------------------------------------------------------------------------------|
+  |  Kettle       5   Absolutely wonderful kettle. It boils fast and looks great o.. |
+  |  Kettle       1   Stopped working after two weeks. A complete waste of money.    |
+  |  Kettle       3   The box contains the kettle, a manual and a spare filter.      |
+  +----------------------------------------------------------------------------------+
+
+. tx token, name(words)
+tokens words: 15 documents, 139 tokens, 96 types (from review)

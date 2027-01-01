@@ -1,0 +1,40 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. tx reshape, unit(sentence) frame(s)
+frame s: 5451 sentences from 60 documents (text in speech, identified by unit)
+
+. frame s: describe, short
+
+Contains data
+ Observations:         5,451                  Inaugural addresses of US presidents
+    Variables:             7                  
+Sorted by: 
+     Note: Dataset has changed since last saved.
+
+. frame s: list in 1/3, noobs string(70)
+
+  +--------------------------------------------------------------------------+
+  |           docid | part |              unit | year |  president  | party  |
+  | 1789-Washington |    1 | 1789-Washington.1 | 1789 | Washington  |  none  |
+  |--------------------------------------------------------------------------|
+  | speech                                                                   |
+  | Fellow-Citizens of the Senate and of the House of Representatives:       |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |           docid | part |              unit | year |  president  | party  |
+  | 1789-Washington |    2 | 1789-Washington.2 | 1789 | Washington  |  none  |
+  |--------------------------------------------------------------------------|
+  | speech                                                                   |
+  | Among the vicissitudes incident to life no event could have filled me .. |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |           docid | part |              unit | year |  president  | party  |
+  | 1789-Washington |    3 | 1789-Washington.3 | 1789 | Washington  |  none  |
+  |--------------------------------------------------------------------------|
+  | speech                                                                   |
+  | On the one hand, I was summoned by my Country, whose voice I can never.. |
+  +--------------------------------------------------------------------------+

@@ -1,0 +1,26 @@
+// plot_effects - Effects on topics (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_plot")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 170
+
+DIALOG main, title("tx plot effects - Effects on topics") tabtitle("Main")
+BEGIN
+  TEXT tx_0_0 20 17 245 ., label("Topics, such as 1 2")
+  EDIT ed_0_0 270 14 310 ., option(topic)
+  TEXT tx_0_1 20 43 245 ., label("Confidence level")
+  EDIT ed_0_1 270 40 310 ., option(level)
+END
+
+PROGRAM command
+BEGIN
+  put "tx plot effects"
+  beginoptions
+    optionarg main.ed_0_0
+    optionarg main.ed_0_1
+  endoptions
+END

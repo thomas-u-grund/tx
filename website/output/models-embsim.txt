@@ -1,0 +1,29 @@
+. list comment if id == 13, noobs string(80)
+
+  +----------------------------------------------------------------+
+  |                                                        comment |
+  |----------------------------------------------------------------|
+  | Road repairs matter more to me than a half empty reading room. |
+  +----------------------------------------------------------------+
+
+. tx sim, emb(v) to(13) generate(by_meaning)
+documents compared: 14
+
+. tx dtm, name(m) stopwords(english) stem
+dtm m: 14 documents, 76 terms,  82.1% empty cells (from comment)
+
+. tx sim, dtm(m) to(13) generate(by_words)
+documents compared: 14
+
+. gsort -by_meaning
+
+. list id by_meaning by_words comment in 2/5, noobs string(60)
+
+  +---------------------------------------------------------------------------------------------+
+  | id   by_mean~g    by_words   comment                                                        |
+  |---------------------------------------------------------------------------------------------|
+  |  8   .43800043   .23904572   I support the closure. Very few people use the building and .. |
+  |  9   .35654158           0   The nearest other library is two bus rides away, which is to.. |
+  | 10   .27414853           0   I am writing to oppose the plan to close the public library .. |
+  |  3   .27414766           0   I am writing to oppose the plan to close the public library .. |
+  +---------------------------------------------------------------------------------------------+

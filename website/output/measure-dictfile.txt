@@ -1,0 +1,18 @@
+. type topics.csv
+economy,tax*
+economy,econom*
+economy,job*
+economy,trade
+economy,debt
+economy,budget*
+war,war
+war,wars
+war,armed
+war,army
+war,military
+war,enemy
+war,enem*
+freedom,freedom
+freedom,free
+freedom,liberty
+freedom,liberties

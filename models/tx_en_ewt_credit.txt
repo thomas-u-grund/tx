@@ -1,0 +1,11 @@
+English part-of-speech tagger (tx_en_ewt.txtagger) and dependency parser (tx_en_ewt.txparser) of tx
+
+Trained on the training set of Universal Dependencies English-EWT (the English Web Treebank),
+https://github.com/UniversalDependencies/UD_English-EWT, commit 491be069d36e378f67c29f183699eea88308ea42.
+Annotations (c) 2013-2021 The Board of Trustees of The Leland Stanford Junior University, licensed CC BY-SA 4.0,
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The tagger (not the parser) also learnt from 46 short sentences written for tx, tools/tagger_extra_en.conllu.
+The files hold numerical weights on words and word features, not the text of the treebank.
+Rebuild: cat train.conllu tools/tagger_extra_en.conllu > all.conllu; cmake --build build --target make_tagger, then make_tagger all.conllu test.conllu tx_en_ewt.txtagger
+and --target make_parser, then make_parser train.conllu test.conllu tx_en_ewt.txtagger tx_en_ewt.txparser

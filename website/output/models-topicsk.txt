@@ -1,0 +1,19 @@
+. tx topics, emb(r) generate(topic3) k(3)
+documents: 120   topics: 3   in no topic: 0   (from comment)
+
+  topic  documents  words
+      1         54  also neighbours say broken park
+      2         36  bus answers letters nobody arrives
+      3         30  library closes early far book
+
+. tabulate topic topic3, nolabel
+
+           |              topic
+     topic |         1          2          3 |     Total
+-----------+---------------------------------+----------
+         1 |        25          6          0 |        31 
+         2 |         0          0         30 |        30 
+         3 |         4         26          0 |        30 
+         4 |        25          1          0 |        26 
+-----------+---------------------------------+----------
+     Total |        54         33         30 |       117 

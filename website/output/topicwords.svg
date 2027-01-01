@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- This is a Stata 19.5 generated SVG file (http://www.stata.com) -->
+
+<svg version="1.1" width="7.500in" height="4.500in" viewBox="0 0 5400 3240" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<desc>Stata Graph - topics</desc>
+	<rect x="0" y="0" width="5400" height="3240" style="fill:#FFFFFF;stroke:none"/>
+	<rect x="0.00" y="0.00" width="5400.00" height="3240.00" style="fill:#FFFFFF"/>
+	<rect x="3.24" y="3.24" width="5393.52" height="3233.52" style="fill:none;stroke:#FFFFFF;stroke-width:6.48"/>
+	<rect x="71.21" y="71.21" width="2628.79" height="1548.79" style="fill:#FFFFFF"/>
+	<rect x="73.64" y="73.64" width="2623.93" height="1543.93" style="fill:none;stroke:#FFFFFF;stroke-width:4.86"/>
+	<rect x="487.52" y="278.27" width="2127.43" height="1206.06" style="fill:#FFFFFF"/>
+	<rect x="489.95" y="280.70" width="2122.57" height="1201.20" style="fill:none;stroke:#FFFFFF;stroke-width:4.86"/>
+	<rect x="487.52" y="1304.27" width="1130.96" height="79.14" style="fill:#1A85FF"/>
+	<rect x="489.95" y="1306.70" width="1126.10" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="487.52" y="1172.14" width="1132.82" height="79.14" style="fill:#1A85FF"/>
+	<rect x="489.95" y="1174.57" width="1127.96" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="487.52" y="1040.01" width="1275.08" height="79.14" style="fill:#1A85FF"/>
+	<rect x="489.95" y="1042.44" width="1270.22" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="487.52" y="907.88" width="1572.58" height="79.14" style="fill:#1A85FF"/>
+	<rect x="489.95" y="910.31" width="1567.72" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="487.52" y="775.74" width="1640.93" height="79.14" style="fill:#1A85FF"/>
+	<rect x="489.95" y="778.17" width="1636.07" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="487.52" y="643.44" width="1891.18" height="79.14" style="fill:#1A85FF"/>
+	<rect x="489.95" y="645.87" width="1886.32" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="487.52" y="511.31" width="2022.64" height="79.14" style="fill:#1A85FF"/>
+	<rect x="489.95" y="513.74" width="2017.78" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="487.52" y="379.18" width="2042.38" height="79.14" style="fill:#1A85FF"/>
+	<rect x="489.95" y="381.61" width="2037.52" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<line x1="487.52" y1="1484.33" x2="2614.95" y2="1484.33" style="stroke:#000000;stroke-width:4.86"/>
+	<line x1="487.52" y1="1484.33" x2="487.52" y2="278.27" style="stroke:#000000;stroke-width:4.86"/>
+	<text x="453.77" y="1367.59" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">can</text>
+	<text x="453.77" y="1235.46" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">may</text>
+	<text x="453.77" y="1103.16" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">upon</text>
+	<text x="453.77" y="971.03" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">peopl</text>
+	<text x="453.77" y="838.90" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">power</text>
+	<text x="453.77" y="706.77" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">state</text>
+	<text x="453.77" y="574.64" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">govern</text>
+	<text x="453.77" y="442.34" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">constitut</text>
+	<text x="1551.32" y="235.83" style="font-family:'Helvetica';font-size:92.81px;fill:#000000" text-anchor="middle">Topic 1</text>
+	<rect x="2700.00" y="71.21" width="2628.79" height="1548.79" style="fill:#FFFFFF"/>
+	<rect x="2702.43" y="73.64" width="2623.93" height="1543.93" style="fill:none;stroke:#FFFFFF;stroke-width:4.86"/>
+	<rect x="3065.18" y="278.27" width="2178.56" height="1206.06" style="fill:#FFFFFF"/>
+	<rect x="3067.61" y="280.70" width="2173.70" height="1201.20" style="fill:none;stroke:#FFFFFF;stroke-width:4.86"/>
+	<rect x="3065.18" y="1304.27" width="1155.77" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="1306.70" width="1150.91" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="3065.18" y="1172.14" width="1351.52" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="1174.57" width="1346.66" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="3065.18" y="1040.01" width="1443.32" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="1042.44" width="1438.46" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="3065.18" y="907.88" width="1704.21" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="910.31" width="1699.35" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="3065.18" y="775.74" width="1943.16" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="778.17" width="1938.30" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="3065.18" y="643.44" width="1993.95" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="645.87" width="1989.09" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="3065.18" y="511.31" width="2034.28" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="513.74" width="2029.42" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="3065.18" y="379.18" width="2093.51" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="381.61" width="2088.65" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<line x1="3065.18" y1="1484.33" x2="5243.74" y2="1484.33" style="stroke:#000000;stroke-width:4.86"/>
+	<line x1="3065.18" y1="1484.33" x2="3065.18" y2="278.27" style="stroke:#000000;stroke-width:4.86"/>
+	<text x="3031.43" y="1367.59" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">shall</text>
+	<text x="3031.43" y="1235.46" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">can</text>
+	<text x="3031.43" y="1103.16" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">must</text>
+	<text x="3031.43" y="971.03" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">law</text>
+	<text x="3031.43" y="838.90" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">nation</text>
+	<text x="3031.43" y="706.77" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">peopl</text>
+	<text x="3031.43" y="574.64" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">govern</text>
+	<text x="3031.43" y="442.34" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">upon</text>
+	<text x="4154.46" y="235.83" style="font-family:'Helvetica';font-size:92.81px;fill:#000000" text-anchor="middle">Topic 2</text>
+	<rect x="71.21" y="1620.00" width="2628.79" height="1548.79" style="fill:#FFFFFF"/>
+	<rect x="73.64" y="1622.43" width="2623.93" height="1543.93" style="fill:none;stroke:#FFFFFF;stroke-width:4.86"/>
+	<rect x="508.78" y="1827.06" width="2106.17" height="1206.06" style="fill:#FFFFFF"/>
+	<rect x="511.21" y="1829.49" width="2101.31" height="1201.20" style="fill:none;stroke:#FFFFFF;stroke-width:4.86"/>
+	<rect x="508.78" y="2853.06" width="1068.02" height="79.14" style="fill:#1A85FF"/>
+	<rect x="511.21" y="2855.49" width="1063.16" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="508.78" y="2720.93" width="1099.58" height="79.14" style="fill:#1A85FF"/>
+	<rect x="511.21" y="2723.36" width="1094.72" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="508.78" y="2588.63" width="1156.44" height="79.14" style="fill:#1A85FF"/>
+	<rect x="511.21" y="2591.05" width="1151.58" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="508.78" y="2456.49" width="1251.62" height="79.14" style="fill:#1A85FF"/>
+	<rect x="511.21" y="2458.92" width="1246.76" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="508.78" y="2324.36" width="1366.88" height="79.14" style="fill:#1A85FF"/>
+	<rect x="511.21" y="2326.79" width="1362.02" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="508.78" y="2192.23" width="1515.88" height="79.14" style="fill:#1A85FF"/>
+	<rect x="511.21" y="2194.66" width="1511.02" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="508.78" y="2060.10" width="1875.15" height="79.14" style="fill:#1A85FF"/>
+	<rect x="511.21" y="2062.53" width="1870.29" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="508.78" y="1927.97" width="2021.12" height="79.14" style="fill:#1A85FF"/>
+	<rect x="511.21" y="1930.40" width="2016.26" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<line x1="508.78" y1="3033.11" x2="2614.95" y2="3033.11" style="stroke:#000000;stroke-width:4.86"/>
+	<line x1="508.78" y1="3033.11" x2="508.78" y2="1827.06" style="stroke:#000000;stroke-width:4.86"/>
+	<text x="475.03" y="2916.21" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">new</text>
+	<text x="475.03" y="2784.08" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">american</text>
+	<text x="475.03" y="2651.95" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">can</text>
+	<text x="475.03" y="2519.82" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">peopl</text>
+	<text x="475.03" y="2387.69" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">america</text>
+	<text x="475.03" y="2255.39" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">world</text>
+	<text x="475.03" y="2123.25" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">nation</text>
+	<text x="475.03" y="1991.12" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">us</text>
+	<text x="1561.95" y="1784.45" style="font-family:'Helvetica';font-size:92.81px;fill:#000000" text-anchor="middle">Topic 3</text>
+	<rect x="2700.00" y="1620.00" width="2628.79" height="1548.79" style="fill:#FFFFFF"/>
+	<rect x="2702.43" y="1622.43" width="2623.93" height="1543.93" style="fill:none;stroke:#FFFFFF;stroke-width:4.86"/>
+	<rect x="3065.18" y="1827.06" width="2178.56" height="1206.06" style="fill:#FFFFFF"/>
+	<rect x="3067.61" y="1829.49" width="2173.70" height="1201.20" style="fill:none;stroke:#FFFFFF;stroke-width:4.86"/>
+	<rect x="3065.18" y="2853.06" width="1159.99" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="2855.49" width="1155.13" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="3065.18" y="2720.93" width="1203.02" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="2723.36" width="1198.16" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="3065.18" y="2588.63" width="1209.77" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="2591.05" width="1204.91" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="3065.18" y="2456.49" width="1247.06" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="2458.92" width="1242.20" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="3065.18" y="2324.36" width="1310.18" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="2326.79" width="1305.32" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="3065.18" y="2192.23" width="1912.95" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="2194.66" width="1908.09" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="3065.18" y="2060.10" width="2033.94" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="2062.53" width="2029.08" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<rect x="3065.18" y="1927.97" width="2093.51" height="79.14" style="fill:#1A85FF"/>
+	<rect x="3067.61" y="1930.40" width="2088.65" height="74.28" style="fill:none;stroke:#1A85FF;stroke-width:4.86"/>
+	<line x1="3065.18" y1="3033.11" x2="5243.74" y2="3033.11" style="stroke:#000000;stroke-width:4.86"/>
+	<line x1="3065.18" y1="3033.11" x2="3065.18" y2="1827.06" style="stroke:#000000;stroke-width:4.86"/>
+	<text x="3031.43" y="2916.21" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">may</text>
+	<text x="3031.43" y="2784.08" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">great</text>
+	<text x="3031.43" y="2651.95" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">peopl</text>
+	<text x="3031.43" y="2519.82" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">power</text>
+	<text x="3031.43" y="2387.69" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">countri</text>
+	<text x="3031.43" y="2255.39" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">state</text>
+	<text x="3031.43" y="2123.25" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">nation</text>
+	<text x="3031.43" y="1991.12" style="font-family:'Helvetica';font-size:67.50px;fill:#000000" text-anchor="end">govern</text>
+	<text x="4154.46" y="1784.45" style="font-family:'Helvetica';font-size:92.81px;fill:#000000" text-anchor="middle">Topic 4</text>
+</svg>

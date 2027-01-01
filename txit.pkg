@@ -1,0 +1,8 @@
+v 3
+d txit. Italian part-of-speech tagger and lemmas for tx
+d Version: 0.9.0
+d Distribution-Date: 31dec2026
+d Made from UD Italian-MarkIT, CC BY 4.0. See the file tx_it_credit.txt.
+F models/tx_it.txtagger
+F models/tx_it.txlemma
+F models/tx_it_credit.txt

@@ -1,0 +1,14 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. tx set speech, id(docid)
+text variable: speech
+  document id: docid
+    documents: 60  (blank: 0)
+
+. tx dtm, name(full)
+dtm full: 60 documents, 9563 terms,  92.0% empty cells (from speech)
+
+. tx dtm, name(m) stopwords(english) stem mindocfreq(3) maxdocprop(.9)
+dtm m: 60 documents, 2633 terms,  80.5% empty cells (from speech)

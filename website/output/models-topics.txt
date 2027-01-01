@@ -1,0 +1,21 @@
+. import delimited using residents.csv, clear varnames(1) encoding(utf-8)
+(2 vars, 120 obs)
+
+. tx set comment, id(id)
+text variable: comment
+  document id: id
+    documents: 120  (blank: 0)
+
+. tx embed, model(minilm) name(r) maxlength(256)
+documents: 120   dimensions: 384   (from comment)
+
+. tx topics, emb(r) generate(topic) strength(close) stability(5)
+documents: 120   topics: 4   in no topic: 3   (from comment)
+
+  topic  documents  words
+      1         31  cycle every floods lane pavement
+      2         30  library closes early far book
+      3         30  bus arrives never stop time
+      4         26  football pitch green lovely river
+
+stability over 5 further runs (1 = same grouping each time): 0.669

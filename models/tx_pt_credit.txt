@@ -1,0 +1,14 @@
+Portuguese part-of-speech tagger (tx_pt.txtagger) and lemmatiser (tx_pt.txlemma) of tx
+
+Made from the training set of Universal Dependencies Portuguese-Porttinari,
+https://github.com/UniversalDependencies/UD_Portuguese-Porttinari, commit 36e089fdf03ee8c2b4b6f643347b675b5d0f9d3f.
+Contributors of the treebank: Duran, Magali Sanches; Lopes, Lucelene; Nunes, Maria das Graças Volpe; Pardo, Thiago Alexandre Salgueiro.
+Licence of the treebank: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+These files are offered under the same licence.
+
+They hold weights on words and word features, and word forms with their lemmas, not the sentences of the treebank.
+On the treebank's test set: 31534 words, 0.9695 of parts of speech right;
+lemmas of 29137 test words: left as they are 0.6847; no tags 0.9591; true tags 0.9944; lowercase predicted tags 0.9645
+Rebuild: cmake --build build --target make_tagger make_lemmatizer, then
+make_tagger pt_porttinari-ud-train.conllu pt_porttinari-ud-test.conllu tx_pt.txtagger
+make_lemmatizer pt_porttinari-ud-train.conllu pt_porttinari-ud-test.conllu tx_pt.txlemma tx_pt.txtagger

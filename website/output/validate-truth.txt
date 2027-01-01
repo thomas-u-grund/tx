@@ -1,0 +1,18 @@
+. * only possible because the data are simulated: the regression on the true codes of all 2,000 mess
+> ages
+. regress truth premium months, vce(robust)
+
+Linear regression                               Number of obs     =      2,000
+                                                F(2, 1997)        =      23.07
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0230
+                                                Root MSE          =     .48313
+
+------------------------------------------------------------------------------
+             |               Robust
+       truth | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     premium |   .1501055   .0222024     6.76   0.000     .1065633    .1936477
+      months |  -.0005092   .0006267    -0.81   0.417    -.0017382    .0007199
+       _cons |   .3472298   .0237907    14.60   0.000     .3005727     .393887
+------------------------------------------------------------------------------

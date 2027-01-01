@@ -1,0 +1,24 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. tx summarize speech, keywords frame(k) maxwords(3) mincount(4)
+documents: 60   keyword phrases: 2057
+
+. frame k: list in 1/10, noobs
+
+  +---------------------------------------------+
+  |         keyword   words   count       score |
+  |---------------------------------------------|
+  |  four years ago       3       6   5.3150524 |
+  | past four years       3       4      3.9341 |
+  |  let us resolve       3       7   3.7841078 |
+  |       years ago       2       5   3.4713024 |
+  | let us remember       3       4   3.3110644 |
+  |---------------------------------------------|
+  |      four years       2       7   3.1483858 |
+  |      go forward       2       4   3.0684524 |
+  |         upon us       2       4   2.9767514 |
+  |  every american       2       8   2.8928715 |
+  |          let us       2      15   2.8710644 |
+  +---------------------------------------------+

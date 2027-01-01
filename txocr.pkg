@@ -1,0 +1,12 @@
+v 3
+d txocr. Reading scanned pages and pictures in tx import
+d Version: 0.9.0
+d Distribution-Date: 31dec2026
+d Requires tx and txpdf. Apple silicon, macOS 13 or later for now. Contains Tesseract (Apache 2.0) and
+d Leptonica (BSD 2-clause); see the file tx_thirdparty_ocr.txt.
+f ado/_tx_ocr.ado
+f ado/tx_thirdparty_ocr.txt
+F models/tx_eng.traineddata
+g MACARM64 plugins/macos/txocr.plugin txocr.plugin
+g OSX.ARM64 plugins/macos/txocr.plugin txocr.plugin
+h txocr.plugin

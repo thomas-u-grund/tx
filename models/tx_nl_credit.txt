@@ -1,0 +1,14 @@
+Dutch part-of-speech tagger (tx_nl.txtagger) and lemmatiser (tx_nl.txlemma) of tx
+
+Made from the training set of Universal Dependencies Dutch-Alpino,
+https://github.com/UniversalDependencies/UD_Dutch-Alpino, commit cc9c460ad3126d79a7ebbc4fb0ce537ba9f50f69.
+Contributors of the treebank: Zeman, Daniel; Žabokrtský, Zdeněk; Bouma, Gosse; van Noord, Gertjan.
+Licence of the treebank: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+These files are offered under the same licence.
+
+They hold weights on words and word features, and word forms with their lemmas, not the sentences of the treebank.
+On the treebank's test set: 11140 words, 0.9344 of parts of speech right;
+lemmas of 9861 test words: left as they are 0.7361; no tags 0.9250; true tags 0.9397; lowercase predicted tags 0.9178
+Rebuild: cmake --build build --target make_tagger make_lemmatizer, then
+make_tagger nl_alpino-ud-train.conllu nl_alpino-ud-test.conllu tx_nl.txtagger
+make_lemmatizer nl_alpino-ud-train.conllu nl_alpino-ud-test.conllu tx_nl.txlemma tx_nl.txtagger

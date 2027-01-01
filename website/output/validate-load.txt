@@ -1,0 +1,21 @@
+. import delimited using messages.csv, clear varnames(1) encoding(utf-8)
+(5 vars, 2,000 obs)
+
+. tx set message, id(id)
+text variable: message
+  document id: id
+    documents: 2000  (blank: 0)
+
+. list id premium months message in 1/6, noobs
+
+  +-------------------------------------------------------------------------------------------+
+  | id   premium   months                                                             message |
+  |-------------------------------------------------------------------------------------------|
+  |  1         0       52          Hello. Can I add a second user to my account? Best wishes. |
+  |  2         0       59   Hello. I asked for a refund by mistake, please ignore it. Cheers. |
+  |  3         0        1               Dear team, What are your opening hours? Kind regards. |
+  |  4         0        6                           Hello. The new design looks nice. Thanks. |
+  |  5         0       34                              Hi, The new design looks nice. Cheers. |
+  |-------------------------------------------------------------------------------------------|
+  |  6         0       52                      Hi there. Thanks for the quick reply. Regards. |
+  +-------------------------------------------------------------------------------------------+

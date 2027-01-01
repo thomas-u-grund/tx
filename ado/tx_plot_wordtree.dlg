@@ -1,0 +1,90 @@
+// plot_wordtree - Word tree (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_plot")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 274
+
+SCRIPT PREINIT
+BEGIN
+  program initialize
+END
+
+DIALOG main, title("tx plot wordtree - Word tree") tabtitle("Main")
+BEGIN
+  TEXT tx_0_0 20 17 245 ., label("Word or phrase, in quotes *")
+  EDIT ed_0_0 270 14 310 .
+  TEXT tx_0_1 20 43 245 ., label("Tokens (from tx token) *")
+  COMBOBOX cb_0_1 270 40 310 ., dropdown contents(toks) option(tokens)
+  TEXT tx_0_2 20 69 245 ., label("Branches that go")
+  COMBOBOX cb_0_2 270 66 310 ., dropdown contents(list_0_2) option(side)
+  TEXT tx_0_3 20 95 245 ., label("Words followed")
+  EDIT ed_0_3 270 92 310 ., option(depth)
+  TEXT tx_0_4 20 121 245 ., label("Branches from each word")
+  EDIT ed_0_4 270 118 310 ., option(branches)
+  TEXT tx_0_5 20 147 245 ., label("Least occurrences of a branch")
+  EDIT ed_0_5 270 144 310 ., option(mincount)
+  CHECKBOX ck_0_6 270 170 310 ., label("Read the pattern as a regular expression") option(regex)
+  TEXT tx_0_7 20 199 245 ., label("Keep the branches as a frame")
+  EDIT ed_0_7 270 196 310 ., option(frame)
+  CHECKBOX ck_0_8 270 222 310 ., label("Replace what already has that name") option(replace)
+END
+
+DIALOG cond, tabtitle("if/in")
+BEGIN
+  TEXT tx_if 20 20 540 ., label("if: keep observations for which this holds")
+  EDIT ed_if 20 44 540 .
+  TEXT tx_in 20 84 540 ., label("in: a range of observations, such as 1/100")
+  EDIT ed_in 20 108 200 .
+END
+
+LIST list_0_2
+BEGIN
+  ""
+  right
+  left
+  both
+END
+
+LIST toks
+BEGIN
+  ""
+END
+
+PROGRAM initialize
+BEGIN
+  put "_tx_dialog tx_plot_wordtree"
+  stata hidden immediate
+END
+
+PROGRAM command
+BEGIN
+  require main.ed_0_0
+  require main.cb_0_1
+  put "tx plot wordtree"
+  if !main.ed_0_0.iseq("") {
+    put " "
+    put main.ed_0_0
+  }
+  if !cond.ed_if.iseq("") {
+    put " if "
+    put cond.ed_if
+  }
+  if !cond.ed_in.iseq("") {
+    put " in "
+    put cond.ed_in
+  }
+  beginoptions
+    optionarg main.cb_0_1
+    optionarg main.cb_0_2
+    optionarg main.ed_0_3
+    optionarg main.ed_0_4
+    optionarg main.ed_0_5
+    option main.ck_0_6
+    optionarg main.ed_0_7
+    option main.ck_0_8
+  endoptions
+END

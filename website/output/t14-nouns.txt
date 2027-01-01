@@ -1,0 +1,20 @@
+. frame words: keep if tag == "NOUN"
+(40 observations deleted)
+
+. frame words: contract lemma
+
+. frame words: gsort -_freq lemma
+
+. frame words: list in 1/6, noobs
+
+  +-----------------+
+  |   lemma   _freq |
+  |-----------------|
+  |  lehrer       2 |
+  | wohnung       2 |
+  |    dach       1 |
+  | familie       1 |
+  | gebäude       1 |
+  |-----------------|
+  |    haus       1 |
+  +-----------------+

@@ -1,0 +1,17 @@
+. tx dtm clean, name(m) stopwords(english) stem
+dtm m: 5 documents, 34 terms,  79.4% empty cells (from clean)
+
+. tx freq, dtm(m) top(8)
+
+  +---------------------------------------+
+  |         term   count   docfreq   rank |
+  |---------------------------------------|
+  |          new       2         2      1 |
+  |        thumb       2         1      1 |
+  | #saferstreet       1         1      3 |
+  | @citytransit       1         1      3 |
+  |          app       1         1      3 |
+  |          bad       1         1      3 |
+  |       believ       1         1      3 |
+  |         best       1         1      3 |
+  +---------------------------------------+

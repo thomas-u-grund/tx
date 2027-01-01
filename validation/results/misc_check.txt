@@ -1,0 +1,15 @@
+Warning message:
+package ‘quanteda’ was built under R version 4.6.1 
+peak MB 253, half-seconds 3
+keyness chi2 vs stats::chisq.test, 9563 terms: |statistic| 2.2e-16 (relative to max(stat,1)), p 6.2e-12
+sentences: tx equals the known number in 200 of 200 documents (total 1252, truth 1252)
+strdist lv       pairs 1955, largest difference 0.0e+00, missing on one side only: 0
+strdist osa      pairs 1955, largest difference 0.0e+00, missing on one side only: 0
+strdist dl       pairs 1955, largest difference 0.0e+00, missing on one side only: 0
+strdist hamming  pairs 153, largest difference 0.0e+00, missing on one side only: 0
+strdist lcs      pairs 1955, largest difference 0.0e+00, missing on one side only: 0
+strdist jw       pairs 1955, largest difference 1.7e-16, missing on one side only: 0
+strdist qgram    pairs 1610, largest difference 0.0e+00, missing on one side only: 345
+strdist cosine   pairs 1610, largest difference 2.2e-16, missing on one side only: 17
+strdist jaccard  pairs 1609, largest difference 1.1e-16, missing on one side only: 329
+[exit 0]

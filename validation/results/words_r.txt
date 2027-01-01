@@ -1,0 +1,8 @@
+Warning message:
+package ‘quanteda’ was built under R version 4.6.1 
+peak MB 253, half-seconds 3
+collocations: tx 4089  R 4089  unmatched 0 
+largest difference: count 0  lambda 5.329071e-15  z 2.842171e-14 
+phi and delta P: largest difference 1.665335e-16 1.110223e-16 1.110223e-16 
+correlations: largest difference 2.220446e-16  same top 20 TRUE 
+[exit 0]

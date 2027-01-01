@@ -1,0 +1,72 @@
+<h1>Tutorial {{tut:trust}}: Can the machine be trusted?</h1>
+<p class="lead">Test a machine measure against hand codes, and correct the regression. Read this before you report a number.</p>
+
+<h2 id="use">What this is good for</h2>
+<p>Any automatic measure, whether a word list, a classifier or a language model, makes mistakes. If the mistakes are more frequent in one group than another, your regression can give the wrong answer, even the wrong sign, with a small standard error. This tutorial shows how to find out, and what to do.</p>
+<div class="note"><p><b>The example is simulated</b>, built to show the problem clearly: 2,000 invented customer messages. Premium customers complain more often (the truth, which in real research you do not know) but word their complaints politely. The question: do premium customers complain more?</p></div>
+
+<h2 id="measure">A simple machine measure</h2>
+<p>We call a message a complaint when it contains one of six words. Any method could stand here: a classifier or a language model.</p>
+{{log:t11-machine}}
+{{log:t11-sample}}
+<p>Two steps: make the machine code for every document, then draw a random sample for hand coding with <code>tx gold</code>. <code>gold</code> marks the 300 drawn messages; <code>gold_p</code> records the chance each had of being drawn (300/2000), which the later commands need. Do not replace drawn documents with ones you find more interesting. Here the hand codes are filled in from the known truth of the invented data.</p>
+
+<p>Code the drawn sample by hand, with the page of <code>tx gold code</code> or in a spreadsheet, as shown in <a href="tutorial-classify.html#hand">Tutorial {{tut:classify}}</a>.</p>
+
+<h2 id="validate">Compare with hand codes: <code>tx validate</code></h2>
+{{log:t11-validate}}
+<p><b>Recall</b> of 0.42 for complaints: more than half are missed. Check the groups you want to compare:</p>
+{{log:t11-groups}}
+<p>In the hand-coded sample, the measure finds 14 of 100 complaints of premium customers.</p>
+<p><b>Precision</b> is the share of messages the machine calls complaints that really are; <b>recall</b> is the share of real complaints it finds. <b>Kappa</b> and <b>alpha</b> measure agreement beyond what chance would give: 1 is perfect, 0 is what chance would give, and below 0 is worse than chance (here alpha is -0.10 for premium customers). In this output alpha is not weighted by the sampling probabilities; the other figures are. Overall agreement can look respectable while kappa is low, especially when one category is common. Comparing the groups is the important step: an error that differs by group is the kind that biases a comparison.</p>
+
+<h2 id="wrong">What goes wrong if you ignore this</h2>
+{{log:t11-naive}}
+<p>This says premium customers complain <b>13 points less</b>, with a small standard error.</p>
+<p>Nothing in this output warns you. The standard error describes sampling noise, not the fact that the outcome variable is measured wrongly, and more data would only make the wrong answer look more certain.</p>
+
+<h2 id="dsl">Correct it: <code>tx dsl</code></h2>
+<p>Design-based supervised learning (Egami and colleagues) uses the machine codes of all documents and repairs their errors with the hand codes of the random sample.</p>
+{{log:t11-dsl}}
+<p>Corrected, premium customers complain <b>14 points more</b>. Coding all 2,000 by hand would have given 15:</p>
+{{log:t11-truth}}
+<p>The table compares three estimates. "Machine only" uses all documents and is biased; "hand only" uses just the coded sample and is unbiased but uncertain; "corrected" combines them and keeps the lack of bias (in large samples). Correcting does not always make the estimate more precise: here its standard error (0.067) is larger than that of "hand only" (0.059), because the word list is so wrong that it helps little. The interval for the corrected difference is wide, from 1 to 27 points. The correction relies on the hand-coded documents having been drawn at random with known probabilities, and on your hand codes being right.</p>
+<p>The methods are unbiased on average over many samples, not exact in each one; this is one simulated draw.</p>
+<h3 id="ppi">A related method: <code>tx ppi</code></h3>
+<p><code>tx ppi</code> (prediction-powered inference) is a related method. It needs every document to have had the same chance of being drawn.</p>
+{{log:t11-ppi}}
+<h3 id="after">Logistic regression and follow-up commands</h3>
+<p><code>logit</code> works too, and Stata's <code>margins</code>, <code>test</code>, <code>lincom</code> and <code>predict</code> work afterwards:</p>
+{{log:t11-logit}}
+
+<h2 id="better">Better measures than a word list</h2>
+<p>The word list fails because people complain without using the words you thought of. Learn from the hand codes instead.</p>
+<h3>Train a classifier</h3>
+{{log:t11-train}}
+<p>Then test it on messages it did <b>not</b> learn from:</p>
+{{log:t11-better}}
+<p>It finds every complaint of premium customers among the messages that were not coded, and the regression on its codes (all 2,000 messages) gives 15 points, the same as the truth.</p>
+<h3>Or learn a word list</h3>
+<p><code>tx dictlearn</code> (<a href="tutorial-classify.html#dictionary">Tutorial {{tut:classify}}</a>) picks words and weights from the hand codes. A list is easy to show in a paper. The first lines of the output say that Stata's cross-validation found no best penalty, so the command chose one by another rule.</p>
+{{log:t11-learned}}
+<p>Here it keeps only 7 words and finds 10 of 100 complaints: a list, however it is made, can be too short. Check before you prefer it.</p>
+<h3>Embeddings and language models</h3>
+<p><code>tx embed</code> turns each message into numbers that reflect its meaning, using a model on your computer (see <a href="models.html">Local AI models</a>). Stata's <code>elasticnet</code> then learns from your hand codes:</p>
+{{log:t11-embed}}
+<p><code>tx llm code</code> needs no training. You describe the categories in a codebook, and a language model reads each message. The commands below are a pattern to adapt; we show no results for them on this page. Test what you get against your hand codes like any other measure.</p>
+<pre class="plain">. tx llm code message, provider(ollama) model(llama3.1:8b-instruct-q4_0) ///
+      codebook(codebook.txt) categories(other complaint) generate(c)
+. generate byte auto6 = c == 2
+. tx dsl regress auto6 premium, gold(hand)</pre>
+<h3>Which to use</h3>
+<p>To compare fairly, all measures are applied to the same 1,700 messages that were not hand coded:</p>
+{{log:t11-compare}}
+<p>Here premium customers really do complain about 16 points more often (the regression on <code>truth</code>).</p>
+<table>
+<tr><th>Method</th><th>Premium complaints found, of 100</th><th>Difference, points</th><th>Use it when</th></tr>
+<tr><td>Your own word list</td><td class="n">24</td><td class="n">&minus;12</td><td>the concept really is a matter of particular words</td></tr>
+<tr><td>Learned word list</td><td class="n">10</td><td class="n">+4</td><td>readers must see every word that counts</td></tr>
+<tr><td>Classifier on word counts</td><td class="n">100</td><td class="n">+16</td><td>you can hand code a few hundred texts</td></tr>
+<tr><td>Embeddings and elastic net</td><td class="n">100</td><td class="n">+16</td><td>you can hand code, and wording varies a lot</td></tr>
+</table>
+<div class="warn"><p><b>Do not carry these numbers over to your texts.</b> The messages are invented from a small set of phrases, which a trained model learns almost completely. Real texts are much harder. Test on your own hand codes.</p></div>

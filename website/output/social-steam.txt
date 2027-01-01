@@ -1,0 +1,47 @@
+. tx gleanly steam, product(949230) limit(20) pseudonymize clear
+(the mapping from names to pseudonyms is not kept)
+(pseudonymized: names of accounts replaced in  author; links, display names and account ids dropped.
+>  The text of posts, if kept, can still name people: use notext to drop it)
+gleanly: 20 from steam; 20 rows in the data
+
+. list id date author rating likes text in 1/5, string(45) abbreviate(10)
+
+     +--------------------------------------------------------+
+  1. |    id |                date |  author | rating | likes |
+     | post1 | 2026-12-28 08:07:29 | p000002 |      1 |     0 |
+     |--------------------------------------------------------|
+     |    text                                                |
+     |    not very realistic, the game is like a city s..     |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  2. |    id |                date |  author | rating | likes |
+     | post2 | 2026-12-28 04:47:14 | p000016 |      1 |     1 |
+     |--------------------------------------------------------|
+     |    text                                                |
+     |    I refunded it because my pc couldnt handle it..     |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  3. |    id |                date |  author | rating | likes |
+     | post3 | 2026-12-28 03:41:01 | p000017 |      1 |     0 |
+     |--------------------------------------------------------|
+     |    text                                                |
+     |    This game is really good but if your P.C. is ..     |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  4. |    id |                date |  author | rating | likes |
+     | post4 | 2026-12-28 02:26:52 | p000005 |      1 |     0 |
+     |--------------------------------------------------------|
+     |    text                                                |
+     |    the city must grow                                  |
+     +--------------------------------------------------------+
+
+     +--------------------------------------------------------+
+  5. |    id |                date |  author | rating | likes |
+     | post5 | 2026-12-28 01:25:05 | p000008 |      1 |     0 |
+     |--------------------------------------------------------|
+     |    text                                                |
+     |    Yew                                                 |
+     +--------------------------------------------------------+

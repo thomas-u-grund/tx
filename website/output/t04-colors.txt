@@ -1,0 +1,6 @@
+. tx plot cloud, dtm(m) top(120) vertical(30)                             ///
+>     colors("11 93 30" "0 190 45" "5 25 10" "105 180 0" "0 140 75")
+
+. graph export t04-cloud-green.svg, replace
+(file t04-cloud-green.svg not found)
+file t04-cloud-green.svg saved as SVG format

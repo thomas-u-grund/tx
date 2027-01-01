@@ -1,0 +1,32 @@
+// set - Declare the text (written by tools/make_dialogs.py: change that file)
+VERSION 17
+INCLUDE _std_small
+HELP hlp1, view("help tx_set")
+OK ok1, label("OK")
+CANCEL can1, label("Cancel")
+SUBMIT sub1, label("Submit")
+RESET res1
+POSITION . . 600 170
+
+DIALOG main, title("tx set - Declare the text") tabtitle("Main")
+BEGIN
+  TEXT tx_0_0 20 17 245 ., label("Text variable *")
+  VARNAME vn_0_0 270 14 310 ., label("Text variable")
+  TEXT tx_0_1 20 43 245 ., label("Variable that identifies documents")
+  VARNAME vn_0_1 270 40 310 ., label("Variable that identifies documents") option(id)
+  CHECKBOX ck_0_2 270 66 310 ., label("Remove the settings") option(clear)
+END
+
+PROGRAM command
+BEGIN
+  require main.vn_0_0
+  put "tx set"
+  if !main.vn_0_0.iseq("") {
+    put " "
+    put main.vn_0_0
+  }
+  beginoptions
+    optionarg main.vn_0_1
+    option main.ck_0_2
+  endoptions
+END

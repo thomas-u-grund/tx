@@ -1,0 +1,127 @@
+name: Build native plugins
+
+# Builds every plugin on macOS, Windows and Linux and runs the engine tests. On a push to develop the binaries are
+# committed to plugins/, from where Stata's net install takes them; main receives them when develop is promoted.
+on:
+  push:
+    branches: [develop, main]
+    paths:
+      - "engine/**"
+      - "plugin/**"
+      - "third_party/**"
+      - "tests/engine/**"
+      - "tests/plugin/**"
+      - "tools/*.cpp"
+      - "CMakeLists.txt"
+      - ".github/workflows/build-plugins.yml"
+  pull_request:
+    paths:
+      - "engine/**"
+      - "plugin/**"
+      - "third_party/**"
+      - "tests/engine/**"
+      - "tests/plugin/**"
+      - "tools/*.cpp"
+      - "CMakeLists.txt"
+      - ".github/workflows/build-plugins.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # ubuntu-22.04, not latest: a newer glibc gives a plugin that older systems cannot load
+          - { os: ubuntu-22.04, platform: linux, nn: "" }
+          - { os: windows-latest, platform: windows, nn: "" }
+          - { os: macos-15, platform: macos, nn: "-DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=13.3" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: libcurl (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release --parallel
+      - name: PDF plugin (macOS), with a pinned PDFium build
+        if: runner.os == 'macOS'
+        run: |
+          curl -sSfL -o pdfium.tgz https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F8230/pdfium-mac-univ.tgz
+          echo "e22a14f8bc8e4f735d1884f003d080da5bb61a1af7d23b6a899f9951a6a8dec0  pdfium.tgz" | shasum -a 256 -c
+          mkdir pdfium && tar xzf pdfium.tgz -C pdfium
+          cmake -S . -B build -DTX_PDFIUM=$PWD/pdfium
+          cmake --build build --config Release --target txpdf
+          cmake --build build --config Release --target make_tagger
+      - name: PDF plugin (Windows), with the same pinned PDFium build
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          curl -sSfL -o pdfium.tgz https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F8230/pdfium-win-x64.tgz
+          echo "87e9e231c61305fb571cd18e2fa19f9d95a2f3604bd2214a82153da9bfaebdfa  pdfium.tgz" | sha256sum -c
+          mkdir pdfium && tar xzf pdfium.tgz -C pdfium
+          cmake -S . -B build -DTX_PDFIUM="$(cygpath -m "$PWD/pdfium")"
+          cmake --build build --config Release --target txpdf
+      - name: Language model plugin (Windows), with libcurl from vcpkg built in
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          "$VCPKG_INSTALLATION_ROOT/vcpkg" install "curl[core,ssl]:x64-windows-static"
+          cmake -S . -B build-llm -DCMAKE_TOOLCHAIN_FILE="$(cygpath -m "$VCPKG_INSTALLATION_ROOT")/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static
+          cmake --build build-llm --config Release --target txllm --parallel
+          test -f plugins/windows/txllm.plugin
+      - name: OCR plugin (macOS, Apple silicon), Leptonica and Tesseract built from source
+        if: runner.os == 'macOS'
+        run: |
+          sh tools/build_ocr_deps.sh $PWD/ocr
+          cmake -S . -B build-ocr -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 -DTX_PDFIUM=$PWD/pdfium -DTX_OCR_DEPS=$PWD/ocr/prefix
+          cmake --build build-ocr --config Release --target txocr --parallel
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - name: Local model plugin
+        shell: bash
+        run: |
+          cmake -S . -B build-nn -DCMAKE_BUILD_TYPE=Release -DTX_NN=ON ${{ matrix.nn }}
+          cmake --build build-nn --config Release --target txnn --parallel 4   # unlimited jobs run the Linux runner out of memory
+      - name: Check the glibc version the plugins need (at most 2.34)
+        if: runner.os == 'Linux'
+        run: |
+          for f in plugins/linux/*.plugin; do
+            v=$(objdump -T "$f" | grep -o 'GLIBC_[0-9.]*' | sort -V | tail -1)
+            echo "$f needs $v"
+            [ "$(printf '%s\n' "${v#GLIBC_}" 2.34 | sort -V | tail -1)" = "2.34" ]
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugins-${{ matrix.platform }}
+          path: plugins/${{ matrix.platform }}/
+  sanitizers:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DTX_SANITIZE=ON -DCMAKE_BUILD_TYPE=Debug
+      - run: cmake --build build --parallel --target test_engine test_text test_measure test_topics test_vectors test_topicmodel test_scale test_explain test_models test_shim
+      - run: ctest --test-dir build --output-on-failure
+
+  commit-binaries:
+    needs: [build, sanitizers]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: plugins-macos, path: plugins/macos/ }
+      - uses: actions/download-artifact@v4
+        with: { name: plugins-windows, path: plugins/windows/ }
+      - uses: actions/download-artifact@v4
+        with: { name: plugins-linux, path: plugins/linux/ }
+      - name: Commit rebuilt plugins
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add plugins/
+          git diff --cached --quiet || git commit -m "ci: rebuild native plugins [skip ci]"
+          git pull --rebase origin develop
+          git push origin HEAD:develop

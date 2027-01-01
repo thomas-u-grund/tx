@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- This is a Stata 19.5 generated SVG file (http://www.stata.com) -->
+
+<svg version="1.1" width="7.500in" height="4.500in" viewBox="0 0 5400 3240" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<desc>Stata Graph - Graph</desc>
+	<rect x="0" y="0" width="5400" height="3240" style="fill:#FFFFFF;stroke:none"/>
+	<rect x="0.00" y="0.00" width="5400.00" height="3240.00" style="fill:#FFFFFF"/>
+	<rect x="3.24" y="3.24" width="5393.52" height="3233.52" style="fill:none;stroke:#FFFFFF;stroke-width:6.48"/>
+	<rect x="180.90" y="309.82" width="5105.70" height="2461.89" style="fill:#FFFFFF"/>
+	<rect x="184.14" y="313.06" width="5099.22" height="2455.41" style="fill:none;stroke:#FFFFFF;stroke-width:6.48"/>
+	<circle cx="252.11" cy="675.17" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="252.11" cy="675.17" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<text x="291.43" y="698.84" style="font-family:'Helvetica';font-size:67.50px;fill:#1A85ff">Biden</text>
+	<circle cx="1354.73" cy="625.72" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="1354.73" cy="625.72" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<text x="1394.04" y="649.39" style="font-family:'Helvetica';font-size:67.50px;fill:#1A85ff">Clinton</text>
+	<circle cx="991.41" cy="718.20" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="991.41" cy="718.20" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<text x="1030.72" y="741.87" style="font-family:'Helvetica';font-size:67.50px;fill:#1A85ff">Clinton</text>
+	<circle cx="2308.67" cy="646.31" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="2308.67" cy="646.31" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<text x="2347.99" y="669.98" style="font-family:'Helvetica';font-size:67.50px;fill:#1A85ff">Obama</text>
+	<circle cx="1848.99" cy="742.16" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="1848.99" cy="742.16" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<text x="1888.31" y="765.83" style="font-family:'Helvetica';font-size:67.50px;fill:#1A85ff">Obama</text>
+	<circle cx="2331.28" cy="1262.59" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="2331.28" cy="1262.59" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<text x="2370.60" y="1286.25" style="font-family:'Helvetica';font-size:67.50px;fill:#1A85ff">Roosevelt</text>
+	<circle cx="2353.56" cy="1564.82" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="2353.56" cy="1564.82" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<text x="2392.88" y="1588.49" style="font-family:'Helvetica';font-size:67.50px;fill:#1A85ff">Roosevelt</text>
+	<circle cx="1344.60" cy="1094.01" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="1344.60" cy="1094.01" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<text x="1383.92" y="1117.67" style="font-family:'Helvetica';font-size:67.50px;fill:#1A85ff">Roosevelt</text>
+	<circle cx="2733.41" cy="847.13" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="2733.41" cy="847.13" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<text x="2772.73" y="870.79" style="font-family:'Helvetica';font-size:67.50px;fill:#1A85ff">Johnson</text>
+	<circle cx="2524.84" cy="994.95" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="2524.84" cy="994.95" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<text x="2564.16" y="1018.62" style="font-family:'Helvetica';font-size:67.50px;fill:#1A85ff">Kennedy</text>
+	<circle cx="1361.98" cy="1219.72" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="1361.98" cy="1219.72" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<text x="1401.30" y="1243.39" style="font-family:'Helvetica';font-size:67.50px;fill:#1A85ff">Carter</text>
+	<circle cx="3159.51" cy="1812.04" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="3159.51" cy="1812.04" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<text x="3198.83" y="1835.70" style="font-family:'Helvetica';font-size:67.50px;fill:#1A85ff">Roosevelt</text>
+	<circle cx="2461.73" cy="1791.96" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="2461.73" cy="1791.96" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<text x="2501.04" y="1815.62" style="font-family:'Helvetica';font-size:67.50px;fill:#1A85ff">Truman</text>
+	<circle cx="3752.66" cy="1628.78" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="3752.66" cy="1628.78" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<text x="3791.98" y="1652.44" style="font-family:'Helvetica';font-size:67.50px;fill:#1A85ff">Wilson</text>
+	<circle cx="2894.57" cy="1682.61" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="2894.57" cy="1682.61" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<text x="2933.89" y="1706.27" style="font-family:'Helvetica';font-size:67.50px;fill:#1A85ff">Wilson</text>
+	<circle cx="1991.76" cy="866.53" r="21.74" style="fill:#D41159"/>
+	<circle cx="1991.76" cy="866.53" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="2031.08" y="890.20" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Bush</text>
+	<circle cx="1939.78" cy="502.37" r="21.74" style="fill:#D41159"/>
+	<circle cx="1939.78" cy="502.37" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="1979.10" y="526.04" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Bush</text>
+	<circle cx="3699.68" cy="586.74" r="21.74" style="fill:#D41159"/>
+	<circle cx="3699.68" cy="586.74" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="3738.99" y="610.41" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Trump</text>
+	<circle cx="2153.42" cy="1120.67" r="21.74" style="fill:#D41159"/>
+	<circle cx="2153.42" cy="1120.67" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="2192.74" y="1144.34" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Bush</text>
+	<circle cx="1682.27" cy="1005.92" r="21.74" style="fill:#D41159"/>
+	<circle cx="1682.27" cy="1005.92" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="1721.59" y="1029.59" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Nixon</text>
+	<circle cx="4404.38" cy="576.79" r="21.74" style="fill:#D41159"/>
+	<circle cx="4404.38" cy="576.79" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="4443.69" y="600.45" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Trump</text>
+	<circle cx="1509.13" cy="391.16" r="21.74" style="fill:#D41159"/>
+	<circle cx="1509.13" cy="391.16" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="1548.45" y="414.83" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Reagan</text>
+	<circle cx="714.15" cy="575.27" r="21.74" style="fill:#D41159"/>
+	<circle cx="714.15" cy="575.27" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="753.47" y="598.94" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Nixon</text>
+	<circle cx="2195.78" cy="381.04" r="21.74" style="fill:#D41159"/>
+	<circle cx="2195.78" cy="381.04" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="2235.09" y="404.70" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Reagan</text>
+	<circle cx="2949.08" cy="1177.71" r="21.74" style="fill:#D41159"/>
+	<circle cx="2949.08" cy="1177.71" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="2988.39" y="1201.37" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Eisenhower</text>
+	<circle cx="3272.74" cy="1399.44" r="21.74" style="fill:#D41159"/>
+	<circle cx="3272.74" cy="1399.44" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="3312.06" y="1423.11" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Eisenhower</text>
+	<circle cx="4588.99" cy="1493.78" r="21.74" style="fill:#D41159"/>
+	<circle cx="4588.99" cy="1493.78" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="4628.31" y="1517.44" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Harding</text>
+	<circle cx="3491.27" cy="1516.39" r="21.74" style="fill:#D41159"/>
+	<circle cx="3491.27" cy="1516.39" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="3530.59" y="1540.05" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Roosevelt</text>
+	<circle cx="3550.84" cy="2040.86" r="21.74" style="fill:#D41159"/>
+	<circle cx="3550.84" cy="2040.86" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="3590.16" y="2064.53" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Coolidge</text>
+	<circle cx="2974.73" cy="2103.47" r="21.74" style="fill:#D41159"/>
+	<circle cx="2974.73" cy="2103.47" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="3014.04" y="2127.14" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Hoover</text>
+	<circle cx="4232.93" cy="2158.65" r="21.74" style="fill:#D41159"/>
+	<circle cx="4232.93" cy="2158.65" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="4272.24" y="2182.32" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">McKinley</text>
+	<circle cx="5215.39" cy="2700.34" r="21.74" style="fill:#D41159"/>
+	<circle cx="5215.39" cy="2700.34" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="5254.71" y="2724.00" style="font-family:'Helvetica';font-size:67.50px;fill:#D41159">Taft</text>
+	<line x1="180.90" y1="2771.72" x2="180.90" y2="309.82" style="stroke:#000000;stroke-width:6.48"/>
+	<line x1="180.90" y1="2771.72" x2="5286.60" y2="2771.72" style="stroke:#000000;stroke-width:6.48"/>
+	<rect x="1927.46" y="2878.03" width="1612.57" height="209.76" style="fill:#FFFFFF"/>
+	<rect x="1930.70" y="2881.27" width="1606.09" height="203.28" style="fill:none;stroke:#FFFFFF;stroke-width:6.48"/>
+	<circle cx="1992.94" cy="2982.83" r="21.74" style="fill:#1A85FF"/>
+	<circle cx="1992.94" cy="2982.83" r="16.88" style="fill:none;stroke:#1A85FF;stroke-width:9.72"/>
+	<circle cx="2834.16" cy="2982.83" r="21.74" style="fill:#D41159"/>
+	<circle cx="2834.16" cy="2982.83" r="16.88" style="fill:none;stroke:#D41159;stroke-width:9.72"/>
+	<text x="2077.31" y="3022.26" style="font-family:'Helvetica';font-size:112.56px;fill:#000000">Democratic</text>
+	<text x="2918.53" y="3022.26" style="font-family:'Helvetica';font-size:112.56px;fill:#000000">Republican</text>
+	<text x="2733.75" y="243.10" style="font-family:'Helvetica';font-size:157.44px;fill:#000000" text-anchor="middle">Speeches that use similar words lie close</text>
+</svg>

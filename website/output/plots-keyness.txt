@@ -1,0 +1,37 @@
+. tx dtm if inlist(party, "Democratic", "Republican") & year >= 1945, name(post) stopwords(english) 
+> numbers(drop)
+dtm post: 21 documents, 4587 terms,  87.2% empty cells (from speech)
+
+. tx keyness, dtm(post) by(party) target(Democratic) measure(lr) mincount(20) frame(key)
+target 10 documents, reference 11, left out 0 (lr)
+
+  +-----------------------------------------------------------------+
+  |       term    stat        p   logratio   n_target   n_reference |
+  |-----------------------------------------------------------------|
+  |  democracy   20.91   0.0000       2.23         32             9 |
+  |     change   15.25   0.0001       1.85         30            11 |
+  |       must   13.47   0.0002       0.83         93            69 |
+  |    journey    9.53   0.0020       2.08         16             5 |
+  | generation    9.20   0.0024       1.72         20             8 |
+  |      still    8.86   0.0029       1.62         21             9 |
+  |        new    8.72   0.0032       0.67         87            72 |
+  |     fellow    7.97   0.0048       1.15         32            19 |
+  |         us    7.83   0.0051       0.47        149           142 |
+  |       land    7.10   0.0077       1.29         24            13 |
+  |        can    6.90   0.0086       0.56         96            86 |
+  |      union    5.41   0.0200       1.40         16             8 |
+  |    century    5.36   0.0206       1.08         24            15 |
+  |     always    4.97   0.0258       1.19         19            11 |
+  |        war    4.57   0.0324       0.96         25            17 |
+  |     pledge    3.65   0.0561       1.14         15             9 |
+  |   children    3.36   0.0669       0.86         22            16 |
+  |       face    3.00   0.0833       1.10         13             8 |
+  |        say    2.88   0.0896       0.99         15            10 |
+  |        let    2.69   0.1012       0.45         55            53 |
+  +-----------------------------------------------------------------+
+
+. tx plot keyness, frame(key) top(12) name(keyness, replace)
+
+. graph export keyness.svg, name(keyness) replace
+(file keyness.svg not found)
+file keyness.svg saved as SVG format

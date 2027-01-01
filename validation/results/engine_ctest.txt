@@ -1,0 +1,25 @@
+Test project <build folder>
+      Start  1: engine
+ 1/10 Test  #1: engine ...........................   Passed    0.27 sec
+      Start  2: text
+ 2/10 Test  #2: text .............................   Passed    3.99 sec
+      Start  3: measure
+ 3/10 Test  #3: measure ..........................   Passed    0.53 sec
+      Start  4: topics
+ 4/10 Test  #4: topics ...........................   Passed    4.00 sec
+      Start  5: vectors
+ 5/10 Test  #5: vectors ..........................   Passed    0.41 sec
+      Start  6: topicmodel
+ 6/10 Test  #6: topicmodel .......................   Passed    0.41 sec
+      Start  7: scale
+ 7/10 Test  #7: scale ............................   Passed    0.34 sec
+      Start  8: explain
+ 8/10 Test  #8: explain ..........................   Passed    0.25 sec
+      Start  9: models
+ 9/10 Test  #9: models ...........................   Passed    0.41 sec
+      Start 10: shim
+10/10 Test #10: shim .............................   Passed    0.45 sec
+
+100% tests passed out of 10
+
+Total Test time (real) =  11.08 sec

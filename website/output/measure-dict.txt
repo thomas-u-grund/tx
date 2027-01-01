@@ -1,0 +1,28 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. tx set speech, id(docid)
+text variable: speech
+  document id: docid
+    documents: 60  (blank: 0)
+
+. tx dict using topics.csv, generate(d_) proportion
+documents: 60 (from speech)
+  mean d_economy                    0.0019
+  mean d_war                        0.0025
+  mean d_freedom                    0.0037
+
+. list president year d_economy d_war d_freedom in -6/l, noobs
+
+  +-----------------------------------------------------+
+  | presid~t   year   d_economy       d_war   d_freedom |
+  |-----------------------------------------------------|
+  |     Bush   2005   .00048286   .00144858   .02269435 |
+  |    Obama   2009   .00292887   .00125523   .00292887 |
+  |    Obama   2013    .0033381   .00190749    .0066762 |
+  |    Trump   2017   .00484429   .00138408   .00069204 |
+  |    Biden   2021   .00168634    .0029511   .00084317 |
+  |-----------------------------------------------------|
+  |    Trump   2025   .00102987    .0030896   .00274631 |
+  +-----------------------------------------------------+

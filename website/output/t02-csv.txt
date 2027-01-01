@@ -1,0 +1,32 @@
+. * a small CSV file, made here so that you can follow along
+. file open h using answers.csv, write replace
+(file answers.csv not found)
+
+. file write h "respondent,answer" _n
+
+. file write h `""1","The bus is often late. I wait and wait.""' _n
+
+. file write h `""2","Good service, friendly drivers.""' _n
+
+. file write h `""3","Tickets are too expensive for students, and the app crashes.""' _n
+
+. file close h
+
+. import delimited using answers.csv, clear bindquotes(strict) maxquotedrows(unlimited) encoding(utf
+> -8) varnames(1)
+(2 vars, 3 obs)
+
+. tx set answer, id(respondent)
+text variable: answer
+  document id: respondent
+    documents: 3  (blank: 0)
+
+. list, noobs string(60)
+
+  +-------------------------------------------------------------------------+
+  | respon~t                                                         answer |
+  |-------------------------------------------------------------------------|
+  |        1                        The bus is often late. I wait and wait. |
+  |        2                                Good service, friendly drivers. |
+  |        3   Tickets are too expensive for students, and the app crashes. |
+  +-------------------------------------------------------------------------+

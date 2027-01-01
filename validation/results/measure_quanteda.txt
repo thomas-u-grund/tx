@@ -1,0 +1,11 @@
+Warning message:
+package ‘quanteda’ was built under R version 4.6.1 
+peak MB 229, half-seconds 3
+dict war  documents that differ: 0 of 100 (total 953 vs 953)
+dict econ documents that differ: 0 of 100 (total 406 vs 406)
+dict god  documents that differ: 0 of 100 (total 367 vs 367)
+sim  cos   largest difference 4.9e-15
+sim  tfidf largest difference 1.0e-14
+sim  jac   largest difference 4.8e-15
+dup  documents in groups: 60  tx: 60  groups identical: TRUE 
+[exit 0]

@@ -1,0 +1,130 @@
+<h1>Tutorial {{tut:annotate}}: Lemmas, tagging, names and other languages</h1>
+<p class="lead">Look at single words: their dictionary form, the language of each document, likely typing slips, and the part of speech of every word. Then the same for German and French.</p>
+<p>The first examples use the invented public comments.</p>
+{{log:annotate-load}}
+
+<h2 id="lemma">Lemmas</h2>
+<p>A stem cuts the end off a word (<code>librari</code>). A lemma is the dictionary form (<code>library</code>, and <code>go</code> for <code>went</code>). Add <code>lemma</code> wherever tokenising options go.</p>
+{{log:annotate-lemma}}
+<p>The lemma is chosen without knowing the part of speech: of the forms WordNet knows, the commonest. Words that can be read two ways (<em>left</em>, <em>saw</em>) can come out wrong.</p>
+
+<h2 id="language">Language</h2>
+<p><code>tx language</code> finds documents that are not in English before they distort an analysis.</p>
+{{log:annotate-language}}
+<p>It knows 14 European languages by their most common words. On sentences from treebanks it was right 72% (Norwegian, mostly taken for Danish) to 99% (Spanish) of the time, English 89%.</p>
+
+<h2 id="annotate">One row per token</h2>
+{{log:annotate-annotate}}
+
+<h2 id="spell">Spelling</h2>
+<p><code>tx spell</code> lists words that are not in its word lists and suggests the closest listed one. It changes nothing.</p>
+{{log:annotate-spell}}
+
+<h2 id="tagger">Parts of speech: what kind of word is it?</h2>
+<p>A <b>tagger</b> labels every word with the job it does in its sentence. The same spelling can do different jobs: <code>book</code> is a verb in <em>they book a flight</em> and a noun in <em>I read a book</em>. With the labels you can ask questions that word counts cannot: <em>which things</em> do people write about (nouns), <em>how do they describe them</em> (adjectives), <em>what do they want done</em> (verbs).</p>
+<h3>Step 1: install the English tagger</h3>
+<pre class="plain">tx install</pre>
+<h3>Step 2: cut the text into words, keeping capitals and punctuation</h3>
+<p>Elsewhere <code>tx</code> lowercases words and drops punctuation. A tagger needs both: a capital hints at a name, and a comma shows where a phrase ends. So make the tokens with <code>nolower punct</code>.</p>
+<h3>Step 3: tag</h3>
+<p><code>tx annotate</code> makes a frame with one row per word: which document and sentence it is in, its place, the word, its tag and its lemma. Your dataset is not changed.</p>
+{{log:annotate-tagger}}
+<p>Read it downwards: <em>I</em> is a pronoun, <em>writing</em> a verb whose dictionary form is <em>write</em>, <em>plan</em> a noun, <em>Mill</em> part of a name.</p>
+<h3>The tags</h3>
+<p>These are the <a href="https://universaldependencies.org/u/pos/">universal tags</a>, the same across many languages.</p>
+<table>
+<tr><th>Tag</th><th>Meaning</th><th>Examples</th></tr>
+<tr><td><code>NOUN</code></td><td>thing, person, idea</td><td>library, child, plan</td></tr>
+<tr><td><code>PROPN</code></td><td>name</td><td>Mill, London</td></tr>
+<tr><td><code>VERB</code></td><td>action or state</td><td>oppose, close</td></tr>
+<tr><td><code>AUX</code></td><td>helping verb</td><td>am, will, should</td></tr>
+<tr><td><code>ADJ</code></td><td>describes a noun</td><td>public, broken</td></tr>
+<tr><td><code>ADV</code></td><td>describes a verb or adjective</td><td>very, never</td></tr>
+<tr><td><code>PRON</code></td><td>stands for a noun</td><td>I, they, it</td></tr>
+<tr><td><code>DET</code></td><td>points at a noun</td><td>the, a, this</td></tr>
+<tr><td><code>ADP</code></td><td>preposition</td><td>on, of, at</td></tr>
+<tr><td><code>CCONJ</code>, <code>SCONJ</code></td><td>joining words</td><td>and, but; because, if</td></tr>
+<tr><td><code>PART</code></td><td>small grammar words</td><td>to (close), not</td></tr>
+<tr><td><code>NUM</code>, <code>INTJ</code></td><td>number; exclamation</td><td>12; hello, please</td></tr>
+<tr><td><code>PUNCT</code>, <code>SYM</code>, <code>X</code></td><td>punctuation, symbols, anything else</td><td>. , %</td></tr>
+</table>
+<h3>Use 1: count the tags</h3>
+{{log:annotate-tagcount}}
+<h3>Use 2: what are the comments about?</h3>
+<p>Keep the nouns and count their lemmas, so that <em>child</em> and <em>children</em> count together.</p>
+{{log:annotate-tagnouns}}
+<h3>Use 3: a variable per document</h3>
+<p>Here the share of words that are adjectives, a rough sign of how much a writer describes and judges. <code>docid</code> is your identifier, so the result can be merged back onto your data.</p>
+{{log:annotate-tagdoc}}
+
+<h3>How good is it?</h3>
+<p>It was trained on the English Web Treebank (<a href="https://github.com/UniversalDependencies/UD_English-EWT">UD English-EWT</a>: blogs, reviews, e-mail and forum posts, tagged by hand; annotations CC BY-SA 4.0). On test text from that collection, not used in training, it tags 94% of words right: about one word in seventeen is wrong. Text of another kind, such as speeches, law or very informal messages, will likely do worse. Before you rely on it, read through a few dozen tagged words of your own text.</p>
+<p>To pick out the names of people and places, see <a href="#names">Who and where</a> below.</p>
+
+<h2 id="parse">Which word goes with which</h2>
+<p>A <b>dependency parser</b> says, for every word, which other word it hangs on and how: <em>the government</em> is the subject of <em>cut</em>, <em>taxes</em> is its object. That lets you ask <em>who does what to whom</em>. Add <code>parse</code>:</p>
+<pre class="plain">tx token, name(w) nolower punct replace
+tx annotate, tokens(w) parse frame(ann) replace
+frame ann: list position token tag head relation in 1/12</pre>
+<p><code>head</code> is the <code>position</code> of the word depended on (0 for the main word of the sentence) and <code>relation</code> says how: <code>nsubj</code> subject, <code>obj</code> object, <code>amod</code> adjective of a noun, and so on in the <a href="https://universaldependencies.org/u/dep/">names of Universal Dependencies</a>. To list every subject with its verb:</p>
+<pre class="plain">frame ann {
+    preserve
+    keep docid position lemma
+    rename (position lemma) (head verb)
+    tempfile words
+    save `words'
+    restore
+    merge m:1 docid head using `words', keep(master match) nogenerate
+    list docid lemma verb if relation == "nsubj" in 1/200
+}</pre>
+<p>English only. On the test text of the same collection it gets the head right for 84 words in 100, and head and relation for 81: check a sample of your own text before you count on it.</p>
+
+<h2 id="names">Who and where: names</h2>
+<p>A <b>name recogniser</b> marks the people, places and organisations a text mentions. <code>entities()</code> puts one row for each mention into a frame:</p>
+<pre class="plain">tx webuse inaugural, clear
+tx token, name(w) nolower punct replace
+tx annotate, tokens(w) entities(who) replace
+frame who: contract name kind, freq(n)
+frame who: gsort -n
+frame who: list in 1/15</pre>
+<p><code>kind</code> is <code>person</code>, <code>place</code> or <code>organisation</code>. It is a good first pass, not a finished coding: on sentences it had not learnt from, about 3 of 4 names it reports are right and it finds about 7 of 10. Look through the list, correct it with Stata's own commands (<code>replace</code>, <code>drop</code>), and only then count. English only.</p>
+
+<h2 id="languages">Texts in other languages</h2>
+<p>Comparative research often means texts in several languages, and English tools quietly give nonsense on them: the wrong words are removed and stems are cut in the wrong places. Tell <code>tx</code> the language, and analyse each language on its own. Stop words and stemming work for German, French, Spanish, Italian, Portuguese, Dutch, Swedish, Norwegian, Danish, Finnish and Russian, as well as English:</p>
+<pre class="plain">tx token, name(w) stopwords(german) language(german) stem</pre>
+<p>Cutting text into words, counting, dictionaries, the word matrix and the topic and scaling models work from there in any of these languages. The sentiment lists and readability scores are made for English.</p>
+<p>Taggers and lemmas for these languages other than English come in packages of their own, 3 to 10 MB each. Install the ones you need once, then name the language.</p>
+<pre class="plain">. tx install, languages(german french)
+. tx token, name(w) language(german) nolower punct
+. tx annotate, tokens(w) tagger(german) frame(words)
+. tx token, name(stems) language(german) stopwords(german) lemma</pre>
+<p>On text they had not learnt from, the taggers get 92 to 98 words in 100 right and the lemmas 82 to 97; Finnish is hardest. A rare word can get a wrong lemma. The Italian treebank is small: check Italian on your own text. Parsing and name recognition are English only.</p>
+<h3 id="german">Example: German</h3>
+<p>Five invented German sentences.</p>
+{{log:t14-data}}
+<p>The languages of a dataset are not detected for you in this example. If yours are mixed, keep a variable that says which is which and run the commands separately with <code>if</code>.</p>
+<h3 id="stem">Stop words and stems</h3>
+<p>Name the language twice: once for the words to remove, once for the stemmer.</p>
+{{log:t14-stem}}
+<p>Compare the terms with the sentences: <i>Lehrer</i> appears as <i>lehr</i> and <i>neue</i>, <i>neues</i> and <i>neuer</i> are pooled into one. German endings are many, so this matters more than in English.</p>
+<h3 id="lemma-de">Lemmas</h3>
+<p>A lemma is the dictionary form, so a search for <em>Haus</em> also finds <em>H&auml;user</em>.</p>
+{{log:t14-lemma}}
+<p>Unlike a stem, a lemma is a real word, which is easier to report. The search for the lemma found the plural with its umlaut, which a pattern such as <i>Haus*</i> would have missed.</p>
+<h3 id="tags-de">Parts of speech</h3>
+<p>Keep capitals and punctuation (<code>nolower punct</code>): the tagger reads them.</p>
+{{log:t14-tag}}
+<p>With the tags you can count only nouns.</p>
+{{log:t14-nouns}}
+<p>Each word gets a part of speech: <code>NOUN</code>, <code>VERB</code>, <code>ADJ</code> and so on. Nouns are often what a text is about, adjectives and verbs how it judges. Counting by part of speech lets you ask these separately.</p>
+<h3 id="french">The same in French</h3>
+{{log:t14-french}}
+<p>Taggers and lemmas were learnt from a few thousand sentences each. They are good, not perfect.</p>
+<p>Only the language option changes. Results in two languages are not directly comparable word by word: compare categories you have coded or defined in each language, not raw terms.</p>
+
+<h2 id="own">A tagger of your own</h2>
+<p>For another language, another kind of text, or for names of people and places, train one from text that somebody tagged by hand. The usual layout is <b>CoNLL</b>: one word per line with its tag, and an empty line between sentences. Many are at <a href="https://universaldependencies.org">universaldependencies.org</a>; check each licence.</p>
+<pre class="plain">tx tagger train using train.conllu, saving(mine.txtagger)
+tx tagger test using test.conllu, tagger(mine.txtagger)
+tx annotate, tokens(w) tagger(mine.txtagger) frame(ann)</pre>
+<p><code>wordcolumn()</code> and <code>tagcolumn()</code> say where the word and the tag stand (2 and 4 by default, as in CoNLL-U). Always test on text that was not used for training. Training takes seconds. Lemmas do not come with a tagger of your own.</p>

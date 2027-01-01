@@ -1,0 +1,59 @@
+<h1>Local AI models</h1>
+<p class="lead">Neural models that run inside Stata on your own computer. No text leaves your machine and nothing costs money per use. On a Mac they need Apple silicon; they are also built for Linux and Windows, where they have had little testing (Linux) or none (Windows).</p>
+
+<h2 id="get">Getting a model: <code>tx setup</code></h2>
+<p>A <b>model</b> is a large file of numbers learned from data. <code>tx</code> reads BERT-family models in <b>GGUF</b> format. <code>tx setup</code> lists the ones it can download:</p>
+<pre class="plain">tx setup
+tx setup granite_en, download
+tx embed, model(granite_en) name(v)</pre>
+<p>It states where the file comes from, its size and its licence, checks the file after the download, and continues an interrupted one when you run the command again. Your texts are not sent anywhere.</p>
+{{models}}
+<p>The files are conversions that others publish on Hugging Face. The licence is that of the model's weights; the training data can have other terms. These downloads are new and have not all been tried.</p>
+<p>You can also install a file of your own with <code>from()</code>.</p>
+<div class="warn"><p><b>Licences.</b> A model has its own licence, and so does the data it was trained on. The two examples below were used for testing only: all-MiniLM-L6-v2 was trained partly on MS MARCO, which is restricted to non-commercial research, and the training data of the sentiment model (SST-2) has no clear licence that we found. Check before you use a model for your purpose.</p></div>
+<p>Converting a model from the Hugging Face site takes one command of llama.cpp (needs Python):</p>
+<pre class="plain">python convert_hf_to_gguf.py /path/to/all-MiniLM-L6-v2 --outtype f32 --outfile minilm.gguf</pre>
+<p>Use the converter from the copy of llama.cpp that the build downloaded (<code>build-nn/_deps/llama-src</code>); one type of classifier (DistilBERT) needs its small correction.</p>
+{{log:models-setup}}
+
+<h2 id="embed">Meaning as numbers: <code>tx embed</code></h2>
+<p>An <b>embedding</b> is a list of numbers (here 384) for each text. Texts that mean similar things get similar lists, even with different words.</p>
+{{log:models-embed}}
+<p>Which comments are closest in meaning to this one? <code>by_meaning</code> uses the embeddings, <code>by_words</code> counts shared words:</p>
+{{log:models-embsim}}
+<p>Comment 9, about the distance to the next library, shares no content word with the one about road repairs (0 by words), yet the model sees some relation. Similarity of meaning is not agreement: texts on the same subject are close even when they argue opposite things.</p>
+<p>With <code>generate()</code> the numbers become variables, usable as predictors, in <code>cluster</code>, or in <code>lasso</code>:</p>
+{{log:models-embvars}}
+<div class="note"><p><code>maxlength(256)</code> is right for this particular model, which was trained on short texts. Longer texts are cut off; <code>r(N_truncated)</code> says how many.</p></div>
+
+<h2 id="zeroshot">Your own categories, without training: <code>categories()</code></h2>
+<p>Name the categories and the model says how well each one fits each text. Nothing has to be coded by hand first (<b>zero-shot classification</b>):</p>
+<pre class="plain">tx setup zeroshot, from(zeroshot.gguf)
+tx classify, model(zeroshot) generate(z_) categories("the economy" "war and peace" "education")
+tabulate z_class</pre>
+<p>Behind this, the model reads each text together with the sentence <em>This text is about the economy.</em> and judges whether the sentence follows. Change the sentence with <code>template()</code>, for example <code>template("The speaker is worried about {}.")</code>, and add <code>multiple</code> when a text can be about several things.</p>
+<p>The model checked with <code>tx</code> is <a href="https://huggingface.co/MoritzLaurer/roberta-base-zeroshot-v2.0-c">roberta-base-zeroshot-v2.0-c</a> (MIT licence, trained on data chosen to allow commercial use, English, about 250 MB). Download its files and convert them:</p>
+<pre class="plain">python convert_hf_to_gguf.py /path/to/roberta-base-zeroshot-v2.0-c --outtype f16 --outfile zeroshot.gguf</pre>
+<div class="warn"><p>Without <code>multiple</code> some category always wins, even when none fits. These are guesses by a model: code a random sample by hand and compare before you use them.</p></div>
+
+<h2 id="topics">Topics: <code>tx topics</code></h2>
+<p>A <b>topic</b> here is a group of documents that mean similar things. You do not say in advance what to look for. <code>tx topics</code> groups the embeddings and names each group by the words that set it apart. The method follows the Python package BERTopic.</p>
+<p>Here are invented comments from residents:</p>
+{{log:models-topics}}
+<p><code>topic</code> is an ordinary variable, so you can tabulate it, graph it or use it in a model. A missing value means the comment fits no group well; on real data that is often a quarter of the documents. The numbers follow the size of the topics. The words are a label, not a finding, so read documents from each topic before you name it:</p>
+{{log:models-topicsread}}
+<p>If you want a fixed number of topics, give <code>k()</code>. Every document then gets one:</p>
+{{log:models-topicsk}}
+<div class="warn"><p><b>Topics are for exploring.</b> Another model, other settings or another seed can group the same texts differently. <code>stability()</code> repeats the run with other seeds and says how much the grouping changes: 1 means not at all. Try a few values of <code>minsize()</code>, and before using a topic as a measurement, check it against hand codes.</p></div>
+
+<h2 id="finetune">Your own categories, learnt: <code>tx finetune</code></h2>
+<p>With a few hundred documents coded by hand you can <b>fine-tune</b> a small language model on your categories. Keep some coded documents out, to check the model and to correct regressions:</p>
+<pre><code>tx finetune code if forcheck == 0, model(minilm) saving(mycodes.gguf) cluster(speaker) generate(used)
+tx classify text, model(mycodes.gguf) generate(ft_)
+tx explain text in 1/5, model(mycodes.gguf)</code></pre>
+<p><code>tx explain</code> shows which words raised or lowered the probability, by leaving words out and classifying again.</p>
+
+<h2 id="classify">Ready-made categories: <code>tx classify</code></h2>
+<p>A <b>classifier</b> was trained to choose between fixed categories. This one knows positive and negative:</p>
+{{log:models-classify}}
+<p>It gets "I expected more" right, where the word list did not. But it has no <i>neutral</i>: it calls <i>"The seat is 45 cm high"</i> negative with a probability near 1. A high probability is not proof. Check against hand codes.</p>

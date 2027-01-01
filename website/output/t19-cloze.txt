@@ -1,0 +1,13 @@
+. tx exercise speech, generate(test) key(answers)
+(12 gaps)
+
+. display test[1]
+The world is very different now. For man holds in _______ mortal hands the power _______ abolish all
+>  forms of _______ poverty and all forms _______ human life. And yet _______ same revolutionary bel
+> iefs for _______ our forebears fought are _______ at issue around the _______  -  the belief that 
+> the _______ of man come not _______ the generosity of the _______, but from the hand _______ God.
+
+We dare not forget today that we are the heirs of that first revolution.
+
+. display answers[1]
+1 his; 2 to; 3 human; 4 of; 5 the; 6 which; 7 still; 8 globe; 9 rights; 10 from; 11 state; 12 of

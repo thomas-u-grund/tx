@@ -1,0 +1,11 @@
+. * keep the pairs who agree on at least two claims
+. tx blockmodel from to if weight >= 2, k(2) undirected frame(nodes) replace
+nodes: 6   links: 7   log likelihood:       -5.5
+
+probability of a link from a block (row) to a block (column)
+
+        block1  block2
+block1   0.781
+block2   0.174   0.776
+
+shares of the blocks are in frame nodes

@@ -1,0 +1,47 @@
+. generate byte ai = ustrregexm(clean, "\bai\b", 1)
+
+. generate byte paradox = ustrregexm(clean, "\bparadox", 1)
+
+. tabulate month ai if !rating, row
+
++----------------+
+| Key            |
+|----------------|
+|   frequency    |
+| row percentage |
++----------------+
+
+           |          ai
+     month |         0          1 |     Total
+-----------+----------------------+----------
+    2026m9 |        61          1 |        62 
+           |     98.39       1.61 |    100.00 
+-----------+----------------------+----------
+   2026m10 |       129          8 |       137 
+           |     94.16       5.84 |    100.00 
+-----------+----------------------+----------
+   2026m11 |       238         10 |       248 
+           |     95.97       4.03 |    100.00 
+-----------+----------------------+----------
+   2026m12 |        98         59 |       157 
+           |     62.42      37.58 |    100.00 
+-----------+----------------------+----------
+     Total |       526         78 |       604 
+           |     87.09      12.91 |    100.00 
+
+. tx token clean, name(w) replace
+tokens w: 1603 documents, 85935 tokens, 6757 types (from clean)
+
+. set seed 1
+
+. tx kwic "ai", tokens(w) n(8)
+136 matches in 99 documents
+post9                       Paradox is forcing  AI  usage on their developers
+post15              but the fact they're using  ai  for the code now really
+post18                                  Adding  AI  slop long after I got
+post74                The company is mandating  AI  to their entire employee base
+post74               with your game, 1. Reject  ai  and use humans, 2. optimize
+post80                                    Fuck  AI  Paradox is such an unbelievably
+post80                      has gone all in on  AI  , I will never give them
+post86         enforcing the use of Generative  AI  in their games using threats
+(first 8 shown; all are in frame() if given)

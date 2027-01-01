@@ -1,0 +1,23 @@
+. tx token, name(plain)
+tokens plain: 14 documents, 377 tokens, 113 types (from comment)
+
+. tx annotate, tokens(plain) frame(tokens)
+frame tokens: 377 tokens
+
+. frame tokens: list docid position token lemma in 1/10, noobs
+
+  +-------------------------------------+
+  | docid   position     token    lemma |
+  |-------------------------------------|
+  |     1          1         i        i |
+  |     1          2        am       am |
+  |     1          3   writing    write |
+  |     1          4        to       to |
+  |     1          5    oppose   oppose |
+  |-------------------------------------|
+  |     1          6       the      the |
+  |     1          7      plan     plan |
+  |     1          8        to       to |
+  |     1          9     close    close |
+  |     1         10       the      the |
+  +-------------------------------------+

@@ -1,0 +1,13 @@
+. generate byte coded_complaint = complaint
+(1,700 missing values generated)
+
+. tx dictlearn coded_complaint, dtm(coded) saving(complaint_words.tsv) logit
+lambda not selected
+    No minimum of cross-validation function found. Change in deviance stopping tolerance not
+    reached.
+Note: No lambda selected. lassoselect can be used to select lambda.
+(using selection(plugin) instead)
+lasso logit on 300 documents and 123 words kept 10 words
+score new documents, made like coded, with
+    tx dict message using complaint_words.tsv, generate(s_) proportion numbers(drop)
+and add the constant -.5686025 to s_coded_complaint

@@ -1,0 +1,40 @@
+<h1>Install and first steps</h1>
+<p class="lead">What you need, how to install, and ten minutes of first use.</p>
+<div class="warn"><p><code>tx</code> is a beta: syntax and results may still change. Check results before you rely on them.</p></div>
+
+<h2 id="need">What you need</h2>
+<p>Stata 17 or later. A few things need more:</p>
+<table>
+<tr><th>For</th><th>Also needs</th></tr>
+<tr><td>Local AI models</td><td>model files; on a Mac, Apple silicon and macOS 13.3 or later (also built for Linux and Windows)</td></tr>
+<tr><td>Coding with a language model</td><td>macOS, Linux or Windows; Claude or OpenAI (paid) or the free program <a href="llm.html#ollama">Ollama</a></td></tr>
+<tr><td>PDF files</td><td>macOS 13 or later, or Windows; scanned pages: Mac with Apple silicon only</td></tr>
+<tr><td>Collecting texts (<code>tx gleanly</code>)</td><td>macOS (built for Linux and Windows, not yet run there)</td></tr>
+</table>
+<p><code>tx</code> has been used mainly on macOS. On Linux (Ubuntu 22.04) and Windows the tests pass, but it has had little practical use there. The paid language model services have only been imitated in tests.</p>
+
+<h2 id="install">Install</h2>
+<p>Type in Stata. The compiled plugins come with it, so there is nothing to build.</p>
+<pre class="plain">net install tx, from("https://raw.githubusercontent.com/thomas-u-grund/tx/main/") replace
+tx install</pre>
+<p>The second line gets everything and adds the menu <em>User &gt; Text analysis</em> (one line in your <code>profile.do</code>; <code>tx install, nomenu</code> leaves it alone). You need no <code>discard</code> and no restart. Type it again to update.</p>
+<p>Collecting texts with <code>tx gleanly</code> also needs the package <a href="https://github.com/thomas-u-grund/gleanly">gleanly</a>; <code>tx install</code> takes it from its own repository. If you install from a copy of <code>tx</code> on your computer, copy <code>gleanly</code> into a folder beside it first; without it everything else installs.</p>
+<p>Inside Stata, <code>help tx</code> is the front page of the documentation, <code>help txstart</code> a first session you can click through.</p>
+
+<h2 id="examples">Example datasets</h2>
+<p><code>tx webuse</code> lists the ready-made datasets and loads one, with the text and identifier already declared, much like Stata's <code>webuse</code>. Each is a <code>.txdta</code> file; you can save your own data and objects in one file the same way with <code>tx save</code> <i>name</i><code>, data</code>.</p>
+{{log:start-webuse}}
+
+<h2 id="first">The first ten minutes</h2>
+<p><b>1. Check that it works.</b></p>
+{{log:start-version}}
+<p><b>2. Load some data.</b> The examples use the US inaugural addresses (public domain texts). Each row is one speech.</p>
+{{log:start-first}}
+<p>To get your own data in, use <code>import delimited</code> (CSV), <code>import excel</code>, or <a href="tutorial-your-texts.html#folder"><code>tx import</code></a> for a folder of text files.</p>
+<p><b>3. Declare the text and the identifier.</b> This is done once and saved with the dataset.</p>
+{{log:start-set}}
+<p><b>4. Ask a first question.</b></p>
+{{log:start-stats}}
+<p><code>tx_words</code> is the number of words, <code>tx_sentences</code> the number of sentences, and <code>tx_flesch</code> the
+Flesch reading ease: higher means easier to read. These are now normal variables.</p>
+<p>Next: <a href="tutorial-words.html">how text is prepared</a>, or jump to the <a href="workflows.html">recipes</a>.</p>

@@ -1,0 +1,7 @@
+. twoway (line d_economy year) (line d_war year) (line d_freedom year), ///
+>     legend(order(1 "economy" 2 "war" 3 "freedom") rows(1) position(6)) ///
+>     ytitle("share of words") xtitle("year of address") name(g, replace)
+
+. graph export topics.svg, replace
+(file topics.svg not found)
+file topics.svg saved as SVG format

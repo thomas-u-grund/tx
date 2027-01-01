@@ -1,0 +1,29 @@
+Warning message:
+package ‘quanteda’ was built under R version 4.6.1 
+peak MB 297, half-seconds 4
+words    tokens tx 146624, quanteda 146624; terms tx 10013, quanteda 10013; cells that differ 0 of 48695; counts off 0.0000%
+stop     tokens tx 70642, quanteda 70642; terms tx 9869, quanteda 9869; cells that differ 0 of 43074; counts off 0.0000%
+stem     tokens tx 70642, quanteda 70642; terms tx 5848, quanteda 5845; cells that differ 189 of 37185; counts off 0.4870%
+       term count.tx count.q
+     intern        0      62
+   internat       40       0
+      organ        0      34
+    organiz       30       0
+   internal       22       0
+    univers        0      22
+      emerg        0      18
+   emergenc       18       0
+         ad        0      17
+        add       24       7
+  universal       17       0
+    interst        0      10
+  interstat       10       0
+ universiti        5       0
+     interf        0       4
+bigrams  tokens tx 24457, quanteda 24457; terms tx 20088, quanteda 20088; cells that differ 0 of 23191; counts off 0.0000%
+Warning messages:
+1: padding argument is not used. 
+2: padding argument is not used. 
+3: padding argument is not used. 
+4: padding argument is not used. 
+[exit 0]

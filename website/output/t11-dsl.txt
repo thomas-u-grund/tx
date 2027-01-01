@@ -1,0 +1,17 @@
+. tx dsl regress auto premium, gold(hand)
+(sample(gold) assumed: these are the documents with a value of hand)
+
+Design-based linear regression                  Documents     =     2,000
+Machine codes: auto                             Hand-coded    =       300
+Hand codes:    hand
+------------------------------------------------------------------------------
+             |               Robust
+        hand | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     premium |   .1429269   .0673415     2.12   0.034     .0109399    .2749138
+       _cons |   .3743285   .0347018    10.79   0.000     .3063143    .4423428
+------------------------------------------------------------------------------
+
+Coefficient (standard error) machine only      hand only         corrected
+premium                       -0.1345 (0.0179)   0.0859 (0.0588)   0.1429 (0.0673)
+_cons                          0.2782 (0.0131)   0.4098 (0.0364)   0.3743 (0.0347)

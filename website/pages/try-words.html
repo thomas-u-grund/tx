@@ -1,0 +1,30 @@
+<h1>What is a word?</h1>
+<p class="lead">Before a computer can count, somebody has to decide what counts. Change the choices and watch the list.</p>
+<div class="play" id="words">
+<textarea rows="6" aria-label="Text to count">We will defend our nation. A nation that defends its people defends freedom, and free people build strong nations. The people of this nation have never asked for more than freedom and the chance to build.</textarea>
+<p><label><input type="checkbox" id="lower" checked> lower case</label> <label><input type="checkbox" id="stop"> remove stopwords</label> <label><input type="checkbox" id="stem"> cut endings</label></p>
+<p class="play-count" id="sum"></p><div id="bars" class="mini"></div></div>
+<p>The cutting of endings here is a crude version for the demonstration. <code>tx token</code> uses the Porter stemmer and longer stopword lists: <a href="tutorial-words.html">Tutorial {{tut:words}}</a>.</p>
+<script>
+(function () {
+  const stops = new Set("a an and are as at be been but by for from has have he her his i if in is it its me more my never no not of on or our she so than that the their them they this to us was we were will with would you your".split(" "));
+  const box = document.getElementById("words"), text = box.querySelector("textarea");
+  const stem = w => { const m = w.match(/^(.{3,}?)(ings|ing|ed|es|s)$/i); return m ? m[1].replace(/([b-df-hj-np-rtv-z])\1$/i, "$1") : w; };
+  function run() {
+    let t = text.value.match(/[\p{L}][\p{L}'-]*/gu) || [];
+    if (lower.checked) t = t.map(w => w.toLowerCase());
+    if (stop.checked) t = t.filter(w => !stops.has(w.toLowerCase()));
+    if (document.getElementById("stem").checked) t = t.map(stem);
+    const n = new Map(); t.forEach(w => n.set(w, (n.get(w) || 0) + 1));
+    const top = [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10);
+    document.getElementById("sum").textContent = t.length + " tokens, " + n.size + " different words";
+    const bars = document.getElementById("bars"); bars.textContent = "";
+    top.forEach(([w, c]) => {
+      const r = document.createElement("div"), l = document.createElement("span"), b = document.createElement("i"), v = document.createElement("em");
+      l.textContent = w; b.style.width = (60 * c / top[0][1]) + "%"; v.textContent = c; r.append(l, b, v); bars.append(r);
+    });
+  }
+  const lower = document.getElementById("lower"), stop = document.getElementById("stop");
+  box.addEventListener("input", run); run();
+})();
+</script>

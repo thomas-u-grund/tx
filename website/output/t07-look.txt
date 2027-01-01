@@ -1,0 +1,14 @@
+. tx webuse comments, clear
+(Invented comments to a council)
+data: 14 observations, 2 variables
+
+. list id comment in 1/4, noobs string(80)
+
+  +-----------------------------------------------------------------------------------------+
+  | id   comment                                                                            |
+  |-----------------------------------------------------------------------------------------|
+  |  1   I am writing to oppose the plan to close the public library on Mill Street. The .. |
+  |  2   I am writing to oppose the plan to close the public library on Mill Street. The .. |
+  |  3   I am writing to oppose the plan to close the public library on Mill Street. The .. |
+  |  4   I am writing to oppose the plan to close the public library on Mill Street. The .. |
+  +-----------------------------------------------------------------------------------------+

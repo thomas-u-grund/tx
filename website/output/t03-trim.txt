@@ -1,0 +1,29 @@
+. tx dtm, name(e) tokens(st) mindocfreq(5) maxdocprop(.9)
+dtm e: 60 documents, 1878 terms,  74.9% empty cells (from speech)
+
+. tx freq, dtm(e) top(8)
+
+  +------------------------------------+
+  |      term   count   docfreq   rank |
+  |------------------------------------|
+  |     state     463        49      1 |
+  |     power     384        54      2 |
+  |      must     377        53      3 |
+  |      upon     371        47      4 |
+  |       may     343        54      5 |
+  |     shall     316        51      6 |
+  |     everi     309        53      7 |
+  | constitut     291        42      8 |
+  +------------------------------------+
+
+. tx dir
+name                             kind     documents    types/terms/dim/topics
+all                              tokens          60          9,563
+nostop                           tokens          60          9,420
+st                               tokens          60          5,539
+two                              tokens          60         18,738
+a                                dtm             60          9,563
+b                                dtm             60          9,420
+c                                dtm             60          5,539
+d                                dtm             60         18,738
+e                                dtm             60          1,878

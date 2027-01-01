@@ -1,0 +1,16 @@
+. tx assoc, dtm(all) support(.03) confidence(.9) maxlength(2) frame(rules)
+rules: 190 from 2000 documents (frame rules)
+
+. frame rules: list lhs rhs support confidence lift in 1/6, noobs
+
+  +------------------------------------------------------+
+  |      lhs        rhs   support   confid~e        lift |
+  |------------------------------------------------------|
+  |    works    nothing     .0335          1   29.850746 |
+  |  nothing      works     .0335          1   29.850746 |
+  | crashing      keeps     .0335          1   29.850746 |
+  |    keeps   crashing     .0335          1   29.850746 |
+  |   update    useless      .031          1   24.390244 |
+  |------------------------------------------------------|
+  |       at        you     .0425          1   23.529412 |
+  +------------------------------------------------------+

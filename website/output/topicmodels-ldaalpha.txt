@@ -1,0 +1,10 @@
+. tx lda, dtm(m) k(6) alpha(0.1) generate(l) frame(lwords) top(6) replace
+documents: 1841   words: 1353   iterations: 20   (from paragraph)
+
+  topic  share  words
+      1  0.276  world peace freedom new america must
+      2  0.124  states united great war foreign government
+      3  0.132  government public people upon shall constitution
+      4  0.110  people government may country public upon
+      5  0.145  president god citizens people oath fellow
+      6  0.213  us can let must people work

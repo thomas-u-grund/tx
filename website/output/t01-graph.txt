@@ -1,0 +1,6 @@
+. twoway (scatter tx_flesch year), title("Inaugural addresses have become easier to read") ytitle("F
+> lesch reading ease")
+
+. graph export t01-flesch.svg, replace
+(file t01-flesch.svg not found)
+file t01-flesch.svg saved as SVG format

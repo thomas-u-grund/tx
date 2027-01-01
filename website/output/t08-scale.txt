@@ -1,0 +1,12 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. keep if year >= 1945
+(39 observations deleted)
+
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(3)
+dtm m: 21 documents, 1315 terms,  70.1% empty cells (from speech)
+
+. tx scale, dtm(m) generate(position) se(position_se) frame(words)
+documents: 21   words: 1315   iterations: 150
