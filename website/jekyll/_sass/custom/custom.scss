@@ -459,3 +459,31 @@ html.search-active .main { position: static !important; }
 /* the viewer on the landing page */
 .home .viewshot { margin: 1rem 0; }
 .home .viewshot img { display: block; width: 100%; height: auto; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 10px 30px rgba(16, 24, 40, .12); }
+
+/* the numbers line and "Where to start" as on nwcommands.org */
+.bandfull.intro .plainstats, .main-content .bandfull.intro p.plainstats { font-size: 1.05rem; margin: 0 0 1.8rem; padding: 0; max-width: 44rem; text-align: left; border: 0; }
+.startrows { max-width: 46rem; }
+.startrows h2 { font-size: 1.1rem !important; margin: 0 0 0.4rem !important; letter-spacing: 0 !important; }
+.startrows h2::before { display: none !important; }
+.main-content .startrows a { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; padding: 0.7rem 0; border-top: 1px solid $border-color; text-decoration: none !important; background-image: none !important; color: $body-text-color; }
+.main-content .startrows a:last-child { border-bottom: 1px solid $border-color; }
+.startrows b { color: #14141c; }
+.startrows span { color: #5d5d6b; }
+.main-content .startrows a:hover b { color: #0b5d1e; }
+@media (max-width: 40rem) { .main-content .startrows a { grid-template-columns: 1fr; gap: 0.1rem; } }
+.walkhead h2 { margin-top: 0; }
+.walkhead p { margin-bottom: 1.4rem; }
+.main-content .bandfull .startrows h2, .main-content .bandfull .startrows h2#where { font-size: 1.1rem !important; color: #14141c; border: 0; padding: 0; margin: 0 0 0.4rem !important; }
+.main-content .bandfull .startrows h2::before, .main-content .bandfull .startrows h2::after { display: none !important; content: none !important; }
+.main-content .bandfull .startrows h2 a.anchor-heading { display: none; }
+.main-content .walkhead { text-align: center; }
+.main-content .walkhead h2 { border: 0; }
+.main-content .walkhead h2::before, .main-content .walkhead h2::after { content: none !important; }
+.main-content .bandfull .walkhead h2, .main-content .bandfull .walkhead h2#see-it { display: block; width: 100%; max-width: none; margin-left: auto; margin-right: auto; text-align: center; justify-content: center; }
+/* the install box in the banner is as wide as its two lines need */
+.main-content .hero pre.plain { width: fit-content; max-width: 100%; padding-right: 5rem !important; }
+.main-content .hero .plainbox { width: fit-content; max-width: 100%; }
+@media (min-width: 52rem) {
+  .main-content .hero .hero-text pre.plain, .main-content .hero .hero-text .plainbox, .main-content .hero .hero-text div.highlighter-rouge { width: max-content !important; max-width: none !important; }
+  .main-content .hero .hero-text pre.plain { padding-right: 5.5rem !important; }
+}
