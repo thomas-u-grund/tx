@@ -5,7 +5,7 @@ Website: <https://txcommands.org/>
 Install in Stata 17 or later:
 
 ```
-net install tx, from("https://raw.githubusercontent.com/thomas-u-grund/tx/main/") replace
+net install tx, from("https://txcommands.org/net/") replace
 tx install
 ```
 

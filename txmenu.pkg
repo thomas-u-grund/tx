@@ -45,6 +45,7 @@ f ado/tx_import.dlg
 f ado/tx_install.dlg
 f ado/tx_keyness.dlg
 f ado/tx_kwic.dlg
+f ado/tx_view.dlg
 f ado/tx_language.dlg
 f ado/tx_lda.dlg
 f ado/tx_llm_code.dlg

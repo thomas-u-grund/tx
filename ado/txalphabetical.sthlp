@@ -79,6 +79,7 @@
 {p2col:{helpb tx_validate:tx validate}}Agreement of machine codes with hand codes{p_end}
 {p2col:{helpb tx_vectors:tx vectors}}Word vectors from your own texts{p_end}
 {p2col:{helpb tx_version:tx version}}Report the version and check that the plugin loads{p_end}
+{p2col:{helpb tx_view:tx view}}Read texts in the browser, with what tx found marked, and code them{p_end}
 {p2col:{helpb tx_webuse:tx webuse}}Load an example dataset{p_end}
 {p2colreset}{...}
 

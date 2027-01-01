@@ -7,13 +7,26 @@
 <p class="lead">Read thousands of texts, count them, find their topics, place them on a scale, code them by hand or with a model, and put the result into a regression you can defend. All inside Stata.</p>
 <p><a class="btn btn-primary" href="install.html">Start here</a> <a class="btn" href="tutorials.html">Tutorials</a> <a class="btn" href="reference.html">Reference</a></p>
 <p class="step">Install</p>
-<pre class="plain">. net install tx, from("https://raw.githubusercontent.com/thomas-u-grund/tx/main/") replace
+<pre class="plain">. net install tx, from("https://txcommands.org/net/") replace
 . tx install</pre>
 <p class="hint"><a href="install.html">Installation</a> · <a href="https://github.com/thomas-u-grund/tx">Source code</a></p>
 </div>
 </div>
 </div>
 <p class="plainstats"><code>tx</code> builds a word matrix about <b>4&times;</b> faster than quanteda in R with its default settings; the <a href="r.html#speed">comparison page</a> gives all timings.</p>
+<div class="bandfull"><div class="wrap">
+<h2 id="where">Where to start</h2>
+<div class="startlist four">
+<a href="basics.html"><b>Learn the basics</b><span>What a token, a word matrix or a classifier is, and your first session.</span></a>
+<a href="tutorial-your-texts.html"><b>Load your texts</b><span>Folders, spreadsheets, PDF files, web pages, ebooks and scanned pages.</span></a>
+<a href="workflows.html"><b>Analyse them</b><span>Recipes for common research jobs, from counting to a regression.</span></a>
+<a href="collect.html"><b>Collect data</b><span>Social media, reviews, parliaments, news and research, straight into Stata.</span></a>
+</div>
+</div></div>
+<div class="bandfull tint"><div class="wrap">
+<h2 id="see-it">A short walk through an analysis</h2>
+<p>Read the inaugural addresses, split them into words, find the names, count, compare and test. It plays when you scroll to it.</p>
+</div></div>
 <div class="bandfull tint inaug"><div class="wrap" id="walk">
 <p class="inaug-note"><strong>60 inaugural addresses</strong> of US presidents,<br>Washington 1789 onwards</p>
 <div class="walk showcode" id="story">
@@ -26,86 +39,62 @@
 <script src="assets/js/live.js?v=20261231b" defer></script>
 </div></div>
 <div class="bandfull"><div class="wrap">
-<div class="row2"><div><p class="kicker">Pictures</p><h3>See what a corpus is about.</h3><p>Word clouds, keyness bars, dispersion plots, maps, dendrograms and topic charts. They are ordinary Stata graphs, so titles, schemes and <code>graph export</code> work. The cloud here takes these lines (the page sets its own colours):</p><details class="codebox"><summary>Show the Stata code</summary><pre class="plain cloudcode">. tx webuse inaugural, clear
-. keep if inlist(party, "Democratic", "Republican")
-. tx dtm, name(m) stopwords(english) numbers(drop)
-. tx plot cloud, dtm(m) top(120) vertical(30)</pre></details><p><a href="tutorial-counting.html">Tutorial: counting and comparing &rarr;</a></p></div>
-<div><figure class="live" data-live="cloud">{{svg:t04-cloud-green.svg|Word cloud of the inaugural addresses, with words set horizontally and vertically}}</figure></div></div>
-</div></div>
-<div class="bandfull tint"><div class="wrap">
-<div class="row2"><div><p class="kicker">Embeddings and language models</p><h3>Read for meaning, not only for words.</h3><p><code>tx embed</code> turns each text into numbers that reflect its meaning, with a model on your own computer. Use them to find similar texts, or to learn from your hand codes.</p><p><code>tx llm code</code> gives your codebook to a language model: Claude, OpenAI, or a local one through Ollama, so that no text leaves your machine.</p><p>Then check the codes against your own, and correct the regression for the model's errors.</p><details class="codebox"><summary>Show the Stata code</summary><pre class="plain cloudcode">. tx webuse inaugural, clear
-. tx embed speech, model(mymodel) name(v) truncation(split)
-. tx sim, emb(v) to(1861-Lincoln) generate(like_lincoln)</pre><pre class="plain cloudcode">. tx llm code speech, provider(ollama) model(llama3.1:8b) codebook(codebook.txt) categories(other war) generate(c)</pre><pre class="plain cloudcode">. generate byte war = c == 2
-. tx validate war hand if gold
-. tx dsl regress war year, gold(hand)</pre></details><p><a href="llm.html#ollama">New to Ollama? Set it up in three steps &rarr;</a></p><p><a href="tutorial-trust.html#better">Tutorial: what the methods found, and missed &rarr;</a></p></div>
-<div><figure class="found live" data-live="bars"><figcaption>How close in meaning to Lincoln&rsquo;s first address, 1861?</figcaption><div class="fr"><span>Polk, 1845</span><i style="width:55.2%"></i><b>89</b></div><div class="fr"><span>Garfield, 1881</span><i style="width:55.2%"></i><b>89</b></div><div class="fr"><span>Buchanan, 1857</span><i style="width:54.6%"></i><b>88</b></div><p>&hellip; and the two furthest away</p><div class="fr"><span>Trump, 2017</span><i style="width:35.3%"></i><b>57</b></div><div class="fr"><span>Washington, 1793</span><i style="width:31.0%"></i><b>50</b></div><p>100 = identical. From <code>tx embed</code> and <code>tx sim</code>, with a small model on a laptop.</p></figure></div></div>
-</div></div>
-<div class="bandfull"><div class="wrap">
-<div class="row2"><div><p class="kicker">Hand coding</p><h3>Code in the browser, not in a spreadsheet.</h3><p>One command makes a page: one text at a time, a key for each category, notes, progress. It works offline and sends nothing anywhere.</p><details class="codebox"><summary>Show the Stata code</summary><pre class="plain cloudcode">. tx gold code using coding.html, categories(war_or_peace other)
-. tx gold import using coding_codes.csv, generate(hand)</pre></details><p><a href="try-coder.html">Be the coder &rarr;</a></p></div>
-<div><figure class="live" data-live="coder"><img src="coding-speech.png" alt="The coding page with one sentence from an inaugural address and two category buttons"></figure></div></div>
-</div></div>
-<div class="bandfull tint"><div class="wrap">
-<div class="row2"><div><p class="kicker">Scaling</p><h3>Place documents on a line.</h3><p>Here Wordfish orders eight inaugural addresses by the words they use: toward the right more <em>world</em>, <em>peace</em> and <em>free</em>, toward the left more <em>America</em> and <em>government</em>. Positions and standard errors become variables; Wordscores and class affinity scaling work too.</p><details class="codebox"><summary>Show the Stata code</summary><pre class="plain cloudcode">. tx webuse inaugural, clear
-. keep if year &gt;= 1945
-. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(3)
-. tx scale, dtm(m) generate(position) se(position_se)
-. keep if inlist(year, 1949, 1953, 1961, 1969, 1981, 1993, 2009, 2025)
-. graph dot (asis) position, over(docid, sort(1) descending)</pre></details><p><a href="tutorial-scaling.html">Tutorial: placing documents &rarr;</a></p></div>
-<div><figure class="live" data-live="scale">{{svg:land-scale.svg|Wordfish positions of inaugural addresses since 1945 with confidence intervals}}</figure></div></div>
-</div></div>
-<div class="bandfull"><div class="wrap">
-<div class="row2"><div><p class="kicker">Maps</p><h3>Similar texts lie close.</h3><p>Each dot is one inaugural address; dots close together use similar words. The method is not told the years, yet speeches from the same period end up together. The two axes have no meaning of their own: only the distances between dots count. Made from word counts; vectors from a model on your own computer work too.</p><details class="codebox"><summary>Show the Stata code</summary><pre class="plain cloudcode">. tx webuse inaugural, clear
-. tx dtm, name(speeches) stopwords(english) numbers(drop) stem
-. tx lsa, dtm(speeches) k(10) generate(d)
-. tx map d1-d10, generate(x y) method(tsne) perplexity(10)
-. keep if year &gt;= 1900
-. generate period = 1 + (year &gt; 1932) + (year &gt; 1980)
-. label define period 1 "1901-1932" 2 "1933-1980" 3 "1981-2025"
-. label values period period
-. tx plot map x y, over(period)</pre></details><p><a href="tutorial-similar-texts.html">Tutorial: similar texts &rarr;</a></p></div>
-<div><figure class="live" data-live="map">{{svg:land-map.svg|Map of inaugural addresses since 1900, coloured by party}}</figure></div></div>
-</div></div>
-<div class="bandfull"><div class="wrap">
-<div class="row2"><div><p class="kicker">Other languages</p><h3>Not only English.</h3><p>Stop words, stems, lemmas and parts of speech for twelve languages. Here is a sentence from Emmanuel Macron&rsquo;s <a href="https://www.elysee.fr/emmanuel-macron/2017/05/15/discours-d-investiture-du-president-de-la-republique">inaugural address</a> of 14 May 2017.</p><p><a href="annotate.html#languages">Tutorial: other languages &rarr;</a></p></div>
-<div><pre class="plain cloudcode live" data-live="type">. tx annotate, tokens(p) tagger(french) frame(words)
+<h2 id="read">Read your texts, not just the numbers</h2>
+<p>The Data Editor shows only the start of a long text. <code>tx view</code> opens the whole texts in your browser, marks what
+tx found in them, and lets you code passages by hand. Your codes come back into Stata, or go on to MAXQDA, NVivo or ATLAS.ti.</p>
+<figure class="viewshot"><a href="tx-view-demo.html"><img src="tx-view.png" alt="tx view: a speech with sentiment and names marked, two coded passages in the margin, and the controls beside it" width="1440" height="900" loading="lazy"></a></figure>
+<pre class="plain">. tx webuse inaugural, clear
+. tx view speech, show(year president) sentiment names</pre>
+<p><a href="tx-view-demo.html"><b>Try it here</b></a> with the inaugural speeches, or read <a href="reference/view.html">how tx view works</a>.</p>
 
-   token      tag     lemma
-   Le         DET     le
-   7          NUM     7
-   mai        NOUN    mai
-   ,          PUNCT   ,
-   les        DET     le
-   Fran&ccedil;ais   NOUN    fran&ccedil;ais
-   ont        AUX     avoir
-   choisi     VERB    choisir
-   .          PUNCT   .</pre></div></div>
+<h2 id="made">Made with tx</h2>
+<div class="gallery made">
+<figure>{{svg:t04-cloud-green.svg|Word cloud of the inaugural addresses}}<figcaption><code>tx plot cloud</code>: the words of Democratic and Republican presidents</figcaption></figure>
+<figure>{{svg:land-cloud.svg|Comparison cloud of Democratic and Republican words}}<figcaption><code>tx plot cloud, by(party)</code>: what sets the two apart</figcaption></figure>
+<figure>{{svg:land-scale.svg|Wordfish positions of inaugural addresses since 1945}}<figcaption><code>tx scale</code>: addresses since 1945 placed on a line</figcaption></figure>
+<figure>{{svg:land-map.svg|Map of inaugural addresses since 1900}}<figcaption><code>tx map</code>: similar addresses lie close</figcaption></figure>
+</div>
 </div></div>
 <div class="bandfull tint"><div class="wrap">
-<div class="row2"><div><p class="kicker">Keywords and comparison</p><h3>What sets two groups apart.</h3><p>Comparison clouds, keyword phrases, and word vectors that can be put together and compared one way.</p><p><a href="tutorial-counting.html#comparison">Tutorial: comparison clouds &rarr;</a></p><p><a href="tutorial-kwic.html#keywords">Tutorial: keyword phrases &rarr;</a></p><p><a href="tutorial-vectors.html#compose">Tutorial: putting word vectors together &rarr;</a></p></div>
-<div><figure class="live" data-live="split">{{svg:land-cloud.svg|Comparison cloud of words Democratic and Republican presidents use unusually often}}</figure></div></div>
+<h2 id="collect">Collect texts straight into Stata</h2>
+<p>With <code>tx gleanly</code>, posts, reviews, speeches or abstracts arrive as a dataset, one text per row, ready to analyse.</p>
+<pre class="plain">. tx gleanly hackernews, search(spreadsheet) limit(50) pseudonymize clear</pre>
+<div class="startlist three">
+<a href="collect.html"><b>Pick a source</b><span>More than forty. The page says which need a key and how to get one.</span></a>
+<a href="collect-social.html"><b>Social media and reviews</b><span>Posts, comment threads, app, game and film reviews.</span></a>
+<a href="collect-examples.html"><b>Parliaments, news and research</b><span>Debates, government documents, feeds, abstracts, filings.</span></a>
+</div>
 </div></div>
 <div class="bandfull"><div class="wrap">
-<h2 id="more">Also in tx</h2>
+<h2 id="more">What is in tx</h2>
 <div class="startlist">
-<a href="collect.html"><b>Collect texts</b><span>Social media, reviews, parliaments, news, research abstracts, company filings, straight into your data.</span></a>
-<a href="tutorial-topics-over-time.html"><b>Topics over time</b><span>Find when the agenda changed; topics that carry on from sentence to sentence.</span></a>
-<a href="tutorial-discourse.html#blocks"><b>Who is connected to whom</b><span>Blocks in a network, and what the relations are about.</span></a>
-<a href="tutorial-your-texts.html#folder"><b>Read anything</b><span>Folders, web pages, ebooks, PDF files, scanned pages.</span></a>
-<a href="annotate.html#names"><b>Names and grammar</b><span>People, places, organisations; which word depends on which.</span></a>
+<a href="tutorial-counting.html"><b>Count and compare</b><span>Frequencies, keywords in context, keyness, readability.</span></a>
+<a href="tutorial-dictionaries.html"><b>Dictionaries and sentiment</b><span>Your own word lists, or a ready sentiment measure.</span></a>
+<a href="tutorial-topics.html"><b>Topic models</b><span>LDA, structural topic models, change over time.</span></a>
+<a href="tutorial-scaling.html"><b>Scaling</b><span>Wordfish, Wordscores and class affinity.</span></a>
+<a href="models.html"><b>Local AI models</b><span>Meaning, not only words, on your own computer.</span></a>
+<a href="llm.html"><b>Language models</b><span>Code texts with Claude, OpenAI or Ollama, and check the codes.</span></a>
+<a href="tutorial-classify.html"><b>Hand coding and classifiers</b><span>Code a sample, train, predict.</span></a>
+<a href="tutorial-trust.html"><b>Corrected regressions</b><span>Allow for the errors of a model in the estimate.</span></a>
+<a href="annotate.html"><b>Names and other languages</b><span>Lemmas, parts of speech and names in twelve languages.</span></a>
+<a href="tutorial-discourse.html"><b>Text and discourse networks</b><span>Who agrees with whom.</span></a>
+<a href="tutorial-similar-texts.html"><b>Similar and copied texts</b><span>Find duplicates, reuse and near neighbours.</span></a>
 <a href="tutorial-exercises.html"><b>Language exercises</b><span>Cloze tests and C-tests from any text.</span></a>
-<a href="tutorial-discourse.html"><b>Discourse networks</b><span>Who agrees with whom.</span></a>
 </div>
 </div></div>
 <div class="bandfull tint"><div class="wrap">
-<h2 id="where">Where to start</h2>
-<div class="startlist">
-<a href="basics.html"><b>New to text analysis</b><span>What a token, a matrix or a classifier is, in plain words.</span></a>
-<a href="tutorial-first-session.html"><b>New to tx</b><span>Your first session, in ten minutes.</span></a>
-<a href="workflows.html"><b>I have a task</b><span>Recipes for common research jobs.</span></a>
-<a href="r.html"><b>I use R</b><span>What is the same, what is faster, what R does better.</span></a>
-<a href="materials.html"><b>I teach</b><span>Exercises with solutions, cheat sheet, do-files.</span></a>
-<a href="reference.html"><b>I know the command</b><span>All commands by topic.</span></a>
-</div>
+<h2 id="get">Two lines to get started</h2>
+<pre class="plain">. net install tx, from("https://txcommands.org/net/") replace
+. tx install</pre>
+<p><a class="btn btn-primary" href="install.html">Start here</a> <a class="btn" href="tutorials.html">Tutorials</a></p>
 </div></div>
-
+<div class="bandfull"><div class="wrap">
+<h2 id="new">What's new</h2>
+<ul>
+<li><strong><code>tx view</code>:</strong> read your texts in the browser, code them by hand, and export to MAXQDA or NVivo.</li>
+<li><strong>tx is public (1 January 2027):</strong> version 0.9 beta, free software under the GPL.</li>
+<li><strong>A menu and dialog boxes:</strong> <code>tx menu</code> adds <em>User &gt; Text analysis</em> to Stata.</li>
+<li><strong>Collect texts:</strong> <code>tx gleanly</code> brings more than forty sources into your data.</li>
+</ul>
+<p><a href="whats-new.html">All new features</a> · <a href="news.html">News</a> · <a href="releases.html">Release notes</a> · <a href="materials.html">Teaching</a> · <a href="r.html">Coming from R</a> · <a href="reference.html">Command reference</a></p>
+</div></div>

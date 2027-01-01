@@ -43,6 +43,7 @@
 {title:Describe}
 
 {p2colset 5 24 26 2}{...}
+{p2col:{helpb tx_view:tx view}}Read texts in the browser, with what tx found marked, and code them{p_end}
 {p2col:{helpb tx_freq:tx freq}}Most frequent terms{p_end}
 {p2col:{helpb tx_kwic:tx kwic}}Keywords in context{p_end}
 {p2col:{helpb tx_find:tx find}}Search each document for words, phrases or patterns{p_end}

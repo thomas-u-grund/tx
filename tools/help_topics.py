@@ -4,7 +4,7 @@ your own file): it is shown but not run by the tests."""
 
 TOPICS = [
     ("load", "Load and prepare text", ["webuse", "import", "gleanly", "set", "reshape", "token", "dtm", "export", "language", "spell", "normalize", "exercise"]),
-    ("describe", "Describe", ["freq", "kwic", "find", "keyness", "collocations", "stats", "summarize", "coherence"]),
+    ("describe", "Describe", ["view", "freq", "kwic", "find", "keyness", "collocations", "stats", "summarize", "coherence"]),
     ("measure", "Measure", ["dict", "dictlearn", "sentiment", "sim", "strdist", "reuse", "dup", "annotate", "geocode", "tagger", "assoc"]),
     ("topicmodels", "Topic models", ["lda", "stm", "effect", "searchk", "newdocs", "permtest", "rtm", "nubbi", "hlda", "lsa", "ca", "topics"]),
     ("predict", "Scale, classify and predict", ["scale", "train", "predict", "setup", "embed", "classify", "explain", "finetune"]),
@@ -47,6 +47,7 @@ EXAMPLES = {
     "spell": WORDS + ["tx spell, tokens(w) frame(spell) maxcount(2) replace", "frame spell: list in 1/10"],
     "freq": MATRIX + ["tx freq, dtm(m) top(20)", "tx freq, dtm(m) by(party) top(5)"],
     "find": [SPEECH, 'tx find "freedom" "liberty", generate(f)', 'tx find "nuclear *", frame(m) replace', "frame m: list docid match in 1/8"],
+    "view": ["tx webuse inaugural, clear", "tx view speech, show(year president)"],
     "kwic": WORDS + ['tx kwic "freedom", tokens(w) n(10)'],
     "keyness": MATRIX + ['tx keyness, dtm(m) by(party) target("Democratic") reference("Republican")'],
     "collocations": WORDS + ["tx collocations, tokens(w) mincount(20) top(15)"],

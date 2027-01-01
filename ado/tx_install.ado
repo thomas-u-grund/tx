@@ -94,7 +94,10 @@ program define _tx_gleanly_place, rclass
     version 17.0
     args from
     local from = ustrregexra(`"`from'"', "/+$", "")
-    if ustrregexm(`"`from'"', "^(https?://raw\.githubusercontent\.com/[^/]+)/tx/(.+)$") {
+    if ustrregexm(`"`from'"', "^https?://(www\.)?txcommands\.org/net$") {
+        return local place "https://raw.githubusercontent.com/thomas-u-grund/gleanly/main/stata"
+    }
+    else if ustrregexm(`"`from'"', "^(https?://raw\.githubusercontent\.com/[^/]+)/tx/(.+)$") {
         return local place `"`=ustrregexs(1)'/gleanly/`=ustrregexs(2)'/stata"'
     }
     else if ustrregexm(`"`from'"', "^(https?://github\.com/[^/]+)/tx/raw/(.+)$") {

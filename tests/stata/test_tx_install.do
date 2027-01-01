@@ -27,6 +27,8 @@ program drop tx_install
 run "`installed_ado'"
 _tx_gleanly_place "`repo'"
 assert "`r(place)'" == "`repo'/../gleanly/stata"
+_tx_gleanly_place "https://txcommands.org/net/"
+assert "`r(place)'" == "https://raw.githubusercontent.com/thomas-u-grund/gleanly/main/stata"
 _tx_gleanly_place "https://raw.githubusercontent.com/thomas-u-grund/tx/develop/"
 assert "`r(place)'" == "https://raw.githubusercontent.com/thomas-u-grund/gleanly/develop/stata"
 _tx_gleanly_place "https://github.com/thomas-u-grund/tx/raw/main"

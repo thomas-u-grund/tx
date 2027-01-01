@@ -44,6 +44,8 @@ f ado/_tx_predict.ado
 f ado/tx_dsl.ado
 f ado/tx_export.ado
 f ado/tx_find.ado
+f ado/tx_view.ado
+F ado/tx_view.html
 f ado/tx_gold.ado
 F ado/tx_gold_page.html
 F ado/tx_gold_passages.html

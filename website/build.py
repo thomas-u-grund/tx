@@ -443,6 +443,25 @@ def check_links(src):
         sys.exit("broken links:\n" + "\n".join(bad))
 
 
+def net_site():
+    """The packages, as net install reads them, in site/net: https://txcommands.org/net/. Copied after Jekyll has run,
+    because Jekyll would leave out every file whose name begins with an underscore."""
+    net = os.path.join(HERE, "site", "net")
+    for folder, to in ((REPO, net), (os.path.join(REPO, "txdata"), os.path.join(net, "txdata"))):
+        files = ["stata.toc"]
+        for pkg in glob.glob(os.path.join(folder, "*.pkg")):
+            files.append(os.path.basename(pkg))
+            for line in open(pkg, encoding="utf-8"):
+                words = line.split()
+                if words and words[0] in ("f", "F"):
+                    files.append(words[1])
+                elif words and words[0] in ("g", "G"):
+                    files.append(words[2])
+        for name in sorted(set(files)):
+            os.makedirs(os.path.dirname(os.path.join(to, name)), exist_ok=True)
+            shutil.copy(os.path.join(folder, name), os.path.join(to, name))
+
+
 def jekyll(serve):
     env = dict(os.environ, BUNDLE_GEMFILE=os.path.join(HERE, "jekyll", "Gemfile"))
     if os.path.isdir(os.path.join(HERE, "vendor")):
@@ -469,3 +488,5 @@ if __name__ == "__main__":
     write_sources()
     if not a.no_jekyll:
         jekyll(a.serve)
+        if not a.serve:
+            net_site()

@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>tx view</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d2129;--mute:#6b7280;--line:#e5e7eb;--soft:#f6f7f9;--accent:#1f5c99;--tint:#eaf2fb}
+body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;color:var(--ink);background:var(--soft);height:100vh;display:grid;grid-template-rows:52px 1fr}
+header{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px}
+.brand{font-weight:600;font-size:15px;width:244px;flex:none}.brand span{color:var(--mute);font-weight:400;margin-left:8px;font-size:13px}
+input,select,button{font:inherit;color:inherit}
+input[type=search],input[type=text],select,textarea{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{background:var(--soft)}button.main{background:var(--accent);border-color:var(--accent);color:#fff}
+#find{width:min(420px,32vw)}#found{color:var(--mute);font-size:13px;min-width:7em}
+header label{margin-left:auto;color:var(--mute);display:flex;gap:6px;align-items:center}#coder{width:7em}
+.work{display:grid;grid-template-columns:260px 1fr 300px;min-height:0}
+aside{background:#fff;min-height:0;display:flex;flex-direction:column}
+.docs{border-right:1px solid var(--line)}.panel{border-left:1px solid var(--line);overflow:auto}
+.docs .top{padding:12px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+#list{overflow:auto;flex:1;margin:0;padding:6px;list-style:none}
+#list li{padding:7px 10px;border-radius:8px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:0 8px}
+#list li:hover{background:var(--soft)}#list li.at{background:var(--tint)}
+#list b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list small{grid-column:1;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.stage{position:relative;min-height:0}
+main{position:absolute;inset:0 14px 0 0;overflow:auto;padding:20px}
+.sheet{max-width:820px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.head{display:flex;align-items:flex-start;gap:12px;padding:22px 36px 14px;border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0 0 6px}.head .nav{margin-left:auto;display:flex;gap:6px;align-items:center;white-space:nowrap;color:var(--mute);font-size:13px}
+#facts{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mute);font-size:13px}#facts b{color:var(--ink);font-weight:500}
+.page{position:relative;padding:28px 44px 48px 140px}
+#gutter{position:absolute;left:14px;top:28px;width:110px}
+#gutter div{position:absolute;right:0;width:100%;border-right:3px solid;padding-right:8px;text-align:right;font-size:12px;line-height:1.25;color:var(--mute);overflow:hidden;min-height:18px;cursor:default}
+#text{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Charter,"Iowan Old Style",Georgia,serif;font-size:18px;line-height:1.75;max-width:34em}
+#text .w{border-radius:3px}
+#text .code{cursor:pointer;border-radius:0}
+#ruler{position:absolute;right:0;top:0;bottom:0;width:14px;background:#fff;border-left:1px solid var(--line)}
+#ruler i{position:absolute;left:3px;width:8px;height:3px;border-radius:1px;cursor:pointer}
+section{padding:14px 16px;border-bottom:1px solid var(--line)}
+h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 10px;font-weight:600}
+.layer{margin-bottom:4px}.layer>label{display:flex;align-items:center;justify-content:space-between;padding:4px 0;cursor:pointer}
+.layer>label:first-child input{appearance:none;width:30px;height:18px;border-radius:9px;background:#d1d5db;position:relative;cursor:pointer;margin:0}
+.layer>label:first-child input::after{content:"";position:absolute;width:14px;height:14px;border-radius:7px;background:#fff;top:2px;left:2px;transition:left .15s}
+.layer>label:first-child input:checked{background:var(--accent)}.layer>label:first-child input:checked::after{left:14px}
+.key{display:flex;flex-direction:column;gap:3px;padding:2px 0 6px;font-size:13px}
+.key div{display:flex;align-items:center;gap:8px}.key span:last-child{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+.sw{width:10px;height:10px;border-radius:3px;flex:none}
+input.pick{width:14px;height:14px;padding:0;border:0;background:none;cursor:pointer;flex:none}
+input.pick::-webkit-color-swatch-wrapper{padding:0}input.pick::-webkit-color-swatch{border:0;border-radius:4px}input.pick::-moz-color-swatch{border:0;border-radius:4px}
+.how{display:flex;align-items:center;justify-content:space-between;color:var(--mute);font-size:12px;margin:2px 0}
+.how select,.look select{padding:2px 6px;font-size:12px;width:auto}
+.look label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}.look input[type=range]{width:130px}
+#cats{display:flex;flex-direction:column;gap:6px}
+#cats button,#pop button{display:flex;align-items:center;gap:8px;text-align:left}
+kbd{font:11px ui-monospace,monospace;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:auto;background:#fff}
+#newcode{display:flex;gap:6px;margin-top:8px}#newname{flex:1;min-width:0}
+#cats .drop{margin-left:4px;color:var(--mute);padding:0 4px}
+#passages{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+#passages div{border-left:3px solid;padding:2px 0 2px 8px;font-size:13px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:0 6px}
+#passages p{grid-column:1/3;margin:0;color:var(--mute);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#passages button{border:0;padding:0 4px;color:var(--mute);background:none}
+#note{width:100%;min-height:80px;resize:vertical}
+.panel .hint{color:var(--mute);font-size:12px;margin:8px 0 0}
+#pop{position:fixed;display:none;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(16,24,40,.16);padding:4px;gap:2px;z-index:9}
+#pop button{border:0}#pop kbd{display:none}
+dialog{border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 48px rgba(16,24,40,.2);max-width:440px;padding:22px 24px}dialog::backdrop{background:rgba(16,24,40,.25)}
+h3{margin:0 0 8px;font-size:16px}#qdapick label{display:flex;gap:8px;padding:3px 0}dialog .hint{color:var(--mute);font-size:12px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+@media (max-width:1000px){body{height:auto;grid-template-rows:auto auto}header{flex-wrap:wrap;padding:8px}.brand{width:auto}#find{width:100%}.work{grid-template-columns:1fr}.docs{max-height:220px}main{position:static;padding:10px}#ruler{display:none}.page{padding:20px 20px 30px}#gutter{display:none}.head{padding:16px 20px;flex-wrap:wrap}.head .nav{margin-left:0}}
+</style></head><body>
+<header><div class="brand">tx view<span id="count"></span></div><input type="search" id="find" placeholder="Search the texts (tax*, &quot;free trade&quot;)"><span id="found"></span>
+<label>Coder <input type="text" id="coder"></label><button id="save" class="main">Export codes</button><button id="qda">Export for MAXQDA / NVivo</button></header>
+<div class="work">
+<aside class="docs"><div class="top"><input type="search" id="filter" placeholder="Filter documents"><select id="sort"></select></div><ul id="list"></ul></aside>
+<div class="stage"><main><article class="sheet">
+<div class="head"><div><h1 id="title"></h1><div id="facts"></div></div>
+<div class="nav"><button id="prev" title="Previous (left arrow)">&lsaquo;</button><span id="where"></span><button id="next" title="Next (right arrow)">&rsaquo;</button><button id="done"></button></div></div>
+<div class="page"><div id="gutter"></div><div id="text"></div></div>
+</article></main><div id="ruler" title="Where the marks are"></div></div>
+<aside class="panel">
+<section><h2>Show</h2><div id="layers"></div></section>
+<section><h2>Codes</h2><div id="cats"></div><form id="newcode"><input type="text" id="newname" placeholder="New code, such as taxes" maxlength="32"><button>Add</button></form><div id="passages"></div><p class="hint">Select words in the text, then choose a code.</p></section>
+<section class="look"><details id="looks"><summary><h2 style="display:inline">Appearance</h2></summary>
+<label>Text size <input type="range" id="size" min="13" max="26" step="1"></label>
+<label>Line spacing <input type="range" id="leading" min="1.3" max="2.4" step="0.05"></label>
+<label>Typeface <select id="font"><option value="serif">Serif</option><option value="sans">Sans serif</option><option value="mono">Monospace</option></select></label>
+<label>Search words <span><input type="color" class="pick" id="hitcolour"> <select id="hitstyle"></select></span></label>
+<p class="hint">Click any coloured square to change that colour. Your choices are remembered in this browser.</p>
+<button id="reset">Back to the standard look</button></details></section>
+<section><h2>Note</h2><textarea id="note" placeholder="Note on this document"></textarea></section>
+<section><p class="hint">Codes and notes stay in this browser until you export them. In Stata: <code>tx gold import using <i>file</i>, frame(coded)</code>. Nothing is sent anywhere.</p>
+<p class="hint"><label>Load an exported file <input type="file" id="load" accept=".csv"></label></p></section>
+</aside></div>
+<div id="pop"></div>
+<dialog id="qdabox"><form method="dialog">
+<h3>Export for MAXQDA, NVivo or ATLAS.ti</h3>
+<p>A REFI-QDA project (<code>.qdpx</code>) with the texts, your codes and notes, and the variables of each document. Open it in the other program as a project.</p>
+<p><b>Also send these markings of tx</b>, as codes under “tx”:</p>
+<div id="qdapick"></div>
+<p class="hint">Markings of single words can add up to thousands of coded passages.</p>
+<div class="actions"><button value="cancel">Cancel</button><button value="go" class="main">Export</button></div>
+</form></dialog>
+<script>
+"use strict";
+const data = /*TXDATA*/null;
+const $ = id => document.getElementById(id);
+const key = "txview:" + data.page;
+const given = data.categories.length;   // the codes named in Stata; others can be added on the page
+let state = {marks: {}, done: {}, notes: {}, coder: data.coder, at: 0}, unsaved = false, pending = null;
+try { const old = JSON.parse(localStorage.getItem(key)); if (old && old.marks) state = old; } catch (e) {}
+if (state.extra) for (const c of state.extra) if (!data.categories.includes(c)) data.categories.push(c);
+function keep() { try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {} }
+const palette = ["#3f9e5c", "#4a86d8", "#d9619a", "#8b66cc", "#e08a2e", "#2fa89a", "#b5a62a", "#7d8799"];
+const codeInk = ["#1f5c99", "#a3276b", "#0a7a62", "#7a4bb3", "#a85a00", "#8a6d00", "#b02a2a", "#47606e"];
+const inks = ["#1756a9", "#a3276b", "#0a7a62", "#7a4bb3", "#a85a00", "#8a6d00", "#b02a2a", "#47606e"];
+const tagInk = {N: "#1756a9", P: "#7a4bb3", V: "#a85a00", A: "#0a7a62"};
+const nameInk = {person: "#7a4bb3", place: "#0a7a62", organisation: "#a85a00"};
+const styles = {highlight: "Highlight", underline: "Underline", dotted: "Dotted line", wavy: "Wavy line", box: "Box", text: "Text colour"};
+const usual = () => ({style: {dictionary: "highlight", sentiment: "text", names: "underline", keyness: "wavy", topics: "text", grammar: "text", codes: "highlight", search: "highlight"},
+  colour: {}, shade: true, size: 18, leading: 1.75, font: "serif"});
+const fonts = {serif: 'Charter,"Iowan Old Style",Georgia,serif', sans: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif', mono: 'ui-monospace,Menlo,Consolas,monospace'};
+let look = usual();
+try { const old = JSON.parse(localStorage.getItem("txview:look")); if (old && old.style) look = Object.assign(look, old, {style: Object.assign(look.style, old.style)}); } catch (e) {}
+const keepLook = () => { try { localStorage.setItem("txview:look", JSON.stringify(look)); } catch (e) {} };
+const col = (name, standard) => look.colour[name] || standard;
+const codeColour = label => col("code:" + label, codeInk[Math.max(0, data.categories.indexOf(label)) % codeInk.length]);
+const dictColour = c => { const i = Math.max(0, catIndex(c)); return col("dict:" + cats[i], palette[i % palette.length]); };
+// one way of marking a piece of text, in one or two colours
+function paint(el, how, list) {
+  const s = el.style, c = list[0];
+  if (how === "highlight") s.background = list.length > 1 ? "linear-gradient(" + list[0] + "4d 50%," + list[1] + "4d 50%)" : c + "4d";
+  else if (how === "underline") s.borderBottom = "2px solid " + c;
+  else if (how === "dotted") s.borderBottom = "2px dotted " + c;
+  else if (how === "wavy") { s.textDecoration = "underline wavy " + c; s.textUnderlineOffset = "5px"; }
+  else if (how === "box") { s.outline = "1.5px solid " + c; s.outlineOffset = "1px"; }
+  else s.color = c.slice(0, 7);
+}
+const low = s => s.toLowerCase();
+
+// dictionary: "category,term[,weight]" lines, or the .dic format of LIWC
+function readDictionary(lines) {
+  const out = [], names = {};
+  if ((lines[0] || "").trim() === "%") {
+    let i = 1;
+    for (; i < lines.length && lines[i].trim() !== "%"; i++) { const p = lines[i].trim().split(/\s+/); names[p[0]] = p.slice(1).join("_"); }
+    for (i++; i < lines.length; i++) {
+      const p = lines[i].trim().split("\t");
+      const codes = p.slice(1).join(" ").split(/\s+/).filter(Boolean);
+      for (const c of codes) if (names[c] && p[0]) out.push([names[c], p[0]]);
+    }
+  } else for (const line of lines) {
+    const p = line.split(/[,\t]/).map(x => x.trim().replace(/^"(.*)"$/, "$1"));
+    if (p.length > 1 && p[0] && p[1]) out.push([p[0], p[1]]);
+  }
+  return out;
+}
+// a word or phrase with * and ? as a list of tests, one per word
+function pattern(term) {
+  return low(term).replace(/[’‘ʼ＇]/g, "'").split(/\s+/).filter(Boolean).map(w => {
+    const rx = new RegExp("^" + w.replace(/[.+^$\x7b\x7d()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\?/g, ".") + "$", "u");
+    return t => rx.test(t);
+  });
+}
+const matchAt = (p, words, i) => p.length && i + p.length <= words.length && p.every((f, k) => f(words[i + k]));
+const entries = data.dictionary ? readDictionary(data.dictionary).map(e => ({cat: e[0], test: pattern(e[1])})) : [];
+const cats = data.dictcats || [];
+const catIndex = name => cats.findIndex(c => low(c) === low(name.replace(/\//g, "_")));
+
+// where each word of tx stands in the text (positions in UTF-16 units)
+function locate(d) {
+  if (d.spans) return d.spans;
+  // tx writes a typographic apostrophe as a plain one; the replacement keeps every position
+  const flat = s => s.replace(/[’‘ʼ＇]/g, "'");
+  const text = flat(d.text), lower = low(text), same = lower.length === text.length;
+  let at = 0;
+  d.spans = d.tokens.map(t => {
+    t = flat(t);
+    let i = text.indexOf(t, at);
+    if (i < 0 && same) i = lower.indexOf(low(t), at);
+    if (i < 0) return null;
+    at = i + t.length;
+    return [i, at];
+  });
+  return d.spans;
+}
+// character counts (as Stata counts) to UTF-16 positions, and back
+function unitsOf(d) {
+  if (d.units) return d.units;
+  const u = [0];
+  for (const ch of d.text) u.push(u[u.length - 1] + ch.length);
+  return d.units = u;
+}
+
+const layers = [
+  ["dictionary", "Dictionary", !!data.dictionary], ["sentiment", "Sentiment", !!data.polarity], ["names", "Names", data.docs.some(d => d.names)],
+  ["keyness", "Keyness", !!data.keyness], ["topics", "Topics", !!data.topicwords], ["grammar", "Word types", data.docs.some(d => d.tags)],
+  ["codes", "Codes", true]
+].filter(l => l[2]);
+const on = {};
+for (const l of layers) on[l[0]] = l[0] === "codes" || l === layers[0];
+
+const topicWords = new Map();
+for (const [k, w, b] of data.topicwords || []) { const a = topicWords.get(low(w)) || []; a.push([k, b]); topicWords.set(low(w), a); }
+const keyRank = {};
+for (const g in data.keyness || {}) keyRank[g] = new Map(data.keyness[g].map((w, i) => [w, i]));
+
+let queries = [];
+function setQueries(s) {
+  queries = (s.match(/"[^"]+"|\S+/g) || []).map(q => pattern(q.replace(/"/g, "")));
+}
+
+// what applies to each word of a document
+function marksOf(d) {
+  const words = d.tokens.map(low), out = words.map(() => ({tip: []}));
+  // phrases are looked up as tx looks them up: in the words, with punctuation and symbols left out
+  const at = [], plain = [];
+  out.matches = {};
+  out.found = [];
+  words.forEach((w, i) => { if (/[\p{L}\p{N}]/u.test(w)) { at.push(i); plain.push(w); } });
+  for (let i = 0; i < plain.length; i++) {
+    for (const q of queries) if (matchAt(q, plain, i)) {
+      out.found.push(["search", "search words", at[i], at[i + q.length - 1]]);
+      for (let k = 0; k < q.length; k++) out[at[i + k]].hit = true;
+    }
+  }
+    if (on.dictionary) {
+    const taken = {};
+    for (let i = 0; i < plain.length; i++) {
+      const best = {};
+      for (const e of entries) if (matchAt(e.test, plain, i) && !(best[e.cat] >= e.test.length)) best[e.cat] = e.test.length;
+      for (const c in best) {
+        if ((taken[c] || 0) > i) continue;
+        taken[c] = i + best[c];
+        out.matches[c] = (out.matches[c] || 0) + 1;
+        out.found.push(["dictionary", c, at[i], at[i + best[c] - 1]]);
+        for (let k = 0; k < best[c]; k++) (out[at[i + k]].dict = out[at[i + k]].dict || []).push(c);
+      }
+    }
+  }
+  words.forEach((w, i) => {
+    const m = out[i];
+    if (m.dict) m.tip.push("dictionary: " + m.dict.join(", "));
+    if (on.sentiment && data.polarity && Object.prototype.hasOwnProperty.call(data.polarity, w)) { m.pol = data.polarity[w]; m.tip.push(m.pol > 0 ? "positive word" : "negative word"); }
+    if (on.keyness && d.group !== undefined && keyRank[d.group] && keyRank[d.group].has(w)) { m.key = keyRank[d.group].get(w); m.tip.push("typical of " + d.group); }
+    if (on.topics && d.theta && topicWords.has(w)) {
+      let top = 0, val = -1;
+      for (const [k, b] of topicWords.get(w)) if (d.theta[k - 1] * b > val) { val = d.theta[k - 1] * b; top = k; }
+      if (top) { m.topic = top; m.tip.push("most likely topic " + top); }
+    }
+    if (on.grammar && d.tags && tagInk[d.tags[i]]) { m.tag = d.tags[i]; m.tip.push({N: "noun", P: "proper noun", V: "verb", A: "adjective"}[m.tag]); }
+  });
+  if (on.names) for (const [pos, n, kind] of d.names || []) for (let k = pos - 1; k < pos - 1 + n && k < out.length; k++) { out[k].name = kind; out[k].tip.push(kind); }
+  return out;
+}
+function style(el, m) {
+  const how = look.style;
+  if (m.dict) paint(el, how.dictionary, m.dict.map(dictColour));
+  if (m.pol) paint(el, how.sentiment, [m.pol > 0 ? col("pos", "#0f7a32") : col("neg", "#c2331f")]);
+  if (m.topic) paint(el, how.topics, [col("topic:" + m.topic, inks[(m.topic - 1) % inks.length])]);
+  if (m.tag) paint(el, how.grammar, [col("tag:" + m.tag, tagInk[m.tag])]);
+  if (m.name) paint(el, how.names, [col("name:" + m.name, nameInk[m.name])]);
+  if (m.key !== undefined) paint(el, how.keyness, [col("key", "#c2410c") + (m.key < 10 ? "" : m.key < 30 ? "b3" : "73")]);
+  if (m.hit) paint(el, how.search, [col("hit", "#f5c400")]);
+}
+// passages coded on this page, and those brought from Stata (positions counted from 1, end included)
+const passages = d => on.codes ? (state.marks[d.id] || []).map(m => ({a: m.start, b: m.end, label: data.categories[m.code - 1], own: true}))
+  .concat((d.codes || []).map(c => ({a: c[0] - 1, b: c[1], label: c[2], own: false}))) : [];
+
+function render() {
+  const d = data.docs[state.at], box = $("text"), text = d.text, spans = locate(d), marks = marksOf(d), units = unitsOf(d);
+  box.textContent = "";
+  const sentences = on.sentiment ? (d.sentences || []).map(s => ({a: units[s[0]], b: units[Math.min(s[0] + s[1], units.length - 1)], score: s[2]})) : [];
+  const codes = passages(d).map(p => Object.assign(p, {from: p.a, to: p.b, a: units[Math.min(p.a, units.length - 1)], b: units[Math.min(p.b, units.length - 1)]})).sort((x, y) => x.a - y.a);
+  const cuts = new Set([0, text.length]);
+  spans.forEach((s, i) => { if (s && (marks[i].tip.length || marks[i].hit)) { cuts.add(s[0]); cuts.add(s[1]); } });
+  for (const r of sentences.concat(codes)) { cuts.add(r.a); cuts.add(r.b); }
+  const at = [...cuts].sort((x, y) => x - y);
+  let w = 0;
+  const strip = [];
+  for (let k = 0; k + 1 < at.length; k++) {
+    const a = at[k], b = at[k + 1], piece = text.slice(a, b);
+    while (w < spans.length && (!spans[w] || spans[w][1] <= a)) w++;
+    const m = w < spans.length && spans[w][0] <= a && spans[w][1] >= b ? marks[w] : null;
+    const s = sentences.find(x => x.a <= a && x.b >= b), c = codes.find(x => x.a <= a && x.b >= b);
+    const el = document.createElement("span");
+    el.textContent = piece;
+    const tip = [];
+    if (s) { if (look.shade && Math.abs(s.score) >= .05) el.style.background = (s.score > 0 ? col("pos", "#0f7a32") : col("neg", "#c2331f")) + "14"; tip.push("sentence: " + s.score.toFixed(2)); }
+    if (m && (m.tip.length || m.hit)) {
+      el.className = "w";
+      style(el, m);
+      tip.push(...m.tip);
+      const colour = m.hit ? col("hit", "#f5c400") : m.dict ? dictColour(m.dict[0]) : m.name ? col("name:" + m.name, nameInk[m.name]) : m.key !== undefined ? col("key", "#c2410c") : "";
+      if (colour) strip.push([colour, el]);
+    }
+    if (c) {
+      el.classList.add("code");
+      paint(el, look.style.codes, [codeColour(c.label)]);
+      tip.unshift("code: " + c.label);
+      c.first = c.first || el; c.last = el;
+      strip.push([codeColour(c.label), el]);
+    }
+    if (tip.length) el.title = tip.join(" · ");
+    box.appendChild(el);
+  }
+  // codes in the margin, beside the lines they cover
+  const gutter = $("gutter");
+  gutter.textContent = "";
+  const base = box.getBoundingClientRect().top;
+  let bottom = 0;
+  for (const c of codes) {
+    if (!c.first) continue;
+    const top = c.first.getClientRects()[0].top - base, rects = c.last.getClientRects(), end = rects[rects.length - 1].bottom - base;
+    const mark = document.createElement("div");
+    mark.textContent = c.label;
+    mark.style.top = Math.max(top, bottom) + "px";
+    mark.style.height = Math.max(18, end - Math.max(top, bottom)) + "px";
+    mark.style.borderColor = codeColour(c.label);
+    bottom = Math.max(top, bottom) + Math.max(18, end - Math.max(top, bottom)) + 3;
+    gutter.appendChild(mark);
+  }
+  const bar = $("ruler"), scroller = document.querySelector("main");
+  bar.textContent = "";
+  const whole = scroller.scrollHeight, zero = scroller.getBoundingClientRect().top - scroller.scrollTop;
+  for (const [colour, el] of strip) {
+    const t = document.createElement("i");
+    t.style.top = (100 * (el.getBoundingClientRect().top - zero) / whole) + "%"; t.style.background = colour;
+    t.onclick = () => el.scrollIntoView({block: "center"});
+    bar.appendChild(t);
+  }
+  $("found").textContent = queries.length ? marks.filter(m => m.hit).length + " words here" : "";
+  facts(d, marks);
+  panel(d, marks, codes);
+}
+function facts(d) {
+  $("title").textContent = d.id;
+  $("where").textContent = (state.at + 1) + " of " + data.docs.length;
+  $("done").textContent = state.done[d.id] ? "Read ✓" : "Mark as read";
+  const f = $("facts");
+  f.textContent = "";
+  const fact = (name, value) => {
+    const s = document.createElement("span"), b = document.createElement("b");
+    b.textContent = value;
+    s.append(name + " ", b);
+    f.appendChild(s);
+  };
+  for (const [name, value] of d.show) fact(name, value);
+  fact("words", d.tokens.filter(t => /[\p{L}\p{N}]/u.test(t)).length.toLocaleString("en"));
+  if (d.score !== undefined && d.score !== null) fact("sentiment", d.score.toFixed(2));
+}
+// under each switch that is on: what the colours mean in this document
+function panel(d, marks, codes) {
+  const tally = f => marks.reduce((n, m) => n + (f(m) ? 1 : 0), 0);
+  const rows = {
+    dictionary: () => cats.map((c, i) => ["dict:" + c, palette[i % palette.length], c, d.counts[i]]),
+    sentiment: () => [["pos", "#0f7a32", "positive words", tally(m => m.pol > 0)], ["neg", "#c2331f", "negative words", tally(m => m.pol < 0)]],
+    names: () => Object.keys(nameInk).map(k => ["name:" + k, nameInk[k], k, (d.names || []).filter(n => n[2] === k).length]),
+    keyness: () => [["key", "#c2410c", "typical of " + d.group, tally(m => m.key !== undefined)]],
+    topics: () => (d.theta || []).map((t, i) => ["topic:" + (i + 1), inks[i % inks.length], "topic " + (i + 1), Math.round(100 * t) + "%"]),
+    grammar: () => [["N", "nouns"], ["P", "proper nouns"], ["V", "verbs"], ["A", "adjectives"]].map(([k, n]) => ["tag:" + k, tagInk[k], n, tally(m => m.tag === k)]),
+    codes: () => data.categories.map((c, i) => ["code:" + c, codeInk[i % codeInk.length], c, codes.filter(x => x.label === c).length])
+  };
+  for (const [k] of layers) {
+    const box = $("key-" + k);
+    box.textContent = "";
+    if (!on[k]) continue;
+    const how = document.createElement("label"), choose = document.createElement("select");
+    how.className = "how";
+    for (const v in styles) choose.add(new Option(styles[v], v));
+    choose.value = look.style[k];
+    choose.onchange = () => { look.style[k] = choose.value; keepLook(); redraw(); };
+    how.append("Mark with", choose);
+    box.appendChild(how);
+    if (k === "sentiment") {
+      const line = document.createElement("label"), c = document.createElement("input");
+      line.className = "how"; c.type = "checkbox"; c.checked = look.shade;
+      c.onchange = () => { look.shade = c.checked; keepLook(); redraw(); };
+      line.append("Shade whole sentences", c);
+      box.appendChild(line);
+    }
+    for (const [name, standard, text, n] of rows[k]()) {
+      const line = document.createElement("div"), sw = document.createElement("input"), a = document.createElement("span"), b = document.createElement("span");
+      sw.type = "color"; sw.className = "pick"; sw.value = col(name, standard); sw.title = "Change the colour of " + text;
+      sw.onchange = () => { look.colour[name] = sw.value; keepLook(); redraw(); };
+      a.textContent = text; b.textContent = n;
+      line.append(sw, a, b);
+      box.appendChild(line);
+    }
+  }
+  document.querySelectorAll("[data-code]").forEach(x => x.style.background = codeColour(x.dataset.code));
+  const list = $("passages"), chars = Array.from(d.text);
+  list.textContent = "";
+  for (const c of codes) {
+    const item = document.createElement("div"), name = document.createElement("span"), p = document.createElement("p");
+    item.style.borderColor = codeColour(c.label);
+    name.textContent = c.label;
+    p.textContent = chars.slice(c.from, c.to).join("");
+    item.append(name);
+    if (c.own) {
+      const x = document.createElement("button");
+      x.textContent = "✕"; x.title = "Remove this code";
+      x.onclick = e => { e.stopPropagation(); remove(c); };
+      item.append(x);
+    }
+    item.append(p);
+    item.onclick = () => c.first && c.first.scrollIntoView({block: "center"});
+    list.appendChild(item);
+  }
+}
+const sorts = [["order", "In the order of the data", null]];
+if (data.polarity) sorts.push(["low", "Most negative first", d => d.score], ["high", "Most positive first", d => -d.score]);
+cats.forEach((c, i) => sorts.push(["c" + i, "Most \"" + c + "\" first", d => -d.counts[i]]));
+if (data.docs[0].theta) data.docs[0].theta.forEach((t, i) => sorts.push(["t" + i, "Most topic " + (i + 1) + " first", d => -d.theta[i]]));
+function list() {
+  const q = low($("filter").value), by = sorts.find(s => s[0] === $("sort").value) || sorts[0], ul = $("list");
+  let order = data.docs.map((d, i) => i);
+  if (by[2]) order.sort((a, b) => by[2](data.docs[a]) - by[2](data.docs[b]));
+  ul.textContent = "";
+  for (const i of order) {
+    const d = data.docs[i];
+    if (q && !low(d.id + " " + d.show.map(p => p[1]).join(" ") + " " + d.text).includes(q)) continue;
+    const li = document.createElement("li"), a = document.createElement("b"), s = document.createElement("small"), v = document.createElement("em");
+    a.textContent = d.id;
+    s.textContent = d.show.map(p => p[1]).join(" · ") || d.text.slice(0, 60);
+    const marked = (state.marks[d.id] || []).length || state.notes[d.id];
+    const score = by[2] ? by[2](d) : null;
+    v.textContent = (by[0] === "low" || by[0] === "high" ? (d.score === null ? "" : d.score.toFixed(2)) : by[2] ? String(Math.round(Math.abs(score) * 100) / 100) : "") + (marked ? " ●" : "") + (state.done[d.id] ? " ✓" : "");
+    li.append(a, s, v);
+    if (i === state.at) li.className = "at";
+    li.onclick = () => go(i);
+    ul.appendChild(li);
+  }
+}
+function go(i) {
+  state.at = Math.max(0, Math.min(data.docs.length - 1, i));
+  pending = null; keep();
+  $("note").value = state.notes[data.docs[state.at].id] || "";
+  render(); list();
+  document.querySelector("main").scrollTop = 0;
+  const li = $("list").querySelector(".at");
+  if (li) li.scrollIntoView({block: "nearest"});
+}
+// a selection as positions counted in characters, widened to whole words
+function selected() {
+  const sel = window.getSelection(), box = $("text");
+  if (!sel.rangeCount || sel.isCollapsed) return null;
+  const r = sel.getRangeAt(0);
+  if (!box.contains(r.startContainer) || !box.contains(r.endContainer)) return null;
+  const before = (node, offset) => {
+    const part = document.createRange();
+    part.setStart(box, 0); part.setEnd(node, offset);
+    return Array.from(part.toString()).length;
+  };
+  const chars = Array.from(data.docs[state.at].text), space = c => /\s/u.test(c);
+  let a = before(r.startContainer, r.startOffset), b = before(r.endContainer, r.endOffset);
+  while (a < b && space(chars[a])) a++;
+  while (b > a && space(chars[b - 1])) b--;
+  if (a >= b) return null;
+  while (a > 0 && !space(chars[a - 1])) a--;
+  while (b < chars.length && !space(chars[b])) b++;
+  return [a, b];
+}
+const add = (marks, a, b, code) => marks.filter(m => m.end <= a || m.start >= b)
+  .concat([{start: a, end: b, code, time: new Date().toISOString()}]).sort((x, y) => x.start - y.start);
+function redraw() { const top = document.querySelector("main").scrollTop; render(); list(); document.querySelector("main").scrollTop = top; $("pop").style.display = "none"; }
+function code(n) {
+  const span = selected() || pending;
+  if (!span) return;
+  const id = data.docs[state.at].id;
+  state.marks[id] = add(state.marks[id] || [], span[0], span[1], n);
+  lastSelection = null; setTimeout(buildCodes);
+  on.codes = true; window.getSelection().removeAllRanges(); pending = null;
+  unsaved = true; keep(); redraw();
+}
+function remove(p) {
+  const d = data.docs[state.at], units = unitsOf(d);
+  state.marks[d.id] = (state.marks[d.id] || []).filter(m => units[m.start] !== p.a);
+  setTimeout(buildCodes);
+  unsaved = true; keep(); redraw();
+}
+const quote = s => '"' + String(s).replace(/"/g, '""') + '"';
+function csv() {
+  const rows = [["id", "start", "end", "code", "category", "passage", "note", "coder", "time", "length", "done", "categories"].join(",")];
+  for (const d of data.docs) {
+    const marks = state.marks[d.id] || [], note = (state.notes[d.id] || "").replace(/\s+/g, " "), read = state.done[d.id] ? 1 : 0;
+    const chars = Array.from(d.text), tail = [d.length, read, data.categories.join(" ")];
+    for (const m of marks)
+      rows.push([d.id, m.start + 1, m.end, m.code, data.categories[m.code - 1],
+        chars.slice(m.start, m.end).join("").replace(/\s+/g, " "), note, state.coder, m.time, ...tail].map(quote).join(","));
+    if (!marks.length && (read || note))
+      rows.push([d.id, "", "", "", "", "", note, state.coder, state.done[d.id] || "", ...tail].map(quote).join(","));
+  }
+  return rows.join("\n") + "\n";
+}
+function save() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv()], {type: "text/csv"}));
+  a.download = data.file + (state.coder ? "_" + state.coder.replace(/[^A-Za-z0-9_-]/g, "") : "") + ".csv";
+  document.body.appendChild(a); a.click(); a.remove(); unsaved = false;
+}
+function parse(s) {
+  const rows = []; let row = [], cell = "", quoted = false;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (quoted) { if (ch === '"' && s[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') quoted = false; else cell += ch; }
+    else if (ch === '"') quoted = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (ch !== "\r") cell += ch;
+  }
+  return rows;
+}
+function load(text) {
+  const rows = parse(text), head = rows.shift() || [], at = n => head.indexOf(n);
+  if (at("id") < 0 || at("start") < 0) return;
+  const known = new Set(data.docs.map(d => d.id));
+  for (const r of rows) {
+    const id = r[at("id")];
+    if (!known.has(id)) continue;
+    // a code the page does not have yet is added
+    const c = r[at("category")] ? addCode(r[at("category")]) : 0;
+    if (c) state.marks[id] = add(state.marks[id] || [], Number(r[at("start")]) - 1, Number(r[at("end")]), c);
+    if (r[at("done")] === "1") state.done[id] = state.done[id] || r[at("time")] || "yes";
+    if (r[at("note")]) state.notes[id] = r[at("note")];
+  }
+  keep(); go(state.at);
+}
+for (const [k, name] of layers) {
+  const wrap = document.createElement("div"), l = document.createElement("label"), c = document.createElement("input"), key = document.createElement("div");
+  wrap.className = "layer"; key.className = "key"; key.id = "key-" + k;
+  c.type = "checkbox"; c.checked = on[k];
+  c.onchange = () => { on[k] = c.checked; redraw(); };
+  l.append(name, c);
+  wrap.append(l, key);
+  $("layers").appendChild(wrap);
+}
+$("count").textContent = data.docs.length + " documents";
+for (const [v, name] of sorts) $("sort").add(new Option(name, v));
+// a code typed on the page: letters, digits, _ and - only, as Stata labels need no spaces here
+const tidy = s => s.trim().replace(/\s+/g, "_").replace(/[^\p{L}\p{N}_-]/gu, "");
+function addCode(name) {
+  name = tidy(name);
+  if (!name) return 0;
+  let i = data.categories.findIndex(c => low(c) === low(name));
+  if (i < 0) {
+    i = data.categories.push(name) - 1;
+    state.extra = data.categories.slice(given);
+    keep(); buildCodes();
+  }
+  return i + 1;
+}
+function dropCode(i) {
+  data.categories.splice(i, 1);
+  state.extra = data.categories.slice(given);
+  for (const id in state.marks) for (const m of state.marks[id]) if (m.code > i + 1) m.code--;
+  keep(); buildCodes(); redraw();
+}
+function buildCodes() {
+  $("cats").textContent = ""; $("pop").textContent = "";
+  data.categories.forEach((name, i) => {
+    for (const into of ["cats", "pop"]) {
+      const b = document.createElement("button"), sw = document.createElement("i"), k = document.createElement("kbd");
+      sw.className = "sw"; sw.dataset.code = name; sw.style.background = codeColour(name);
+      b.append(sw, name);
+      if (i < 9) { k.textContent = i + 1; b.appendChild(k); }
+      // only a code added here, and not used anywhere, can be taken away again
+      if (into === "cats" && i >= given && !Object.values(state.marks).some(a => a.some(m => m.code === i + 1))) {
+        const x = document.createElement("span");
+        x.className = "drop"; x.textContent = "✕"; x.title = "Remove this code";
+        x.onclick = e => { e.stopPropagation(); dropCode(i); };
+        b.appendChild(x);
+      }
+      b.onmousedown = e => { pending = selected(); e.preventDefault(); };
+      b.onclick = () => code(i + 1);
+      $(into).appendChild(b);
+    }
+  });
+}
+buildCodes();
+// with words selected, typing a new name and pressing Add codes them at once
+$("newname").onfocus = () => { pending = pending || lastSelection; };
+$("newcode").onsubmit = e => {
+  e.preventDefault();
+  const n = addCode($("newname").value);
+  if (!n) return;
+  $("newname").value = "";
+  if (pending) code(n); else redraw();
+};
+let lastSelection = null;
+// the codes appear beside a selection
+document.addEventListener("mouseup", e => {
+  const pop = $("pop");
+  if (pop.contains(e.target)) return;
+  setTimeout(() => {
+    lastSelection = selected();
+    if (!lastSelection) { pop.style.display = "none"; return; }
+    const r = window.getSelection().getRangeAt(0).getBoundingClientRect();
+    pop.style.display = "flex";
+    pop.style.left = Math.max(8, Math.min(window.innerWidth - pop.offsetWidth - 8, r.left)) + "px";
+    pop.style.top = (r.bottom + 8) + "px";
+  });
+});
+document.querySelector("main").addEventListener("scroll", () => $("pop").style.display = "none");
+$("find").value = data.highlight.join(" ");
+setQueries($("find").value);
+$("find").oninput = e => { setQueries(e.target.value); redraw(); };
+$("filter").oninput = list;
+$("sort").onchange = list;
+$("coder").value = state.coder;
+$("coder").oninput = e => { state.coder = e.target.value; keep(); };
+$("note").oninput = e => { state.notes[data.docs[state.at].id] = e.target.value; unsaved = true; keep(); };
+$("prev").onclick = () => go(state.at - 1);
+$("next").onclick = () => go(state.at + 1);
+$("done").onclick = () => { state.done[data.docs[state.at].id] = new Date().toISOString(); unsaved = true; go(state.at + 1); };
+$("save").onclick = save;
+$("load").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(load); };
+document.addEventListener("keydown", e => {
+  if (["INPUT", "SELECT"].includes(e.target.tagName)) { if (e.key === "Escape") e.target.blur(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const n = Number(e.key);
+  if (n >= 1 && n <= Math.min(9, data.categories.length)) code(n);
+  else if (e.key === "ArrowLeft") go(state.at - 1);
+  else if (e.key === "ArrowRight") go(state.at + 1);
+});
+// ---- REFI-QDA project (.qdpx), read by MAXQDA, NVivo, ATLAS.ti and others ----
+const guid = () => {
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+  const h = Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+  return [h.slice(0, 8), h.slice(8, 12), h.slice(12, 16), h.slice(16, 20), h.slice(20)].join("-");
+};
+// characters XML does not allow become spaces (one for one, so that positions stay)
+const clean = s => String(s).replace(/[^\t\n\r -\u{d7ff}\u{e000}-\u{fffd}\u{10000}-\u{10ffff}]/gu, " ");
+const xml = s => clean(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const crcTable = Array.from({length: 256}, (x, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+const crc = b => { let c = 0xffffffff; for (const x of b) c = crcTable[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+// a zip file without compression
+function zip(files) {
+  const enc = new TextEncoder(), parts = [], central = [];
+  let offset = 0;
+  const record = (values) => {
+    const size = values.reduce((n, v) => n + v[0], 0), view = new DataView(new ArrayBuffer(size));
+    let p = 0;
+    for (const [n, v] of values) { if (n === 2) view.setUint16(p, v, true); else view.setUint32(p, v, true); p += n; }
+    return new Uint8Array(view.buffer);
+  };
+  for (const [name, content] of files) {
+    const n = enc.encode(name), body = enc.encode(content), sum = crc(body);
+    const common = [[2, 20], [2, 0x800], [2, 0], [2, 0], [2, 0x21], [4, sum], [4, body.length], [4, body.length], [2, n.length], [2, 0]];
+    parts.push(record([[4, 0x04034b50], ...common]), n, body);
+    central.push(record([[4, 0x02014b50], [2, 20], ...common, [2, 0], [2, 0], [2, 0], [4, 0], [4, offset]]), n);
+    offset += 30 + n.length + body.length;
+  }
+  const size = central.reduce((n, b) => n + b.length, 0);
+  return new Blob([...parts, ...central, record([[4, 0x06054b50], [2, 0], [2, 0], [2, files.length], [2, files.length], [4, size], [4, offset], [2, 0]])], {type: "application/zip"});
+}
+const sendable = [["dictionary", "Dictionary"], ["sentences", "Sentiment of sentences"], ["sentiment", "Sentiment words"], ["names", "Names"],
+  ["keyness", "Keyness"], ["topics", "Topics"], ["grammar", "Word types"], ["search", "Search words"]];
+const layerOf = k => k === "sentences" ? "sentiment" : k;
+const available = k => k === "search" ? queries.length > 0 : layers.some(l => l[0] === layerOf(k));
+function project(pick) {
+  const now = new Date().toISOString().replace(/\.\d+Z$/, "Z"), me = guid(), tx = guid(), files = [];
+  // the codes: yours first, those of tx below one code called tx
+  const own = data.categories.map(name => ({id: guid(), name, colour: codeColour(name)}));
+  const groups = new Map();
+  const auto = (group, name, colour) => {
+    if (!groups.has(group)) groups.set(group, {id: guid(), codes: new Map()});
+    const codes = groups.get(group).codes;
+    if (!codes.has(name)) codes.set(name, {id: guid(), name, colour: colour.slice(0, 7)});
+    return codes.get(name).id;
+  };
+  const tone = up => up ? col("pos", "#0f7a32") : col("neg", "#c2331f");
+  const numeric = v => v !== "" && v !== "." && isFinite(Number(v));
+  const variables = data.docs[0].show.map((p, j) => ({id: guid(), name: p[0], values: data.docs.map(d => d.show[j][1])}));
+  if (data.polarity) variables.push({id: guid(), name: "sentiment", values: data.docs.map(d => d.score === null ? "" : String(d.score))});
+  if (data.docs[0].theta) data.docs[0].theta.forEach((x, i) => variables.push({id: guid(), name: "topic" + (i + 1), values: data.docs.map(d => String(d.theta[i]))}));
+  for (const v of variables) v.type = v.values.some(numeric) && v.values.every(x => numeric(x) || x === "" || x === ".") ? "Float" : "Text";
+  const notes = [], sources = [];
+  const saved = Object.assign({}, on);
+  for (const k in on) on[k] = k === "codes" || !!pick[k];
+  data.docs.forEach((d, n) => {
+    const chars = Array.from(d.text), units = unitsOf(d), spans = locate(d);
+    // the text file has plain line feeds; positions move accordingly
+    const shift = [0];
+    chars.forEach((c, i) => shift.push(shift[i] + (c === "\r" && chars[i + 1] === "\n" ? 1 : 0)));
+    const index = new Map(units.map((u, i) => [u, i]));
+    const found = new Map();
+    // positions count characters from 0; the end is the position after the last character
+    const put = (a, b, code, user, time) => {
+      a -= shift[a]; b -= shift[b];
+      if (b <= a) return;
+      const k = a + "," + b + "," + user;
+      if (!found.has(k)) found.set(k, {a, b, user, time, codes: new Set()});
+      found.get(k).codes.add(code);
+    };
+    const words = (i, j, code) => {
+      if (spans[i] && spans[j] && index.has(spans[i][0]) && index.has(spans[j][1])) put(index.get(spans[i][0]), index.get(spans[j][1]), code, tx, now);
+    };
+    for (const m of state.marks[d.id] || []) put(m.start, m.end, own[m.code - 1].id, me, m.time.replace(/\.\d+Z$/, "Z"));
+    for (const c of d.codes || []) {
+      const i = data.categories.indexOf(c[2]);
+      put(c[0] - 1, c[1], i < 0 ? auto("coded before", c[2], "#47606e") : own[i].id, me, now);
+    }
+    const marks = marksOf(d);
+    for (const [kind, name, i, j] of marks.found) if (pick[kind]) words(i, j, auto(kind, name, kind === "search" ? col("hit", "#f5c400") : dictColour(name)));
+    if (pick.names) for (const [pos, len, kind] of d.names || []) words(pos - 1, pos + len - 2, auto("names", kind, col("name:" + kind, nameInk[kind])));
+    marks.forEach((m, i) => {
+      if (pick.sentiment && m.pol) words(i, i, auto("sentiment words", m.pol > 0 ? "positive word" : "negative word", tone(m.pol > 0)));
+      if (pick.keyness && m.key !== undefined) words(i, i, auto("keyness", "typical of " + d.group, col("key", "#c2410c")));
+      if (pick.topics && m.topic) words(i, i, auto("topics", "topic " + m.topic, col("topic:" + m.topic, inks[(m.topic - 1) % inks.length])));
+      if (pick.grammar && m.tag) words(i, i, auto("word types", {N: "noun", P: "proper noun", V: "verb", A: "adjective"}[m.tag], col("tag:" + m.tag, tagInk[m.tag])));
+    });
+    if (pick.sentences) for (const [start, len, score] of d.sentences || []) if (Math.abs(score) >= .05)
+      put(start, Math.min(start + len, chars.length), auto("sentiment of sentences", score > 0 ? "positive sentence" : "negative sentence", tone(score > 0)), tx, now);
+
+    const id = guid(), file = guid();
+    files.push(["sources/" + file + ".txt", clean(d.text.replace(/\r\n/g, "\n"))]);
+    let s = '<TextSource guid="' + id + '" name="' + xml(d.id) + '" plainTextPath="internal://' + file + '.txt" creatingUser="' + me + '" creationDateTime="' + now + '">';
+    for (const p of [...found.values()].sort((x, y) => x.a - y.a || x.b - y.b)) {
+      const by = ' creatingUser="' + p.user + '" creationDateTime="' + p.time + '"';
+      s += '<PlainTextSelection guid="' + guid() + '" startPosition="' + p.a + '" endPosition="' + p.b + '"' + by + ">";
+      for (const c of p.codes) s += '<Coding guid="' + guid() + '"' + by + '><CodeRef targetGUID="' + c + '"/></Coding>';
+      s += "</PlainTextSelection>";
+    }
+    const note = (state.notes[d.id] || "").trim();
+    if (note) {
+      const nid = guid();
+      notes.push('<Note guid="' + nid + '" name="' + xml("Note on " + d.id) + '" creatingUser="' + me + '" creationDateTime="' + now + '"><PlainTextContent>' + xml(note) + "</PlainTextContent></Note>");
+      s += '<NoteRef targetGUID="' + nid + '"/>';
+    }
+    for (const v of variables) {
+      const x = v.values[n];
+      if (x === "" || v.type === "Float" && !numeric(x)) continue;
+      s += '<VariableValue><VariableRef targetGUID="' + v.id + '"/><' + v.type + "Value>" + xml(x) + "</" + v.type + "Value></VariableValue>";
+    }
+    sources.push(s + "</TextSource>");
+  });
+  Object.assign(on, saved);
+  const codeXml = (c, inner, codable) => '<Code guid="' + c.id + '" name="' + xml(c.name) + '" isCodable="' + codable + '"' +
+    (c.colour ? ' color="' + c.colour + '"' : "") + (inner ? ">" + inner + "</Code>" : "/>");
+  let codes = own.map(c => codeXml(c, "", true)).join("");
+  if (groups.size) codes += codeXml({id: guid(), name: "tx"}, [...groups].map(([name, g]) =>
+    codeXml({id: g.id, name}, [...g.codes.values()].map(c => codeXml(c, "", true)).join(""), false)).join(""), false);
+  const qde = '<?xml version="1.0" encoding="UTF-8"?>\n<Project xmlns="urn:QDA-XML:project:1.0" name="' + xml(data.file) + '" origin="tx view" creatingUserGUID="' + me + '" creationDateTime="' + now + '">' +
+    '<Users><User guid="' + me + '" name="' + xml(state.coder || "coder") + '"/><User guid="' + tx + '" name="tx"/></Users>' +
+    "<CodeBook><Codes>" + codes + "</Codes></CodeBook>" +
+    (variables.length ? "<Variables>" + variables.map(v => '<Variable guid="' + v.id + '" name="' + xml(v.name) + '" typeOfVariable="' + v.type + '"/>').join("") + "</Variables>" : "") +
+    "<Sources>" + sources.join("") + "</Sources>" + (notes.length ? "<Notes>" + notes.join("") + "</Notes>" : "") + "</Project>";
+  return zip([["project.qde", qde], ...files]);
+}
+$("qda").onclick = () => {
+  const box = $("qdapick");
+  box.textContent = "";
+  for (const [k, name] of sendable) {
+    if (!available(k)) continue;
+    const l = document.createElement("label"), c = document.createElement("input");
+    c.type = "checkbox"; c.name = k;
+    c.checked = k !== "search" && !!on[layerOf(k)];
+    l.append(c, name);
+    box.appendChild(l);
+  }
+  $("qdabox").returnValue = "";
+  $("qdabox").showModal();
+};
+$("qdabox").onclose = () => {
+  if ($("qdabox").returnValue !== "go") return;
+  const pick = {};
+  $("qdapick").querySelectorAll("input").forEach(c => pick[c.name] = c.checked);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(project(pick));
+  a.download = data.file + ".qdpx";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+
+// appearance
+for (const v in styles) $("hitstyle").add(new Option(styles[v], v));
+function apply() {
+  const t = $("text").style;
+  t.fontSize = look.size + "px"; t.lineHeight = look.leading; t.fontFamily = fonts[look.font] || fonts.serif;
+  $("size").value = look.size; $("leading").value = look.leading; $("font").value = look.font;
+  $("hitstyle").value = look.style.search; $("hitcolour").value = col("hit", "#f5c400");
+}
+const change = f => { f(); keepLook(); apply(); redraw(); };
+$("size").oninput = e => change(() => look.size = Number(e.target.value));
+$("leading").oninput = e => change(() => look.leading = Number(e.target.value));
+$("font").onchange = e => change(() => look.font = e.target.value);
+$("hitstyle").onchange = e => change(() => look.style.search = e.target.value);
+$("hitcolour").onchange = e => change(() => look.colour.hit = e.target.value);
+$("reset").onclick = () => change(() => look = usual());
+apply(); redraw();
+let resized;
+window.addEventListener("resize", () => { clearTimeout(resized); resized = setTimeout(redraw, 150); });
+window.addEventListener("beforeunload", e => { if (unsaved) { e.preventDefault(); e.returnValue = ""; } });
+go(Math.min(state.at, data.docs.length - 1));
+</script></body></html>

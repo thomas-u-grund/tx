@@ -808,6 +808,15 @@ clear all
 capture noisily tx version
 if _rc local failed `failed' version
 
+* view
+frame reset
+capture tx drop _all
+clear all
+capture noisily tx webuse inaugural, clear
+if _rc local failed `failed' view
+capture noisily tx view speech, show(year president)
+if _rc local failed `failed' view
+
 * webuse
 frame reset
 capture tx drop _all

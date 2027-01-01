@@ -69,6 +69,10 @@ d("exercise", "Language exercises", [TEXTVAR, "New variable|generate|vn*", "Kind
   "First gap at word|offset|n", "New variable for the answers|key|vn", "What a gap looks like|gap|q", SEED, REPLACE])
 # describe
 d("freq", "Term frequencies", [DTM, FRAME, "Separately by|by|v", TOP, "Sort by|sort|c:count,docfreq", REPLACE], ifin=False)
+d("view", "Read texts in the browser", [TEXTVAR, "Variables to show|show|vl", "Words to mark|highlight|t", "Dictionary|dictionary|fo",
+  "Mark sentiment|sentiment|ck", "Underline names|names|ck", "Group variable for keyness|keyness|v", "Page to keep (.html)|using|fs", REPLACE],
+  ["Colour word types|grammar|ck", "Topic frame|topics|t", "Topic variable stub|topicvars|t", "Frame of coded passages|codes|t",
+   "Codes that can be given|categories|t", "Name of the coder|coder|t", "Do not open the browser|noopen|ck"])
 d("kwic", "Keywords in context", ["Word or phrase||q*", TOK, "Words on each side|window|n", "Read the pattern as a regular expression|regex|ck",
   FRAME_, "Lines to show|n|n", REPLACE])
 d("find", "Find patterns", ["Patterns||t*", "Text variable|text|v", "New variable: found or not|generate|vn", FRAME_,
@@ -258,7 +262,7 @@ d("install", "Install or update tx", ["From (empty: where tx came from)|from|q",
 
 MENU = [
     ("Load and prepare", ["webuse", "import", "gleanly", "set", "reshape", "token", "dtm", "export", "language", "spell", "normalize", "exercise"]),
-    ("Describe", ["freq", "kwic", "find", "keyness", "collocations", "stats", "summarize", "coherence"]),
+    ("Describe", ["view", "freq", "kwic", "find", "keyness", "collocations", "stats", "summarize", "coherence"]),
     ("Dictionaries and similarity", ["dict", "dictlearn", "sentiment", "sim", "strdist", "reuse", "dup", "assoc"]),
     ("Language analysis", ["annotate", "geocode", "tagger_train", "tagger_test"]),
     ("Topic models", ["lda", "stm", "effect", "searchk", "newdocs", "permtest", "rtm", "nubbi", "hlda", "lsa", "ca", "topics"]),

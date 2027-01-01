@@ -27,6 +27,7 @@ program define tx_menu
     window menu append item "Load and prepare" "Clean social media text" "db tx_normalize"
     window menu append item "Load and prepare" "Language exercises" "db tx_exercise"
     window menu append submenu "Text analysis" "Describe"
+    window menu append item "Describe" "Read texts in the browser" "db tx_view"
     window menu append item "Describe" "Term frequencies" "db tx_freq"
     window menu append item "Describe" "Keywords in context" "db tx_kwic"
     window menu append item "Describe" "Find patterns" "db tx_find"

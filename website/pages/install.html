@@ -15,7 +15,7 @@
 
 <h2 id="install">Install</h2>
 <p>Type in Stata. The compiled plugins come with it, so there is nothing to build.</p>
-<pre class="plain">net install tx, from("https://raw.githubusercontent.com/thomas-u-grund/tx/main/") replace
+<pre class="plain">net install tx, from("https://txcommands.org/net/") replace
 tx install</pre>
 <p>The second line gets everything and adds the menu <em>User &gt; Text analysis</em> (one line in your <code>profile.do</code>; <code>tx install, nomenu</code> leaves it alone). You need no <code>discard</code> and no restart. Type it again to update.</p>
 <p>Collecting texts with <code>tx gleanly</code> also needs the package <a href="https://github.com/thomas-u-grund/gleanly">gleanly</a>; <code>tx install</code> takes it from its own repository. If you install from a copy of <code>tx</code> on your computer, copy <code>gleanly</code> into a folder beside it first; without it everything else installs.</p>

@@ -18,7 +18,7 @@ macOS on Apple silicon. Collecting texts with {cmd:gleanly} has been used mainly
 {pstd}
 Type in Stata:
 
-{p 8 12 2}{cmd:. net install tx, from("https://raw.githubusercontent.com/thomas-u-grund/tx/main/") replace}{p_end}
+{p 8 12 2}{cmd:. net install tx, from("https://txcommands.org/net/") replace}{p_end}
 {p 8 12 2}{cmd:. tx install}{p_end}
 
 {pstd}

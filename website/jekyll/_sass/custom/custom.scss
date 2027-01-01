@@ -447,3 +447,15 @@ html.search-active .main { position: static !important; }
 
 // on phones the speed line reads as ordinary text, lined up with the rest of the page
 @media (max-width: 40rem) { .main-content p.plainstats { text-align: left; border: 0; margin: 1.4rem 0; padding: 0 21px; font-size: 0.95rem; } }
+
+// landing page in the order of nwcommands.org
+.home .startlist.four { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.main-content .gallery.made { grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); align-items: start; }
+.gallery.made figure { margin: 0 !important; min-width: 0; }
+.gallery.made svg, .gallery.made img { width: 100%; height: auto; }
+.gallery.made figcaption { font-size: 0.85rem; color: #55555f; margin-top: 0.4rem; }
+@media (max-width: 40rem) { .main-content .gallery.made { grid-template-columns: 1fr; } }
+
+/* the viewer on the landing page */
+.home .viewshot { margin: 1rem 0; }
+.home .viewshot img { display: block; width: 100%; height: auto; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 10px 30px rgba(16, 24, 40, .12); }
