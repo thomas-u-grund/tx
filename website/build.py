@@ -403,7 +403,6 @@ def write_sources():
             more["tab"] = tab
         if name == "index":
             more["home"] = "true"
-            more["nav_enabled"] = "false"
         if parent:
             more["parent"] = f'"{parent}"'
         if parent == "Browser exercises":

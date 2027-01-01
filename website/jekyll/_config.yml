@@ -8,6 +8,10 @@ plugins:
   - jekyll-sitemap
 
 search_enabled: true
+nav_external_links:
+  - title: Source code on GitHub
+    url: https://github.com/thomas-u-grund/tx
+    hide_icon: false
 heading_anchors: true
 
 footer_content: >-
