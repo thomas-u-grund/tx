@@ -6,6 +6,8 @@
 *{box-sizing:border-box}
 :root{--ink:#1d2129;--mute:#6b7280;--line:#e5e7eb;--soft:#f6f7f9;--accent:#1f5c99;--tint:#eaf2fb}
 body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;color:var(--ink);background:var(--soft);height:100vh;display:grid;grid-template-rows:52px 1fr}
+header button{white-space:nowrap;flex:0 0 auto}#find{min-width:0}
+.brand .logo{display:inline-block;vertical-align:middle;margin-right:8px;line-height:0}
 header{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px}
 .brand{font-weight:600;font-size:15px;width:244px;flex:none}.brand span{color:var(--mute);font-weight:400;margin-left:8px;font-size:13px}
 input,select,button{font:inherit;color:inherit}
@@ -70,7 +72,7 @@ dialog{border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 48px rg
 h3{margin:0 0 8px;font-size:16px}#qdapick label{display:flex;gap:8px;padding:3px 0}dialog .hint{color:var(--mute);font-size:12px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 @media (max-width:1000px){body{height:auto;grid-template-rows:auto auto}header{flex-wrap:wrap;padding:8px}.brand{width:auto}#find{width:100%}.work{grid-template-columns:1fr}.docs{max-height:220px}main{position:static;padding:10px}#ruler{display:none}.page{padding:20px 20px 30px}#gutter{display:none}.head{padding:16px 20px;flex-wrap:wrap}.head .nav{margin-left:0}}
 </style></head><body>
-<header><div class="brand">tx view<span id="count"></span></div><input type="search" id="find" placeholder="Search the texts (tax*, &quot;free trade&quot;)"><span id="found"></span>
+<header><div class="brand"><a class="logo" href="https://txcommands.org/" title="txcommands.org" aria-label="tx"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#050a05"/><path d="M20 15v27c0 5 3 8 9 8M12 26h17" fill="none" stroke="#33ff33" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 27l17 23" stroke="#33ff33" stroke-width="7" stroke-linecap="round"/><path d="M53 27L36 50" stroke="#d8ffd8" stroke-width="7" stroke-linecap="round"/></svg></a>view<span id="count"></span></div><input type="search" id="find" placeholder="Search the texts (tax*, &quot;free trade&quot;)"><span id="found"></span>
 <label>Coder <input type="text" id="coder"></label><button id="save" class="main">Export codes</button><button id="qda">Export for MAXQDA / NVivo</button></header>
 <div class="work">
 <aside class="docs"><div class="top"><input type="search" id="filter" placeholder="Filter documents"><select id="sort"></select></div><ul id="list"></ul></aside>
