@@ -84,7 +84,7 @@
         const p = flow(sentence, Y + 14, 1.2, 7, cw - 60, "plain");
         sentence.forEach((w, i) => put(key(i), {cls: "plain", text: w, size: 1.2, x: p[i][0], y: p[i][1], delay: 500 + i * 90}));
       }]]},
-    {say: "Cut it into words.", code: "tx token, name(words) stopwords(english)", len: 4600, frames: [
+    {say: "Cut it into words.", code: "tx token, name(words) ///\n    stopwords(english)", len: 4600, frames: [
       [0, a => {
         const p = flow(sentence, Y, 1.3, 14, a.w * .86);
         sentence.forEach((w, i) => put(key(i), {cls: "chip" + (stop.has(w) ? " quiet" : ""), text: w, size: 1.3, x: p[i][0], y: p[i][1], delay: i * 50}));
@@ -94,7 +94,7 @@
         const q = flow(keep.map(k => k[0]), Y, 1.3, 14, a.w * .7);
         keep.forEach((k, n) => put(key(k[1]), {cls: "chip", text: k[0], size: 1.3, x: q[n][0], y: q[n][1], delay: 300}));
       }]]},
-    {say: "Find the names.", code: "tx annotate, tokens(words) entities(names)", len: 4200, frames: [
+    {say: "Find the names.", code: "tx annotate, tokens(words) ///\n    entities(names)", len: 4200, frames: [
       [0, a => {
         const p = flow(named, Y - 30, 1.3, 12, a.w * .86);
         const marked = new Set(names.flatMap(n => n[1]));
@@ -115,7 +115,7 @@
           put("num" + i, {cls: "num", text: c[1], x: x0 + w + 12, y, left: true, delay: 900 + i * 200});
         });
       }]]},
-    {say: "See who says what.", code: 'tx keyness, dtm(m) by(party) target("Democratic") reference("Republican")', len: 4200, frames: [
+    {say: "See who says what.", code: 'tx keyness, dtm(m) by(party) ///\n    target("Democratic") ///\n    reference("Republican")', len: 4200, frames: [
       [0, a => {
         const rank = {"1": 0, "-1": 0}, top = Y - 100;
         put("dem", {cls: "party", text: "Democrats", color: "#0b5d1e", x: X + a.w * .22, y: top});
