@@ -1,0 +1,11 @@
+. gsort -topic1
+
+. list title topic1 in 1/3, noobs string(75)
+
+  +-------------------------------------------------------------------------------------------+
+  | title                                                                              topic1 |
+  |-------------------------------------------------------------------------------------------|
+  | Pause housebuilding targets imposed on councils, review and identify local ..   .99094268 |
+  | Make water companies statutory consultees in housing development planning        .9892228 |
+  | Remove NPPF Paragraph 11(d) and Footnote 8 to Help Protect Green Spaces         .98833693 |
+  +-------------------------------------------------------------------------------------------+

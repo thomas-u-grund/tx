@@ -1,0 +1,123 @@
+# Comparisons with the R and Python packages, 1 January 2027 (tx 0.9.0, StataNow 19.5, R 4.6.0)
+
+## models_full
+lsa: singular values differ by 3.2e-14, document coordinates by 1.5e-14 (svd of log-entropy weights)
+ca: singular values differ by 8.9e-16, document coordinates by 1.7e-14 (quanteda)
+stm new documents: training proportions differ by 3.0e-08, new by 7.7e-04 at most, 1.2e-05 on average (stm)
+stm content covariate, optimiser run to convergence: proportions differ by 4.9e-04, word probabilities by 9.7e-07
+stm content covariate (Jeffreys): proportions differ by 6.0e-03, word probabilities by group by 4.6e-03; iterations 13 (stm)
+stm content covariate (lasso, default): proportions differ by 1.1e-01, word probabilities by group by 1.7e-02; iterations 8 (stm)
+stm content covariate (lasso), stm's solver tolerance 1e-12: proportions differ by 2.9e-03, word probabilities by 1.2e-03
+stm new documents, content model: differ by 2.4e-02 at most, 2.9e-03 on average (stm)
+lda new documents: mean difference 0.0014, largest 0.0355 (topicmodels)
+gibbs: cosine with the true topics, tx 0.9979, topicmodels 0.8929
+supervised lda, 100 held-out documents, correlation with y: tx 0.986, lda::slda 0.986
+summarize: LexRank scores differ from lexRankr's ranking by 2.4e-11 at most over 92 documents
+coherence: largest difference over 200 documents 7.7e-09 (LSAfun)
+glove: neighbours in the word's own group, tx 1.000, text2vec 1.000
+[exit 0]
+
+## affinity_r
+peak MB 228, half-seconds 3
+affinity: largest difference theta 5.268619e-12  se 3.137351e-13 
+[exit 0]
+
+## assoc_r
+rules: tx 239, arules 239, in both 239; largest difference: support 2.8e-17, confidence 1.1e-16, lift 4.4e-16
+[exit 0]
+
+## scale_r
+peak MB 245, half-seconds 3
+documents 60  words 2327 
+== wordfish
+largest difference: theta 0.0004912113  se 0.0004138928  beta 0.008800402  psi 0.2897173 
+correlation of theta 1 
+== wordscores
+233 features in newdata not used in prediction. 
+233 features in newdata not used in prediction. 
+words: R 2094  tx 2094  largest difference 6.661338e-16 
+largest difference: score 1.44329e-15  se 5.551115e-17  rescaled 3.552714e-15 
+[exit 0]
+
+## sentences_r
+peak MB 266, half-seconds 3
+tokenizers tx 5406 sentences, tokenizers 5444, identical 5317 (98.4% of tx)
+quanteda   tx 5406 sentences, quanteda 5411, identical 5336 (98.7% of tx)
+[exit 0]
+
+## token_options_r
+peak MB 524, half-seconds 5
+skip : cells tx 539058  R 539058  differing 0 
+chars : cells tx 305432  R 305432  differing 0 
+[exit 0]
+
+## train_r
+nb       probabilities differ by at most 2.07e-14, classes differ in 0
+nbdoc    probabilities differ by at most 1.20e-14, classes differ in 0
+nbber    probabilities differ by at most 1.40e-14, classes differ in 0
+nbtf     probabilities differ by at most 2.48e-14, classes differ in 0
+1: In .resolve_control(control = control, nvars = nvars, deprecated = list(thresh = if (!missing(thresh)) thresh,  :
+  Passing 'thresh' to glmnet() is deprecated. Use control = list(thresh = ...) instead.
+2: In .resolve_control(control = control, nvars = nvars, deprecated = list(thresh = if (!missing(thresh)) thresh,  :
+  Passing 'maxit' to glmnet() is deprecated. Use control = list(maxit = ...) instead.
+logit2   probabilities differ by at most 2.50e-10
+logit3   probabilities differ by at most 6.60e-11, classes differ in 0
+svm2     decision values differ by at most 1.65e-09
+svm3     decision values differ by at most 8.98e-09, classes differ in 0
+tree     same class as rpart for 100 of 100; share right: tx 0.70, rpart 0.70
+forest   share right: tx 0.79, randomForest 0.78 to 0.80 over five seeds
+[exit 0]
+
+## tree_r
+relational model, 1297 links, 259 held back: AUC tx 0.950, lda::rtm 0.951, the true proportions 0.957
+hierarchy: document pairs grouped as in the true tree, level 2 1.000, level 3 1.000; topics at levels 2 and 3 used by 20+ documents: 2 and 4 (truth 2 and 4)
+[exit 0]
+
+## effect_r (tx effect, stm estimateEffect)
+tx coefficients: 12  stm: 12 
+                    tx      stm   tx_se  stm_se
+factor(side)1  0.05528  0.05601 0.02625 0.02649
+y              0.29861  0.29822 0.01197 0.01204
+(Intercept)    0.20028  0.19992 0.01143 0.01156
+factor(side)1 -0.05006 -0.04987 0.02762 0.02764
+y             -0.29009 -0.29011 0.01265 0.01266
+(Intercept)    0.54371  0.54371 0.01347 0.01351
+factor(side)1  0.09734  0.09677 0.03218 0.03241
+y             -0.05464 -0.05440 0.01490 0.01491
+(Intercept)    0.10442  0.10476 0.01500 0.01520
+factor(side)1 -0.10257 -0.10292 0.03033 0.03042
+y              0.04612  0.04628 0.01387 0.01393
+(Intercept)    0.15159  0.15162 0.01456 0.01467
+coefficients differ by at most 7.2e-04; standard errors by at most 1.3%
+## ppi_py 0.2.3
+data 1 regress  coefficients differ by 2.3e-06, standard errors by 0.000%, interval centres by 2.2e-16
+data 1 logit    coefficients differ by 2.2e-04, standard errors by 0.000%, interval centres by 6.4e-09
+data 2 regress  coefficients differ by 3.3e-04, standard errors by 0.000%, interval centres by 1.3e-15
+data 2 logit    coefficients differ by 2.0e-03, standard errors by 0.000%, interval centres by 6.9e-13
+data 3 regress  coefficients differ by 5.3e-03, standard errors by 0.000%, interval centres by 2.8e-16
+data 3 logit    coefficients differ by 3.5e-03, standard errors by 0.000%, interval centres by 2.2e-12
+data 4 regress  coefficients differ by 1.4e-04, standard errors by 0.000%, interval centres by 8.9e-16
+data 4 logit    coefficients differ by 7.0e-03, standard errors by 0.000%, interval centres by 6.6e-09
+## dsl 0.1.0 (cross-fits a prediction model, tx does not)
+
+data 1 regress  x: tx 0.5584 (0.0467), dsl 0.5769 (0.0393); constant: tx 1.1673 (0.0439), dsl 1.1500 (0.0377)
+data 1 logit    x: tx 0.3835 (0.0884), dsl 0.4138 (0.0839); constant: tx -0.4153 (0.0833), dsl -0.3884 (0.0780)
+data 2 regress  x: tx 0.5228 (0.0386), dsl 0.4890 (0.0370); constant: tx 1.0102 (0.0403), dsl 1.0158 (0.0384)
+data 2 logit    x: tx 0.6588 (0.1110), dsl 0.6905 (0.1047); constant: tx -0.3265 (0.0944), dsl -0.3004 (0.0876)
+data 3 regress  x: tx 0.1512 (0.0419), dsl 0.4104 (0.0284); constant: tx 1.1262 (0.0401), dsl 1.0709 (0.0302)
+data 3 logit    x: tx 0.5268 (0.0565), dsl 0.4664 (0.0531); constant: tx -0.4092 (0.0608), dsl -0.4984 (0.0586)
+data 4 regress  x: tx 0.4909 (0.0381), dsl 0.4633 (0.0371); constant: tx 0.9932 (0.0398), dsl 1.0002 (0.0377)
+data 4 logit    x: tx 0.9095 (0.1586), dsl 0.7440 (0.1233); constant: tx -0.0845 (0.1017), dsl -0.0520 (0.0903)
+# Comparisons added 2027-01-01
+
+seeded topics (seeded_r.R; 500 made-up documents with a known truth)
+  method(seeded)  against seededlda: shares correlate 1.000, mean difference 0.003, same main topic 98.8%; against the truth both 0.990
+  method(keyword) against keyATM:    shares correlate 0.998, mean difference 0.012, same main topic 97.4%; truth: tx 0.988, keyATM 0.989
+embedding regression (context_r.R; "government" in the inaugural sentences, 611 occurrences, against conText)
+  plain means: largest difference of a coefficient 1.9e-08; with the estimated map: 5.9e-09
+latent semantic scaling (lss_r.R; 60 speeches against LSX): correlation 1.0000, largest difference 0.0000
+sentiment (sentiment_r.R; inaugural sentences)
+  built-in scorer against vaderSentiment: 5374 texts, compound identical; pos/neu/neg differ at most 0.0005 (rounding)
+  own word list against sentimentr: 94.8% of 5305 one-sentence texts equal to 0.001, correlation 0.9974;
+  most of the differing texts hold a hyphenated word, which sentimentr reads as its parts
+part-of-speech tagger (tagger_r.R; UD English-EWT test, 25094 words): tx 92.7%, udpipe (english-ewt 2.5) 93.7%

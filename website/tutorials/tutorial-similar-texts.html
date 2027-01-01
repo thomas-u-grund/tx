@@ -43,6 +43,12 @@ frame same: list id1 id2 matched passage1 passage2</pre>
 <figure><img src="t07-map.svg" alt="Addresses since 1900. Only closeness has a meaning: the axes and the orientation do not."><figcaption>Addresses since 1900. Only closeness has a meaning: the axes and the orientation do not.</figcaption></figure>
 <p>A map is a way to look, not a measurement. It squeezes many dimensions into two and has to distort some distances to do so. Trust neighbours more than gaps between far-off groups, and draw it again with another <code>perplexity()</code> before you build an argument on a pattern.</p>
 
+<h2 id="ca">Documents and words together: <code>tx ca</code></h2>
+<p><b>Correspondence analysis</b> places documents and words in one picture. A document lies towards the words that it uses more than others do.</p>
+{{log:t07-ca}}
+<figure><img src="t07-ca.svg" alt="Addresses since 1945 and the words that contribute most."><figcaption>Addresses since 1945 and the words that contribute most.</figcaption></figure>
+<p>The two dimensions hold less than a fifth of the differences (see the column <i>share of inertia</i>), so much is not in the picture. Read positions as hints and go back to the texts.</p>
+
 <h2 id="strdist">Strings that are nearly the same: <code>tx strdist</code></h2>
 <p>Names spelled in several ways, titles with typos, entries to be matched between two datasets: <code>tx strdist</code> measures how far apart two strings are, letter by letter (Jaro-Winkler by default, also Levenshtein and others).</p>
 <pre class="plain">tx strdist firm1 firm2, generate(d)

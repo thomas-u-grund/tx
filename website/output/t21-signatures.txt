@@ -1,0 +1,53 @@
+. egen double most = rowmax(topic1-topic6)
+
+. generate maintopic = .
+(196 missing values generated)
+
+. forvalues k = 1/6 {
+  2.     replace maintopic = `k' if topic`k' == most & missing(maintopic)
+  3. }
+(39 real changes made)
+(27 real changes made)
+(39 real changes made)
+(34 real changes made)
+(36 real changes made)
+(21 real changes made)
+
+. generate lsign = ln(signatures)
+
+. table maintopic, statistic(count signatures) statistic(median signatures) nformat(%9.0fc)
+
+-------------------------------------------------
+          |  Number of nonmissing values   Median
+----------+--------------------------------------
+maintopic |                                      
+  1       |                           39      323
+  2       |                           27      125
+  3       |                           39      299
+  4       |                           34      178
+  5       |                           36      170
+  6       |                           21      260
+  Total   |                          196      212
+-------------------------------------------------
+
+. regress lsign i.maintopic, vce(robust)
+
+Linear regression                               Number of obs     =        196
+                                                F(5, 190)         =       1.54
+                                                Prob > F          =     0.1782
+                                                R-squared         =     0.0381
+                                                Root MSE          =     1.5432
+
+------------------------------------------------------------------------------
+             |               Robust
+       lsign | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+   maintopic |
+          2  |  -.7493974   .3705779    -2.02   0.045    -1.480373   -.0184219
+          3  |  -.1659564   .3872866    -0.43   0.669      -.92989    .5979773
+          4  |    -.62983   .3448768    -1.83   0.069    -1.310109    .0504493
+          5  |  -.5487262   .3461486    -1.59   0.115    -1.231514    .1340617
+          6  |   .0547311   .4561177     0.12   0.905    -.8449739     .954436
+             |
+       _cons |   6.178164   .2606133    23.71   0.000     5.664097    6.692231
+------------------------------------------------------------------------------

@@ -1,0 +1,40 @@
+. tx set text, id(doc)
+text variable: text
+  document id: doc
+    documents: 2092  (blank: 0)
+
+. tx stats
+documents: 2092 (from text)
+  mean tx_words               532.36
+  mean tx_sentences            21.94
+  mean tx_flesch               47.68
+
+. summarize tx_words, detail
+
+                          tx_words
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%           29              2
+ 5%           52             10
+10%           66             14       Obs               2,092
+25%           99             14       Sum of wgt.       2,092
+
+50%        355.5                      Mean           532.3647
+                        Largest       Std. dev.      565.0785
+75%        798.5           3779
+90%         1284           3826       Variance       319313.7
+95%         1608           4113       Skewness       1.931953
+99%         2563           4627       Kurtosis       8.614819
+
+. drop if tx_words < 30
+(21 observations deleted)
+
+. tabulate labour governing
+
+             |       governing
+      labour | In opposi  In govern |     Total
+-------------+----------------------+----------
+Conservative |       235        783 |     1,018 
+      Labour |       500        553 |     1,053 
+-------------+----------------------+----------
+       Total |       735      1,336 |     2,071 

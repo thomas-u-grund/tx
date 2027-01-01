@@ -1,0 +1,5 @@
+. tx plot cloud, dtm(m)
+
+. graph export t21-cloud.svg, replace
+(file t21-cloud.svg not found)
+file t21-cloud.svg saved as SVG format

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- This is a Stata 19.5 generated SVG file (http://www.stata.com) -->
+
+<svg version="1.1" width="6.000in" height="6.000in" viewBox="0 0 4320 4320" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<desc>Stata Graph - Graph</desc>
+	<rect x="0" y="0" width="4320" height="4320" style="fill:#FFFFFF;stroke:none"/>
+	<rect x="0.00" y="0.00" width="4320.00" height="4320.00" style="fill:#FFFFFF"/>
+	<rect x="4.32" y="4.32" width="4311.36" height="4311.36" style="fill:none;stroke:#FFFFFF;stroke-width:8.64"/>
+	<rect x="12.96" y="12.96" width="4294.08" height="4294.08" style="fill:#FFFFFF"/>
+	<rect x="17.28" y="17.28" width="4285.44" height="4285.44" style="fill:none;stroke:#FFFFFF;stroke-opacity:0.00;stroke-width:8.64"/>
+	<text x="2160.00" y="2326.35" style="font-family:'Helvetica';font-size:475.20px;fill:#1A476f" text-anchor="middle">housing</text>
+	<text x="2102.22" y="2556.39" style="font-family:'Helvetica';font-size:194.40px;fill:#90353b" text-anchor="middle">support</text>
+	<text x="2293.25" y="1900.70" style="font-family:'Helvetica';font-size:194.40px;fill:#55752f" text-anchor="middle">homes</text>
+	<text x="2240.86" y="1706.57" style="font-family:'Helvetica';font-size:194.40px;fill:#E37E00" text-anchor="middle">social</text>
+	<text x="1728.54" y="1903.67" style="font-family:'Helvetica';font-size:172.80px;fill:#6E8E84" text-anchor="middle">local</text>
+	<text x="1973.03" y="2735.67" style="font-family:'Helvetica';font-size:172.80px;fill:#1A476f" text-anchor="middle">many</text>
+	<text x="2425.55" y="2747.42" style="font-family:'Helvetica';font-size:151.20px;fill:#90353b" text-anchor="middle">public</text>
+	<text x="2623.05" y="2522.78" style="font-family:'Helvetica';font-size:151.20px;fill:#55752f" text-anchor="middle">new</text>
+	<text x="1766.48" y="1733.97" style="font-family:'Helvetica';font-size:151.20px;fill:#E37E00" text-anchor="middle">tax</text>
+	<text x="2237.49" y="1516.49" style="font-family:'Helvetica';font-size:151.20px;fill:#6E8E84" text-anchor="middle">services</text>
+	<text x="2737.80" y="1905.96" style="font-family:'Helvetica';font-size:129.60px;fill:#1A476f" text-anchor="middle">rent</text>
+	<text x="1467.45" y="2691.39" style="font-family:'Helvetica';font-size:129.60px;fill:#1A476f" text-anchor="middle">require</text>
+	<text x="2878.61" y="2676.68" style="font-family:'Helvetica';font-size:129.60px;fill:#1A476f" text-anchor="middle">costs</text>
+	<text x="1375.38" y="1716.83" style="font-family:'Helvetica';font-size:129.60px;fill:#1A476f" text-anchor="middle">protect</text>
+	<text x="2126.11" y="2884.17" style="font-family:'Helvetica';font-size:129.60px;fill:#90353b" text-anchor="middle">national</text>
+	<text x="2567.16" y="2909.15" style="font-family:'Helvetica';font-size:129.60px;fill:#90353b" text-anchor="middle">fund</text>
+	<text x="2788.56" y="1605.99" style="font-family:'Helvetica';font-size:129.60px;fill:#90353b" text-anchor="middle">ensure</text>
+	<text x="1428.03" y="2531.82" style="font-family:'Helvetica';font-size:129.60px;fill:#55752f" text-anchor="middle">families</text>
+	<text x="1722.60" y="2881.74" style="font-family:'Helvetica';font-size:129.60px;fill:#55752f" text-anchor="middle">may</text>
+	<text x="2311.20" y="3045.63" style="font-family:'Helvetica';font-size:129.60px;fill:#55752f" text-anchor="middle">feel</text>
+	<text x="2744.82" y="1754.63" style="font-family:'Helvetica';font-size:129.60px;fill:#E37E00" text-anchor="middle">help</text>
+	<text x="2918.57" y="2510.49" style="font-family:'Helvetica';font-size:129.60px;fill:#E37E00" text-anchor="middle">home</text>
+	<text x="2397.87" y="1366.23" style="font-family:'Helvetica';font-size:129.60px;fill:#E37E00" text-anchor="middle">financial</text>
+	<text x="1741.23" y="1584.66" style="font-family:'Helvetica';font-size:129.60px;fill:#6E8E84" text-anchor="middle">make</text>
+	<text x="1928.61" y="3024.03" style="font-family:'Helvetica';font-size:129.60px;fill:#6E8E84" text-anchor="middle">health</text>
+	<text x="1814.40" y="1352.73" style="font-family:'Helvetica';font-size:129.60px;fill:#6E8E84" text-anchor="middle">private</text>
+	<text x="1330.70" y="1895.84" style="font-family:'Helvetica';font-size:108.00px;fill:#90353b" text-anchor="middle">abuse</text>
+	<text x="1404.54" y="2815.86" style="font-family:'Helvetica';font-size:108.00px;fill:#90353b" text-anchor="middle">review</text>
+	<text x="3119.72" y="1800.39" style="font-family:'Helvetica';font-size:108.00px;fill:#90353b" text-anchor="middle">council</text>
+	<text x="3194.10" y="2254.26" style="font-family:'Helvetica';font-size:108.00px;fill:#90353b" text-anchor="middle">years</text>
+	<text x="3237.84" y="2135.73" style="font-family:'Helvetica';font-size:108.00px;fill:#90353b" text-anchor="middle">system</text>
+	<text x="1914.71" y="3147.02" style="font-family:'Helvetica';font-size:108.00px;fill:#55752f" text-anchor="middle">children</text>
+	<text x="1774.04" y="1221.92" style="font-family:'Helvetica';font-size:108.00px;fill:#55752f" text-anchor="middle">accommodation</text>
+	<text x="2903.31" y="2911.98" style="font-family:'Helvetica';font-size:108.00px;fill:#55752f" text-anchor="middle">reduce</text>
+	<text x="1857.06" y="3265.41" style="font-family:'Helvetica';font-size:108.00px;fill:#55752f" text-anchor="middle">domestic</text>
+	<text x="2431.49" y="1233.53" style="font-family:'Helvetica';font-size:108.00px;fill:#E37E00" text-anchor="middle">introduce</text>
+	<text x="2724.30" y="3058.59" style="font-family:'Helvetica';font-size:108.00px;fill:#E37E00" text-anchor="middle">property</text>
+	<text x="1601.24" y="3000.41" style="font-family:'Helvetica';font-size:108.00px;fill:#E37E00" text-anchor="middle">act</text>
+	<text x="1065.96" y="2082.54" style="font-family:'Helvetica';font-size:108.00px;fill:#E37E00" text-anchor="middle">service</text>
+	<text x="2895.08" y="2791.83" style="font-family:'Helvetica';font-size:108.00px;fill:#6E8E84" text-anchor="middle">legal</text>
+	<text x="3113.37" y="1913.66" style="font-family:'Helvetica';font-size:108.00px;fill:#6E8E84" text-anchor="middle">without</text>
+	<text x="2216.84" y="1109.60" style="font-family:'Helvetica';font-size:108.00px;fill:#6E8E84" text-anchor="middle">properties</text>
+	<text x="1059.21" y="2198.24" style="font-family:'Helvetica';font-size:108.00px;fill:#6E8E84" text-anchor="middle">tenants</text>
+	<text x="2443.50" y="3185.09" style="font-family:'Helvetica';font-size:108.00px;fill:#1A476f" text-anchor="middle">landlords</text>
+	<text x="1451.25" y="1541.19" style="font-family:'Helvetica';font-size:108.00px;fill:#1A476f" text-anchor="middle">call</text>
+	<text x="2963.39" y="1469.64" style="font-family:'Helvetica';font-size:108.00px;fill:#1A476f" text-anchor="middle">victims</text>
+	<text x="3180.60" y="2369.42" style="font-family:'Helvetica';font-size:108.00px;fill:#1A476f" text-anchor="middle">safe</text>
+	<text x="1109.84" y="2323.38" style="font-family:'Helvetica';font-size:86.40px;fill:#55752f" text-anchor="middle">access</text>
+	<text x="1276.16" y="2924.13" style="font-family:'Helvetica';font-size:86.40px;fill:#55752f" text-anchor="middle">planning</text>
+	<text x="1774.44" y="1450.34" style="font-family:'Helvetica';font-size:86.40px;fill:#55752f" text-anchor="middle">duty</text>
+	<text x="1064.34" y="1868.43" style="font-family:'Helvetica';font-size:86.40px;fill:#55752f" text-anchor="middle">face</text>
+	<text x="1042.47" y="2441.64" style="font-family:'Helvetica';font-size:86.40px;fill:#55752f" text-anchor="middle">law</text>
+	<text x="1022.22" y="2536.28" style="font-family:'Helvetica';font-size:86.40px;fill:#55752f" text-anchor="middle">care</text>
+	<text x="971.73" y="1739.37" style="font-family:'Helvetica';font-size:86.40px;fill:#55752f" text-anchor="middle">mental</text>
+	<text x="2316.20" y="3291.87" style="font-family:'Helvetica';font-size:86.40px;fill:#E37E00" text-anchor="middle">councils</text>
+	<text x="2961.77" y="1336.53" style="font-family:'Helvetica';font-size:86.40px;fill:#E37E00" text-anchor="middle">affordable</text>
+	<text x="3179.66" y="2652.38" style="font-family:'Helvetica';font-size:86.40px;fill:#E37E00" text-anchor="middle">need</text>
+	<text x="3204.09" y="1574.00" style="font-family:'Helvetica';font-size:86.40px;fill:#E37E00" text-anchor="middle">provide</text>
+	<text x="3175.07" y="2755.92" style="font-family:'Helvetica';font-size:86.40px;fill:#E37E00" text-anchor="middle">must</text>
+	<text x="2697.30" y="3312.39" style="font-family:'Helvetica';font-size:86.40px;fill:#E37E00" text-anchor="middle">charges</text>
+	<text x="2580.93" y="3406.08" style="font-family:'Helvetica';font-size:86.40px;fill:#E37E00" text-anchor="middle">rental</text>
+	<text x="3269.03" y="2010.86" style="font-family:'Helvetica';font-size:86.40px;fill:#6E8E84" text-anchor="middle">including</text>
+	<text x="3222.59" y="2544.78" style="font-family:'Helvetica';font-size:86.40px;fill:#6E8E84" text-anchor="middle">create</text>
+	<text x="1191.92" y="1587.90" style="font-family:'Helvetica';font-size:86.40px;fill:#6E8E84" text-anchor="middle">needs</text>
+	<text x="2900.48" y="1227.05" style="font-family:'Helvetica';font-size:86.40px;fill:#6E8E84" text-anchor="middle">veterans</text>
+	<text x="1060.70" y="2645.49" style="font-family:'Helvetica';font-size:86.40px;fill:#6E8E84" text-anchor="middle">often</text>
+	<text x="1014.12" y="2753.09" style="font-family:'Helvetica';font-size:86.40px;fill:#6E8E84" text-anchor="middle">country</text>
+	<text x="1155.87" y="1486.65" style="font-family:'Helvetica';font-size:86.40px;fill:#6E8E84" text-anchor="middle">pay</text>
+	<text x="1404.27" y="1397.55" style="font-family:'Helvetica';font-size:86.40px;fill:#1A476f" text-anchor="middle">income</text>
+	<text x="1470.69" y="3111.24" style="font-family:'Helvetica';font-size:86.40px;fill:#1A476f" text-anchor="middle">funding</text>
+	<text x="1739.88" y="1088.81" style="font-family:'Helvetica';font-size:86.40px;fill:#1A476f" text-anchor="middle">living</text>
+	<text x="2414.61" y="999.17" style="font-family:'Helvetica';font-size:86.40px;fill:#1A476f" text-anchor="middle">accessible</text>
+	<text x="2869.70" y="3160.65" style="font-family:'Helvetica';font-size:86.40px;fill:#1A476f" text-anchor="middle">right</text>
+	<text x="1405.49" y="3224.10" style="font-family:'Helvetica';font-size:86.40px;fill:#1A476f" text-anchor="middle">homeless</text>
+	<text x="2067.66" y="3384.08" style="font-family:'Helvetica';font-size:86.40px;fill:#90353b" text-anchor="middle">infrastructure</text>
+	<text x="3210.57" y="1678.35" style="font-family:'Helvetica';font-size:86.40px;fill:#90353b" text-anchor="middle">increase</text>
+	<text x="996.17" y="1962.80" style="font-family:'Helvetica';font-size:86.40px;fill:#90353b" text-anchor="middle">current</text>
+	<text x="2800.17" y="1106.22" style="font-family:'Helvetica';font-size:86.40px;fill:#90353b" text-anchor="middle">developments</text>
+	<text x="1953.72" y="987.15" style="font-family:'Helvetica';font-size:86.40px;fill:#90353b" text-anchor="middle">building</text>
+	<text x="2163.24" y="3474.53" style="font-family:'Helvetica';font-size:86.40px;fill:#90353b" text-anchor="middle">leaving</text>
+</svg>

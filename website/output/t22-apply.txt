@@ -1,0 +1,35 @@
+. tx classify message, model(complaints.gguf) generate(ft_)
+documents: 2000 (from message)
+
+       most |
+   probable |
+      class |
+(complaints |
+          ) |      Freq.     Percent        Cum.
+------------+-----------------------------------
+         no |      1,214       60.70       60.70
+        yes |        786       39.30      100.00
+------------+-----------------------------------
+      Total |      2,000      100.00
+
+. describe ft_*
+
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+----------------------------------------------------------------------------------------------------
+ft_no           double  %10.0g                probability of no (complaints)
+ft_yes          double  %10.0g                probability of yes (complaints)
+ft_class        byte    %10.0g     ft_class   most probable class (complaints)
+
+. tabulate ft_class truth if !gold
+
+      most |
+  probable |
+     class |
+(complaint |    is a complaint
+        s) |        no        yes |     Total
+-----------+----------------------+----------
+        no |       984          0 |       984 
+       yes |         0        616 |       616 
+-----------+----------------------+----------
+     Total |       984        616 |     1,600 

@@ -1,0 +1,88 @@
+. tx stm, dtm(m) k(11) prevalence(i.governing i.labour c.since2019) name(s11) generate(alt) frame(wo
+> rds11)
+documents: 2071   words: 7768   iterations: 63   (from text)
+
+  topic  share  words
+      1  0.053  landlords tenants clause new housing bill
+      2  0.056  safety residents building buildings government fire
+      3  0.102  bill government amendment baroness committee support
+      4  0.089  planning local development land infrastructure new
+      5  0.064  people support abuse victims police women
+      6  0.057  communities people new town towns can
+      7  0.149  housing homes social people affordable government
+      8  0.096  government people support year energy tax
+      9  0.082  people health many work children support
+     10  0.104  local funding government care services authorities
+     11  0.148  minister government people get can think
+
+. frame words11: list topic rank prob frex if rank <= 5, noobs sepby(topic)
+
+  +-----------------------------------------------+
+  | topic   rank             prob            frex |
+  |-----------------------------------------------|
+  |     1      1        landlords        landlord |
+  |     1      2          tenants       landlords |
+  |     1      3           clause         tenants |
+  |     1      4              new           lease |
+  |     1      5          housing         tenancy |
+  |-----------------------------------------------|
+  |     2      1           safety        cladding |
+  |     2      2        residents        grenfell |
+  |     2      3         building            fire |
+  |     2      4        buildings    leaseholders |
+  |     2      5       government     remediation |
+  |-----------------------------------------------|
+  |     3      1             bill        baroness |
+  |     3      2       government        guidance |
+  |     3      3        amendment        scrutiny |
+  |     3      4         baroness          bodies |
+  |     3      5        committee        reverend |
+  |-----------------------------------------------|
+  |     4      1         planning            land |
+  |     4      2            local        planning |
+  |     4      3      development   environmental |
+  |     4      4             land    biodiversity |
+  |     4      5   infrastructure     development |
+  |-----------------------------------------------|
+  |     5      1           people          asylum |
+  |     5      2          support        violence |
+  |     5      3            abuse          prison |
+  |     5      4          victims     immigration |
+  |     5      5           police         victims |
+  |-----------------------------------------------|
+  |     6      1      communities         coastal |
+  |     6      2           people           towns |
+  |     6      3              new             bus |
+  |     6      4             town         tourism |
+  |     6      5            towns        heritage |
+  |-----------------------------------------------|
+  |     7      1          housing      affordable |
+  |     7      2            homes           homes |
+  |     7      3           social           rough |
+  |     7      4           people        sleeping |
+  |     7      5       affordable    homelessness |
+  |-----------------------------------------------|
+  |     8      1       government         pension |
+  |     8      2           people         poverty |
+  |     8      3          support          credit |
+  |     8      4             year       allowance |
+  |     8      5           energy             tax |
+  |-----------------------------------------------|
+  |     9      1           people           armed |
+  |     9      2           health          forces |
+  |     9      3             many         defence |
+  |     9      4             work        veterans |
+  |     9      5         children          mental |
+  |-----------------------------------------------|
+  |    10      1            local         funding |
+  |    10      2          funding            care |
+  |    10      3       government          skills |
+  |    10      4             care              gp |
+  |    10      5         services         schools |
+  |-----------------------------------------------|
+  |    11      1         minister           think |
+  |    11      2       government           thing |
+  |    11      3           people             lot |
+  |    11      4              get          things |
+  |    11      5              can          saying |
+  +-----------------------------------------------+

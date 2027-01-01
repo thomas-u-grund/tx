@@ -22,3 +22,9 @@ tx freq, dtm(d) top(8)
 tx dtm, name(e) tokens(st) mindocfreq(5) maxdocprop(.9)
 tx freq, dtm(e) top(8)
 tx dir
+*@ zipf
+tx plot zipf, dtm(b)
+graph export t03-zipf.svg, replace
+*@ tree
+tx plot wordtree "we must", tokens(all) depth(4)
+graph export t03-tree.svg, replace

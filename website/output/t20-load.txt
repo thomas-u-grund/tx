@@ -1,0 +1,33 @@
+. tx webuse housing_sample, clear
+(Random sample of 3,000 from housing.dta (seed 20261228; OPL v3.0))
+data: 3000 observations, 19 variables
+
+. keep if kind == 1 & inlist(party, "Con", "Lab")
+(908 observations deleted)
+
+. generate since2019 = year - 2019
+
+. label variable since2019 "years since 2019"
+
+. generate byte labour = party == "Lab"
+
+. generate byte governing = (party == "Con" & date < td(5jul2024)) | (party == "Lab" & date >= td(5j
+> ul2024))
+
+. label define lab 0 "Conservative" 1 "Labour"
+
+. label values labour lab
+
+. label define gov 0 "In opposition" 1 "In government"
+
+. label values governing gov
+
+. tabulate labour governing
+
+             |       governing
+      labour | In opposi  In govern |     Total
+-------------+----------------------+----------
+Conservative |       236        790 |     1,026 
+      Labour |       507        559 |     1,066 
+-------------+----------------------+----------
+       Total |       743      1,349 |     2,092 

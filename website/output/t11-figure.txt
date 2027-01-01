@@ -1,0 +1,76 @@
+. tx webuse messages, clear
+(Invented customer messages)
+data: 2000 observations, 5 variables
+
+. tx gold sample, n(300) generate(gold) seed(1)
+300 of 2000 documents drawn for hand coding (gold); probabilities in gold_p
+
+. generate byte hand = truth if gold
+(1,700 missing values generated)
+
+. generate byte auto = 0
+
+. foreach w in refund broken crash terrible useless angry {
+  2.     replace auto = 1 if strpos(lower(message), "`w'")
+  3. }
+(91 real changes made)
+(102 real changes made)
+(67 real changes made)
+(52 real changes made)
+(82 real changes made)
+(52 real changes made)
+
+. tempname p
+
+. tempfile res
+
+. postfile `p' str30 which double(b se) using `res'
+
+. quietly regress truth premium, vce(robust)
+
+. post `p' ("truth (normally unknown)") (_b[premium]) (_se[premium])
+
+. quietly regress auto premium, vce(robust)
+
+. post `p' ("word list, uncorrected") (_b[premium]) (_se[premium])
+
+. quietly tx dsl regress auto premium, gold(hand)
+
+. post `p' ("word list, corrected: dsl") (_b[premium]) (_se[premium])
+
+. quietly tx ppi regress auto premium, gold(hand) nocompare
+
+. post `p' ("word list, corrected: ppi") (_b[premium]) (_se[premium])
+
+. postclose `p'
+
+. preserve
+
+. use `res', clear
+
+. generate lo = b - 1.96*se
+
+. generate hi = b + 1.96*se
+
+. generate row = 5 - _n
+
+. list which b lo hi, noobs
+
+  +---------------------------------------------------------------+
+  |                     which           b          lo          hi |
+  |---------------------------------------------------------------|
+  |  truth (normally unknown)    .1494836    .1059837    .1929835 |
+  |    word list, uncorrected   -.1344747   -.1695659   -.0993835 |
+  | word list, corrected: dsl   .14292685    .0109375    .2749162 |
+  | word list, corrected: ppi   .11754329    .0078059    .2272807 |
+  +---------------------------------------------------------------+
+
+. twoway (rcap lo hi row, horizontal) (scatter row b), ylabel(4 "truth (normally unknown)" 3 "word l
+> ist, uncorrected" 2 "corrected: dsl" 1 "corrected: ppi", angle(0)) ytitle("") xtitle("difference i
+> n complaints, premium minus others") legend(off) xline(0, lpattern(dash))
+
+. graph export t11-figure.svg, replace
+(file t11-figure.svg not found)
+file t11-figure.svg saved as SVG format
+
+. restore

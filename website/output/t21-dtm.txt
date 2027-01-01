@@ -1,0 +1,22 @@
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(5) drop(government parliament petition
+>  uk people house believe think want can)
+dtm m: 196 documents, 513 terms,  94.2% empty cells (from text)
+
+. tx freq, dtm(m) top(12)
+
+  +-----------------------------------+
+  |     term   count   docfreq   rank |
+  |-----------------------------------|
+  |  housing     365       184      1 |
+  |  support      94        54      2 |
+  |    homes      91        57      3 |
+  |   social      89        48      4 |
+  |    local      77        43      5 |
+  |     many      71        61      6 |
+  |   public      65        44      7 |
+  |      new      59        40      8 |
+  |      tax      59        25      8 |
+  | services      57        38     10 |
+  |     rent      56        27     11 |
+  | national      55        33     12 |
+  +-----------------------------------+

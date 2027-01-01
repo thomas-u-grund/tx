@@ -51,3 +51,32 @@ predict p, pr
 generate byte auto5 = p > .5
 tx validate auto5 truth if !gold & premium
 regress auto5 premium if !gold, vce(robust)
+*@ figure
+tx webuse messages, clear
+tx gold sample, n(300) generate(gold) seed(1)
+generate byte hand = truth if gold
+generate byte auto = 0
+foreach w in refund broken crash terrible useless angry {
+    replace auto = 1 if strpos(lower(message), "`w'")
+}
+tempname p
+tempfile res
+postfile `p' str30 which double(b se) using `res'
+quietly regress truth premium, vce(robust)
+post `p' ("truth (normally unknown)") (_b[premium]) (_se[premium])
+quietly regress auto premium, vce(robust)
+post `p' ("word list, uncorrected") (_b[premium]) (_se[premium])
+quietly tx dsl regress auto premium, gold(hand)
+post `p' ("word list, corrected: dsl") (_b[premium]) (_se[premium])
+quietly tx ppi regress auto premium, gold(hand) nocompare
+post `p' ("word list, corrected: ppi") (_b[premium]) (_se[premium])
+postclose `p'
+preserve
+use `res', clear
+generate lo = b - 1.96*se
+generate hi = b + 1.96*se
+generate row = 5 - _n
+list which b lo hi, noobs
+twoway (rcap lo hi row, horizontal) (scatter row b), ylabel(4 "truth (normally unknown)" 3 "word list, uncorrected" 2 "corrected: dsl" 1 "corrected: ppi", angle(0)) ytitle("") xtitle("difference in complaints, premium minus others") legend(off) xline(0, lpattern(dash))
+graph export t11-figure.svg, replace
+restore

@@ -1,0 +1,25 @@
+. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(5) drop(hon noble friend friends lord 
+> lords lady gentleman member members rt mr)
+dtm m: 2071 documents, 7768 terms,  97.9% empty cells (from text)
+
+. tx freq, dtm(m) top(15)
+
+  +-------------------------------------+
+  |       term   count   docfreq   rank |
+  |-------------------------------------|
+  | government   4,852     1,335      1 |
+  |    housing   4,788     2,070      2 |
+  |     people   3,898     1,101      3 |
+  |      local   3,855     1,082      4 |
+  |        can   3,183     1,167      5 |
+  |       need   2,520     1,024      6 |
+  |        new   2,463       901      7 |
+  |    support   2,240       853      8 |
+  |       also   2,117       949      9 |
+  |       many   2,035       878     10 |
+  |      homes   2,031       692     11 |
+  |       work   1,955       836     12 |
+  |   minister   1,929       845     13 |
+  |      right   1,907       883     14 |
+  |        one   1,882       887     15 |
+  +-------------------------------------+

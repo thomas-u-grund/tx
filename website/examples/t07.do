@@ -16,3 +16,10 @@ tx map d1-d10, generate(x y) method(tsne) perplexity(10)
 keep if year >= 1900
 tx plot map x y, over(party) label(president) title("Speeches that use similar words lie close")
 graph export t07-map.svg, replace
+*@ ca
+tx webuse inaugural, clear
+keep if year >= 1945
+tx dtm, name(ca) stopwords(english) numbers(drop) mindocfreq(5) replace
+tx ca, dtm(ca) frame(cawords) generate(axis) replace
+tx plot ca, frame(cawords) generate(axis) label(docid) top(15)
+graph export t07-ca.svg, replace

@@ -1,0 +1,43 @@
+<h1>Tutorial {{tut:petitions}}: From a website to results with tx gleanly</h1>
+<p class="lead">Collect texts from the web, check what you got, and analyse it. No key or account is needed.</p>
+
+<h2 id="use">What this is good for</h2>
+<p>Most projects start without a dataset. <code>tx gleanly</code> collects texts from many public sources and declares them for <code>tx</code>. The page <a href="collect.html">on collecting</a> lists the sources and their keys. Here we use petitions to the UK Parliament: public texts with the number of people who signed, and no names of persons who wrote or signed them. The data contain Parliamentary information licensed under the Open Parliament Licence v3.0.</p>
+<div class="note"><p>The collection is live. The numbers below are those of the day this page was built; yours will differ. That is why you save what you collected and analyse the saved file.</p></div>
+
+<h2 id="collect">1. Collect, and save at once</h2>
+{{log:t21-collect}}
+<p>Note the last line: the collection stopped at <code>limit(300)</code>, and there is more. What you have is not "all petitions on housing". Report how you collected, with the search words, the limit and the date.</p>
+
+<h2 id="look">2. See what came back</h2>
+<p>Every source gives the same variables. Which of them are filled depends on the source. For petitions, <code>likes</code> holds the number of signatures.</p>
+{{log:t21-look}}
+<p>Signatures are very uneven: half of the petitions have a few hundred or fewer, a handful have tens of thousands. Means will mislead, so use medians and logs.</p>
+{{log:t21-read}}
+
+<h2 id="relevant">3. Is it what you asked for?</h2>
+<p>A search engine decides what matches, and it is generous. Check with your own words. Be exact: <code>hous*</code> would also match the <i>House</i> of Commons.</p>
+{{log:t21-relevant}}
+<p>Many of the 300 use none of the housing words. We keep the others. This rule is a choice: it drops a petition on housing that says "dwellings", and keeps one that mentions homes in passing. Read some of both sides before you rely on it.</p>
+
+<h2 id="count">4. Count words</h2>
+{{log:t21-dtm}}
+{{log:t21-cloud}}
+<figure><img src="t21-cloud.svg" alt="Frequent words in the petitions kept."><figcaption>Frequent words in the petitions kept.</figcaption></figure>
+
+<h2 id="topics">5. Find themes</h2>
+<p>Petitions are short and there are fewer than 200, which is little for a topic model. Use it to sort and browse, not to measure. <code>seed()</code> makes the run repeatable.</p>
+{{log:t21-topics}}
+{{log:t21-docs}}
+<p>Name the topics only after reading the petitions that score highest on each. Try another seed and another number of topics, and see which themes come back.</p>
+
+<h2 id="signatures">6. Do some themes attract more signatures?</h2>
+{{log:t21-signatures}}
+{{log:t21-graph}}
+<figure><img src="t21-box.svg" alt="Signatures by main topic, on a log scale."><figcaption>Signatures by main topic, on a log scale.</figcaption></figure>
+<p>The joint test does not reject that all topics attract the same. One coefficient on its own looks different, but it is one of five comparisons, so do not build on it. Even a clear difference would not show that a theme <i>causes</i> signatures: campaigns, news and timing all matter.</p>
+
+<h2 id="keep">7. Keep it, and collect again later</h2>
+{{log:t21-again}}
+<p>Keep the raw file as you collected it (<code>petitions_raw.dta</code>) and do your selecting in the do-file. To update later, collect into a new file with a new date; do not overwrite the old one, because petitions close and disappear and signature counts change.</p>
+<p>For other sources, read <a href="collect.html">what each one allows and needs</a> first. Posts and comments hold personal data: collect only what your question needs, store it safely, and check your institution's rules.</p>

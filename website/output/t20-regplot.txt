@@ -1,0 +1,25 @@
+. margins governing#labour
+
+Adjusted predictions                                     Number of obs = 2,071
+Model VCE: Robust
+
+Expression: Linear prediction, predict()
+
+---------------------------------------------------------------------------------------------
+                            |            Delta-method
+                            |     Margin   std. err.      t    P>|t|     [95% conf. interval]
+----------------------------+----------------------------------------------------------------
+           governing#labour |
+In opposition#Conservative  |   .0059647   .0006811     8.76   0.000     .0046275    .0073019
+      In opposition#Labour  |   .0048537   .0004488    10.81   0.000     .0039725    .0057349
+In government#Conservative  |   .0057389     .00049    11.71   0.000     .0047769    .0067009
+      In government#Labour  |   .0052883   .0005157    10.25   0.000     .0042758    .0063008
+---------------------------------------------------------------------------------------------
+
+. marginsplot, name(mp, replace)
+
+Variables that uniquely identify margins: governing labour
+
+. graph export t20-supply.svg, replace
+(file t20-supply.svg not found)
+file t20-supply.svg saved as SVG format

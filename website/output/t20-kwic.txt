@@ -1,0 +1,14 @@
+. tx token, name(w)
+tokens w: 2071 documents, 1113303 tokens, 25511 types (from text)
+
+. tx kwic "supply", tokens(w) window(6) n(8)
+303 matches in 208 documents
+24            statement. This has amended land  supply  policies for Oxfordshire, and the
+33                 the experts whom we fund to  supply  us with this information. Even if
+33           n the west midlands manufacturing  supply  chain, which has delivered the se
+716          amme to help raise annual housing  supply  to 300,000 by the mid-2020s; the
+716           decarbonisation of our mains gas  supply  ; and, finally, we will introduce
+954               to rip up the five-year land  supply  and to challenge councils and com
+1291          and deregulation over protecting  supply  chains and jobs in this country
+1307         ful difference to overall housing  supply  . In March 2018, the Government a
+(first 8 shown; all are in frame() if given)

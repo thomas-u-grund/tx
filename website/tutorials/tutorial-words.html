@@ -59,6 +59,15 @@
 <p><code>tx dir</code> lists what you have built. Names let you keep several versions side by side and compare results.</p>
 <p>Trimming here removes most of the columns, and it changes the frequent words too. <code>maxdocprop(.9)</code> drops every word found in more than 90 percent of the speeches, so <i>nation</i>, <i>govern</i> and <i>peopl</i>, the three most frequent stems before, are gone. For inaugural addresses that may be exactly what you do not want. Look at the list after trimming, and report the thresholds you used. A good habit is to repeat your main result with and without stemming and trimming, and to say whether it survives.</p>
 
+<h2 id="shape">The shape of a vocabulary</h2>
+<p>In any collection a few words occur very often and most occur rarely. Plot each word's count against its rank, both on log scales:</p>
+{{log:t03-zipf}}
+<figure><img src="t03-zipf.svg" alt="A few words are very frequent; thousands occur once or twice."><figcaption>A few words are very frequent; thousands occur once or twice.</figcaption></figure>
+<p>This is why rare words are usually trimmed, and why the most frequent words say little.</p>
+<p>A <b>word tree</b> shows what follows a phrase:</p>
+{{log:t03-tree}}
+<figure><img src="t03-tree.svg" alt="What follows we must in the inaugural addresses."><figcaption>What follows <i>we must</i> in the inaugural addresses.</figcaption></figure>
+
 <h2 id="export">Your own analysis on the counts</h2>
 <p><code>tx dtm</code> can also build the matrix straight from the texts, with the same options as <code>tx token</code>. To run your own analysis on the counts, export them. <code>mindocfreq(3)</code> below keeps words that occur in at least 3 documents, <code>maxdocprop(.9)</code> drops words found in more than 90% of them, and "empty cells" is the share of zeros. Each exported row is one word in one document:</p>
 {{log:prepare-dtm}}

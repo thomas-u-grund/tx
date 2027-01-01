@@ -1,0 +1,44 @@
+<h1>Tutorial {{tut:local-models}}: Models on your own computer, step by step</h1>
+<p class="lead">Sort texts into categories you name, see why, group them by meaning, train your own classifier, and put places on a map.</p>
+
+<h2 id="use">What this is good for</h2>
+<p>A <b>language model</b> reads meaning better than counting words does. These models run on your computer, so the texts stay with you. Each is downloaded once. Tutorial {{tut:models}} gives the overview; this one walks through the steps. The comments and messages used here are <b>invented</b>, and far tidier than real ones, so expect less from your own.</p>
+
+<h2 id="setup">1. Get two models</h2>
+<p>You need the packages once (<code>tx install</code>). Then fetch a model for document vectors and one for categories you name yourself.</p>
+{{log:t22-setup}}
+
+<h2 id="zero">2. Categories without training: <code>tx classify</code></h2>
+<p>This is called <b>zero-shot</b> classification. Write the categories in plain words, and a <code>template()</code> that turns each into a sentence.</p>
+{{log:t22-zero}}
+<p>The model always picks one of your categories, also when none fits. Check a sample by hand before you count.</p>
+
+<h2 id="explain">3. Why this category? <code>tx explain</code></h2>
+<p>Each word is left out in turn, to see how much the probability changes.</p>
+{{log:t22-explain}}
+<p>Here <i>library</i> carries the decision. The weights describe this model on this text; they are not reasons in the human sense.</p>
+
+<h2 id="topics">4. Groups by meaning: <code>tx topics</code></h2>
+{{log:t22-topics}}
+{{log:t22-topicsread}}
+<p><code>stability()</code> says how often further runs group the documents the same way. A value around 0.7 means a good part would change, so treat the groups as a first sort. The words <i>answers</i>, <i>letters</i> and <i>months</i> come from stock phrases in these invented comments: real texts have such phrases too.</p>
+
+<h2 id="finetune">5. Train on your own codes: <code>tx finetune</code></h2>
+<p>Code a random sample by hand, then adapt the model to your codes. Here 400 of 2,000 messages are coded. It runs on the processor and takes a few minutes at most for this size.</p>
+{{log:t22-finetune}}
+{{log:t22-apply}}
+<div class="warn"><p><b>Do not expect 100%.</b> These messages are made from a small set of phrases. With real texts, such a figure would suggest that the answer leaked into the text. Check a model on documents that played no part in training or in choosing it, and see Tutorial {{tut:trust}} before you use the codes in a regression.</p></div>
+
+<h2 id="places">6. Places on a map: <code>tx annotate</code> and <code>tx geocode</code></h2>
+<p>First find the names of places in speeches of the UK Parliament.</p>
+{{log:t22-places}}
+<p><code>tx</code> brings no list of places. <a href="https://www.geonames.org/">GeoNames</a> offers one free (licence CC BY 4.0: name it when you use the coordinates).</p>
+{{log:t22-gazetteer}}
+{{log:t22-geocode}}
+{{log:t22-map}}
+<figure><img src="t22-map.svg" alt="Places in Great Britain named in the speeches; larger circles were named more often."><figcaption>Places in Great Britain named in the speeches; larger circles were named more often.</figcaption></figure>
+<p><b>Check the frequent names.</b> <i>Kensington</i> is placed near latitude 53, which is the one in Liverpool; the speakers very likely mean the one in London. The file holds towns only, so <i>England</i> or <i>Scotland</i> are not placed as countries. Correct such cases by hand before you count or map.</p>
+
+<h2 id="other">7. Other languages and typing errors</h2>
+{{log:t22-other}}
+<p><code>tx language</code> looks for common small words, so very short texts are often wrong. <code>tx spell</code> suggests corrections and changes nothing.</p>

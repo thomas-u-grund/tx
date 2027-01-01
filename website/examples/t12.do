@@ -30,3 +30,10 @@ nwfromedge from to weight, name(words) undirected
 nwplot words, lab layout(stress, lgc) labelopt(mlabsize(small)) nodefactor(0.7)
 graph export t12-words.svg, replace
 frame change default
+*@ map
+tx webuse inaugural, clear
+tx token, name(w) stopwords(english) numbers(drop) replace
+tx vectors, tokens(w) frame(v2) map
+* labels for the most frequent words only, so that they can be read
+frame v2: twoway scatter y x if count >= 120, msymbol(none) mlabel(word) mlabposition(0) mlabsize(vsmall) xtitle("") ytitle("") xlabel(none) ylabel(none)
+graph export t12-map.svg, replace

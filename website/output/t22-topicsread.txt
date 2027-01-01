@@ -1,0 +1,43 @@
+. gsort topic -close
+
+. by topic: list comment if _n <= 2, noobs string(75)
+
+----------------------------------------------------------------------------------------------------
+-> topic = 1: broken park like months also
+
+  +-------------------------------------------------------------------------------+
+  | comment                                                                       |
+  |-------------------------------------------------------------------------------|
+  | The road outside our house has a broken surface and it has been like this f.. |
+  | The pavement on our street has a broken surface especially for older people.  |
+  +-------------------------------------------------------------------------------+
+
+----------------------------------------------------------------------------------------------------
+-> topic = 2: bus answers letters nobody new
+
+  +---------------------------------------------------------------------+
+  |                                                             comment |
+  |---------------------------------------------------------------------|
+  |         The bus stop costs too much and nobody answers our letters. |
+  | The bus never arrives on time and it has been like this for months. |
+  +---------------------------------------------------------------------+
+
+----------------------------------------------------------------------------------------------------
+-> topic = 3: library open sundays computers place
+
+  +----------------------------------------------------------------------------+
+  |                                                                    comment |
+  |----------------------------------------------------------------------------|
+  | Our local library branch needs more computers especially for older people. |
+  |     The library needs more computers and it has been like this for months. |
+  +----------------------------------------------------------------------------+
+
+----------------------------------------------------------------------------------------------------
+-> topic = .
+
+  +--------------------------------------------------------------------+
+  |                                                            comment |
+  |--------------------------------------------------------------------|
+  | The reading room closes far too early especially for older people. |
+  |                     The car park entrance floods after every rain. |
+  +--------------------------------------------------------------------+

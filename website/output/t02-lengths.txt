@@ -1,0 +1,20 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. tx set
+text variable: speech
+  document id: docid
+    documents: 60  (blank: 0)
+
+. tx stats
+documents: 60 (from speech)
+  mean tx_words              2342.78
+  mean tx_sentences            90.85
+  mean tx_flesch               43.80
+
+. scatter tx_words year, ytitle("words in the speech") xtitle("year")
+
+. graph export t02-lengths.svg, replace
+(file t02-lengths.svg not found)
+file t02-lengths.svg saved as SVG format

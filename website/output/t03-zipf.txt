@@ -1,0 +1,5 @@
+. tx plot zipf, dtm(b)
+
+. graph export t03-zipf.svg, replace
+(file t03-zipf.svg not found)
+file t03-zipf.svg saved as SVG format

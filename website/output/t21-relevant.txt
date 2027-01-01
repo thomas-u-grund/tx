@@ -1,0 +1,44 @@
+. * the search matched more than we meant: how many petitions use a housing word?
+. tx set text, id(id)
+text variable: text
+  document id: id
+    documents: 300  (blank: 0)
+
+. tx find "housing" "rent" "rents" "renter*" "tenan*" "landlord*" "homes" "homeless*" "mortgage*", g
+> enerate(onhousing)
+documents searched: 300 (from text)
+  pattern                          documents   matches
+  housing                                184       366
+  rent                                    28        58
+  rents                                    9        10
+  renter*                                  7        10
+  tenan*                                  28        53
+  landlord*                               18        48
+  homes                                   57        91
+  homeless*                               28        49
+  mortgage*                               12        19
+documents that count: 196
+
+. tabulate onhousing
+
+   tx find: |
+ any of the |
+   patterns |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |        104       34.67       34.67
+          1 |        196       65.33      100.00
+------------+-----------------------------------
+      Total |        300      100.00
+
+. list title if !onhousing in 1/5, noobs string(75)
+
+  +-------------------------------------------------------------------------------+
+  | title                                                                         |
+  |-------------------------------------------------------------------------------|
+  | Shut the migrant hotels down now and deport illegal migrants housed there     |
+  | End testing on dogs and other animals for development of products for human.. |
+  | Require asylum seekers & foreign criminals to be detained on remote UK isla.. |
+  +-------------------------------------------------------------------------------+
+
+. keep if onhousing
+(104 observations deleted)

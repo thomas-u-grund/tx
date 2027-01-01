@@ -34,6 +34,11 @@
 tx stats question1
 tx sentiment question2, generate(q2_)</pre>
 
+<h2 id="check">Look at what you loaded</h2>
+<p>After an import, plot the length of each text. Empty files, cut-off cells and texts that ran together show up as odd points.</p>
+{{log:t02-lengths}}
+<figure><img src="t02-lengths.svg" alt="Words in each inaugural address. The long one of 1841 and the very short one of 1793 are real."><figcaption>Words in each inaugural address. The long one of 1841 and the very short one of 1793 are real.</figcaption></figure>
+
 <h2 id="save">Save everything in one file</h2>
 <p><code>tx save</code> with the option <code>data</code> writes the data, the <code>tx set</code> declaration and any stored objects to one <code>.txdta</code> file.</p>
 {{log:t02-save}}

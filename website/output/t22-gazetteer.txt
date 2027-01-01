@@ -1,0 +1,10 @@
+. copy "https://download.geonames.org/export/dump/cities15000.zip" cities15000.zip, replace
+(file cities15000.zip not found)
+
+. unzipfile cities15000.zip, replace
+    inflating: cities15000.txt
+
+successfully unzipped cities15000.zip to current directory
+total processed:  1
+        skipped:  0
+      extracted:  1

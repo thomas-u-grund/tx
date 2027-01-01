@@ -1,0 +1,44 @@
+. tx webuse housing_sample, clear
+(Random sample of 3,000 from housing.dta (seed 20261228; OPL v3.0))
+data: 3000 observations, 19 variables
+
+. keep in 1/400
+(2,600 observations deleted)
+
+. tx set text, id(doc)
+text variable: text
+  document id: doc
+    documents: 400  (blank: 0)
+
+. tx token, name(w) nolower punct
+tokens w: 400 documents, 239893 tokens, 13203 types (from text)
+
+. tx annotate, tokens(w) tagger(english) entities(ents) replace
+frame ents: 4132 names
+
+. frame ents: keep if kind == "place"
+(2,301 observations deleted)
+
+. frame change ents
+
+. contract name
+
+. gsort -_freq name
+
+. list in 1/10, noobs
+
+  +--------------------------+
+  |             name   _freq |
+  |--------------------------|
+  |               UK     156 |
+  |           London      77 |
+  |          England      76 |
+  |               EU      63 |
+  |         Scotland      56 |
+  |--------------------------|
+  |          Britain      54 |
+  |            Wales      44 |
+  |   United Kingdom      30 |
+  | Northern Ireland      29 |
+  |         Cornwall      24 |
+  +--------------------------+

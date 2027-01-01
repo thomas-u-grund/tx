@@ -1,0 +1,17 @@
+. gsort -signatures
+
+. list title signatures in 1/8, noobs string(75)
+
+  +------------------------------------------------------------------------------------------+
+  | title                                                                           signat~s |
+  |------------------------------------------------------------------------------------------|
+  | Shut the migrant hotels down now and deport illegal migrants housed there         257442 |
+  | End testing on dogs and other animals for development of products for human..     121854 |
+  | Commission a full Independent Review of Council Tax and Stamp Duty                101910 |
+  | Require asylum seekers & foreign criminals to be detained on remote UK isla..      38032 |
+  | Review anti-discrimination laws to strengthen trans women & LGBTQ+ protecti..      28300 |
+  |------------------------------------------------------------------------------------------|
+  | Disapprove the draft Equality Act 2010 guidance laid on 21 May 2026                27997 |
+  | Protect the Right to Live Without a Digital ID                                     23067 |
+  | Ban the sale and consumption of alcohol in House of Commons venues                 20753 |
+  +------------------------------------------------------------------------------------------+

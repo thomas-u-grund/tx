@@ -1,0 +1,58 @@
+. tx lda, dtm(m) k(6) method(gibbs) alpha(0.1) seed(1) generate(topic) frame(words) replace
+documents: 196   words: 513   iterations: 1000   (from text)
+
+  topic  share  words
+      1  0.185  housing homes new local planning infrastructure
+      2  0.144  abuse support victims domestic housing fund
+      3  0.177  housing rent property landlords properties tax
+      4  0.204  housing social local accommodation home homes
+      5  0.161  housing tax public costs asylum living
+      6  0.129  housing children veterans health act public
+
+. frame words: list topic rank prob frex if rank <= 6, noobs sepby(topic)
+
+  +------------------------------------------------+
+  | topic   rank             prob             frex |
+  |------------------------------------------------|
+  |     1      1          housing         planning |
+  |     1      2            homes     developments |
+  |     1      3              new   infrastructure |
+  |     1      4            local            green |
+  |     1      5         planning           houses |
+  |     1      6   infrastructure         building |
+  |------------------------------------------------|
+  |     2      1            abuse            abuse |
+  |     2      2          support          victims |
+  |     2      3          victims         domestic |
+  |     2      4         domestic             care |
+  |     2      5          housing             safe |
+  |     2      6             fund        education |
+  |------------------------------------------------|
+  |     3      1          housing         property |
+  |     3      2             rent        landlords |
+  |     3      3         property       properties |
+  |     3      4        landlords          charges |
+  |     3      5       properties           rental |
+  |     3      6              tax            stamp |
+  |------------------------------------------------|
+  |     4      1          housing           social |
+  |     4      2           social       accessible |
+  |     4      3            local    accommodation |
+  |     4      4    accommodation         councils |
+  |     4      5             home           change |
+  |     4      6            homes             home |
+  |------------------------------------------------|
+  |     5      1          housing           asylum |
+  |     5      2              tax              nhs |
+  |     5      3           public      immigration |
+  |     5      4            costs         citizens |
+  |     5      5           asylum           living |
+  |     5      6           living          illegal |
+  |------------------------------------------------|
+  |     6      1          housing         veterans |
+  |     6      2         children         children |
+  |     6      3         veterans         military |
+  |     6      4           health        protected |
+  |     6      5              act           mental |
+  |     6      6           public           status |
+  +------------------------------------------------+

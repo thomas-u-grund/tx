@@ -7,7 +7,7 @@ text <- gsub("[[:space:]]+", " ", as.character(data_corpus_inaugural))
 write.csv(data.frame(id = seq_along(text), text = text), "docs.csv", row.names = FALSE)
 writeLines(c("clear all", sprintf('adopath ++ "%s/ado"', repo), sprintf('adopath ++ "%s/plugins/macos"', repo),
   "import delimited using docs.csv, clear varnames(1) stringcols(2) bindquote(strict) maxquotedrows(unlimited)", "tx set text, id(id)",
-  "tx reshape, by(sentence) frame(s)", "frame s: export delimited id part text using out.csv, replace", "exit, clear STATA"), "run.do")
+  "tx reshape, unit(sentence) frame(s)", "frame s: export delimited id part text using out.csv, replace", "exit, clear STATA"), "run.do")
 system2(stata, c("-b", "do", "run.do"))
 if (!file.exists("out.csv")) stop("Stata run failed; see ", file.path(work, "run.log"))
 x <- read.csv("out.csv")

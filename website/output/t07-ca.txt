@@ -1,0 +1,22 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. keep if year >= 1945
+(39 observations deleted)
+
+. tx dtm, name(ca) stopwords(english) numbers(drop) mindocfreq(5) replace
+dtm ca: 21 documents, 717 terms,  58.5% empty cells (from speech)
+
+. tx ca, dtm(ca) frame(cawords) generate(axis) replace
+documents: 21   words: 717   dimensions: 2
+
+  dimension  singular value   share of inertia
+          1          0.3951             0.098
+          2          0.3473             0.076
+
+. tx plot ca, frame(cawords) generate(axis) label(docid) top(15)
+
+. graph export t07-ca.svg, replace
+(file t07-ca.svg not found)
+file t07-ca.svg saved as SVG format

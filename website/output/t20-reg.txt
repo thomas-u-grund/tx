@@ -1,0 +1,24 @@
+. regress d_supply i.governing##i.labour, vce(cluster memberid)
+
+Linear regression                               Number of obs     =      2,071
+                                                F(3, 699)         =       0.90
+                                                Prob > F          =     0.4432
+                                                R-squared         =     0.0018
+                                                Root MSE          =     .00929
+
+                                      (Std. err. adjusted for 700 clusters in memberid)
+---------------------------------------------------------------------------------------
+                      |               Robust
+             d_supply | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+----------------------+----------------------------------------------------------------
+            governing |
+       In government  |  -.0002258   .0008284    -0.27   0.785    -.0018523    .0014007
+                      |
+               labour |
+              Labour  |   -.001111   .0008157    -1.36   0.174    -.0027124    .0004905
+                      |
+     governing#labour |
+In government#Labour  |   .0006604    .000989     0.67   0.505    -.0012813    .0026021
+                      |
+                _cons |   .0059647   .0006811     8.76   0.000     .0046275    .0073019
+---------------------------------------------------------------------------------------

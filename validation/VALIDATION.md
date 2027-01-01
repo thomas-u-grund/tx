@@ -97,6 +97,20 @@ The 26 December spike (`spikes/ppi/README.md`) records agreement of the prototyp
 package is not installed now. The R code used here (`scripts/infer_check.R`) was written from the published formulas and tx's
 documented convention, so it shows that two codings of the same formulas agree, not that a third party confirms them.
 
+## Added 2027-01-01
+
+The full figures are in `results/packages_check.txt`. Where this differs from the text above (written before these
+packages were installed), this section is the newer one.
+
+| What | Against | Result |
+|---|---|---|
+| seeded and keyword topics | `seededlda`, `keyATM` | shares correlate 1.000 and 0.998 (made-up data with a known truth) |
+| `tx embedreg` | `conText` | coefficients differ by less than 2e-8 |
+| latent semantic scaling | `LSX` | same positions |
+| `tx sentiment` | `vaderSentiment` | compound score identical on 5,374 sentences |
+| `tx sentiment, lexicon()` | `sentimentr` | 94.8% of sentences equal; the rest mostly hyphenated words |
+| English tagger | `udpipe` | 92.7% against 93.7% of test words right |
+
 ## Without any independent check
 
 Only tx's own tests (or nothing) stand behind these. "Script exists" means a reference script is in `tests/reference` but its

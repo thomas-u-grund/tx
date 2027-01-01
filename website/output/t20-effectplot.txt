@@ -1,0 +1,5 @@
+. tx plot effects, topic(1 2 6 7 8)
+
+. graph export t20-effects.svg, replace
+(file t20-effects.svg not found)
+file t20-effects.svg saved as SVG format

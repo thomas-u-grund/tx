@@ -1,0 +1,48 @@
+. clear
+
+. input str80 text
+
+                                                                                 text
+  1. "The rent went up agian and nobody answers my emails."
+  2. "Die Miete ist wieder gestiegen und niemand antwortet."
+  3. "Le loyer a encore augmente et personne ne repond."
+  4. "Our goverment must recieve these complaints seperately."
+  5. end
+
+. generate id = _n
+
+. tx set text, id(id)
+text variable: text
+  document id: id
+    documents: 4  (blank: 0)
+
+. tx language, generate(lang)
+documents: 4   with a language: 4
+
+. list lang text, noobs string(60)
+
+  +----------------------------------------------------------------+
+  | lang                                                      text |
+  |----------------------------------------------------------------|
+  |   en      The rent went up agian and nobody answers my emails. |
+  |   de     Die Miete ist wieder gestiegen und niemand antwortet. |
+  |   fr         Le loyer a encore augmente et personne ne repond. |
+  |   en   Our goverment must recieve these complaints seperately. |
+  +----------------------------------------------------------------+
+
+. tx token if lang == "en", name(e)
+tokens e: 2 documents, 17 tokens, 17 types (from text)
+
+. tx spell, tokens(e) frame(slips)
+words not listed: 4 of 17 (frame slips)
+
+. frame slips: list, noobs
+
+  +---------------------------------------------------+
+  |       word   count   rank   suggestion   distance |
+  |---------------------------------------------------|
+  |      agian       1      1        again          1 |
+  |  goverment       1      1   government          1 |
+  |    recieve       1      1      receive          1 |
+  | seperately       1      1   separately          1 |
+  +---------------------------------------------------+

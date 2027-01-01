@@ -1,0 +1,20 @@
+. tx gleanly petitions, search(housing) limit(300) clear
+  gleanly petitions: started; a line follows for each step (0 s so far)
+  gleanly petitions: request 1 ... (0 s so far)
+  gleanly petitions: request 2 ... (1 s so far)
+  gleanly petitions: request 3 ... (2 s so far)
+  gleanly petitions: request 4 ... (4 s so far)
+  gleanly petitions: request 5 ... (5 s so far)
+  gleanly petitions: request 6 ... (6 s so far)
+  gleanly petitions: request 7 ... (7 s so far)
+  gleanly petitions: request 8 ... (8 s so far)
+  gleanly petitions: request 9 ... (9 s so far)
+  gleanly petitions: request 10 ... (10 s so far)
+  gleanly petitions: request 11 ... (12 s so far)
+  gleanly petitions: request 12 ... (13 s so far)
+gleanly: 300 from petitions; 300 rows in the data
+(stopped at limit(300): there may be more; raise limit() to get them)
+
+. save petitions_raw, replace
+(file petitions_raw.dta not found)
+file petitions_raw.dta saved

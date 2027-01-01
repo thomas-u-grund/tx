@@ -1,0 +1,6 @@
+. tx plot wordtree "we must", tokens(all) depth(4)
+129 matches in 33 documents; 7 branches drawn
+
+. graph export t03-tree.svg, replace
+(file t03-tree.svg not found)
+file t03-tree.svg saved as SVG format

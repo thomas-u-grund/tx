@@ -44,3 +44,16 @@ tx dtm, name(st) stopwords(english) numbers(drop) stem mindocfreq(3) replace
 encode party, generate(pty)
 tx stm, dtm(st) k(5) prevalence(i.pty c.year) gammaprior(l1) sigmaprior(0.5) generate(g) frame(sw) replace
 frame sw: list if rank <= 5, noobs sepby(topic)
+*@ bar
+tx webuse inaugural, clear
+tx reshape, unit(sentence) frame(sent) replace
+frame change sent
+tx set
+tx dtm, name(u) stopwords(english) numbers(drop) mindocfreq(5) replace
+tx lda, dtm(u) seeds(words.txt) residual(4) generate(d) seed(1)
+generate period = cond(year < 1865, 1, cond(year < 1933, 2, 3))
+label define period 1 "1789-1861" 2 "1865-1929" 3 "1933-2025", replace
+label values period period
+graph bar d1 d2 d3, over(period) legend(order(1 "economy" 2 "war" 3 "freedom") rows(1)) ytitle("mean share of a sentence")
+graph export t17-periods.svg, replace
+frame change default

@@ -11,6 +11,7 @@ Calculating node coordinates...
 Plotting network...
 
 . graph export t12-words.svg, replace
+(file t12-words.svg not found)
 file t12-words.svg saved as SVG format
 
 . frame change default

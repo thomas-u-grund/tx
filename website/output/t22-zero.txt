@@ -1,0 +1,49 @@
+. import delimited using residents.csv, clear varnames(1) encoding(utf-8)
+(2 vars, 120 obs)
+
+. tx set comment, id(id)
+text variable: comment
+  document id: id
+    documents: 120  (blank: 0)
+
+. tx classify, model(nli_en) categories("roads and traffic" "buses" "parks" "libraries") template("T
+> his comment is about {}.") generate(z_)
+documents: 120 (from comment)
+
+    most probable |
+   class (nli_en) |      Freq.     Percent        Cum.
+------------------+-----------------------------------
+roads and traffic |         36       30.00       30.00
+            buses |         24       20.00       50.00
+            parks |         30       25.00       75.00
+        libraries |         30       25.00      100.00
+------------------+-----------------------------------
+            Total |        120      100.00
+
+. list comment z_class in 1/8, noobs string(70)
+
+  +----------------------------------------------------------------------------------------------+
+  | comment                                                                              z_class |
+  |----------------------------------------------------------------------------------------------|
+  | The library website has very few new books and nobody answers our lett..           libraries |
+  | The football pitch is covered in litter which the council should look ..               parks |
+  | Our local library branch closes far too early which the council should..           libraries |
+  | The football pitch has lovely new trees.                                               parks |
+  | The green by the river has lovely new trees especially for older people.               parks |
+  |----------------------------------------------------------------------------------------------|
+  | The bus never arrives on time which the council should look at.                        buses |
+  | The pavement on our street has a broken surface especially for older p..   roads and traffic |
+  | The pavement on our street is full of potholes.                            roads and traffic |
+  +----------------------------------------------------------------------------------------------+
+
+. tabulate z_class
+
+    most probable |
+   class (nli_en) |      Freq.     Percent        Cum.
+------------------+-----------------------------------
+roads and traffic |         36       30.00       30.00
+            buses |         24       20.00       50.00
+            parks |         30       25.00       75.00
+        libraries |         30       25.00      100.00
+------------------+-----------------------------------
+            Total |        120      100.00

@@ -30,3 +30,9 @@ tx save speeches, data replace
 clear
 tx use speeches, clear
 tx set
+*@ lengths
+tx webuse inaugural, clear
+tx set
+tx stats
+scatter tx_words year, ytitle("words in the speech") xtitle("year")
+graph export t02-lengths.svg, replace

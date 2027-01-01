@@ -1,0 +1,36 @@
+. tx explain in 1, model(nli_en) categories("roads and traffic" "buses" "parks" "libraries") templat
+> e("This comment is about {}.") frame(why) replace
+model nli_en, occlusion (each word left out in turn)
+documents: 1   words: 13   texts the model read:           14
+
+  +---------------------------------------------+
+  | id      word    weight       class        p |
+  |---------------------------------------------|
+  |  1   library    0.2480   libraries   0.9756 |
+  |  1   website   -0.0151   libraries   0.9756 |
+  |  1     books    0.0129   libraries   0.9756 |
+  |  1    nobody   -0.0118   libraries   0.9756 |
+  |  1       The   -0.0108   libraries   0.9756 |
+  |  1   answers   -0.0086   libraries   0.9756 |
+  |  1       and   -0.0065   libraries   0.9756 |
+  |  1       few    0.0048   libraries   0.9756 |
+  |  1   letters   -0.0033   libraries   0.9756 |
+  |  1       has   -0.0030   libraries   0.9756 |
+  +---------------------------------------------+
+weight: how much the word raised (+) or lowered (-) the probability of the class
+
+. frame why: gsort -weight
+
+. frame why: list word weight in 1/6, noobs
+
+  +-------------------+
+  |    word    weight |
+  |-------------------|
+  | library    0.2480 |
+  |   books    0.0129 |
+  |     few    0.0048 |
+  |    very   -0.0009 |
+  |     new   -0.0018 |
+  |-------------------|
+  |     our   -0.0021 |
+  +-------------------+

@@ -27,6 +27,10 @@ economy,debt</pre>
 <p>Economy and war come out nearly the same. The share of freedom moves more: in the first period it is between 0.077 and 0.096, depending on the seed. It rises with every seed, but do not quote its size.</p>
 <div class="warn"><p>A seeded topic is what the data make of your words, not a count of them. Read its words and a few of its top documents before you give it your name, and check that it holds with another <code>seed()</code>. To count the words themselves, use a dictionary (<code>tx dict</code>, <a href="tutorial-dictionaries.html">Tutorial {{tut:dictionaries}}</a>).</p></div>
 
+<p>The same means as a picture:</p>
+{{log:t17-bar}}
+<figure><img src="t17-periods.svg" alt="Mean share of three seeded topics in a sentence, by period."><figcaption>Mean share of three seeded topics in a sentence, by period.</figcaption></figure>
+
 <h2 id="breaks">Break points and covariates of guided topics</h2>
 <p>With <code>method(keyword)</code>, <code>time()</code> and <code>states()</code> are meant to find when the mix of topics changed, the break points, by themselves. We do not show it: on these speeches neither gives reliable topics (the seed words of some topics are not among their top words, or one topic swallows the rest, and other seeds give other topics), so the periods could not be read as periods of those topics. <code>tx</code> warns in both cases. <code>prevalence()</code> lets covariates of a document shift how much it uses each topic, with either method, and <code>r(prevalence)</code> holds the coefficients. There, a coefficient acts on the model's prior for one topic, and a topic's share depends on all the priors together, so the sign of a coefficient does not tell you whether the share goes up or down.</p>
 

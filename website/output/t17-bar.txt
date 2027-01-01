@@ -1,0 +1,43 @@
+. tx webuse inaugural, clear
+(Inaugural addresses of US presidents)
+data: 60 observations, 5 variables
+
+. tx reshape, unit(sentence) frame(sent) replace
+frame sent: 5451 sentences from 60 documents (text in speech, identified by unit)
+
+. frame change sent
+
+. tx set
+text variable: speech
+  document id: unit
+    documents: 5451  (blank: 0)
+
+. tx dtm, name(u) stopwords(english) numbers(drop) mindocfreq(5) replace
+dtm u: 5451 documents, 2629 terms,  99.6% empty cells (from speech)
+
+. tx lda, dtm(u) seeds(words.txt) residual(4) generate(d) seed(1)
+documents: 5420   words: 2629   iterations: 1000   (from speech)
+
+  topic  share  words
+      1  0.054  economy trade economic money tariff tax  [economy]
+      2  0.058  peace war military arms army armed  [war]
+      3  0.118  freedom free liberty world can know  [freedom]
+      4  0.189  can every must nations people country  [other1]
+      5  0.197  government states public constitution may union  [other2]
+      6  0.174  people upon shall citizens country great  [other3]
+      7  0.209  us new america let must world  [other4]
+
+. generate period = cond(year < 1865, 1, cond(year < 1933, 2, 3))
+
+. label define period 1 "1789-1861" 2 "1865-1929" 3 "1933-2025", replace
+
+. label values period period
+
+. graph bar d1 d2 d3, over(period) legend(order(1 "economy" 2 "war" 3 "freedom") rows(1)) ytitle("me
+> an share of a sentence")
+
+. graph export t17-periods.svg, replace
+(file t17-periods.svg not found)
+file t17-periods.svg saved as SVG format
+
+. frame change default

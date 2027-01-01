@@ -1,0 +1,59 @@
+. describe
+
+Contains data from petitions_raw.dta
+ Observations:           300                  
+    Variables:            17                  1 Jan 2027 13:39
+----------------------------------------------------------------------------------------------------
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+----------------------------------------------------------------------------------------------------
+platform        str9    %9s                   source
+id              str6    %9s                   
+author          str1    %9s                   who wrote it
+name            str1    %9s                   
+date            double  %tc..                 posted (UTC)
+text            strL    %9s                   text
+replyto         str1    %9s                   
+url             str47   %47s                  
+likes           long    %12.0g                
+reposts         byte    %8.0g                 
+replies         byte    %8.0g                 
+language        str2    %9s                   
+repost          byte    %8.0g                 shared by the account, written by someone else
+rating          byte    %8.0g                 rating given with a review
+party           str1    %9s                   party or group of the speaker
+title           str82   %82s                  what it is about: film, market, debate, review title
+category        str1    %9s                   what the source groups by (not a party)
+----------------------------------------------------------------------------------------------------
+Sorted by: 
+
+. rename likes signatures
+
+. generate year = year(dofc(date))
+
+. summarize signatures, detail
+
+                         signatures
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%           63             63
+ 5%           66             63
+10%           73             63       Obs                 300
+25%          103             63       Sum of wgt.         300
+
+50%        199.5                      Mean           3174.897
+                        Largest       Std. dev.      17830.16
+75%        880.5          38032
+90%       3576.5         101910       Variance       3.18e+08
+95%      11025.5         121854       Skewness       11.32851
+99%        69971         257442       Kurtosis       148.6093
+
+. tabulate year
+
+       year |      Freq.     Percent        Cum.
+------------+-----------------------------------
+       2024 |         41       13.67       13.67
+       2025 |        123       41.00       54.67
+       2026 |        136       45.33      100.00
+------------+-----------------------------------
+      Total |        300      100.00

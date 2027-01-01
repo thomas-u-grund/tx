@@ -1,0 +1,6 @@
+. graph box signatures, over(maintopic) yscale(log) ylabel(100 1000 10000 100000, format(%9.0fc)) yt
+> itle("signatures (log scale)")
+
+. graph export t21-box.svg, replace
+(file t21-box.svg not found)
+file t21-box.svg saved as SVG format

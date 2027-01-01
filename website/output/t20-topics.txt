@@ -1,0 +1,5 @@
+. tx plot topics, frame(words) top(7)
+
+. graph export t20-topics.svg, replace
+(file t20-topics.svg not found)
+file t20-topics.svg saved as SVG format

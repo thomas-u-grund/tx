@@ -1,0 +1,7 @@
+. save petitions_housing, replace
+(file petitions_housing.dta not found)
+file petitions_housing.dta saved
+
+. export delimited id date title signatures maintopic url using petitions_housing.csv, replace
+(file petitions_housing.csv not found)
+file petitions_housing.csv saved

@@ -1,0 +1,24 @@
+. tx webuse messages, clear
+(Invented customer messages)
+data: 2000 observations, 5 variables
+
+. tx gold sample, n(400) generate(gold) seed(1)
+400 of 2000 documents drawn for hand coding (gold); probabilities in gold_p
+
+. generate byte hand = truth if gold
+(1,600 missing values generated)
+
+. label values hand yesno
+
+. tx finetune hand, model(bge_small) saving(complaints.gguf) epochs(3) seed(1) generate(part) replac
+> e
+fine-tuning bge_small on the codes in hand (2 classes), on the processor; this can take a while
+epoch   1   loss  0.2682   held out: loss  0.0007, share right 1.000, macro F1 1.000
+epoch   2   loss  0.0004   held out: loss  0.0002, share right 1.000, macro F1 1.000
+epoch   3   loss  0.0001   held out: loss  0.0001, share right 1.000, macro F1 1.000
+
+documents learnt from: 320   held out: 80
+kept: epoch 3 (lowest loss on the held-out documents); share right 1.000, macro F1 1.000
+(the held-out documents chose the epoch: check the model on others before you trust the figure)
+saved: complaints.gguf
+use it with: tx classify message, model("complaints.gguf") generate(ft_)

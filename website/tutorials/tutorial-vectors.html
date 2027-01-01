@@ -18,6 +18,12 @@
 <div class="warn"><p>Good word vectors need a lot of text. This collection is small, so read the neighbours as hints about these speeches, not about the English language.</p></div>
 <p><code>tx vectors, method(glove)</code> makes GloVe vectors, and <code>tx analogy</code> tests vectors.</p>
 
+<h2 id="picture">A picture of the words</h2>
+<p><code>map</code> places every word in two dimensions, so that words used alike tend to lie near one another.</p>
+{{log:t12-map}}
+<figure><img src="t12-map.svg" alt="The most frequent words of the inaugural addresses."><figcaption>The most frequent words of the inaugural addresses.</figcaption></figure>
+<p>Treat the picture as a way to get ideas, not as a result. The axes have no meaning, distances between far-off words say little, and 60 speeches are very little text for learning vectors.</p>
+
 <h2 id="compose">Putting words together: <code>tx compose</code></h2>
 <p>Word vectors can be added up into the vector of a phrase. Sixty speeches are very little text for word vectors, so read the lists below as an illustration of the commands, not as findings.</p>
 {{log:t16-vectors}}

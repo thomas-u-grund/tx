@@ -66,7 +66,8 @@ a word after it counts 2 plus {opt adversative()} times as much, a word it follo
 words in front and the {opt after()} words behind are looked at. Where there is a comma, semicolon or colon before or
 after the word, the words from that mark are looked at instead, however many they are. A sentence's score is the sum divided by the square root of its number
 of words; {it:prefix}{cmd:score} is the mean over the sentences of the document, and {opt frame()} has every sentence.
-This is the method of the R package {it:sentimentr} (Rinker); with the same lists the sentence scores agree.
+This is the method of the R package {it:sentimentr} (Rinker); with the same lists the sentence scores agree, except
+for hyphenated words, which {cmd:tx} keeps as one word and {it:sentimentr} reads as their parts.
 
 {pstd}
 An English list of shifters is built in. {opt shifters(filename)} replaces it: lines of {cmd:word,type} with type

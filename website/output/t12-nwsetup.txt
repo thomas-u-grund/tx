@@ -1,0 +1,11 @@
+. * nwcommands draws the network. To install it once:
+. *     net install nwcommands, from(https://nwcommands.org/net/) replace
+. *     nwinstall, everything
+. capture which nwplot
+
+. if _rc {
+.     foreach p in ado1 ado2 ado3 {
+  2.         quietly net install nwcommands-`p', from(https://raw.githubusercontent.com/thomas-u-gru
+> nd/nwcommands/main) replace
+  3.     }
+. }

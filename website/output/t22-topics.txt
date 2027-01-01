@@ -1,0 +1,12 @@
+. tx embed, model(bge_small) name(r) maxlength(256)
+documents: 120   dimensions: 384   (from comment)
+
+. tx topics, emb(r) generate(topic) strength(close) stability(5) seed(1)
+documents: 120   topics: 3   in no topic: 19   (from comment)
+
+  topic  documents  words
+      1         45  broken park like months also
+      2         41  bus answers letters nobody new
+      3         15  library open sundays computers place
+
+stability over 5 further runs (1 = same grouping each time): 0.716

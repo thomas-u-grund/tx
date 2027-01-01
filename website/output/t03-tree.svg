@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- This is a Stata 19.5 generated SVG file (http://www.stata.com) -->
+
+<svg version="1.1" width="6.000in" height="6.000in" viewBox="0 0 4320 4320" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<desc>Stata Graph - Graph</desc>
+	<rect x="0" y="0" width="4320" height="4320" style="fill:#FFFFFF;stroke:none"/>
+	<rect x="0.00" y="0.00" width="4320.00" height="4320.00" style="fill:#FFFFFF"/>
+	<rect x="4.32" y="4.32" width="4311.36" height="4311.36" style="fill:none;stroke:#FFFFFF;stroke-width:8.64"/>
+	<rect x="12.96" y="12.96" width="4294.08" height="4294.08" style="fill:#FFFFFF"/>
+	<rect x="17.28" y="17.28" width="4285.44" height="4285.44" style="fill:none;stroke:#FFFFFF;stroke-opacity:0.00;stroke-width:8.64"/>
+	<line x1="1958.99" y1="2160.00" x2="2292.57" y2="442.40" style="stroke:#B0B0B0;stroke-width:6.48"/>
+	<line x1="1958.99" y1="2160.00" x2="2292.57" y2="1301.13" style="stroke:#B0B0B0;stroke-width:6.48"/>
+	<line x1="1958.99" y1="2160.00" x2="2292.57" y2="2160.00" style="stroke:#B0B0B0;stroke-width:6.48"/>
+	<line x1="1958.99" y1="2160.00" x2="2292.57" y2="3018.87" style="stroke:#B0B0B0;stroke-width:6.48"/>
+	<line x1="1958.99" y1="2160.00" x2="2292.57" y2="3877.61" style="stroke:#B0B0B0;stroke-width:6.48"/>
+	<line x1="2729.84" y1="1301.13" x2="3526.47" y2="1301.13" style="stroke:#B0B0B0;stroke-width:6.48"/>
+	<line x1="2916.81" y1="2160.00" x2="3526.47" y2="2160.00" style="stroke:#B0B0B0;stroke-width:6.48"/>
+	<text x="1009.80" y="2250.75" style="font-family:'Helvetica';font-size:259.20px;fill:#000000" text-anchor="middle">We must</text>
+	<text x="2444.45" y="518.03" style="font-family:'Helvetica';font-size:216.00px;fill:#000000" text-anchor="middle">be</text>
+	<text x="2428.11" y="1365.85" style="font-family:'Helvetica';font-size:184.82px;fill:#000000" text-anchor="middle">do</text>
+	<text x="2455.25" y="2224.72" style="font-family:'Helvetica';font-size:184.82px;fill:#000000" text-anchor="middle">not</text>
+	<text x="2446.47" y="3081.60" style="font-family:'Helvetica';font-size:179.15px;fill:#000000" text-anchor="middle">act</text>
+	<text x="2511.14" y="3935.57" style="font-family:'Helvetica';font-size:165.51px;fill:#000000" text-anchor="middle">bring</text>
+	<text x="3736.26" y="1359.09" style="font-family:'Helvetica';font-size:165.51px;fill:#000000" text-anchor="middle">what</text>
+	<text x="3645.54" y="2214.94" style="font-family:'Helvetica';font-size:156.87px;fill:#000000" text-anchor="middle">be</text>
+</svg>

@@ -35,17 +35,20 @@ TUTORIALS = [  # slug, title, blurb; the pages are in tutorials/
     ("vectors", "Word vectors", "Which words are used alike."),
     ("discourse", "Text networks and discourse networks", "Words that go together, and who agrees with whom."),
     ("exercises", "Language exercises", "Cloze tests, C-tests, jumbled words."),
+    ("study", "A whole study, start to finish", "One question about real speeches, every step, and what can be said."),
+    ("petitions", "From a website to results", "Collect with tx gleanly, check what came back, analyse it."),
+    ("local-models", "Local models, step by step", "Your own categories, explanations, training, places on a map."),
 ]
 
 # The one numbered series, in reading order: "tutorial-..." are the pages of TUTORIALS, the others are in pages/.
 SERIES = [
     ("Start", ["tutorial-first-session", "tutorial-your-texts", "tutorial-words"]),
-    ("Collecting texts", ["collect", "collect-social", "collect-examples"]),
+    ("Collecting texts", ["collect", "collect-social", "collect-examples", "tutorial-petitions"]),
     ("Describe and measure", ["tutorial-counting", "tutorial-kwic", "tutorial-dictionaries", "tutorial-similar-texts"]),
     ("Scaling and topics", ["tutorial-scaling", "tutorial-topics", "tutorial-topics-over-time"]),
-    ("Coding", ["tutorial-classify", "models", "llm", "tutorial-trust"]),
+    ("Coding", ["tutorial-classify", "models", "tutorial-local-models", "llm", "tutorial-trust"]),
     ("Words, networks and languages", ["tutorial-vectors", "tutorial-discourse", "annotate"]),
-    ("Putting it to use", ["workflows", "tutorial-exercises"]),
+    ("Putting it to use", ["workflows", "tutorial-exercises", "tutorial-study"]),
 ]
 OTHER = {  # title and blurb of the series pages that are not in TUTORIALS
     "collect": ("Collect texts: sources and keys", "All sources, and how to get each key."),
@@ -98,7 +101,7 @@ def run_examples(stata, models, only=None):
     subprocess.run([sys.executable, "-I", os.path.join(HERE, "data", "make_data.py"), run], check=True)
     subprocess.run(["Rscript", os.path.join(HERE, "data", "inaugural.R"), run], check=True)
     for m in ("minilm.gguf", "sst2.gguf"):
-        if not only:
+        if models and os.path.exists(os.path.join(models, m)):
             shutil.copy(os.path.join(models, m), run)
     for path in sorted(glob.glob(os.path.join(HERE, "examples", "*.do"))):
         page = os.path.splitext(os.path.basename(path))[0]
@@ -109,6 +112,8 @@ def run_examples(stata, models, only=None):
               f'sysdir set PERSONAL "{work}/personal/"']
         do += [f'quietly net install {p}, from("{REPO}")' for p in ("tx", "txhelp", "txnn", "txllm", "txen", "txde", "txfr", "txpdf", "txocr")]
         do += [f'quietly net install txdata, from("{os.path.join(REPO, "txdata")}")']
+        if page == "t21":  # the collector is a package of its own
+            do += ['quietly net install gleanly, from("https://raw.githubusercontent.com/thomas-u-grund/gleanly/main/stata") replace']
         ids = []
         for block in blocks:
             name, body = block.split("\n", 1)

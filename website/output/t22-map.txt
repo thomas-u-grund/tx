@@ -1,0 +1,9 @@
+. twoway scatter geo_lat geo_lon if !missing(geo_lat) [fweight=_freq], msymbol(Oh) ytitle("latitude"
+> ) xtitle("longitude") xlabel(-8(4)2, format(%2.0f)) ylabel(50(2)58, format(%2.0f)) aspectratio(1.5
+> )
+
+. graph export t22-map.svg, replace
+(file t22-map.svg not found)
+file t22-map.svg saved as SVG format
+
+. frame change default
