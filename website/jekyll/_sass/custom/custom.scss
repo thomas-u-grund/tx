@@ -431,3 +431,13 @@ html.search-active .main { position: static !important; }
   body.home .side-bar { display: flex; }
   body.home { overflow-x: clip; }
 }
+
+// phones: code wraps so that all of it shows (on wider screens it stays on one line)
+@media (max-width: 40rem) {
+  .main-content .row2 pre.cloudcode, .main-content pre.plain, .hero pre.plain, .main-content .hero .plainbox pre.plain { white-space: pre-wrap !important; overflow-wrap: anywhere; }
+  .walk .codetoggle { white-space: nowrap; flex: none; }
+  .wdots { flex-wrap: wrap; row-gap: 0.6rem; position: relative; z-index: 3; }
+}
+
+// the first line of a code box stays below its "Stata" bar, also inside the full-width bands
+.main-content .row2 .plainbox pre.cloudcode, .main-content .bandfull .row2 pre.cloudcode { padding-top: 2.4rem !important; }
