@@ -27,7 +27,6 @@ jobs:
       - name: Build
         env:
           JEKYLL_ENV: production
-          TX_BASEURL: /tx
           BUNDLE_PATH: ${{ github.workspace }}/website/jekyll/vendor/bundle
         run: python3 website/build.py
       - uses: actions/upload-pages-artifact@v3

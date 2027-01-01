@@ -1,6 +1,6 @@
 # tx: text analysis for Stata
 
-Website: <https://thomas-u-grund.github.io/tx/>
+Website: <https://txcommands.org/>
 
 Install in Stata 17 or later:
 
