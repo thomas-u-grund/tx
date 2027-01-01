@@ -13,6 +13,16 @@
 </div>
 </div>
 </div>
+<div class="bandfull speed"><div class="wrap">
+<p class="kicker">Speed</p>
+<h2 id="speed">About four times faster than quanteda at building a word matrix.</h2>
+<div class="speedrow">
+<div><b>4&times;</b><span>Word matrix<br><small>2.61 s against 10.81 s</small></span></div>
+<div><b>4.7&times;</b><span>Dictionary counts<br><small>2.28 s against 10.81 s</small></span></div>
+<div><b>2.4&times;</b><span>Readability<br><small>8.16 s against 19.96 s</small></span></div>
+</div>
+<p class="hint">100,000 documents of about 100 words, one thread each, quanteda (R) with its default settings, on one Mac. With 8 threads <code>tx</code> builds the matrix in 1.05 s. Once the matrix exists, the two are about equally fast. <a href="r.html#speed">All timings, and where R is quicker &rarr;</a></p>
+</div></div>
 <div class="bandfull tint inaug"><div class="wrap" id="walk">
 <p class="inaug-note"><strong>60 inaugural addresses</strong> of US presidents,<br>Washington 1789 onwards</p>
 <div class="walk showcode" id="story">
