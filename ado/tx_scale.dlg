@@ -48,7 +48,7 @@ BEGIN
   TEXT tx_1_4 20 121 245 ., label("Keep the model as")
   EDIT ed_1_4 270 118 310 ., option(learn)
   TEXT tx_1_5 20 147 245 ., label("Dimensions")
-  EDIT ed_1_5 270 144 310 ., option(dimensions)
+  EDIT ed_1_5 270 144 310 ., option(dim)
 END
 
 DIALOG cond, tabtitle("if/in")

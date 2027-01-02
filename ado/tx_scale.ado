@@ -5,7 +5,7 @@ program define tx_scale, rclass
     version 17.0
     syntax [if] [in], DTM(name) GENerate(name) [REFerence(varname numeric) SE(name) REScaled(name) AFFinity ///
         DIRection(numlist integer min=2 max=2 >0) SMOOTH(real 0) FRAME(name) MAXITer(integer 1000) ///
-        TOLerance(real 1e-10) REPLACE HIGH(string) LOW(string) LEARN(name) DIMensions(integer 0)]
+        TOLerance(real 1e-10) REPLACE HIGH(string) LOW(string) LEARN(name) DIM(integer 0)]
     local seeded = `"`high'`low'"' != ""
     if `seeded' {
         if `"`high'"' == "" | `"`low'"' == "" {
@@ -16,14 +16,14 @@ program define tx_scale, rclass
             display as error "high() and low() take neither reference(), affinity, rescaled(), smooth() nor direction()"
             exit 198
         }
-        if !`dimensions' local dimensions 300
-        if `dimensions' < 2 | `dimensions' > 1000 {
-            display as error "dimensions() must be 2 to 1000"
+        if !`dim' local dim 300
+        if `dim' < 2 | `dim' > 1000 {
+            display as error "dim() must be 2 to 1000"
             exit 198
         }
     }
-    else if "`learn'" != "" | `dimensions' {
-        display as error "learn() and dimensions() need high() and low()"
+    else if "`learn'" != "" | `dim' {
+        display as error "learn() and dim() need high() and low()"
         exit 198
     }
     local scores = "`reference'" != ""
@@ -94,7 +94,7 @@ program define tx_scale, rclass
     if `seeded' {
         global TX_HIGH : copy local highwords
         global TX_LOW : copy local lowwords
-        capture noisily _tx_core `text' `id' `theta' `error' if `touse', request(lss) args(`"`from'"' `"`path'"' `dimensions')
+        capture noisily _tx_core `text' `id' `theta' `error' if `touse', request(lss) args(`"`from'"' `"`path'"' `dim')
         local failed = _rc
         macro drop TX_HIGH TX_LOW
         if `failed' exit `failed'

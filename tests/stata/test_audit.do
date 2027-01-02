@@ -79,7 +79,7 @@ tx analogy using q.txt, vectors(v)
 assert r(N_questions) == 1 & missing(r(N))
 
 * stored results that were missing under the usual name
-tx lsa, dtm(d) k(2) replace
+tx lsa, dtm(d) dim(2) replace
 matrix a = r(sv)
 assert rowsof(a) == 2
 capture confirm matrix r(d)

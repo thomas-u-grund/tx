@@ -20,7 +20,7 @@ tx dtm, name(m) stopwords(english) replace
 tx freq, dtm(m) top(5)</pre><p><b>What you should find.</b> people, government, us, can and must.</p></details>
 <p><b>2. Find every use of <i>climate</i> with six words on either side. When does it first appear?</b><br>A count does not say what a word meant where it was used. Reading it in context does. <span class="fs-2">Data: <code>inaugural</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
 tx token, name(w) replace
-tx kwic "climate", tokens(w) window(6) n(50)</pre><p><b>What you should find.</b> The word first appears in 1817 (Monroe) and means the weather of a region for a long time. Only 2013 and 2021 use it for climate change. A search finds a word, not a meaning.</p></details>
+tx kwic "climate", tokens(w) window(6) top(50)</pre><p><b>What you should find.</b> The word first appears in 1817 (Monroe) and means the weather of a region for a long time. Only 2013 and 2021 use it for climate change. A search finds a word, not a meaning.</p></details>
 <p><b>3. Draw how often each word occurs against its rank. How many words occur only once?</b><br>The answer explains why word matrices are mostly empty, and why rare words are usually cut before a model is fitted. <span class="fs-2">Data: <code>inaugural</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
 tx dtm, name(m) stopwords(english) replace
 tx plot zipf, dtm(m)

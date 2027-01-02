@@ -100,7 +100,7 @@ Both methods compare rows by cosine distance. {cmd:umap} (McInnes, Healy and Mel
 
 {p 8 12 2}{stata "tx webuse inaugural, clear":. tx webuse inaugural, clear}{p_end}
 {p 8 12 2}{stata "tx dtm, name(m) stopwords(english) numbers(drop) stem replace":. tx dtm, name(m) stopwords(english) numbers(drop) stem replace}{p_end}
-{p 8 12 2}{stata "tx lsa, dtm(m) k(10) generate(d) replace":. tx lsa, dtm(m) k(10) generate(d) replace}{p_end}
+{p 8 12 2}{stata "tx lsa, dtm(m) dim(10) generate(d) replace":. tx lsa, dtm(m) dim(10) generate(d) replace}{p_end}
 {p 8 12 2}{stata "tx map d1-d10, generate(x y) method(tsne) perplexity(10) replace":. tx map d1-d10, generate(x y) method(tsne) perplexity(10) replace}{p_end}
 {p 8 12 2}{stata "tx plot map x y, over(party)":. tx plot map x y, over(party)}{p_end}
 

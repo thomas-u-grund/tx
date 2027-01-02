@@ -1,7 +1,7 @@
 . tx token, name(words)
 tokens words: 60 documents, 140567 tokens, 9563 types (from speech)
 
-. tx kwic "liberty" if year >= 2001, tokens(words) window(6) n(8)
+. tx kwic "liberty" if year >= 2001, tokens(words) window(6) top(8)
 25 matches in 5 documents
 2001-Bush    pared new horrors. The enemies of  liberty  and our country should make no
 2005-Bush    o one conclusion: The survival of  liberty  in our land increasingly depends 

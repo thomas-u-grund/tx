@@ -1,4 +1,4 @@
-. tx kwic "my fellow *" if year >= 1985, tokens(w) window(3) n(6)
+. tx kwic "my fellow *" if year >= 1985, tokens(w) window(3) top(6)
 21 matches in 9 documents
 1985-Reagan                   and friends, and  my fellow citizens  : This day has
 1985-Reagan                  of human freedom.  My fellow citizens  , our Nation is

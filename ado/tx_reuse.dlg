@@ -36,6 +36,12 @@ BEGIN
   EDIT ed_1_0 270 14 310 ., option(frequent)
   CHECKBOX ck_1_1 270 40 310 ., label("Leave out the text of the passages") option(notext)
   CHECKBOX ck_1_2 270 66 310 ., label("Positions of the passages") option(positions)
+  TEXT tx_1_3 20 95 245 ., label("Score for the same word")
+  EDIT ed_1_3 270 92 310 ., option(match)
+  TEXT tx_1_4 20 121 245 ., label("Score for a different word")
+  EDIT ed_1_4 270 118 310 ., option(mismatch)
+  TEXT tx_1_5 20 147 245 ., label("Score for a word left out")
+  EDIT ed_1_5 270 144 310 ., option(gap)
 END
 
 DIALOG cond, tabtitle("if/in")
@@ -81,5 +87,8 @@ BEGIN
     optionarg t1.ed_1_0
     option t1.ck_1_1
     option t1.ck_1_2
+    optionarg t1.ed_1_3
+    optionarg t1.ed_1_4
+    optionarg t1.ed_1_5
   endoptions
 END

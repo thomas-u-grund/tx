@@ -10,7 +10,7 @@ tx dtm, name(m) stopwords(english)
 tx freq, dtm(m) top(5)
 display "--- next ---"
 tx token, name(w)
-tx kwic "climate", tokens(w) window(6) n(50)
+tx kwic "climate", tokens(w) window(6) top(50)
 display "--- next ---"
 generate post = year >= 1945
 tx dtm, name(m2) stopwords(english) numbers(drop)
@@ -49,7 +49,7 @@ tx sentiment speech, replace
 tx sim, dtm(m) to("2021-Biden") generate(like)
 tx dup, generate(copy) threshold(.8)
 tx plot dispersion "war" "peac*", tokens(w)
-tx lsa, dtm(m) k(10) generate(d)
+tx lsa, dtm(m) dim(10) generate(d)
 tx map d1-d10, generate(x y)
 tx plot map x y, over(party)
 tx scale, dtm(m) generate(pos) se(se)

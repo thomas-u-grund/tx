@@ -13,6 +13,13 @@ if _rc {
     capture noisily tx gleanly federalregister, latest clear
     assert _rc == 199
 }
+* a lone copy of tx has no gleanly beside it: only the message above can be tested
+capture confirm file "`gly'/stata.toc"
+if _rc {
+    display "gleanly is not beside tx: the rest is skipped"
+    display "PASS test_gleanly"
+    exit
+}
 adopath ++ "`gly'"
 foreach p in macos unix windows {
     adopath ++ "`gly'/lib/plugins/`p'"

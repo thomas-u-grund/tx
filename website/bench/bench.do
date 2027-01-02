@@ -26,7 +26,7 @@ t flesch tx stats, flesch replace
 t keyness tx keyness, dtm(m) by(grp) target(1) top(10)
 t sim tx sim, dtm(m) to("d1") generate(sm) replace
 t token tx token, name(w) replace
-t kwic tx kwic "liberty", tokens(w) n(10)
+t kwic tx kwic "liberty", tokens(w) top(10)
 keep in 1/2000
 t sentiment tx sentiment, whole replace
 keep docid sent_compound

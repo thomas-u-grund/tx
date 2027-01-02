@@ -1,7 +1,7 @@
 . tx token, name(w)
 tokens w: 2071 documents, 1113303 tokens, 25511 types (from text)
 
-. tx kwic "supply", tokens(w) window(6) n(8)
+. tx kwic "supply", tokens(w) window(6) top(8)
 303 matches in 208 documents
 24            statement. This has amended land  supply  policies for Oxfordshire, and the
 33                 the experts whom we fund to  supply  us with this information. Even if

@@ -17,9 +17,9 @@ label values recent recent
 tx freq, dtm(m) by(recent) top(5)
 *@ kwic
 tx token, name(words)
-tx kwic "liberty" if year >= 2001, tokens(words) window(6) n(8)
+tx kwic "liberty" if year >= 2001, tokens(words) window(6) top(8)
 *@ kwicphrase
-tx kwic "my fellow *" if year >= 1985, tokens(words) window(3) n(6)
+tx kwic "my fellow *" if year >= 1985, tokens(words) window(3) top(6)
 *@ collocations
 tx collocations, tokens(words) mincount(20) top(8)
 *@ correlate

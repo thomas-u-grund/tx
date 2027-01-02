@@ -10,7 +10,7 @@
 
 {title:Syntax}
 
-{p 8 16 2}{cmd:tx lsa} {ifin}{cmd:,} {opt dtm(matrix)} [{opt k(#)} {opt gen:erate(stub)} {opt frame(name)} {opt weight:ing(logentropy|tfidf|count)} {opt replace}]{p_end}
+{p 8 16 2}{cmd:tx lsa} {ifin}{cmd:,} {opt dtm(matrix)} [{opt dim(#)} {opt gen:erate(stub)} {opt frame(name)} {opt weight:ing(logentropy|tfidf|count)} {opt replace}]{p_end}
 
 {title:Names in the syntax}{* txnames}
 
@@ -37,7 +37,7 @@ place documents and words on axes for a picture, {helpb tx_ca:tx ca} is often cl
 {title:Options}
 
 {phang}{opt dtm(matrix)} the word matrix. Required.{p_end}
-{phang}{opt k(#)} number of dimensions, 1 to 500. Default 50. With a small collection fewer may be possible.{p_end}
+{phang}{opt dim(#)} number of dimensions, 1 to 500. Default 50. With a small collection fewer may be possible.{p_end}
 {phang}{opt gen:erate(stub)} coordinates of the documents go to {it:stub}1, {it:stub}2, ... Default {cmd:dim}.{p_end}
 {phang}{opt frame(name)} a new frame with the coordinates of the words.{p_end}
 {phang}{opt weight:ing(logentropy|tfidf|count)} how counts are weighted before the decomposition. Default
@@ -78,7 +78,7 @@ contrast between the ends has meaning.{p_end}
 {title:Technical details}
 
 {pstd}
-The word matrix, rows documents, is decomposed into its {opt k()} largest singular values and vectors. Coordinates are
+The word matrix, rows documents, is decomposed into its {opt dim()} largest singular values and vectors. Coordinates are
 singular vectors times singular values, for documents and for words. {cmd:weighting(tfidf)} is the count of a word in a
 document times the natural logarithm of {it:N}/{it:df}, {it:N} the number of documents analysed and {it:df} the number of them
 with the word. {cmd:logentropy} is log(count+1) times one minus the word's normalised entropy across documents (Dumais 1991).
@@ -94,7 +94,7 @@ with the word. {cmd:logentropy} is log(count+1) times one minus the word's norma
 
 {p 8 12 2}{stata "tx webuse inaugural, clear":. tx webuse inaugural, clear}{p_end}
 {p 8 12 2}{stata "tx dtm, name(m) stopwords(english) numbers(drop) stem replace":. tx dtm, name(m) stopwords(english) numbers(drop) stem replace}{p_end}
-{p 8 12 2}{stata "tx lsa, dtm(m) k(10) frame(words) replace":. tx lsa, dtm(m) k(10) frame(words) replace}{p_end}
+{p 8 12 2}{stata "tx lsa, dtm(m) dim(10) frame(words) replace":. tx lsa, dtm(m) dim(10) frame(words) replace}{p_end}
 
 
 {title:Also see}

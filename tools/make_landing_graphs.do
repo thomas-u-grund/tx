@@ -14,7 +14,7 @@ local plot graphregion(color(white)) plotregion(color(white)) xsize(6) ysize(5)
 * map of the speeches since 1900, coloured by period: the method is not told the years, yet periods stay together
 tx webuse inaugural, clear
 tx dtm, name(m) stopwords(english) numbers(drop) stem
-tx lsa, dtm(m) k(10) generate(d)
+tx lsa, dtm(m) dim(10) generate(d)
 tx map d1-d10, generate(x y) method(tsne) perplexity(10)
 keep if year >= 1900
 gen period = cond(year <= 1932, 1, cond(year <= 1980, 2, 3))

@@ -1,11 +1,11 @@
 *! version 0.9.0
 * Latent semantic analysis of a word matrix.
-*   tx lsa [if] [in], dtm(name) [k(#) generate(stub) frame(name) weighting(count|tfidf|logentropy) replace]
+*   tx lsa [if] [in], dtm(name) [dim(#) generate(stub) frame(name) weighting(count|tfidf|logentropy) replace]
 program define tx_lsa, rclass
     version 17.0
-    syntax [if] [in], DTM(name) [K(integer 50) GENerate(name) FRAME(name) WEIGHTing(string) REPLACE]
-    if `k' < 1 | `k' > 500 {
-        display as error "k() must be 1 to 500"
+    syntax [if] [in], DTM(name) [DIM(integer 50) GENerate(name) FRAME(name) WEIGHTing(string) REPLACE]
+    if `dim' < 1 | `dim' > 500 {
+        display as error "dim() must be 1 to 500"
         exit 198
     }
     if "`weighting'" == "" local weighting logentropy
@@ -22,7 +22,7 @@ program define tx_lsa, rclass
     local id `r(id)'
     if "`generate'" == "" local generate dim
     local out
-    forvalues j = 1/`k' {
+    forvalues j = 1/`dim' {
         if "`replace'" == "" confirm new variable `generate'`j'
         if inlist("`generate'`j'", "`text'", "`id'") {
             display as error "`generate'`j' is the text or identifier variable"
@@ -33,7 +33,7 @@ program define tx_lsa, rclass
         local out `out' `t`j''
     }
     marksample touse, novarlist
-    _tx_core `text' `id' `out' if `touse', request(decompose) args(`"`path'"' lsa `k' `weighting' `principal')
+    _tx_core `text' `id' `out' if `touse', request(decompose) args(`"`path'"' lsa `dim' `weighting' `principal')
     local n = `r(N)'
     local terms = `r(N_terms)'
     local used = `r(k)'
@@ -50,7 +50,7 @@ program define tx_lsa, rclass
         capture frame drop `frame'
         frame rename `result' `frame'
     }
-    forvalues j = 1/`k' {
+    forvalues j = 1/`dim' {
         _tx_dropvar `generate'`j'
         rename `t`j'' `generate'`j'
         label variable `generate'`j' "latent semantic dimension `j'"

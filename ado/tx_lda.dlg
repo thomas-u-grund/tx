@@ -69,6 +69,8 @@ DIALOG t2, tabtitle("Options (more)")
 BEGIN
   TEXT tx_2_0 20 17 245 ., label("Number of states")
   EDIT ed_2_0 270 14 310 ., option(states)
+  TEXT tx_2_1 20 43 245 ., label("Pull of the sentence before (0 to 1)")
+  EDIT ed_2_1 270 40 310 ., option(gamma)
 END
 
 DIALOG cond, tabtitle("if/in")
@@ -137,5 +139,6 @@ BEGIN
     optionarg t1.vn_1_12
     optionarg t1.vn_1_13
     optionarg t2.ed_2_0
+    optionarg t2.ed_2_1
   endoptions
 END

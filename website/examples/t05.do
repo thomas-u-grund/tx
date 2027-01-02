@@ -1,11 +1,11 @@
 *@ kwic
 tx webuse inaugural, clear
 tx token, name(w)
-tx kwic "liberty", tokens(w) n(8) window(4)
+tx kwic "liberty", tokens(w) top(8) window(4)
 *@ pattern
-tx kwic "immigra*", tokens(w) n(6) window(4)
+tx kwic "immigra*", tokens(w) top(6) window(4)
 *@ phrase
-tx kwic "my fellow *" if year >= 1985, tokens(w) window(3) n(6)
+tx kwic "my fellow *" if year >= 1985, tokens(w) window(3) top(6)
 *@ colloc
 tx collocations, tokens(w) mincount(20) top(12)
 *@ dispersion

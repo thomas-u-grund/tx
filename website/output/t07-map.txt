@@ -1,4 +1,4 @@
-. tx lsa, dtm(m) k(10) generate(d)
+. tx lsa, dtm(m) dim(10) generate(d)
 documents: 60   words: 5464   dimensions: 10
 
 . tx map d1-d10, generate(x y) method(tsne) perplexity(10)

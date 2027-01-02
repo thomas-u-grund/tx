@@ -74,7 +74,7 @@ d("view", "Read texts in the browser", [TEXTVAR, "Variables to show|show|vl", "W
   ["Colour word types|grammar|ck", "Topic frame|topics|t", "Topic variable stub|topicvars|t", "Frame of coded passages|codes|t",
    "Codes that can be given|categories|t", "Name of the coder|coder|t", "Do not open the browser|noopen|ck"])
 d("kwic", "Keywords in context", ["Word or phrase||q*", TOK, "Words on each side|window|n", "Read the pattern as a regular expression|regex|ck",
-  FRAME_, "Lines to show|n|n", REPLACE])
+  FRAME_, "Lines to show|top|n", REPLACE])
 d("find", "Find patterns", ["Patterns||t*", "Text variable|text|v", "New variable: found or not|generate|vn", FRAME_,
   "Regular expressions|regex|ck", "Not if also|without|t", "All patterns must occur|all|ck", "Match capital letters|case|ck",
   "Keep the positions|positions|ck", REPLACE])
@@ -84,7 +84,9 @@ d("collocations", "Collocations", [TOK, "Fewest occurrences|mincount|n", TOP, FR
 d("stats", "Text statistics and readability", [TEXTVAR, "Tokens (optional)|tokens|tok", "Count words|words|ck", "Count sentences|sentences|ck",
   "Flesch reading ease|flesch|ck", "Flesch-Kincaid grade|fk|ck", "Type-token ratio|ttr|ck", "Further measures, by name|measures|t",
   "Prefix of new variables|generate|t", REPLACE], ["Syllables|syllables|ck", "Fog|fog|ck", "SMOG|smog|ck", "ARI|ari|ck", "Coleman-Liau|coleman|ck",
-  "LIX|lix|ck", "Hapax legomena|hapax|ck", "Entropy|entropy|ck", "MTLD|mtld|ck", "HD-D|hdd|ck", "Moving-average TTR, window|mattr|n"])
+  "LIX|lix|ck", "Hapax legomena|hapax|ck", "Entropy|entropy|ck", "MTLD|mtld|ck", "HD-D|hdd|ck", "Moving-average TTR, window|mattr|n",
+  "RIX|rix|ck", "FORCAST|forcast|ck", "Corrected TTR|cttr|ck", "Herdan's C|herdan|ck", "Guiraud's R|guiraud|ck", "Maas' a|maas|ck",
+  "Yule's K|yulek|ck", "Simpson's D|simpson|ck", "Mean segmental TTR, segment|msttr|n", "File of familiar words|familiar|fo"])
 d("summarize", "Summaries and keywords", [TEXTVAR, "Sentences to keep|sentences|n", "New variable for the summary|generate|vn", FRAME_,
   "Keywords instead of sentences|keywords|ck", "Longest keyword in words|maxwords|n", "Fewest occurrences|mincount|n",
   "Language|language|t", REPLACE], ["Similarity threshold|threshold|n", "Damping|damping|n"])
@@ -94,7 +96,7 @@ d("dict", "Apply a dictionary", [TEXTVAR, "Dictionary file|using|fo*", "Prefix o
   "Share of all words|proportion|ck", "Levels of a nested dictionary|levels|n", REPLACE], TOKEN_OPTIONS)
 d("dictlearn", "Build a dictionary", ["Coded outcome (numeric)||v", "File to save the dictionary|saving|fs*", "Word matrix|dtm|dtm",
   "Tokens|tokens|tok", "Seed words|seedwords|t", "Name of the category|category|t", "Words per category|top|n", FRAME_, REPLACE],
-  ["Window|window|n", "Fewest occurrences|mincount|n", "Fewest pairs|minpairs|n", "Counts instead of shares|counts|ck", "Logit|logit|ck", SEED])
+  ["Window|window|n", "Fewest occurrences|mincount|n", "Fewest pairs|minpairs|n", "Counts instead of shares|counts|ck", "Logit|logit|ck", "Selection of the logit|selection|t", SEED])
 d("sentiment", "Sentiment", [TEXTVAR, "New variable|generate|vn", "One score for the whole document|whole|ck", "Own lexicon file|lexicon|fo",
   "Own file of valence shifters|shifters|fo", FRAME_, REPLACE], ["Words before|before|n", "Words after|after|n", "Weight of amplifiers|amplifier|n",
   "Weight after but|adversative|n"])
@@ -108,7 +110,8 @@ d("strdist", "String distance", ["One or two string variables||vl*", "New variab
 d("reuse", "Reused passages", [TOK, FRAME, "Words that must match in a row|ngram|n", "Shortest passage|minimum|n", "Passages to show|passages|n",
   "Ignore phrases in more than # documents|common|n", REPLACE],
   ["List passages in at least # documents, no pairs|frequent|n", "Leave out the text of the passages|notext|ck",
-   "Positions of the passages|positions|ck"])
+   "Positions of the passages|positions|ck",
+   "Score for the same word|match|n", "Score for a different word|mismatch|n", "Score for a word left out|gap|n"])
 d("dup", "Duplicates and near-duplicates", [TEXTVAR, "New variable: group of duplicates|generate|vn*", "Similarity threshold|threshold|n",
   "Length of word runs|shingle|n", REPLACE])
 d("annotate", "Parts of speech, lemmas, names", [TOK, FRAME_, "New variable: noun phrases|nounphrases|vn", "Own tagger file|tagger|fo",
@@ -128,7 +131,8 @@ d("lda", "Topic model (LDA)", [DTM, "Number of topics|k|n", "Method|method|c:vem
   ["alpha|alpha|n", "eta|eta|n", "Most iterations|maxiter|n", "Tolerance|tolerance|n", "Hold out words to check fit|heldout|ck",
    "Burn-in (gibbs)|burnin|n", "Repeat to check stability|stability|n", "Outcome variable (supervised)|response|v",
    "New variable: fitted outcome|fitted|vn", "Seed word file (seeded)|seedwords|fo", "Extra topics without seeds|residual|n",
-   "Covariates of topic use|prevalence|vl", "Order of sentences|sequence|v", "Time|time|v", "Number of states|states|n"])
+   "Covariates of topic use|prevalence|vl", "Order of sentences|sequence|v", "Time|time|v", "Number of states|states|n",
+   "Pull of the sentence before (0 to 1)|gamma|n"])
 d("stm", "Structural topic model", [DTM, "Number of topics|k|n*", "Covariates of topic use|prevalence|vl", "Covariate of topic words|content|v",
   TOPICVARS, "Frame with the top words|frame|frame", NAME, "Words per topic|top|n", SEED, REPLACE],
   ["Prior on coefficients|gammaprior|c:pooled,l1", "Prior on covariance (0 to 1)|sigmaprior|n", "Start|init|c:spectral,lda,random",
@@ -147,24 +151,29 @@ d("nubbi", "Topics of relations", [DTM, "Two variables naming who is involved|en
   "Frame of pairs|pairs|frame*", "Topics of pairs|kpair|n", REPLACE], ["Most iterations|maxiter|n", "alpha|alpha|n", "eta|eta|n", "xi|xi|n", SEED])
 d("hlda", "Hierarchical topics", [DTM, FRAME, "Depth of the tree|depth|n", "Prefix of new variables|generate|t", "Words per topic|top|n",
   SEED, REPLACE], ["Most iterations|maxiter|n", "alpha|alpha|n", "gamma|gamma|n", "eta|eta|n"])
-d("lsa", "Latent semantic analysis", [DTM, "Number of dimensions|k|n", "Prefix of new variables|generate|t", FRAME_,
+d("lsa", "Latent semantic analysis", [DTM, "Number of dimensions|dim|n", "Prefix of new variables|generate|t", FRAME_,
   "Weighting|weighting|c:logentropy,count,tfidf", REPLACE])
-d("ca", "Correspondence analysis", [DTM, "Number of dimensions|k|n", "Prefix of new variables|generate|t", FRAME_,
+d("ca", "Correspondence analysis", [DTM, "Number of dimensions|dim|n", "Prefix of new variables|generate|t", FRAME_,
   "Principal coordinates|principal|ck", REPLACE])
 d("topics", "Topics from embeddings", [TEXTVAR, "New variable: topic|generate|vn*", "Document vectors (from tx embed)|emb|emb",
   "or a model to make them now|model|t", "Number of topics (empty: found)|k|n", "Smallest topic|minsize|n", FRAME_, "Words per topic|top|n", SEED,
   REPLACE], ["Neighbours|neighbors|n", "Components|components|n", "Check stability with # seeds|stability|n",
   "New variable: closeness to topic|strength|vn", "Longest text in model tokens|maxlength|n", "Longer documents than that|truncation|c:warn,error,allow,split", "Do not use the graphics processor|cpu|ck",
-  "More than 100,000 documents|force|ck", "Stopwords|stopwords|c:english,none,german,french,spanish,italian,portuguese,dutch,swedish,norwegian,danish,finnish,russian", "Reduce words to stems|stem|ck"])
+  "More than 100,000 documents|force|ck", "Stopwords|stopwords|c:english,none,german,french,spanish,italian,portuguese,dutch,swedish,norwegian,danish,finnish,russian", "Reduce words to stems|stem|ck",
+  "Language of the texts|language|c:english,german,french,spanish,italian,portuguese,dutch,swedish,norwegian,danish,finnish,russian", "Numbers|numbers|c:keep,drop"])
 # scale, classify, predict
 d("scale", "Place documents on a scale", [DTM, "New variable: position|generate|vn*", "Variable with known positions|reference|v",
   "Standard errors|se|vn", "Rescaled positions|rescaled|vn", "Two documents that fix the direction|direction|t",
   "High end is|high|t", "Low end is|low|t", FRAME_, REPLACE], ["Affinity scaling|affinity|ck", "Smoothing|smooth|n",
-  "Most iterations|maxiter|n", "Tolerance|tolerance|n", "Keep the model as|learn|t", "Dimensions|dimensions|n"])
+  "Most iterations|maxiter|n", "Tolerance|tolerance|n", "Keep the model as|learn|t", "Dimensions|dim|n"])
 d("train", "Train a classifier", ["Coded variable||v", DTM, "Name of the classifier|name|t*",
   "Method|method|c:nb,logit,svm,forest,knn,boost", "Cross-validation folds|cv|n", "Variable: cross-validated predictions|cvpredict|vn",
   FRAME_, SEED, REPLACE], ["Weighting|weighting|c:count,prop,binary,log,tfidf,bns", "lambda|lambda|t", "alpha|alpha|n", "Cost (svm)|cost|t",
-  "Trees (forest)|trees|n", "Neighbours (knn)|k|t", "Rounds (boost)|rounds|t", "Smoothing (nb)|smooth|t", "Bernoulli (nb)|bernoulli|ck"])
+  "Trees (forest)|trees|n", "Neighbours (knn)|k|t", "Rounds (boost)|rounds|t", "Smoothing (nb)|smooth|t", "Bernoulli (nb)|bernoulli|ck",
+  "Priors (nb)|prior|t", "Scale every document to length 1|unit|ck", "Variables tried per split (forest)|mtry|t",
+  "Smallest leaf (forest)|leaf|n", "Deepest tree (forest, boost)|maxdepth|n", "Every tree on all documents (forest)|nobootstrap|ck",
+  "Distance (knn)|distance|t", "Nearer neighbours count more (knn)|distweight|ck", "Learning rate (boost)|eta|n",
+  "Smallest weight in a leaf (boost)|minweight|n", "Seed word file, no coded variable|seedwords|fo"])
 d("predict", "Classify new documents", ["New variable||vn*", "Classifier (from tx train)|model|clf*", "Word matrix|dtm|dtm*",
   "New variable: probability|probability|vn", REPLACE])
 d("setup", "Download or install a model", ["Model (pick one, or type a name)||c:" + ",".join(m["name"] for m in MODELS), "Download it from Hugging Face|download|ck",

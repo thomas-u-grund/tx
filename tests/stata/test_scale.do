@@ -94,7 +94,7 @@ forvalues i = 1/12 {
 }
 tx set text, id(id)
 tx dtm, name(lss)
-tx scale, dtm(lss) high(u1 u2*) low(d1 d2) dimensions(10) generate(pos) se(pos_se) frame(words) replace
+tx scale, dtm(lss) high(u1 u2*) low(d1 d2) dim(10) generate(pos) se(pos_se) frame(words) replace
 assert r(N) == 400 & r(N_terms) == 60
 quietly correlate pos up
 assert r(rho) > .95
@@ -102,7 +102,7 @@ quietly summarize pos
 assert abs(r(mean)) < 1e-10 & abs(r(sd) - 1) < 1e-10
 assert pos_se > 0
 frame words: assert substr(word[1], 1, 1) == "u" & substr(word[_N], 1, 1) == "d"
-tx scale, dtm(lss) learn(lss) high(u1 u2*) low(d1 d2) dimensions(10) generate(again)
+tx scale, dtm(lss) learn(lss) high(u1 u2*) low(d1 d2) dim(10) generate(again)
 assert reldif(pos, again) < 1e-12
 capture tx scale, dtm(lss) high(u1) generate(x)
 assert _rc == 198

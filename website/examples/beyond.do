@@ -20,7 +20,7 @@ tx newdocs if year >= 1945, model(before) dtm(m) generate(after)
 tx hlda, dtm(m) frame(tree) depth(3) top(6)
 frame tree: list node parent level documents words if documents >= 100, noobs
 *@ lsa
-tx lsa, dtm(m) k(50) frame(lsawords)
+tx lsa, dtm(m) dim(50) frame(lsawords)
 *@ ca
 tx ca, dtm(m) frame(cawords) principal replace generate(axis)
 *@ summarize

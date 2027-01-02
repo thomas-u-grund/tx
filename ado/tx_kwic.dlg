@@ -25,7 +25,7 @@ BEGIN
   TEXT tx_0_4 20 121 245 ., label("New frame for the results (optional)")
   EDIT ed_0_4 270 118 310 ., option(frame)
   TEXT tx_0_5 20 147 245 ., label("Lines to show")
-  EDIT ed_0_5 270 144 310 ., option(n)
+  EDIT ed_0_5 270 144 310 ., option(top)
   CHECKBOX ck_0_6 270 170 310 ., label("Replace what already has that name") option(replace)
 END
 

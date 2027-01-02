@@ -63,6 +63,9 @@ The pairs are ordered by {it:z}, largest first.
 {p2colreset}{...}
 
 {pstd}
+{it:dpforward} and {it:dpbackward} are not shown on screen, where there is no room for them; they are in the results of {opt frame()}.
+
+{pstd}
 Use {it:z} to leave out chance pairs, and {it:phi} or {it:pmi} to see which of the rest are most tightly bound.
 
 {title:A worked example}

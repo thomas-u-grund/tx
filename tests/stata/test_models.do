@@ -110,12 +110,12 @@ assert _rc == 198
 
 quietly replace text = subinstr(text, "levy", "tax", .)
 * LSA and correspondence analysis
-tx lsa, dtm(m) k(2) frame(words) generate(ls)
+tx lsa, dtm(m) dim(2) frame(words) generate(ls)
 assert r(k) == 2
 matrix D = r(sv)
 assert D[1,1] >= D[2,1] & D[2,1] > 0
 frame words: assert _N == 14
-tx ca, dtm(m) k(2) frame(words) replace
+tx ca, dtm(m) dim(2) frame(words) replace
 matrix V = r(sv)
 assert V[1,1] <= 1 + 1e-12 & V[1,1] > .8 & V[1,1]^2 < r(inertia)
 quietly summarize dim1 if side

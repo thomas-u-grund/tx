@@ -132,7 +132,7 @@ program define _tx_plot_wordtree, rclass
     if "`frame'" != "" _tx_frame `frame', `replace'
     local pattern `macval(pattern)'
     tempname found nodes
-    quietly tx_kwic `macval(pattern)' `if' `in', tokens(`tokens') window(`depth') n(0) frame(`found') `regex'
+    quietly tx_kwic `macval(pattern)' `if' `in', tokens(`tokens') window(`depth') top(0) frame(`found') `regex'
     local matches = r(N_matches)
     local documents = r(N_docs)
     if !`matches' {
@@ -512,7 +512,7 @@ program define _tx_plot_ca
     foreach v in `generate'1 `generate'2 {
         capture confirm numeric variable `v', exact
         if _rc {
-            display as error "variable `v' not found; tx ca, k(2) makes it, and generate() here names its stub"
+            display as error "variable `v' not found; tx ca, dim(2) makes it, and generate() here names its stub"
             exit 111
         }
     }

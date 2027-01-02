@@ -6,7 +6,7 @@ OK ok1, label("OK")
 CANCEL can1, label("Cancel")
 SUBMIT sub1, label("Submit")
 RESET res1
-POSITION . . 600 300
+POSITION . . 600 352
 
 SCRIPT PREINIT
 BEGIN
@@ -55,6 +55,10 @@ BEGIN
   TEXT tx_1_8 20 225 245 ., label("Stopwords")
   COMBOBOX cb_1_8 270 222 310 ., dropdown contents(list_1_8) option(stopwords)
   CHECKBOX ck_1_9 270 248 310 ., label("Reduce words to stems") option(stem)
+  TEXT tx_1_10 20 277 245 ., label("Language of the texts")
+  COMBOBOX cb_1_10 270 274 310 ., dropdown contents(list_1_10) option(language)
+  TEXT tx_1_11 20 303 245 ., label("Numbers")
+  COMBOBOX cb_1_11 270 300 310 ., dropdown contents(list_1_11) option(numbers)
 END
 
 DIALOG cond, tabtitle("if/in")
@@ -90,6 +94,30 @@ BEGIN
   danish
   finnish
   russian
+END
+
+LIST list_1_10
+BEGIN
+  ""
+  english
+  german
+  french
+  spanish
+  italian
+  portuguese
+  dutch
+  swedish
+  norwegian
+  danish
+  finnish
+  russian
+END
+
+LIST list_1_11
+BEGIN
+  ""
+  keep
+  drop
 END
 
 LIST embs
@@ -139,5 +167,7 @@ BEGIN
     option t1.ck_1_7
     optionarg t1.cb_1_8
     option t1.ck_1_9
+    optionarg t1.cb_1_10
+    optionarg t1.cb_1_11
   endoptions
 END

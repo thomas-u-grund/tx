@@ -15,11 +15,18 @@ local mac = (c(os) == "MacOSX" | strpos(c(machine_type), "Mac") == 1)
 if !`mac' local without txpdf txocr
 if c(os) == "Windows" local without txocr
 if `mac' & !strpos(c(machine_type), "Silicon") local without txnn txocr
+* a lone copy of tx has no gleanly beside it, and it is then left out
+capture confirm file "`repo'/../gleanly/stata/stata.toc"
+local alone = _rc != 0
+if `alone' local without `without' gleanly
 local expected : list expected - without
 assert "`r(installed)'" == "`expected'"
 assert "`r(failed)'" == ""
 local left `r(unavailable)'
+local g gleanly
+if `alone' local without : list without - g
 assert `: list left === without'
+if `alone' local without `without' gleanly
 // gleanly comes from the repository beside that of tx, on disk or on GitHub
 findfile tx_install.ado
 local installed_ado "`r(fn)'"

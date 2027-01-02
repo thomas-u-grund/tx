@@ -10,7 +10,7 @@
 
 {title:Syntax}
 
-{p 8 16 2}{cmd:tx kwic} {cmd:"}{it:pattern}{cmd:"} {ifin}{cmd:,} {opt tok:ens(tokens)} [{opt w:indow(#)} {opt reg:ex} {opt n(#)} {opt frame(name)} {opt replace}]
+{p 8 16 2}{cmd:tx kwic} {cmd:"}{it:pattern}{cmd:"} {ifin}{cmd:,} {opt tok:ens(tokens)} [{opt w:indow(#)} {opt reg:ex} {opt top(#)} {opt frame(name)} {opt replace}]
 
 {title:Names in the syntax}{* txnames}
 
@@ -41,7 +41,7 @@ lowercased or stemmed as the tokens were; a word with {cmd:*} or {cmd:?} is not 
 sentences around.{p_end}
 {phang}{opt regex} treats the pattern as one regular expression matched against whole tokens (ECMAScript syntax; in
 this version {cmd:.} and character classes are reliable for unaccented letters only).{p_end}
-{phang}{opt n(#)} is the number of matches shown on screen; default 20. {cmd:n(0)} shows none.{p_end}
+{phang}{opt top(#)} is the number of matches shown on screen; default 20. {cmd:top(0)} shows none.{p_end}
 {phang}{opt frame(name)} keeps all matches.{p_end}
 {phang}{opt replace} overwrites a frame of that name.{p_end}
 
@@ -92,7 +92,7 @@ cannot be found. Search tokens that keep them.{p_end}
 
 {p 8 12 2}{stata "tx webuse inaugural, clear":. tx webuse inaugural, clear}{p_end}
 {p 8 12 2}{stata "tx token, name(w) replace":. tx token, name(w) replace}{p_end}
-{p 8 12 2}{stata `"tx kwic "freedom", tokens(w) n(10)"':. tx kwic "freedom", tokens(w) n(10)}{p_end}
+{p 8 12 2}{stata `"tx kwic "freedom", tokens(w) top(10)"':. tx kwic "freedom", tokens(w) top(10)}{p_end}
 
 
 {title:Also see}

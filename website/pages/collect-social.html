@@ -75,7 +75,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 . keep if ustrregexm(text, "spreadsheet", 1)
 . count
 . tx token, name(w) replace
-. tx kwic "spreadsheet", tokens(w) n(10)
+. tx kwic "spreadsheet", tokens(w) top(10)
 . tx token, name(c) stopwords(english) numbers(drop) replace
 . tx collocations, tokens(c) top(15)</pre>
 <p>Job advertisements are posted as comments too, and they can dominate the word pairs.</p>
@@ -177,7 +177,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 <p><b>Where do editors argue about sources?</b> </p>
 <pre class="plain">. tx gleanly wikipedia, thread(Climate change) limit(200) clear
 . tx token, name(w) replace
-. tx kwic "source*", tokens(w) n(10)</pre>
+. tx kwic "source*", tokens(w) top(10)</pre>
 <p>A talk page holds only the discussions not yet archived. Read the threads around each match.</p>
 
 <h2 id="steam">Steam reviews</h2>

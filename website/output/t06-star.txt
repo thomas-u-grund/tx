@@ -6,7 +6,7 @@ data: 60 observations, 5 variables
 . tx token, name(w)
 tokens w: 60 documents, 140567 tokens, 9563 types (from speech)
 
-. tx kwic "war*", tokens(w) n(500) frame(wk)
+. tx kwic "war*", tokens(w) top(500) frame(wk)
 243 matches in 52 documents
 1797-Adams   e people during the Revolutionary  war  , supplying the place of governme
 1801-Jeffers          for the first moments of  war  , till regulars may relieve them

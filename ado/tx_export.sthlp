@@ -25,7 +25,8 @@
 {title:Description}
 
 {pstd}
-Tokens and word matrices are kept outside your dataset. {cmd:tx export} copies them into Stata, where you can list, merge,
+Tokens and word matrices are kept outside your dataset. {cmd:tx export} writes no file; unlike Stata's
+{helpb export}, it copies them into Stata, where you can list, merge,
 graph or model them with ordinary commands. You can put them into a new frame, in long form, or back into your data.
 
 {title:When to use it}

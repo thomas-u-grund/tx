@@ -41,7 +41,7 @@
 
 {pstd}How do the two large parties differ, and where is a word used?{p_end}
 {p 8 12 2}{stata `"tx keyness, dtm(m) by(party) target("Democratic") reference("Republican")"':. tx keyness, dtm(m) by(party) target("Democratic") reference("Republican")}{p_end}
-{p 8 12 2}{stata `"tx kwic "freedom", tokens(words) n(10)"':. tx kwic "freedom", tokens(words) n(10)}{p_end}
+{p 8 12 2}{stata `"tx kwic "freedom", tokens(words) top(10)"':. tx kwic "freedom", tokens(words) top(10)}{p_end}
 
 {pstd}Five topics:{p_end}
 {p 8 12 2}{stata "tx lda, dtm(m) k(5) frame(topics) replace":. tx lda, dtm(m) k(5) frame(topics) replace}{p_end}

@@ -43,6 +43,10 @@ program define tx_setup, rclass
         exit
     }
     local target `"`folder'/`namelist'.gguf"'
+    if "`remove'" != "" & "`replace'" != "" {
+        display as error "replace is not used with remove"
+        exit 198
+    }
     if "`remove'" != "" {
         if `"`from'"' != "" {
             display as error "from() and remove cannot be combined"

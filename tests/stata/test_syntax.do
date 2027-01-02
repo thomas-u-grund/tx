@@ -5,6 +5,8 @@ set more off
 sysdir set PLUS "`c(pwd)'/plus"
 net install tx, from("`repo'") replace
 net install txen, from("`repo'") replace
+net install txllm, from("`repo'") replace
+net install txnn, from("`repo'") replace
 net install txdata, from("`repo'/txdata") replace
 
 tx webuse inaugural, clear
@@ -105,5 +107,35 @@ tx lda, dtm(msome) seedwords(seeds.csv) replace
 capture tx train, seeds(seeds.csv) dtm(msome) name(t)
 assert _rc == 198
 tx train, seedwords(seeds.csv) dtm(msome) name(t)
+
+* dim() and top()
+tx lsa, dtm(msome) dim(3) frame(l) replace
+assert r(k) == 3
+capture tx lsa, dtm(msome) k(3) replace
+assert _rc == 198
+tx ca, dtm(msome) frame(c) replace
+capture tx ca, dtm(msome) k(2) replace
+assert _rc == 198
+capture tx scale, dtm(msome) high(peace) low(war) dimensions(10) generate(z)
+assert _rc == 198
+tx kwic "war", tokens(all) top(2)
+capture tx kwic "war", tokens(all) n(2)
+assert _rc == 198
+
+* options a provider, method or action would not see
+file open h using book.txt, write text replace
+file write h "Is the speech about war?" _n
+file close h
+capture tx llm code speech, provider(ollama) model(m) codebook(book.txt) categories(yes no) effort(high) dryrun
+assert _rc == 198
+capture tx llm code speech, provider(openai) model(m) codebook(book.txt) categories(yes no) contextlength(100) dryrun
+assert _rc == 198
+capture tx llm extract speech, provider(openai) model(m) codebook(book.txt) fields(a) nofallback dryrun
+assert _rc == 198
+tx llm code speech in 1/2, provider(ollama) model(m) codebook(book.txt) categories(yes no) contextlength(4000) dryrun
+capture tx explain speech, model(none) seed(3)
+assert _rc == 198
+capture tx setup none, remove replace
+assert _rc == 198
 
 display "PASS test_syntax"

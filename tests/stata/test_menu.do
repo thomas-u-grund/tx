@@ -90,7 +90,7 @@ foreach v in `r(values)' {
 }
 offered "`repo'" tx_lsa weighting
 foreach v in `r(values)' {
-    tx lsa, dtm(m) k(2) weighting(`v') generate(d) replace
+    tx lsa, dtm(m) dim(2) weighting(`v') generate(d) replace
 }
 offered "`repo'" tx_lda method
 foreach v in `r(values)' {

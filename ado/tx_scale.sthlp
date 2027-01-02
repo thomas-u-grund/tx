@@ -13,7 +13,7 @@
 {p 8 16 2}{cmd:tx scale} {ifin}{cmd:,} {opt dtm(matrix)} {opt gen:erate(newvar)} [{it:options}]
 
 {p 8 16 2}{cmd:tx scale} {ifin}{cmd:,} {opt dtm(matrix)} {opt gen:erate(newvar)} {opt high(words)} {opt low(words)}
-[{opt learn(matrix)} {opt dim:ensions(#)} {opt se(newvar)} {opt frame(name)} {opt replace}]
+[{opt learn(matrix)} {opt dim(#)} {opt se(newvar)} {opt frame(name)} {opt replace}]
 
 {title:Names in the syntax}{* txnames}
 
@@ -101,7 +101,7 @@ matrix holds its words, which matters when it was made with {cmd:stem}.{p_end}
 {opt dtm()}. Meanings are best learnt from sentences, and from a lot of them: cut the texts with
 {helpb tx_reshape:tx reshape}, make a second word matrix there and give it here.{p_end}
 
-{phang}{opt dim:ensions(#)} latent semantic scaling: the number of dimensions of the word space, 2 to 1000, default
+{phang}{opt dim(#)} latent semantic scaling: the number of dimensions of the word space, 2 to 1000, default
 300. It cannot exceed one less than the number of documents or of words in {opt learn()}. With little text, try a
 smaller number such as 50.{p_end}
 
@@ -204,7 +204,7 @@ Wordfish also {cmd:r(ll)} (log likelihood), {cmd:r(iterations)} and {cmd:r(conve
 {p 8 12 2}{stata "tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(5) replace":. tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(5) replace}{p_end}
 {p 8 12 2}{stata "tx scale if year >= 1945, dtm(m) generate(pos) se(pos_se) replace":. tx scale if year >= 1945, dtm(m) generate(pos) se(pos_se) replace}{p_end}
 {p 8 12 2}{stata "tx plot scale pos if year >= 1945, se(pos_se) label(docid)":. tx plot scale pos if year >= 1945, se(pos_se) label(docid)}{p_end}
-{p 8 12 2}{stata "tx scale, dtm(m) high(good great prosperity) low(bad war danger) dimensions(50) generate(tone) replace":. tx scale, dtm(m) high(good great prosperity) low(bad war danger) dimensions(50) generate(tone) replace}{p_end}
+{p 8 12 2}{stata "tx scale, dtm(m) high(good great prosperity) low(bad war danger) dim(50) generate(tone) replace":. tx scale, dtm(m) high(good great prosperity) low(bad war danger) dim(50) generate(tone) replace}{p_end}
 
 
 {title:Also see}

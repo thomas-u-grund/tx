@@ -35,7 +35,7 @@ graph export t20-keygov.svg, replace
 tx keyness, dtm(m) by(labour) target(Labour) measure(lr) top(12)
 *@ kwic
 tx token, name(w)
-tx kwic "supply", tokens(w) window(6) n(8)
+tx kwic "supply", tokens(w) window(6) top(8)
 *@ dict
 file open f using housing.csv, write replace
 file write f "supply,build*" _n

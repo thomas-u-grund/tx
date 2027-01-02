@@ -21,6 +21,19 @@ program define tx_llm, rclass
         display as error "provider() takes anthropic, openai, ollama or huggingface"
         exit 198
     }
+    * options that the provider would not see
+    if "`provider'" == "ollama" & `"`effort'"' != "" {
+        display as error "effort() is not used with provider(ollama)"
+        exit 198
+    }
+    if "`provider'" != "ollama" & `contextlength' {
+        display as error "contextlength() goes with provider(ollama)"
+        exit 198
+    }
+    if "`provider'" != "anthropic" & "`fallback'" == "nofallback" {
+        display as error "nofallback goes with provider(anthropic)"
+        exit 198
+    }
     mata: st_local("bad", strofreal(strpos(st_local("categories"), char(96)) | strpos(st_local("categories"), char(36))))
     if `bad' {
         display as error "category names may contain only letters, digits, _ and -"
@@ -158,6 +171,19 @@ program define _tx_llm_extract, rclass
         TIMEout(integer 600) CONTEXTlength(integer 0) noFALLback REPLACE]
     if !inlist("`provider'", "anthropic", "openai", "ollama", "huggingface") {
         display as error "provider() takes anthropic, openai, ollama or huggingface"
+        exit 198
+    }
+    * options that the provider would not see
+    if "`provider'" == "ollama" & `"`effort'"' != "" {
+        display as error "effort() is not used with provider(ollama)"
+        exit 198
+    }
+    if "`provider'" != "ollama" & `contextlength' {
+        display as error "contextlength() goes with provider(ollama)"
+        exit 198
+    }
+    if "`provider'" != "anthropic" & "`fallback'" == "nofallback" {
+        display as error "nofallback goes with provider(anthropic)"
         exit 198
     }
 

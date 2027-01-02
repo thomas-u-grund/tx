@@ -1,4 +1,4 @@
-. tx kwic "immigra*", tokens(w) n(6) window(4)
+. tx kwic "immigra*", tokens(w) top(6) window(4)
 11 matches in 9 documents
 1885-Clevela       enforced which prohibit the  immigration  of a servile class
 1889-Harriso               to be hospitable to  immigration  , but we should cease

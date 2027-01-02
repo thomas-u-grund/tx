@@ -116,4 +116,4 @@ generate byte paradox = ustrregexm(clean, "\bparadox", 1)
 tabulate month ai if !rating, row
 tx token clean, name(w) replace
 set seed 1
-tx kwic "ai", tokens(w) n(8)
+tx kwic "ai", tokens(w) top(8)

@@ -2,9 +2,9 @@
 program define tx_kwic, rclass
     version 17.0
     syntax anything(name=pattern id="pattern") [if] [in], TOKens(name) [Window(integer 5) REGex FRAME(name) ///
-        N(integer 20) REPLACE]
-    if `window' < 0 | `n' < 0 {
-        display as error "window() and n() cannot be negative"
+        TOP(integer 20) REPLACE]
+    if `window' < 0 | `top' < 0 {
+        display as error "window() and top() cannot be negative"
         exit 198
     }
     local pattern `macval(pattern)'
@@ -34,13 +34,13 @@ program define tx_kwic, rclass
     display as result `matches' as text " matches in " as result `docs' as text " documents"
     local side = max(20, floor((c(linesize) - 34) / 2))
     frame `result' {
-        forvalues i = 1/`=min(`n', `rows')' {
+        forvalues i = 1/`=min(`top', `rows')' {
             display as text %-12s usubstr(docid[`i'], 1, 12) " " ///
                 %`side's usubstr(left[`i'], max(1, ustrlen(left[`i']) - `side' + 1), .) ///
                 "  " as result keyword[`i'] as text "  " usubstr(right[`i'], 1, `side')
         }
     }
-    if `rows' > `n' display as text "(first `n' shown; all are in frame() if given)"
+    if `rows' > `top' display as text "(first `top' shown; all are in frame() if given)"
     capture confirm numeric variable `id'
     if !_rc frame `result': quietly destring docid, replace
     return scalar N_matches = `matches'

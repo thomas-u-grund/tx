@@ -18,7 +18,7 @@ BEGIN
   TEXT tx_0_0 20 17 245 ., label("Word matrix (from tx dtm) *")
   COMBOBOX cb_0_0 270 14 310 ., dropdown contents(dtms) option(dtm)
   TEXT tx_0_1 20 43 245 ., label("Number of dimensions")
-  EDIT ed_0_1 270 40 310 ., option(k)
+  EDIT ed_0_1 270 40 310 ., option(dim)
   TEXT tx_0_2 20 69 245 ., label("Prefix of new variables")
   EDIT ed_0_2 270 66 310 ., option(generate)
   TEXT tx_0_3 20 95 245 ., label("New frame for the results (optional)")

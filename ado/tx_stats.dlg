@@ -6,7 +6,7 @@ OK ok1, label("OK")
 CANCEL can1, label("Cancel")
 SUBMIT sub1, label("Submit")
 RESET res1
-POSITION . . 600 326
+POSITION . . 600 404
 
 SCRIPT PREINIT
 BEGIN
@@ -45,6 +45,22 @@ BEGIN
   CHECKBOX ck_1_9 270 248 310 ., label("HD-D") option(hdd)
   TEXT tx_1_10 20 277 245 ., label("Moving-average TTR, window")
   EDIT ed_1_10 270 274 310 ., option(mattr)
+  CHECKBOX ck_1_11 270 300 310 ., label("RIX") option(rix)
+  CHECKBOX ck_1_12 270 326 310 ., label("FORCAST") option(forcast)
+  CHECKBOX ck_1_13 270 352 310 ., label("Corrected TTR") option(cttr)
+END
+
+DIALOG t2, tabtitle("Options (more)")
+BEGIN
+  CHECKBOX ck_2_0 270 14 310 ., label("Herdan's C") option(herdan)
+  CHECKBOX ck_2_1 270 40 310 ., label("Guiraud's R") option(guiraud)
+  CHECKBOX ck_2_2 270 66 310 ., label("Maas' a") option(maas)
+  CHECKBOX ck_2_3 270 92 310 ., label("Yule's K") option(yulek)
+  CHECKBOX ck_2_4 270 118 310 ., label("Simpson's D") option(simpson)
+  TEXT tx_2_5 20 147 245 ., label("Mean segmental TTR, segment")
+  EDIT ed_2_5 270 144 310 ., option(msttr)
+  TEXT tx_2_6 20 173 245 ., label("File of familiar words")
+  FILE fi_2_6 270 170 310 ., label("Browse...") option(familiar)
 END
 
 DIALOG cond, tabtitle("if/in")
@@ -102,5 +118,15 @@ BEGIN
     option t1.ck_1_8
     option t1.ck_1_9
     optionarg t1.ed_1_10
+    option t1.ck_1_11
+    option t1.ck_1_12
+    option t1.ck_1_13
+    option t2.ck_2_0
+    option t2.ck_2_1
+    option t2.ck_2_2
+    option t2.ck_2_3
+    option t2.ck_2_4
+    optionarg t2.ed_2_5
+    optionarg /quoted t2.fi_2_6
   endoptions
 END

@@ -364,7 +364,7 @@ capture noisily tx plot keyness, frame(k)
 if _rc local failed `failed' keyness
 capture noisily tx token, name(w) replace
 if _rc local failed `failed' keyness
-capture noisily tx kwic "democracy", tokens(w) n(5)
+capture noisily tx kwic "democracy", tokens(w) top(5)
 if _rc local failed `failed' keyness
 
 * kwic
@@ -375,7 +375,7 @@ capture noisily tx webuse inaugural, clear
 if _rc local failed `failed' kwic
 capture noisily tx token, name(w) replace
 if _rc local failed `failed' kwic
-capture noisily tx kwic "freedom", tokens(w) n(10)
+capture noisily tx kwic "freedom", tokens(w) top(10)
 if _rc local failed `failed' kwic
 
 * language
@@ -417,7 +417,7 @@ capture noisily tx webuse inaugural, clear
 if _rc local failed `failed' lsa
 capture noisily tx dtm, name(m) stopwords(english) numbers(drop) stem replace
 if _rc local failed `failed' lsa
-capture noisily tx lsa, dtm(m) k(10) frame(words) replace
+capture noisily tx lsa, dtm(m) dim(10) frame(words) replace
 if _rc local failed `failed' lsa
 
 * map
@@ -428,7 +428,7 @@ capture noisily tx webuse inaugural, clear
 if _rc local failed `failed' map
 capture noisily tx dtm, name(m) stopwords(english) numbers(drop) stem replace
 if _rc local failed `failed' map
-capture noisily tx lsa, dtm(m) k(10) generate(d) replace
+capture noisily tx lsa, dtm(m) dim(10) generate(d) replace
 if _rc local failed `failed' map
 capture noisily tx map d1-d10, generate(x y) method(tsne) perplexity(10) replace
 if _rc local failed `failed' map
@@ -606,7 +606,7 @@ capture noisily tx scale if year >= 1945, dtm(m) generate(pos) se(pos_se) replac
 if _rc local failed `failed' scale
 capture noisily tx plot scale pos if year >= 1945, se(pos_se) label(docid)
 if _rc local failed `failed' scale
-capture noisily tx scale, dtm(m) high(good great prosperity) low(bad war danger) dimensions(50) generate(tone) replace
+capture noisily tx scale, dtm(m) high(good great prosperity) low(bad war danger) dim(50) generate(tone) replace
 if _rc local failed `failed' scale
 
 * searchk

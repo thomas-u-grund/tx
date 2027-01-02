@@ -34,7 +34,7 @@
 . tx gleanly hansard, search(housing) house(lords) since(2026-10-01) until(2026-12-20) limit(150) append
 . replace house = "Lords" if house == ""
 . tx token, name(w) replace
-. tx kwic "rent*", tokens(w) n(10)
+. tx kwic "rent*", tokens(w) top(10)
 . tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(2) replace
 . tx freq, dtm(m) by(house) top(20)</pre>
 <p>Forms of address such as <i>noble lord</i> and <i>hon.</i> come high in the lists; they are manners, not content. <code>party</code> is empty for many speeches, so do not compare parties without checking how many are missing.</p>
@@ -100,7 +100,7 @@
 <p><b>How often is China mentioned, and in which words?</b> Needs a free key from api.data.gov. Not yet run against the service. <code>limit()</code> takes only part of a sitting, so this is not a count for the whole sitting.</p>
 <pre class="plain">. tx gleanly congress, latest sittings(2) limit(100) clear
 . tx token, name(w) replace
-. tx kwic "china", tokens(w) n(10)</pre>
+. tx kwic "china", tokens(w) top(10)</pre>
 
 <h3 id="canada">Canada</h3>
 <p><b>Which phrases come up in the latest debates in the House of Commons?</b> Speeches come through openparliament.ca, in English or French. Drop very short turns, such as <i>Agreed</i>, and the Chair.</p>
@@ -441,12 +441,12 @@
 . tx reuse, tokens(w) frame(same) replace
 . frame same: gsort -matched
 . frame same: list id1 id2 matched passage1 in 1/10, string(60)
-. tx kwic "risk", tokens(w) n(10)</pre>
+. tx kwic "risk", tokens(w) top(10)</pre>
 <p>The list shows passages that two filings share. What is new in a filing is what is not on it.</p>
 
 <h3 id="courtlistener">CourtListener</h3>
 <p><b>In what contexts do US courts speak of privacy?</b> Needs a free token. Excerpts, not whole opinions. Not yet run against the service.</p>
 <pre class="plain">. tx gleanly courtlistener, search(privacy) limit(100) clear
 . tx token, name(w) replace
-. tx kwic "privacy", tokens(w) n(10)</pre>
+. tx kwic "privacy", tokens(w) top(10)</pre>
 

@@ -6,7 +6,11 @@ A beta: syntax and results may still change. (Test copies before this date calle
 Since 2 January 2027 (commands that used the old forms need changing):
 
 - Changed: `seeds()` of `tx lda` and `tx train` is now `seedwords()`, as in `tx dictlearn`.
-- Changed: options that did nothing are now errors: `q()` and `p()` of `tx strdist`, `sentences()`, `threshold()` and `damping()` with `tx summarize, keywords`, `lambda()`, `activate()` and `k()` of `tx compose`, `gap()` of `tx exercise` without cloze, `top()` of `tx sim` without `frame()`, and `tolerance()` with sampling.
+- Changed: options that did nothing are now errors: `q()` and `p()` of `tx strdist`, `sentences()`, `threshold()` and `damping()` with `tx summarize, keywords`, `lambda()`, `activate()` and `k()` of `tx compose`, `gap()` of `tx exercise` without cloze, `top()` of `tx sim` without `frame()`, and `tolerance()` with sampling;
+  `effort()` with `provider(ollama)`, `contextlength()` with other providers and `nofallback` with providers other than
+  `anthropic` in `tx llm`; `seed()` of `tx explain` with occlusion; `replace` with `tx setup, remove`.
+- Changed: the number of dimensions is `dim()` in `tx ca` and `tx lsa` (was `k()`) and in `tx scale` (was `dimensions()`), as in
+  `tx vectors`; `tx kwic` takes `top()` (was `n()`).
 - New: `if` and `in` in `tx collocations`, `spell`, `assoc`, `network`, `vectors`, `export` and `annotate`.
 - Fixed: `tx permtest` compared topics of different fits by their number only; they are now matched.
 - Fixed: one very long word no longer makes large result tables take gigabytes, and `tx exercise` no longer takes hours on a long run of full stops.

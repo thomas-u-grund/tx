@@ -34,7 +34,7 @@ tokens w: 1603 documents, 85935 tokens, 6757 types (from clean)
 
 . set seed 1
 
-. tx kwic "ai", tokens(w) n(8)
+. tx kwic "ai", tokens(w) top(8)
 136 matches in 99 documents
 post9                       Paradox is forcing  AI  usage on their developers
 post15              but the fact they're using  ai  for the code now really

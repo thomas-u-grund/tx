@@ -100,7 +100,7 @@ repeated at no extra cost for the answers already there. Keep the file with your
 {pstd}
 {bf:The model's behaviour}
 
-{phang}{opt eff:ort(level)} how much a reasoning model may think; passed on as given. Not used with {cmd:ollama}.{p_end}
+{phang}{opt eff:ort(level)} how much a reasoning model may think; passed on as given. Not allowed with {cmd:ollama}.{p_end}
 
 {phang}{opt maxt:okens(#)} limit on the length of an answer. By default {cmd:tx} sets 16,000 for {cmd:anthropic} and
 leaves it to the provider otherwise.{p_end}

@@ -5,7 +5,7 @@ data: 60 observations, 5 variables
 . tx token, name(w)
 tokens w: 60 documents, 140567 tokens, 9563 types (from speech)
 
-. tx kwic "liberty", tokens(w) n(8) window(4)
+. tx kwic "liberty", tokens(w) top(8) window(4)
 123 matches in 43 documents
 1789-Washing                the sacred fire of  liberty  and the destiny of
 1797-Adams             secure the blessings of  liberty  . The public disquisitions, discu

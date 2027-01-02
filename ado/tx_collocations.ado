@@ -30,8 +30,10 @@ program define tx_collocations, rclass
         format lambda z pmi %9.2f
         format g2 %12.2f
         format phi dpforward dpbackward %9.3f
-        list term count lambda z pmi g2 phi dpforward dpbackward in 1/`=min(`top', _N)', noobs separator(0)
+        list term count lambda z pmi g2 phi in 1/`=min(`top', _N)', noobs separator(0)
     }
+    // all nine columns do not fit a screen of 80 characters
+    display as text "(delta P in both directions, dpforward and dpbackward, is in the results of frame())"
     if "`frame'" != "" {
         capture frame drop `frame'
         frame rename `result' `frame'

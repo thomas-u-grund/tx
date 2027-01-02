@@ -104,7 +104,7 @@ frequencies (a zero count counts as one half). {opt mincount()} leaves out rare 
 {p 8 12 2}{stata `"tx keyness, dtm(m) by(party) target("Democratic") reference("Republican") frame(k) replace"':. tx keyness, dtm(m) by(party) target("Democratic") reference("Republican") frame(k) replace}{p_end}
 {p 8 12 2}{stata "tx plot keyness, frame(k)":. tx plot keyness, frame(k)}{p_end}
 {p 8 12 2}{stata "tx token, name(w) replace":. tx token, name(w) replace}{p_end}
-{p 8 12 2}{stata `"tx kwic "democracy", tokens(w) n(5)"':. tx kwic "democracy", tokens(w) n(5)}{p_end}
+{p 8 12 2}{stata `"tx kwic "democracy", tokens(w) top(5)"':. tx kwic "democracy", tokens(w) top(5)}{p_end}
 
 
 {title:Also see}

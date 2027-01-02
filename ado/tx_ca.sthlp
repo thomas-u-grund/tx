@@ -10,7 +10,7 @@
 
 {title:Syntax}
 
-{p 8 16 2}{cmd:tx ca} {ifin}{cmd:,} {opt dtm(matrix)} [{opt k(#)} {opt gen:erate(stub)} {opt frame(name)} {opt princ:ipal} {opt replace}]{p_end}
+{p 8 16 2}{cmd:tx ca} {ifin}{cmd:,} {opt dtm(matrix)} [{opt dim(#)} {opt gen:erate(stub)} {opt frame(name)} {opt princ:ipal} {opt replace}]{p_end}
 
 {title:Names in the syntax}{* txnames}
 
@@ -22,7 +22,7 @@
 
 {pstd}
 {cmd:tx ca} answers the question: which documents and words depart from the average in the same way? It is
-{it:correspondence analysis} of the word matrix. It places documents and words in {opt k()} dimensions that show how each
+{it:correspondence analysis} of the word matrix. It places documents and words in {opt dim()} dimensions that show how each
 document's share of each word differs from what one would expect from the totals. Documents close to each other use words
 alike; a word far in the direction of a document is used unusually often there.
 
@@ -36,7 +36,7 @@ see {helpb tx_scale:tx scale}. For topics, see {helpb tx_lda:tx lda}.
 {title:Options}
 
 {phang}{opt dtm(matrix)} the word matrix. Required.{p_end}
-{phang}{opt k(#)} number of dimensions, 1 to 500. Default 2.{p_end}
+{phang}{opt dim(#)} number of dimensions, 1 to 500. Default 2.{p_end}
 {phang}{opt gen:erate(stub)} coordinates of the documents go to {it:stub}1, {it:stub}2, ... Default {cmd:dim}.{p_end}
 {phang}{opt frame(name)} a new frame with the coordinates of the words.{p_end}
 {phang}{opt princ:ipal} scales the coordinates by the singular values (principal coordinates). By default they are standard
@@ -53,7 +53,7 @@ small, because there are so many words, so a small share is not in itself a sign
 {pstd}
 The variables hold the coordinates of the documents, and the frame has {it:word}, {it:count}, {it:dim1}, {it:dim2}, ... for
 the words. {cmd:tx plot ca} draws documents and words on the first two dimensions (see {helpb tx_plot:tx plot}); it needs
-{opt k()} of at least 2.
+{opt dim()} of at least 2.
 
 {title:A worked example}
 

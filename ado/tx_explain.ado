@@ -5,7 +5,7 @@
 program define tx_explain, rclass
     version 17.0
     syntax [varlist(default=none max=1 string)] [if] [in], MODel(string) [METHod(string) CLass(string asis) ///
-        CATegories(string asis) TEMPlate(string) MULTiple SAMPles(integer 0) SEED(integer 1) TOP(integer 10) ///
+        CATegories(string asis) TEMPlate(string) MULTiple SAMPles(integer 0) SEED(integer -9) TOP(integer 10) ///
         MAXLength(integer 0) CPU FRAME(name) REPLACE]
     if "`method'" == "" local method occlusion
     if !inlist("`method'", "occlusion", "lime", "shapley") {
@@ -16,6 +16,11 @@ program define tx_explain, rclass
         display as error "samples() goes with method(lime) and method(shapley)"
         exit 198
     }
+    if "`method'" == "occlusion" & `seed' != -9 {
+        display as error "seed() goes with method(lime) and method(shapley)"
+        exit 198
+    }
+    if `seed' == -9 local seed 1
     if `samples' == 0 & "`method'" != "occlusion" local samples = cond("`method'" == "lime", 1000, 25)
     if `samples' < 0 | ("`method'" == "lime" & `samples' < 10) {
         display as error "samples() must be positive, and at least 10 with method(lime)"

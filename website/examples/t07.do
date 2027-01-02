@@ -11,7 +11,7 @@ tx sim, dtm(m) to("2021-Biden") weighting(tfidf) generate(like)
 gsort -like
 list docid party like in 1/8, noobs
 *@ map
-tx lsa, dtm(m) k(10) generate(d)
+tx lsa, dtm(m) dim(10) generate(d)
 tx map d1-d10, generate(x y) method(tsne) perplexity(10)
 keep if year >= 1900
 tx plot map x y, over(party) label(president) title("Speeches that use similar words lie close")

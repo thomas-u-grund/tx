@@ -12,7 +12,7 @@ write.csv(data.frame(key = seq_along(d), text = clean(d)), "docs.csv", row.names
 write.csv(data.frame(key = seq_along(sent), text = sent), "sent.csv", row.names = FALSE)
 run(c("import delimited using sent.csv, clear varnames(1) bindquote(strict) maxquotedrows(unlimited)", "tx set text, id(key)", "tx dtm, name(s) stopwords(english) mintermfreq(5)",
   "import delimited using docs.csv, clear varnames(1) bindquote(strict) maxquotedrows(unlimited)", "tx set text, id(key)", "tx dtm, name(m) stopwords(english) mintermfreq(5)",
-  "tx scale, dtm(m) learn(s) high(good great peace) low(war danger enemy) dimensions(50) generate(pos)", "format pos %20.12g", "export delimited key pos using out.csv, replace datafmt"))
+  "tx scale, dtm(m) learn(s) high(good great peace) low(war danger enemy) dim(50) generate(pos)", "format pos %20.12g", "export delimited key pos using out.csv, replace datafmt"))
 out <- read.csv("out.csv")
 make <- function(x) dfm_trim(dfm(tokens_remove(tokens(x, what = "fasterword"), stopwords("en"))), min_termfreq = 5)
 seeds <- c(good = 1, great = 1, peace = 1, war = -1, danger = -1, enemy = -1)

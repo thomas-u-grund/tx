@@ -9,7 +9,7 @@ type themes.csv
 * what would the pattern war* catch? look before you use a star
 tx webuse inaugural, clear
 tx token, name(w)
-tx kwic "war*", tokens(w) n(500) frame(wk)
+tx kwic "war*", tokens(w) top(500) frame(wk)
 frame wk: tabulate keyword, sort
 *@ count
 tx webuse inaugural, clear

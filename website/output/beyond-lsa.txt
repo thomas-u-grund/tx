@@ -1,2 +1,2 @@
-. tx lsa, dtm(m) k(50) frame(lsawords)
+. tx lsa, dtm(m) dim(50) frame(lsawords)
 documents: 1841   words: 1353   dimensions: 50
