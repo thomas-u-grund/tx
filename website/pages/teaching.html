@@ -1,5 +1,5 @@
 <h1>Exercises</h1>
-<p class="lead">For a class or for practice. Try each question before you open the solution.</p>
+<p class="lead">For a class or for practice. Try each question before you open the solution. Some words you will meet: <i>stopwords</i> are very common words such as <i>the</i>, which are usually left out; to <i>code</i> a text is to record which category it belongs to; a <i>classifier</i> is a program that learns those categories from your examples, which is called <i>training</i> it.</p>
 <h2 id="data">The data</h2>
 <p>The questions use the example datasets, which come with <code>tx install</code>. Each question says which one it uses, and each solution loads it, so you can start anywhere. To look at a dataset first, type for example <code>tx webuse inaugural, clear</code> and then <code>browse</code>.</p>
 <table>
@@ -65,7 +65,7 @@ tx scale, dtm(m4) generate(position) se(position_se) frame(wf) replace
 sort position
 list docid position, noobs</pre><p><b>What you should find.</b> Truman and Eisenhower are at one end, Trump and Biden at the other. The line mostly separates periods and their language, not left and right.</p></details>
 <h2 id="topics">Topics</h2>
-<p><b>12. Fit four topics to the comments of residents. Name them after reading the comments that score highest.</b><br>A council cannot read thousands of comments one by one. A topic model proposes themes; naming them is your work. <span class="fs-2">Data: <code>residents</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse residents, clear
+<p><b>12. Fit four topics to the comments of residents. Name them after reading the comments that score highest.</b><br>A council cannot read thousands of comments one by one. A topic model, which finds groups of words that occur together, proposes themes; naming them is your work. <span class="fs-2">Data: <code>residents</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse residents, clear
 tx dtm, name(m5) stopwords(english) numbers(drop) stem replace
 tx lda, dtm(m5) k(4) method(gibbs) alpha(0.1) seed(1) generate(topic) frame(tw) replace
 frame tw: list topic rank prob if rank &lt;= 5, noobs sepby(topic)
@@ -96,7 +96,7 @@ generate byte hand = truth if gold
 regress auto premium, vce(robust)
 tx ppi regress auto premium, gold(hand) nocompare</pre><p><b>What you should find.</b> With the word list alone, premium customers seem to complain 13 points <i>less</i>. Corrected with hand codes they complain about 12 points <i>more</i>. The word list misses their way of complaining.</p></details>
 <h2 id="models">Local AI models</h2>
-<p>Needs the model packages and downloads a model (167 MB).</p>
+<p>An AI model is a large file that has learned from a great deal of text. This question needs the model packages (added parts of <code>tx</code>) and downloads a model (167 MB), that is, copies it from the internet to your computer once. It then runs on your computer: your texts are not sent anywhere. Beginners can leave this section for later.</p>
 <p><b>16. Sort the comments of residents into categories that you name, without coding any by hand. Check ten of them.</b><br>AI models can code without training data. That saves work, but it does not spare you the checking. <span class="fs-2">Data: <code>residents</code></span></p><details><summary>Solution</summary><pre class="plain">tx setup nli_en, download
 tx webuse residents, clear
 tx classify, model(nli_en) categories("roads" "buses" "parks" "libraries") template("This comment is about {}.") generate(z_)

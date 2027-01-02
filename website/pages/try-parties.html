@@ -1,9 +1,9 @@
 <h1>Who said it?</h1>
-<p class="lead">US inaugural addresses, Democrats against Republicans. Which party used each word more often than the other would lead you to expect?</p>
+<p class="lead">US inaugural addresses, Democrats against Republicans. For each word, which party used it more, allowing for how much each party said?</p>
 <div class="play" id="guess"><p class="play-count"></p><p class="big"></p>
 <p><button type="button" data-v="D">Democrats</button> <button type="button" data-v="R">Republicans</button></p><p class="say" aria-live="polite"></p>
 <p><button type="button" class="next" hidden>Next word</button></p></div>
-<p>The numbers come from <code>tx keyness</code> on the 47 addresses by presidents of the two parties: <a href="tutorial-counting.html">Tutorial {{tut:counting}}</a>.</p>
+<p>Words that one group uses much more than another are called its key words. The numbers come from <code>tx keyness</code>, which finds them, run on the 47 addresses by presidents of the two parties: <a href="tutorial-counting.html">Tutorial {{tut:counting}}</a>.</p>
 <script>
 (function () {
   const items = [["democracy","D",50,14],["law","R",0,0],["journey","D",16,6],["congress","R",0,0],["pledge","D",23,10],["tax","R",0,0],["sacred","D",19,5],["business","R",0,0],["generation","D",23,12],["enforcement","R",0,0]];

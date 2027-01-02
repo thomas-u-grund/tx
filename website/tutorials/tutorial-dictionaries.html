@@ -1,33 +1,35 @@
 <h1>Tutorial {{tut:dictionaries}}: Dictionaries and sentiment</h1>
-<p class="lead">Count your own concepts with word lists, and score the tone of short texts.</p>
+<p class="lead">How much does each text talk about a subject you choose, and does it sound positive or negative?</p>
 
 <h2 id="use">What this is good for</h2>
 <p>A dictionary turns a concept you care about into a number for every document: how much each speech talks about the economy, how often a report mentions risk. It is transparent, cheap, works on any number of texts and gives the same answer every time. Its weakness is that it only finds the words you thought of.</p>
 
 <h2 id="list">Write a word list: <code>tx dict</code></h2>
-<p>A <b>dictionary</b> lists words for each category. It is a plain text file, one line per word: category, a comma, then pattern. You can write one in any editor. It is a claim about meaning, so keep it with your paper.</p>
+<p>A <b>dictionary</b> lists words for each category (a subject you want to measure, such as the economy). It is a plain text file, one line per word: category, a comma, then pattern. You can write one in any editor. It is a claim about meaning, so keep it with your paper.</p>
 {{log:t06-dictfile}}
-<p>Patterns may end in a star to catch several forms, as <i>econom*</i> does (<code>*</code> stands for any ending), and an entry may be a phrase. Think about what each pattern will also catch. It is tempting to write <i>war*</i>, so here is what that would match in the speeches:</p>
+<p>Patterns may end in a star to catch several forms, as <i>econom*</i> does (<code>*</code> stands for any ending), and an entry may be a phrase. Each such entry is called a <b>pattern</b>. Think about what each pattern will also catch. It is tempting to write <i>war*</i>, so here is what that would match in the speeches:</p>
 {{log:t06-star}}
 <p>Besides <i>war</i> and <i>wars</i> it catches words such as <i>warm</i>, <i>warned</i>, <i>warrant</i> and <i>wards</i>. That is why the list above names <i>war</i> and <i>wars</i> in full. Check the other stars the same way before you rely on them.</p>
 <p>Categories can be <b>nested</b>. Write them as <code>parent/child</code>, for example <code>economy/tax</code> and <code>economy/trade</code>: you get a count for each child and one for <code>economy</code> as a whole. <code>levels(1)</code> keeps only the top ones.</p>
 
 <h2 id="count">Count</h2>
+<p><code>tx dict</code> now goes through every speech, counts the words on each list and stores one variable per category.</p>
 {{log:t06-count}}
 {{log:t06-graph}}
 <figure><img src="t06-themes.svg" alt="Share of words from each list, per address."><figcaption>Share of words from each list, per address.</figcaption></figure>
-<p>In the graph, look at the security line around the years of war. Before you write anything down, look at the matches with <code>tx kwic</code>: <i>peace</i> counts as security here because we said so.</p>
-<p>With <code>proportion</code>, the count is divided by the length of the document. The results are variables, so graphing them is ordinary Stata. The new variables are the share of a document's words that fall in each list, so 0.002 means two words in a thousand. Shares make long and short documents comparable. In very short texts they jump around: one word in a ten-word answer is already 0.1. Because they are ordinary variables, you can regress them on the year, the party or anything else.</p>
+<p>In the graph, look at the security line around the years of war. Before you write anything down, look at the matches with <code>tx kwic</code> (<a href="tutorial-kwic.html">Tutorial {{tut:kwic}}</a>): <i>peace</i> counts as security here because we said so.</p>
+<p>With <code>proportion</code>, the count is divided by the length of the document. The results are variables, so graphing them is ordinary Stata. The new variables are the share of a document's words that fall in each list, so 0.002 means two words in a thousand. Shares make long and short documents comparable. In very short texts they jump around: one word in a ten-word answer is already 0.1. Because they are ordinary variables, you can use them in a regression, for instance on the year, the party or anything else.</p>
 
 <h2 id="sentiment">Sentiment: <code>tx sentiment</code></h2>
-<p><code>tx sentiment</code> uses VADER, a published word list with rules for negation, intensifiers, capitals and punctuation, made for short informal English texts. It handles <i>not good</i> and <i>very good</i>. <code>compound</code> runs from &minus;1 (very negative) to +1 (very positive); values near 0 mean neutral or no word the list knows. The other three variables are the shares of positive, neutral and negative material. The examples use 15 invented product reviews with a star rating.</p>
+<p><b>Sentiment</b> is the tone of a text: positive, negative or neutral. <code>tx sentiment</code> uses VADER, a published word list in which each word has a value, with rules for negation (<i>not</i>), intensifiers (<i>very</i>), capitals and punctuation, made for short informal English texts. It handles <i>not good</i> and <i>very good</i>. <code>compound</code> runs from &minus;1 (very negative) to +1 (very positive); values near 0 mean neutral or no word the list knows. The other three variables are the shares of positive, neutral and negative material. The examples use 15 invented product reviews with a star rating. We compare the scores with the stars to see whether they agree.</p>
 {{log:measure-sentiment}}
 {{log:measure-sentstars}}
 <p>On average the scores follow the stars. But look at single rows: <i>"I expected more; the switch feels cheap."</i> scores 0, because none of its words is in the list. Word lists miss things.</p>
-<p>By default each sentence is scored and the scores are averaged. <code>whole</code> scores the text as one piece, as the original Python program does:</p>
+<p>The next choice matters mainly for longer texts. By default each sentence is scored and the scores are averaged. <code>whole</code> scores the text as one piece, as the original Python program does:</p>
 {{log:measure-whole}}
 <p>Real texts are harder than 15 invented reviews; read a sample of your own texts beside their scores. The list was built for short, informal English. On formal speeches, legal text or specialist language it can be badly wrong, for instance by reading a technical word as a complaint. For emoji, emoticons and drawn-out words, see <a href="collect-social.html#tone">Tutorial {{tut:collect-social}}</a>.</p>
 
 <h3 id="lexicon">Your own word list with values</h3>
+<p><i>Advanced. You can skip this on a first reading.</i></p>
 <p>With <code>lexicon()</code> you give the words and their values, and <code>tx</code> takes account of the words around them: <i>not good</i> turns round, <i>very good</i> counts more, <i>slightly good</i> less. <code>frame()</code> keeps the score of every sentence, so you can read the ones that look wrong.</p>
 <pre class="plain">tx sentiment, lexicon(mywords.csv) frame(sentences)</pre>

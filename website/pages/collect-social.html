@@ -7,7 +7,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 <h1>Social media and reviews: collect, clean and read</h1>
 <p class="lead">From a web page to rows in Stata: what each source is, how to collect it, what you get, and what you may not conclude from it.</p>
 
-<p>This tutorial is for social scientists who are new to text as data. It covers posts, comments and reviews from fourteen sources, each with a question and the lines that answer it, and how to clean such texts. It builds on <a href="collect.html">Tutorial {{tut:collect}}</a>, which explains the command, the variables, what your sample is and the rules for using it; read that first. The code and output were run on 28 December 2026. What you get on another day will differ: posts are added, edited and deleted.</p>
+<p>This tutorial is for social scientists who are new to text as data. It covers posts, comments and reviews from a range of sources, each with a question and the lines that answer it, and how to clean such texts. It builds on <a href="collect.html">Tutorial {{tut:collect}}</a>, which explains the command, the variables, what your sample is and the rules for using it; read that first. To <b>collect</b> here means to have Stata ask a service for texts over the internet: the service receives your request, and any key you use, and the texts come back to your computer. A <b>key</b>, <b>token</b> or <b>app password</b> is a secret code that tells the service who is asking. The code and output were run on 28 December 2026. What you get on another day will differ: posts are added, edited and deleted.</p>
 
 <ul>
 <li>Posts and discussions: <a href="#bluesky">Bluesky</a>, <a href="#mastodon">Mastodon</a>, <a href="#hackernews">Hacker News</a>, <a href="#lemmy">Lemmy</a>, <a href="#youtube">YouTube</a>, <a href="#discourse">Discourse</a></li>
@@ -18,10 +18,11 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 </ul>
 
 <h2 id="read">How to read the examples</h2>
+<p>Start with one source; you do not need to read them all. The analysis lines use commands explained in other tutorials, so on first reading it is enough to run the collection line and look at the rows. A <b>thread</b> is a post with its replies. <b>UTC</b> is the world's common clock time.</p>
 <p>Each example names a public page and shows the rows collected from it. For some sources there is also a picture of the page, taken in a browser that was not signed in; for the others, open the address yourself to compare. Where a name in the picture could be matched to a row, it was replaced by the pseudonym that row has in <code>author</code>; other names show as <i>user</i> or <i>@someone</i>. Pictures and avatars were removed before saving, and long passages are sometimes cut off. So the pictures do not look exactly like the pages you will see. Counts may differ a little between picture and data: they were taken minutes to an hour apart. Select a picture to see it in full. The table under an example says which part of the web page ends up in which variable.</p>
 
 <h2 id="bluesky">Bluesky</h2>
-<table><tr><th>Who writes there</th><td>A public microblogging service on the open AT Protocol. Individuals and organisations; who is there is not representative of any population.</td></tr><tr><th>One row is</th><td>a post or reply</td></tr><tr><th>Key or login</th><td>None to read an account or a thread. Search, hashtags and your home timeline need a login.</td></tr><tr><th>Terms</th><td><a href="https://bsky.social/about/support/tos">Terms of Service</a>: users keep the rights to their posts. The terms we read do not address research. The developer guidelines did not load for us.</td></tr></table>
+<table><tr><th>Who writes there</th><td>A public service for short posts, built on an open technical standard (the AT Protocol). Individuals and organisations; who is there is not representative of any population.</td></tr><tr><th>One row is</th><td>a post or reply</td></tr><tr><th>Key or login</th><td>None to read an account or a thread. Search, hashtags and your home timeline need a login.</td></tr><tr><th>Terms</th><td><a href="https://bsky.social/about/support/tos">Terms of Service</a>: users keep the rights to their posts. The terms we read do not address research. The developer guidelines did not load for us.</td></tr></table>
 <p>A thread is one post with all the replies below it. Give the ordinary <code>https://bsky.app/...</code> link of the post, or the <code>at://</code> form shown here, made of the handle and the last part of the web address.</p>
 <div class="pair">
 <div><figure class="shot"><a href="social-bluesky.jpg"><img src="social-bluesky.jpg" alt="A Bluesky post with a quoted post and three replies"></a><figcaption><a href="https://bsky.app/profile/bsky.app/post/3n25midjy722x">bsky.app/profile/bsky.app/post/3n25midjy722x</a>. Captured 28 December 2026.</figcaption></figure></div>
@@ -52,7 +53,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 <p>For your home timeline, and servers that ask, you need a token: <a href="collect.html#mastodon">how to get one</a>. <b>Not run</b>.</p>
 
 <h3 id="mastodon-example">A question and its analysis</h3>
-<p><b>Which themes run through the posts under one hashtag?</b> Some servers answer only with a token; then add login. Keep one language, and use <code>method(biterm)</code>, which is made for short texts.</p>
+<p><b>Which themes run through the posts under one hashtag?</b> Some servers answer only with a token; then add login. A topic model (<code>tx lda</code>) proposes themes from the words that occur together. Keep one language, and use <code>method(biterm)</code>, which is made for short texts.</p>
 <pre class="plain">. tx gleanly mastodon, hashtag(climate) server(mastodon.social) limit(300) clear
 . keep if language == "en"
 . tx normalize text, generate(clean) urls mentions hashtags
@@ -63,7 +64,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 <p>A few hundred posts give rough themes. Read posts from each topic before naming it.</p>
 
 <h2 id="hackernews">Hacker News</h2>
-<table><tr><th>Who writes there</th><td>A news discussion site run by Y Combinator. Its subjects are mostly technology and start-ups.</td></tr><tr><th>One row is</th><td>the story, or one comment</td></tr><tr><th>Key or login</th><td>None.</td></tr><tr><th>Terms</th><td>The <a href="https://github.com/HackerNews/API">official API</a> says there is currently no rate limit. The <a href="https://www.ycombinator.com/legal/">legal page</a> forbids robots and scraping on the website: do not copy the pages by program.</td></tr></table>
+<table><tr><th>Who writes there</th><td>A news discussion site run by Y Combinator. Its subjects are mostly technology and start-ups.</td></tr><tr><th>One row is</th><td>the story, or one comment</td></tr><tr><th>Key or login</th><td>None.</td></tr><tr><th>Terms</th><td>The <a href="https://github.com/HackerNews/API">official API</a> (the access offered to programs) says there is currently no rate limit (a cap on how often you may ask). The <a href="https://www.ycombinator.com/legal/">legal page</a> forbids robots and scraping on the website: do not copy the pages by program.</td></tr></table>
 {{log:social-hn}}
 <p>To compare, open <a href="https://news.ycombinator.com/item?id=51079983">news.ycombinator.com/item?id=51079983</a>.</p>
 <table><tr><th>On the page</th><th>In Stata</th></tr><tr><td>headline</td><td><code>text</code> of the first row, and <code>title</code></td></tr><tr><td>points under the headline</td><td><code>likes</code>, story only</td></tr><tr><td>name above a comment</td><td><code>author</code></td></tr><tr><td>indentation</td><td><code>replyto</code></td></tr><tr><td>"5 hours ago"</td><td><code>date</code>, exact and in UTC</td></tr><tr><td>points of a comment</td><td>not shown on the site, empty in the data</td></tr></table>
@@ -81,7 +82,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 <p>Job advertisements are posted as comments too, and they can dominate the word pairs.</p>
 
 <h2 id="lemmy">Lemmy</h2>
-<table><tr><th>Who writes there</th><td>Federated link-sharing communities, similar in form to Reddit, on independently run servers.</td></tr><tr><th>One row is</th><td>the post, or one comment</td></tr><tr><th>Key or login</th><td>None.</td></tr><tr><th>Terms</th><td>Set by each server. The <a href="https://join-lemmy.org/docs/contributors/04-api.html">API reference</a> mentions rate limits without giving numbers.</td></tr></table>
+<table><tr><th>Who writes there</th><td>Link-sharing communities, similar in form to Reddit, on independently run servers that are connected with one another.</td></tr><tr><th>One row is</th><td>the post, or one comment</td></tr><tr><th>Key or login</th><td>None.</td></tr><tr><th>Terms</th><td>Set by each server. The <a href="https://join-lemmy.org/docs/contributors/04-api.html">API reference</a> mentions rate limits without giving numbers.</td></tr></table>
 <p><code>limit()</code> and <code>maxtime()</code> (in minutes) bound what you ask of a server that someone else runs.</p>
 {{log:social-lemmy}}
 <p><b>No picture:</b> the two Lemmy sites we tried to open showed a check against automated visitors, and we did not try to get past it. To compare, open <a href="https://programming.dev/post/61310370">programming.dev/post/61310370</a> yourself: the question is the first row, each of the five comments is one row, the score beside each is <code>likes</code>.</p>
@@ -207,6 +208,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 <p>A word list misses many ways of hedging, and a market may have only a handful of comments. Read them all.</p>
 
 <h2 id="analysis">A worked analysis: what do recent negative reviews of a game talk about?</h2>
+<p><i>This part goes further than collecting. Beginners can return to it after the tutorials on counting.</i></p>
 <p><b>Question:</b> among the newest reviews of Cities: Skylines II on Steam, which words and themes set the reviews that do not recommend it apart from those that do? This describes these reviews. It does not measure the quality of the game or what all players think.</p>
 <h3>Collect</h3>
 {{log:social-steam2000}}
@@ -237,7 +239,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 </ul>
 
 <h2 id="clean">Clean the text: <code>tx normalize</code></h2>
-<p>Posts, chat messages and reviews are short and informal. A word count sees <i>sooooo</i> and <i>so</i> as different words and ignores a heart or an angry face, which may carry the whole judgement. Cleaning makes them countable, and you should know exactly what it changed. The five posts here are invented.</p>
+<p>Cleaning means making a changed copy of the text so that the same thing is written the same way. Posts, chat messages and reviews are short and informal. A word count sees <i>sooooo</i> and <i>so</i> as different words and ignores a heart or an angry face, which may carry the whole judgement. Cleaning makes them countable, and you should know exactly what it changed. The five posts here are invented.</p>
 {{log:t15-data}}
 <p><code>tx normalize</code> writes a new variable and leaves the original alone.</p>
 {{log:t15-clean}}

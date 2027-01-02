@@ -4,7 +4,7 @@
 <div class="hero-text">
 <h1>Text analysis<br><em>in Stata.</em></h1>
 <p class="hint"><strong>Free software</strong> (<a href="licences.html">GPL-3 or later</a>). <strong>0.9 beta, experimental.</strong></p>
-<p class="lead">Read thousands of texts, count them, find their topics, place them on a scale, code them by hand or with a model, and put the result into a regression you can defend. All inside Stata.</p>
+<p class="lead">Load thousands of texts, count their words, find out what they are about and how they differ, sort them into categories by hand or with an AI model, and use the results in a regression. All inside Stata. <a href="basics.html">New to text analysis? Start with the basics.</a></p>
 <p><a class="btn btn-primary" href="install.html">Start here</a> <a class="btn" href="tutorials.html">Tutorials</a> <a class="btn" href="reference.html">Reference</a></p>
 <p class="step">Install</p>
 <pre class="plain">. net install tx, from("https://txcommands.org/net/") replace
@@ -14,12 +14,12 @@
 </div>
 </div>
 <div class="bandfull intro"><div class="wrap">
-<p class="plainstats"><b>75</b> commands, <b>73</b> of them with a dialog box, and part-of-speech taggers for <b>12</b> languages. On one thread, <code>tx</code> builds a word matrix about <b>4&times;</b> faster than quanteda in R with its default settings; the <a href="r.html#speed">comparison page</a> gives all timings and the settings.</p>
+<p class="plainstats"><b>75</b> commands, <b>73</b> of them with a dialog box, and taggers, which label each word as a noun, verb and so on, for <b>12</b> languages. On one processor thread, <code>tx</code> builds a <a href="glossary.html">word matrix</a> (a table that counts every word in every text) about <b>4&times;</b> faster than quanteda, a text analysis package for R, with its default settings; the <a href="r.html#speed">comparison page</a> gives all timings and the settings.</p>
 <div class="startrows">
 <h2 id="where">Where to start</h2>
-<a href="basics.html"><b>Learn the basics</b><span>What a token, a word matrix and a classifier are, how tx stores texts, and your first session.</span></a>
+<a href="basics.html"><b>Learn the basics</b><span>How a computer turns text into words and counts, which ways there are to measure something, and why results need checking.</span></a>
 <a href="tutorial-your-texts.html"><b>Load your texts</b><span>Import folders of files, spreadsheets, PDF files, web pages or scanned pages.</span></a>
-<a href="workflows.html"><b>Analyse them</b><span>Topic models, scaling, classifiers, AI models and regressions.</span></a>
+<a href="workflows.html"><b>Analyse them</b><span>Step-by-step recipes, from a first look to a checked measure in a regression.</span></a>
 <a href="collect.html"><b>Collect data</b><span>Social media, reviews, parliaments, news and research, straight into Stata.</span></a>
 </div>
 </div></div>
@@ -40,7 +40,7 @@
 <div class="bandfull"><div class="wrap">
 <h2 id="read">Read your texts, not just the numbers</h2>
 <p>The Data Editor shows only the start of a long text. <code>tx view</code> opens the whole texts in your browser, marks what
-tx found in them, and lets you code passages by hand. Your codes come back into Stata, or go on to MAXQDA, NVivo or ATLAS.ti.</p>
+tx found in them, and lets you code passages by hand, that is, mark them with labels of your own. Your codes come back into Stata, or go on to MAXQDA, NVivo or ATLAS.ti, programs for coding texts by hand.</p>
 <figure class="viewshot"><a href="tx-view-demo.html"><img src="tx-view.png" alt="tx view: a speech with sentiment and names marked, two coded passages in the margin, and the controls beside it" width="1440" height="900" loading="lazy"></a></figure>
 <pre class="plain">. tx webuse inaugural, clear
 . tx view speech, show(year president) sentiment names</pre>
@@ -50,16 +50,16 @@ tx found in them, and lets you code passages by hand. Your codes come back into 
 <div class="gallery made">
 <figure>{{svg:t04-cloud-green.svg|Word cloud of the inaugural addresses}}<figcaption><code>tx plot cloud</code>: the words of Democratic and Republican presidents</figcaption></figure>
 <figure>{{svg:land-cloud.svg|Comparison cloud of Democratic and Republican words}}<figcaption><code>tx plot cloud, by(party)</code>: what sets the two apart</figcaption></figure>
-<figure>{{svg:land-scale.svg|Wordfish positions of inaugural addresses since 1945}}<figcaption><code>tx scale</code>: addresses since 1945 placed on a line</figcaption></figure>
+<figure>{{svg:land-scale.svg|Wordfish positions of inaugural addresses since 1945}}<figcaption><code>tx scale</code>: addresses since 1945 placed on a line according to the words they use</figcaption></figure>
 <figure>{{svg:land-map.svg|Map of inaugural addresses since 1900}}<figcaption><code>tx map</code>: similar addresses lie close</figcaption></figure>
 </div>
 </div></div>
 <div class="bandfull tint"><div class="wrap">
 <h2 id="collect">Collect texts straight into Stata</h2>
-<p>With <code>tx gleanly</code>, posts, reviews, speeches or abstracts arrive as a dataset, one text per row, ready to analyse.</p>
+<p>With <code>tx gleanly</code>, posts, reviews, speeches or abstracts arrive as a dataset, one text per row, ready to analyse. In the example, <code>pseudonymize</code> hides the authors' names; it does not make the data anonymous.</p>
 <pre class="plain">. tx gleanly hackernews, search(spreadsheet) limit(50) pseudonymize clear</pre>
 <div class="startlist three">
-<a href="collect.html"><b>Pick a source</b><span>More than forty. The page says which need a key and how to get one.</span></a>
+<a href="collect.html"><b>Pick a source</b><span>More than forty. The page says which need an API key (a password that lets a program use a website) and how to get one.</span></a>
 <a href="collect-social.html"><b>Social media and reviews</b><span>Posts, comment threads, app, game and film reviews.</span></a>
 <a href="collect-examples.html"><b>Parliaments, news and research</b><span>Debates, government documents, feeds, abstracts, filings.</span></a>
 </div>
@@ -67,18 +67,18 @@ tx found in them, and lets you code passages by hand. Your codes come back into 
 <div class="bandfull"><div class="wrap">
 <h2 id="more">What is in tx</h2>
 <div class="startlist pics">
-<a href="tutorial-counting.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28h24M8 28V16M16 28V6M24 28V20"/></svg><b>Count and compare</b><span>Frequencies, keywords in context, keyness, readability.</span></a>
-<a href="tutorial-dictionaries.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8C13 5.500 8 5.500 4 7v18c4-1.5 9-1.5 12 1 3-2.5 8-2.5 12-1V7c-4-1.500-9-1.500-12 1zM16 8v18M8 13h4M8 18h4M22 11v6M19 14h6"/></svg><b>Dictionaries and sentiment</b><span>Your own word lists, or a ready sentiment measure.</span></a>
-<a href="tutorial-topics.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="21" cy="13" r="7"/><circle cx="16" cy="21" r="7"/></svg><b>Topic models</b><span>LDA, structural topic models, change over time.</span></a>
-<a href="tutorial-scaling.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20h26M3 16v8M29 16v8"/><circle class="f" cx="9" cy="20" r="2.4"/><circle class="f" cx="14" cy="20" r="2.4"/><circle class="f" cx="23" cy="20" r="2.4"/><path d="M9 12v2M14 9v5M23 11v3"/></svg><b>Scaling</b><span>Wordfish, Wordscores and class affinity.</span></a>
-<a href="models.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="6" width="20" height="14" rx="2"/><path d="M2 26h28M4 23h24"/><circle class="f" cx="11" cy="16" r="1.6"/><circle class="f" cx="16" cy="10.5" r="1.6"/><circle class="f" cx="21" cy="15" r="1.6"/><path d="M11 16l5-5.5 5 4.500z"/></svg><b>Local AI models</b><span>Meaning, not only words, on your own computer.</span></a>
-<a href="llm.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24v16H14l-7 6v-6H4zM10 12h12M10 17h8"/></svg><b>Coding with AI models</b><span>Code texts with Claude, OpenAI or Ollama, and check the codes.</span></a>
-<a href="tutorial-classify.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8l3 3 5-6M4 19l3 3 5-6M16 9h12M16 20h12M4 28h24"/></svg><b>Hand coding and classifiers</b><span>Code a sample, train, predict.</span></a>
-<a href="tutorial-trust.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4v24h24M8 23L27 9"/><circle class="f" cx="11" cy="18" r="1.8"/><circle class="f" cx="16" cy="21" r="1.8"/><circle class="f" cx="19" cy="12" r="1.8"/><circle class="f" cx="25" cy="14" r="1.8"/></svg><b>Corrected regressions</b><span>Allow for the errors of a model in the estimate.</span></a>
-<a href="annotate.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5.5" ry="12"/><path d="M4 16h24M6 9h20M6 23h20"/></svg><b>Names and other languages</b><span>Lemmas, parts of speech and names in twelve languages.</span></a>
-<a href="tutorial-discourse.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 9l16 2M8 9l6 15M24 11l-10 13M24 11l2 13M14 24h12"/><circle class="f" cx="8" cy="9" r="3.2"/><circle class="f" cx="24" cy="11" r="3.2"/><circle class="f" cx="14" cy="24" r="3.2"/><circle class="f" cx="26" cy="24" r="2.4"/></svg><b>Text and discourse networks</b><span>Who agrees with whom.</span></a>
+<a href="tutorial-counting.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28h24M8 28V16M16 28V6M24 28V20"/></svg><b>Count and compare</b><span>How often words occur, each word with the text around it, words typical of one group, how hard a text is to read.</span></a>
+<a href="tutorial-dictionaries.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8C13 5.500 8 5.500 4 7v18c4-1.5 9-1.5 12 1 3-2.5 8-2.5 12-1V7c-4-1.500-9-1.500-12 1zM16 8v18M8 13h4M8 18h4M22 11v6M19 14h6"/></svg><b>Dictionaries and sentiment</b><span>Count words from your own lists, or measure whether a text sounds positive or negative.</span></a>
+<a href="tutorial-topics.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="21" cy="13" r="7"/><circle cx="16" cy="21" r="7"/></svg><b>Topic models</b><span>Find the themes in many texts without naming them first, and how they change over time.</span></a>
+<a href="tutorial-scaling.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20h26M3 16v8M29 16v8"/><circle class="f" cx="9" cy="20" r="2.4"/><circle class="f" cx="14" cy="20" r="2.4"/><circle class="f" cx="23" cy="20" r="2.4"/><path d="M9 12v2M14 9v5M23 11v3"/></svg><b>Scaling</b><span>Place texts on a line, for example from left to right, by the words they use.</span></a>
+<a href="models.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="6" width="20" height="14" rx="2"/><path d="M2 26h28M4 23h24"/><circle class="f" cx="11" cy="16" r="1.6"/><circle class="f" cx="16" cy="10.5" r="1.6"/><circle class="f" cx="21" cy="15" r="1.6"/><path d="M11 16l5-5.5 5 4.500z"/></svg><b>Local AI models</b><span>Models that compare meaning, not only words, and run on your own computer.</span></a>
+<a href="llm.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24v16H14l-7 6v-6H4zM10 12h12M10 17h8"/></svg><b>Coding with AI models</b><span>Let Claude, OpenAI or a model run with Ollama give each text a category, and check the result.</span></a>
+<a href="tutorial-classify.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8l3 3 5-6M4 19l3 3 5-6M16 9h12M16 20h12M4 28h24"/></svg><b>Hand coding and classifiers</b><span>Code some texts yourself; the computer learns from them and codes the rest.</span></a>
+<a href="tutorial-trust.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4v24h24M8 23L27 9"/><circle class="f" cx="11" cy="18" r="1.8"/><circle class="f" cx="16" cy="21" r="1.8"/><circle class="f" cx="19" cy="12" r="1.8"/><circle class="f" cx="25" cy="14" r="1.8"/></svg><b>Corrected regressions</b><span>Correct a regression for the mistakes a computer made when it coded the texts.</span></a>
+<a href="annotate.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5.5" ry="12"/><path d="M4 16h24M6 9h20M6 23h20"/></svg><b>Names and other languages</b><span>Dictionary forms of words, nouns and verbs, and names of people and places, in twelve languages.</span></a>
+<a href="tutorial-discourse.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 9l16 2M8 9l6 15M24 11l-10 13M24 11l2 13M14 24h12"/><circle class="f" cx="8" cy="9" r="3.2"/><circle class="f" cx="24" cy="11" r="3.2"/><circle class="f" cx="14" cy="24" r="3.2"/><circle class="f" cx="26" cy="24" r="2.4"/></svg><b>Text and discourse networks</b><span>Graphs of who agrees with whom.</span></a>
 <a href="tutorial-similar-texts.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 9V4h17v19h-5"/><rect x="4" y="9" width="19" height="19" rx="1.5"/><path d="M8 15h11M8 19h11M8 23h6"/></svg><b>Similar and copied texts</b><span>Find duplicates, reuse and near neighbours.</span></a>
-<a href="tutorial-exercises.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h10M17 9h12M3 17h4M25 17h4M3 25h14M21 25h8"/><rect x="10" y="13.500" width="12" height="7" rx="1.500" stroke-dasharray="3 2.2"/></svg><b>Language exercises</b><span>Cloze tests and C-tests from any text.</span></a>
+<a href="tutorial-exercises.html"><svg class="pic" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h10M17 9h12M3 17h4M25 17h4M3 25h14M21 25h8"/><rect x="10" y="13.500" width="12" height="7" rx="1.500" stroke-dasharray="3 2.2"/></svg><b>Language exercises</b><span>Gap-fill exercises (cloze tests and C-tests) from any text.</span></a>
 </div>
 </div></div>
 <div class="bandfull tint"><div class="wrap">

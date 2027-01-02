@@ -1,10 +1,10 @@
 <h1>What is a word?</h1>
-<p class="lead">Before a computer can count, somebody has to decide what counts. Change the choices and watch the list.</p>
+<p class="lead">Before a computer can count words, somebody has to decide what counts as one. Change the choices and watch the list. Each word as it occurs is a <i>token</i>; <i>stopwords</i> are very common words such as <i>the</i> and <i>of</i>; cutting endings (<i>stemming</i>) counts <i>nation</i> and <i>nations</i> together.</p>
 <div class="play" id="words">
 <textarea rows="6" aria-label="Text to count">We will defend our nation. A nation that defends its people defends freedom, and free people build strong nations. The people of this nation have never asked for more than freedom and the chance to build.</textarea>
 <p><label><input type="checkbox" id="lower" checked> lower case</label> <label><input type="checkbox" id="stop"> remove stopwords</label> <label><input type="checkbox" id="stem"> cut endings</label></p>
 <p class="play-count" id="sum"></p><div id="bars" class="mini"></div></div>
-<p>The cutting of endings here is a crude version for the demonstration. <code>tx token</code> uses the Porter stemmer and longer stopword lists: <a href="tutorial-words.html">Tutorial {{tut:words}}</a>.</p>
+<p>The cutting of endings here is a crude version for the demonstration. <code>tx token</code> uses the Porter stemmer, a widely used set of rules for cutting English endings, and longer stopword lists: <a href="tutorial-words.html">Tutorial {{tut:words}}</a>.</p>
 <script>
 (function () {
   const stops = new Set("a an and are as at be been but by for from has have he her his i if in is it its me more my never no not of on or our she so than that the their them they this to us was we were will with would you your".split(" "));

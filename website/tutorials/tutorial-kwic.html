@@ -1,28 +1,30 @@
 <h1>Tutorial {{tut:kwic}}: Words and phrases in context</h1>
-<p class="lead">Read before you count: keyword lists, word pairs, key phrases, and where in a text a word falls.</p>
+<p class="lead">How is a word actually used, which words go together, and where in a text do they appear?</p>
 
 <h2 id="use">What this is good for</h2>
 <p>A count tells you how often a word occurs, not what was meant. Before you build a measure on a word, read it where it stands. This is how you discover that <i>liberty</i> or <i>cut</i> or <i>charge</i> is used in a sense you did not have in mind.</p>
 
 <h2 id="kwic">Keywords in context</h2>
+<p>A list of <b>keywords in context</b> shows every place a word occurs, with the words before and after it. Read down the list and ask whether the word means what you assumed. First <code>tx token</code> cuts the texts into <b>tokens</b>, that is, single words and numbers in their order.</p>
 {{log:t05-kwic}}
 <p>A star matches any ending:</p>
 {{log:t05-pattern}}
 <p>You can also search for a phrase (here since 1985):</p>
 {{log:t05-phrase}}
-<p><code>tx kwic</code> works on tokens. Each line shows one occurrence with a few words to the left and right; <code>window()</code> sets how many. With <code>frame()</code> all matches are kept, so you can draw a random sample and read them, which is better than reading the first ones shown. A pattern with a star is a quick check on a dictionary entry: here <i>immigra*</i> catches both <i>immigration</i> and <i>immigrants</i>.</p>
+<p>Each line shows one occurrence with a few words to the left and right; <code>window()</code> sets how many. With <code>frame()</code> all matches are kept in a frame (a second dataset that Stata holds in memory beside yours), so you can draw a random sample and read them, which is better than reading the first ones shown. A pattern with a star is a quick check on an entry for a word list (a <b>dictionary</b>): here <i>immigra*</i> catches both <i>immigration</i> and <i>immigrants</i>.</p>
 
 <h2 id="colloc">Words that belong together</h2>
-<p><b>Collocations</b> are neighbouring words that occur together more often than chance would have it.</p>
+<p><b>Collocations</b> are neighbouring words that occur together more often than chance would have it, such as a name or a fixed expression. Finding them shows which words should be read as one.</p>
 {{log:t05-colloc}}
-<p>Grammatical pairs such as <i>of the</i> come first here, because the tokens still hold the stopwords. Build the tokens with <code>stopwords(english)</code> when you want names and concepts.</p>
-<p>Each row is a pair of words. <code>count</code> is how often it occurs; <code>lambda</code> is a log odds ratio: it compares the odds of seeing the second word right after the first with the odds of seeing it elsewhere, on a logarithmic scale (0 means no link; it is not "so many times more likely"); <code>z</code> is that number divided by its standard error; <code>pmi</code> compares observed with expected counts and favours rare pairs, so keep <code>mincount()</code> high if you sort by it. Pairs that turn out to be names or concepts are candidates for a dictionary.</p>
+<p>Grammatical pairs such as <i>of the</i> come first here, because the tokens still hold the stopwords. Stop words are very common words such as <i>of</i> and <i>the</i>; build the tokens with <code>stopwords(english)</code> to drop them when you want names and concepts.</p>
+<p>Each row is a pair of words and <code>count</code> is how often it occurs. The other columns measure how strongly the two words are linked; higher means more strongly. Pairs that turn out to be names or concepts are candidates for a dictionary. The details, which you can skip: <code>lambda</code> is a log odds ratio, comparing the odds of seeing the second word right after the first with the odds of seeing it elsewhere, on a logarithmic scale (0 means no link; it is not "so many times more likely"); <code>z</code> is that number divided by its standard error; <code>pmi</code> compares observed with expected counts and favours rare pairs, so keep <code>mincount()</code> high if you sort by it.</p>
 
 <h3 id="correlate">Words that appear in the same documents</h3>
-<p>Which words tend to appear in the same documents as a given word?</p>
+<p>Which words tend to appear in the same documents as a given word? The number beside each word is a correlation across documents: the nearer to 1, the more the two rise and fall together.</p>
 {{log:describe-correlate}}
 
 <h2 id="dispersion">Where words fall</h2>
+<p>A total count hides whether a word is spread through a text or bunched in one place. A dispersion plot shows it.</p>
 {{log:t05-dispersion}}
 <figure><img src="t05-dispersion.svg" alt="Each mark is one occurrence, placed by its position in the address."><figcaption>Each mark is one occurrence, placed by its position in the address.</figcaption></figure>
 <p>Read the plot along each line: clusters of marks show that a word belongs to particular passages or periods, an even spread that it is part of the general vocabulary. Two words with the same total count can look entirely different here.</p>
@@ -30,10 +32,10 @@
 <h2 id="keywords">Keyword phrases</h2>
 <p>Single words are often too little: <i>health</i> and <i>care</i> mean something together. <code>tx summarize</code> with <code>keywords</code> lists candidate phrases.</p>
 {{log:t16-keywords}}
-<p>The method (RAKE) takes the runs of words between stopwords, numbers and punctuation as candidate phrases. A word scores high if it tends to stand in long phrases: the number of other words it stood next to, divided by how often it occurs. A phrase's score is the sum of the scores of its words. So the score says nothing about how strongly the words belong together or how important the phrase is; <code>mincount(4)</code> only drops phrases found fewer than four times. Phrases such as <i>four years ago</i> show that stock formulae rank high. Read the list and filter it.</p>
+<p>How the score works (you can skip this): the method, called RAKE, takes the runs of words between stop words, numbers and punctuation as candidate phrases. A word scores high if it tends to stand in long phrases: the number of other words it stood next to, divided by how often it occurs. A phrase's score is the sum of the scores of its words. So the score says nothing about how strongly the words belong together or how important the phrase is; <code>mincount(4)</code> only drops phrases found fewer than four times. Phrases such as <i>four years ago</i> show that stock formulae rank high. Read the list and filter it.</p>
 
 <h2 id="summarize">The most central sentence</h2>
-<p><code>tx summarize</code> picks the sentences of a document that are most like its other sentences. It quotes; it does not rewrite.</p>
+<p><code>tx summarize</code> picks the sentences of a document that are most like its other sentences. It quotes; it does not rewrite. Use it to get a first idea of a long text.</p>
 <p>The example uses the inaugural addresses cut into paragraphs.</p>
 {{log:beyond-load}}
 {{log:beyond-summarize}}

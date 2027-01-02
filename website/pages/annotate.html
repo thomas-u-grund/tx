@@ -1,23 +1,24 @@
 <h1>Tutorial {{tut:annotate}}: Lemmas, tagging, names and other languages</h1>
-<p class="lead">Look at single words: their dictionary form, the language of each document, likely typing slips, and the part of speech of every word. Then the same for German and French.</p>
+<p class="lead">What can you find out about each single word: its dictionary form, its language, whether it is misspelled, and what job it does in the sentence? Then the same for German and French.</p>
 <p>The first examples use the invented public comments.</p>
 {{log:annotate-load}}
 
 <h2 id="lemma">Lemmas</h2>
-<p>A stem cuts the end off a word (<code>librari</code>). A lemma is the dictionary form (<code>library</code>, and <code>go</code> for <code>went</code>). Add <code>lemma</code> wherever tokenising options go.</p>
+<p>To count words well, different forms of one word should count as one. There are two ways. A <b>stem</b> cuts the end off a word (<code>librari</code>). A <b>lemma</b> is the dictionary form (<code>library</code>, and <code>go</code> for <code>went</code>). Add <code>lemma</code> wherever options for splitting text into words (tokens) go, as in <code>tx token</code>.</p>
 {{log:annotate-lemma}}
-<p>The lemma is chosen without knowing the part of speech: of the forms WordNet knows, the commonest. Words that can be read two ways (<em>left</em>, <em>saw</em>) can come out wrong.</p>
+<p>The lemma is chosen without knowing the part of speech: of the forms that WordNet, a large English word list, knows, the commonest. Words that can be read two ways (<em>left</em>, <em>saw</em>) can come out wrong.</p>
 
 <h2 id="language">Language</h2>
 <p><code>tx language</code> finds documents that are not in English before they distort an analysis.</p>
 {{log:annotate-language}}
-<p>It knows 14 European languages by their most common words. On sentences from treebanks it was right 72% (Norwegian, mostly taken for Danish) to 99% (Spanish) of the time, English 89%.</p>
+<p>It knows 14 European languages by their most common words. On sentences from treebanks (texts that people have labelled by hand) it was right 72% (Norwegian, mostly taken for Danish) to 99% (Spanish) of the time, English 89%.</p>
 
 <h2 id="annotate">One row per token</h2>
+<p>A <b>token</b> is a single word (or number or punctuation mark) as it stands in the text. <code>tx annotate</code> puts each one in a row of its own in a frame (a second dataset held in memory), so that you can look at them and use ordinary Stata commands.</p>
 {{log:annotate-annotate}}
 
 <h2 id="spell">Spelling</h2>
-<p><code>tx spell</code> lists words that are not in its word lists and suggests the closest listed one. It changes nothing.</p>
+<p><code>tx spell</code> lists words that are not in its word lists and suggests the closest listed one. It changes nothing. Use it to find typing slips in survey answers; read the suggestions, because names are often flagged too.</p>
 {{log:annotate-spell}}
 
 <h2 id="tagger">Parts of speech: what kind of word is it?</h2>
@@ -62,6 +63,7 @@
 <p>To pick out the names of people and places, see <a href="#names">Who and where</a> below.</p>
 
 <h2 id="parse">Which word goes with which</h2>
+<p><i>Advanced. You can skip this on a first reading.</i></p>
 <p>A <b>dependency parser</b> says, for every word, which other word it hangs on and how: <em>the government</em> is the subject of <em>cut</em>, <em>taxes</em> is its object. That lets you ask <em>who does what to whom</em>. Add <code>parse</code>:</p>
 <pre class="plain">tx token, name(w) nolower punct replace
 tx annotate, tokens(w) parse frame(ann) replace
@@ -80,7 +82,7 @@ frame ann: list position token tag head relation in 1/12</pre>
 <p>English only. On the test text of the same collection it gets the head right for 84 words in 100, and head and relation for 81: check a sample of your own text before you count on it.</p>
 
 <h2 id="names">Who and where: names</h2>
-<p>A <b>name recogniser</b> marks the people, places and organisations a text mentions. <code>entities()</code> puts one row for each mention into a frame:</p>
+<p>This answers which people, places and organisations your texts talk about. A <b>name recogniser</b> marks the people, places and organisations a text mentions. <code>entities()</code> puts one row for each mention into a frame:</p>
 <pre class="plain">tx webuse inaugural, clear
 tx token, name(w) nolower punct replace
 tx annotate, tokens(w) entities(who) replace
@@ -90,9 +92,10 @@ frame who: list in 1/15</pre>
 <p><code>kind</code> is <code>person</code>, <code>place</code> or <code>organisation</code>. It is a good first pass, not a finished coding: on sentences it had not learnt from, about 3 of 4 names it reports are right and it finds about 7 of 10. Look through the list, correct it with Stata's own commands (<code>replace</code>, <code>drop</code>), and only then count. English only.</p>
 
 <h2 id="languages">Texts in other languages</h2>
-<p>Comparative research often means texts in several languages, and English tools quietly give nonsense on them: the wrong words are removed and stems are cut in the wrong places. Tell <code>tx</code> the language, and analyse each language on its own. Stop words and stemming work for German, French, Spanish, Italian, Portuguese, Dutch, Swedish, Norwegian, Danish, Finnish and Russian, as well as English:</p>
+<p>If all your texts are in English, you can skip the rest of this page.</p>
+<p>Comparative research often means texts in several languages, and English tools quietly give nonsense on them: the wrong words are removed and stems are cut in the wrong places. Tell <code>tx</code> the language, and analyse each language on its own. Stop words (very common words such as <i>the</i>) can be removed, and words stemmed, for German, French, Spanish, Italian, Portuguese, Dutch, Swedish, Norwegian, Danish, Finnish and Russian, as well as English:</p>
 <pre class="plain">tx token, name(w) stopwords(german) language(german) stem</pre>
-<p>Cutting text into words, counting, dictionaries, the word matrix and the topic and scaling models work from there in any of these languages. The sentiment lists and readability scores are made for English.</p>
+<p>Cutting text into words, counting, dictionaries, the document-term matrix (the table of word counts per document) and the topic and scaling models work from there in any of these languages. The sentiment lists and readability scores are made for English.</p>
 <p>Taggers and lemmas for these languages other than English come in packages of their own, 3 to 10 MB each. Install the ones you need once, then name the language.</p>
 <pre class="plain">. tx install, languages(german french)
 . tx token, name(w) language(german) nolower punct
@@ -123,6 +126,7 @@ frame who: list in 1/15</pre>
 <p>Only the language option changes. Results in two languages are not directly comparable word by word: compare categories you have coded or defined in each language, not raw terms.</p>
 
 <h2 id="own">A tagger of your own</h2>
+<p><i>Advanced. You can skip this on a first reading.</i></p>
 <p>For another language, another kind of text, or for names of people and places, train one from text that somebody tagged by hand. The usual layout is <b>CoNLL</b>: one word per line with its tag, and an empty line between sentences. Many are at <a href="https://universaldependencies.org">universaldependencies.org</a>; check each licence.</p>
 <pre class="plain">tx tagger train using train.conllu, saving(mine.txtagger)
 tx tagger test using test.conllu, tagger(mine.txtagger)

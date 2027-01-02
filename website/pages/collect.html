@@ -1,5 +1,5 @@
 <h1>Collect posts, speeches, news and documents</h1>
-<p class="lead"><code>tx gleanly</code> reads public texts from more than forty sources into your data, one text per row, already <code>tx set</code>. Most need no account. For the others, this page shows step by step how to get the key.</p>
+<p class="lead"><code>tx gleanly</code> reads public texts from more than forty sources into your data, one text per row, already <code>tx set</code>. Most need no account. Some want a <b>key</b>, a secret code that tells the service who is asking; this page shows how to get it. Collecting sends your request, such as your search words, and any key to that service, and brings texts back to your computer.</p>
 <p><code>tx gleanly</code> uses a package of its own, <code>gleanly</code> (GNU General Public License, version 3; it has its own repository and also exists for R), which <code>tx install</code> installs along with <code>tx</code>. <code>help gleanly</code> describes it; it can also collect followers, likes and reposts for studying networks.</p>
 
 <p><b>Have a key already?</b> Type <code>tx gleanly keys</code>, paste it after its <code>=</code> sign and save (<a href="#keys">details</a>).</p>
@@ -8,8 +8,8 @@
 
 <h2 id="start">Before you start</h2>
 <p><b>Write down your question first.</b> It decides which source, which items and which period you need. Collect no more than that. <b>Then read <a href="#ethics">ethics and terms</a></b>: some sources restrict automated collection.</p>
-<p><code>tx gleanly</code> uses the package <code>gleanly</code>, which <code>tx install</code> installs along with <code>tx</code>. In Stata it has been used on macOS only.</p>
-<p>A collection command has three parts: the source, <em>what</em> to collect (one option such as <code>thread()</code>, <code>account()</code> or <code>product()</code>) and how much and how:</p>
+<p><code>tx gleanly</code> uses the package <code>gleanly</code>, which <code>tx install</code> installs along with <code>tx</code>. A package is a set of added commands. In Stata it has been used on macOS only.</p>
+<p>You need an internet connection. A collection command has three parts: the source, <em>what</em> to collect (one option such as <code>thread()</code>, <code>account()</code> or <code>product()</code>) and how much and how:</p>
 <pre class="plain">. tx gleanly <i>source</i>, <i>what</i>(...) limit(500) pseudonymize clear</pre>
 <table><tr><th>Option</th><th>What it does</th></tr>
 <tr><td><code>limit(#)</code></td><td>at most # texts; the default is 100. A conversation on Bluesky, Mastodon, Hacker News, Lemmy or Stack Exchange is collected whole.</td></tr>
@@ -21,7 +21,7 @@
 <tr><td><code>maxtime(#)</code></td><td>stop after # minutes</td></tr>
 <tr><td><code>pause(#)</code></td><td>seconds between requests; the default is 1. Do not lower it.</td></tr>
 </table>
-<p><code>pseudonymize</code> is a good habit when you do not need the account names. Word counts, word lists, sentiment scores and topics are aids to reading: check them against the texts themselves.</p>
+<p>A <b>thread</b> is a post with the replies to it. <b>UTC</b> is the world's common clock time (the time in London in winter). <code>pseudonymize</code> is a good habit when you do not need the account names. Word counts, word lists, sentiment scores and topics are aids to reading: check them against the texts themselves.</p>
 <div class="note"><p><b>Pseudonymize cannot remove every name from the text.</b> It replaces <i>@names</i>, e-mail addresses, the names of accounts in the collection wherever they are written, and names of other people where the writing shows that they are names (a signature, a line such as "name wrote:"). A first name, a nickname or a person without an account in your data stays, and a sentence can be found again by searching for it. Treat the data as personal data.</p></div>
 
 <h2 id="row">What one row is, and the variables</h2>
@@ -68,6 +68,7 @@
 . tx gleanly hansard, search(immigration) house(commons) since(2026-01-01) limit(500) clear</pre>
 
 <h2 id="parliaments">More parliaments</h2>
+<p><i>The tables from here to the keys are for looking up your source; skip the ones you do not need.</i></p>
 <p>These are read one sitting at a time, newest first; <code>sittings()</code> says how many. The record of the last few days is often not published yet.</p>
 <table>
 <tr><th>Source</th><th>What you get</th><th>Command</th><th>Key</th></tr>
@@ -121,6 +122,7 @@
 <p><b>ParlaMint:</b> get a country's plain-text corpus, with its <code>-meta.tsv</code> files, through <a href="https://www.clarin.eu/parlamint">clarin.eu/parlamint</a>, unzip it, and name the folder. <b>UN General Debate:</b> get the corpus from the <a href="https://doi.org/10.7910/DVN/0TJX8Y">Harvard Dataverse</a>. Its files give only the year, so <code>date</code> is set to 1 September; do not analyse the day or month.</p>
 
 <h2 id="morekeys">Keys for the sources above</h2>
+<p>You only need an entry here if you use that source. An <b>API key</b> or <b>token</b> is such a secret code for programs; an API is the door a service offers to programs. Do not share it.</p>
 <ul>
 <li><code>datagov =</code> for Congress and regulations.gov: <a href="https://api.data.gov/signup">api.data.gov/signup</a>; the key arrives by email.</li>
 <li><code>manifesto =</code>: an account at <a href="https://manifesto-project.wzb.eu">manifesto-project.wzb.eu</a>.</li>
@@ -173,6 +175,7 @@ courtlistener =
 sec_contact =</pre>
 
 <h2 id="youtube">YouTube: an API key (free)</h2>
+<p>YouTube gives comments to programs only with a key, so that it can count and limit requests.</p>
 <ol>
 <li>Go to <a href="https://console.cloud.google.com">console.cloud.google.com</a> and sign in with a Google account.</li>
 <li>Create a project (the menu at the top, <em>New project</em>), for example <em>tx research</em>.</li>
@@ -185,6 +188,7 @@ sec_contact =</pre>
 <p><strong>Before you use the comments,</strong> read YouTube's <a href="https://developers.google.com/youtube/terms/developer-policies">Developer Policies</a>. The help file of gleanly summarises them as follows: data fetched with a key may be kept for 30 days at most, after which you delete or fetch it again, and combining data and deriving new measures from it, which is what text analysis does, is restricted. For a study, apply to the <a href="https://research.youtube">YouTube Researcher Program</a> and ask your institution.</p>
 
 <h2 id="bluesky">Bluesky: an app password</h2>
+<p>Searching Bluesky needs a login. An app password is a separate password for one program, so that you never give away your own.</p>
 <ol>
 <li>In Bluesky open <em>Settings</em>, <em>Privacy and security</em>, <em>App passwords</em>, and add one.</li>
 <li>Fill in <code>bluesky_handle =</code> (such as <code>name.bsky.social</code>) and <code>bluesky_app_password =</code>.</li>
@@ -193,6 +197,7 @@ sec_contact =</pre>
 <pre class="plain">. tx gleanly bluesky, search(climate) limit(500) clear</pre>
 
 <h2 id="mastodon">Mastodon: an access token</h2>
+<p>Only your home timeline and some servers need this. A server is one of the independently run sites that make up Mastodon.</p>
 <ol>
 <li>On your own server open <em>Preferences</em>, <em>Development</em>, <em>New application</em>.</li>
 <li>Name it <em>tx</em>, tick <em>read</em> only, and submit.</li>
@@ -213,6 +218,7 @@ sec_contact =</pre>
 </ul>
 
 <h2 id="further">Going further and resuming</h2>
+<p><i>Beginners can skip this until they need a large collection.</i></p>
 <p><b>Keep a collection in a folder</b> with <code>saving()</code>. Run the command again with <code>resume</code> and a higher <code>limit()</code> to continue where it stopped:</p>
 {{log:social-first}}
 {{log:social-resume}}

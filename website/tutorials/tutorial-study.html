@@ -5,51 +5,53 @@
 <p>Do British parties talk about housing differently because of <b>who they are</b>, or because of <b>whether they govern</b>? The Conservatives governed until July 2024, then Labour did. Each party has therefore spoken both from government and from opposition, so the two things can be told apart.</p>
 <p>The data are a random sample of 3,000 contributions in the UK Parliament that mention housing, 2019 to 2026. They contain Parliamentary information licensed under the Open Parliament Licence v3.0.</p>
 
+<p>This page puts earlier methods together. Each step says what it is for; the earlier tutorials explain the commands in more detail.</p>
+
 <h2 id="data">1. Load and restrict</h2>
 <p>Keep speeches by members (<code>kind == 1</code>) of the two parties. Then mark who was governing on the day of each speech. The table shows that all four combinations are filled, which the design needs.</p>
 {{log:t20-load}}
 
 <h2 id="look">2. Look before you count</h2>
-<p>Declare the text, count words and look at the lengths. Half the contributions are shorter than about 360 words, and some are only a few words long. Very short ones say little about a topic, so drop those under 30 words, and say so when you report.</p>
+<p>Declare which variable holds the text (<code>tx set</code>), count words and look at the lengths. Half the contributions are shorter than about 360 words, and some are only a few words long. Very short ones say little about a topic, so drop those under 30 words, and say so when you report.</p>
 {{log:t20-set}}
 <p>Read some texts. This is the step people skip, and it is where you learn what will mislead the counting.</p>
 {{log:t20-read}}
 
 <h2 id="dtm">3. Turn the texts into counts</h2>
-<p>Parliament has its own politeness: "my hon. Friend", "the noble Lord". These words mark the chamber and the side of the House, not the subject. Left in, they top the comparison of government and opposition. <code>drop()</code> removes them along with ordinary stop words.</p>
+<p>Parliament has its own politeness: "my hon. Friend", "the noble Lord". These words mark the chamber and the side of the House, not the subject. Left in, they top the comparison of government and opposition. <code>tx dtm</code> builds the table of word counts, one row per speech and one column per word (the document-term matrix). Its <code>drop()</code> removes these words, along with ordinary stop words such as <i>the</i> and <i>of</i>.</p>
 {{log:t20-dtm}}
 {{log:t20-cloud}}
 <figure><img src="t20-cloud.svg" alt="Word cloud of the speeches."><figcaption>The most frequent words. A cloud shows what the corpus is about, and compares nothing.</figcaption></figure>
 
 <h2 id="keyness">4. Which words set the groups apart?</h2>
-<p><b>Keyness</b> compares how often a word occurs in one group and in the rest. First government against opposition:</p>
+<p><b>Keyness</b> compares how often a word occurs in one group and in the rest, and lists the words that differ most (<a href="tutorial-counting.html#keyness">Tutorial {{tut:counting}}</a>). First government against opposition:</p>
 {{log:t20-keygov}}
 <p>Plot it from a saved table:</p>
 {{log:t20-keygovplot}}
 <figure><img src="t20-keygov.svg" alt="Words more frequent in government and in opposition speeches."><figcaption>Blue: more frequent in government. Red: more frequent in opposition.</figcaption></figure>
 <p>Whoever governs is "committed", will "continue" and "ensure". Whoever is in opposition speaks of the "minister", of "crisis", "failure" and "cuts". Some words are local or passing (a county, a town), and come from a few debates. Now Labour against the Conservatives:</p>
 {{log:t20-keylab}}
-<p>Labour speakers say "crisis", "evictions", "poverty", "renters". A large keyness value does not say that a difference holds across speakers: one long debate can produce it.</p>
+<p>Labour speakers say "crisis", "evictions", "poverty", "renters". A large keyness value (a clear difference in use) does not say that a difference holds across speakers: one long debate can produce it.</p>
 
 <h2 id="kwic">5. Read words in their context</h2>
-<p>"Supply" could mean homes, gas or goods. Check before you build on a word. <code>tx kwic</code> needs the words as a list of their own first (<code>tx token</code>).</p>
+<p>"Supply" could mean homes, gas or goods. Check before you build on a word. <code>tx kwic</code> lists each place a word occurs with the words around it. It needs the words as a list of their own first (<code>tx token</code>).</p>
 {{log:t20-kwic}}
 <p>Several of these lines are not about homes at all: a supply chain, gas, supplying information.</p>
 
 <h2 id="dict">6. Measure your own concepts</h2>
-<p>A <b>dictionary</b> counts the words you list for each concept. The file has one line per entry: category, comma, term. <code>*</code> stands for any ending.</p>
+<p>A <b>dictionary</b> counts the words you list for each concept. The file has one line per entry: category, comma, term. <code>*</code> stands for any ending. The result is the share of each speech's words that are on the list.</p>
 {{log:t20-dict}}
-<p>Does talk of <i>supply</i> differ? Regress its share on party and role. Speeches by one member are alike, so cluster the standard errors by member.</p>
+<p>Does talk of <i>supply</i> differ? Regress its share on party and role. Speeches by one member are alike, so cluster the standard errors by member: this keeps many speeches by one person from counting as many separate pieces of evidence. Look at whether the confidence intervals include zero.</p>
 {{log:t20-reg}}
 {{log:t20-regplot}}
 <figure><img src="t20-supply.svg" alt="Predicted share of supply words by party and role."><figcaption>Share of supply words, by party and role.</figcaption></figure>
 <p><b>Nothing here is distinguishable from zero.</b> That is a result: with this list, the parties do not differ in how much they use supply words. It is not proof that they think alike about supply, and the list itself is rough, as the last section showed.</p>
 
 <h2 id="topics">7. Let topics emerge</h2>
-<p>A dictionary only finds what you thought of. A topic model proposes themes. First, how many?</p>
+<p>A dictionary only finds what you thought of. A <b>topic model</b> proposes themes: groups of words that occur together (<a href="tutorial-topics.html">Tutorial {{tut:topics}}</a>). First, how many? <code>tx searchk</code> tries several numbers; <i>held-out</i> says how well the model predicts hidden words and <i>coherence</i> whether a topic's words occur together (higher is better for both).</p>
 {{log:t20-searchk}}
 <figure><img src="t20-searchk.svg" alt="Fit of models with 5 to 14 topics."><figcaption>Fit by number of topics.</figcaption></figure>
-<p>Beyond 8 topics the fit barely improves, and coherence falls. We take 8, and check 11 below. The <b>structural topic model</b> lets the share of each topic depend on role, party and time. Time is counted from 2019, so that the constant means something.</p>
+<p>Beyond 8 topics the fit barely improves, and coherence falls. We take 8, and check 11 below. The <b>structural topic model</b> lets the share of each topic depend on role (governing or not), party and time. Time is counted from 2019, so that the constant in the later regression tables refers to 2019.</p>
 {{log:t20-stm}}
 {{log:t20-topics}}
 <figure><img src="t20-topics.svg" alt="Leading words of the eight topics."><figcaption>The eight topics.</figcaption></figure>
@@ -58,6 +60,7 @@
 {{log:t20-top}}
 
 <h2 id="effect">8. Do the topics differ?</h2>
+<p><code>tx effect</code> works like a regression of each topic's share on role, party and time.</p>
 {{log:t20-effect}}
 {{log:t20-effectplot}}
 <figure><img src="t20-effects.svg" alt="Estimated differences in topic shares."><figcaption>Differences in topic shares, with confidence intervals.</figcaption></figure>

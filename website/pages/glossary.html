@@ -1,30 +1,57 @@
 <h1>Glossary</h1>
+<p>Words used on this site, in plain English. <a href="basics.html">Text analysis from zero</a> explains how they fit together.</p>
 <table>
 <tr><th>Word</th><th>Meaning</th></tr>
 <tr><td><b>Document</b></td><td>One text: one row of the data.</td></tr>
 <tr><td><b>Corpus</b></td><td>All the documents.</td></tr>
+<tr><td><b>Identifier</b></td><td>A variable with a different value in every row, so that results can be matched to the right document.</td></tr>
+<tr><td><b>Tokenising</b></td><td>Cutting a text into tokens.</td></tr>
 <tr><td><b>Token</b></td><td>A word or number at one place in a document.</td></tr>
 <tr><td><b>Term</b></td><td>A word as such; used ten times it is one term and ten tokens.</td></tr>
 <tr><td><b>Stopwords</b></td><td>Very common words such as <i>the</i> and <i>of</i>, often left out.</td></tr>
 <tr><td><b>Stemming</b></td><td>Cutting endings so that related forms count as one.</td></tr>
 <tr><td><b>N-gram</b></td><td>Several words in a row kept as one term.</td></tr>
+<tr><td><b>Lemma</b></td><td>The dictionary form of a word: <i>went</i> becomes <i>go</i>.</td></tr>
+<tr><td><b>Part of speech</b> (POS)</td><td>Whether a word is a noun, verb, adjective and so on. A <b>tagger</b> adds these labels.</td></tr>
 <tr><td><b>Document-term matrix</b></td><td>One row per document, one column per term, counts in the cells.</td></tr>
+<tr><td><b>tf-idf</b></td><td>A weighting of the counts: a word found in few documents counts for more than one found everywhere.</td></tr>
+<tr><td><b>Object</b></td><td>Something <code>tx</code> holds outside your dataset under a name, such as tokens or a word matrix.</td></tr>
+<tr><td><b>Frame</b></td><td>A second dataset in Stata's memory, next to your own.</td></tr>
 <tr><td><b>Dictionary</b></td><td>Lists of words that stand for categories.</td></tr>
+<tr><td><b>Sentiment</b></td><td>How positive or negative a text sounds.</td></tr>
+<tr><td><b>Readability</b></td><td>A score of how hard a text is to read, computed from things such as the length of sentences and words.</td></tr>
+<tr><td><b>Keyword in context</b></td><td>A list of each place where a word occurs, with the words before and after it.</td></tr>
 <tr><td><b>Keyness</b></td><td>How much more one group uses a word than expected from another.</td></tr>
 <tr><td><b>Collocation</b></td><td>Words that occur together more often than by chance.</td></tr>
 <tr><td><b>Topic model</b></td><td>Finds groups of words that occur together, and their share in each document.</td></tr>
+<tr><td><b>LDA, structural topic model</b></td><td>Two kinds of topic model. The structural one can also relate topics to variables such as year or party.</td></tr>
 <tr><td><b>Scaling</b></td><td>Placing documents on one dimension estimated from their words.</td></tr>
 <tr><td><b>Embedding</b></td><td>A list of numbers that stands for the meaning of a word or document.</td></tr>
+<tr><td><b>Model</b></td><td>A program that has learned from examples how to turn a text into a number or a category.</td></tr>
+<tr><td><b>Classifier</b></td><td>A model that puts each text into one of a set of categories.</td></tr>
 <tr><td><b>Correspondence analysis</b></td><td>A picture of documents and words in which each lies near what it is used with.</td></tr>
 <tr><td><b>AI model</b> (language model)</td><td>A large file of numbers learned from much text, used to turn texts into numbers or categories.</td></tr>
+<tr><td><b>LLM</b> (large language model)</td><td>A large AI model that follows instructions written in ordinary language, such as Claude.</td></tr>
+<tr><td><b>Hugging Face</b></td><td>A website where models are published for download.</td></tr>
+<tr><td><b>Ollama</b></td><td>A free program that runs language models on your own computer.</td></tr>
 <tr><td><b>Zero-shot</b></td><td>Putting texts into categories that you name, without training on coded examples.</td></tr>
 <tr><td><b>Fine-tuning</b></td><td>Adapting an AI model to your own hand codes.</td></tr>
 <tr><td><b>Named entity</b></td><td>A name of a person, place or organisation found in a text.</td></tr>
 <tr><td><b>Gazetteer</b></td><td>A list of places with their coordinates.</td></tr>
-<tr><td><b>API key</b></td><td>A personal password that a website gives you for collecting its data by program.</td></tr>
+<tr><td><b>API key</b></td><td>A personal password that a website or AI service gives you, so that a program can use it under your name.</td></tr>
+<tr><td><b>Hand coding</b></td><td>A person reads texts and gives each a category or label.</td></tr>
+<tr><td><b>Codebook</b></td><td>The written rules for coding: the categories and how to decide between them.</td></tr>
 <tr><td><b>Supervised</b></td><td>Learned from examples coded by hand.</td></tr>
 <tr><td><b>Cross-validation</b></td><td>The hand-coded documents are split into parts, and each part is predicted by a model that learned from the other parts. It shows how well a classifier does on documents like the hand-coded ones; if you also used it to choose settings, the figure is somewhat too good.</td></tr>
 <tr><td><b>Precision</b></td><td>Of the documents the machine put in a category, the share that belong there.</td></tr>
 <tr><td><b>Recall</b></td><td>Of the documents that belong in a category, the share the machine found.</td></tr>
+<tr><td><b>F1</b></td><td>One figure that combines precision and recall.</td></tr>
+<tr><td><b>Cohen's kappa, Krippendorff's alpha</b></td><td>Agreement between two sets of codes beyond what chance would give: 1 is perfect, 0 is chance.</td></tr>
 <tr><td><b>Gold standard</b></td><td>Documents coded by people, against which a machine is checked.</td></tr>
+<tr><td><b>Corrected regression</b></td><td>A regression that uses a hand-coded random sample to allow for the mistakes of machine codes (<code>tx dsl</code>, <code>tx ppi</code>).</td></tr>
+<tr><td><b>OCR</b></td><td>Reading the letters off a picture of text, such as a scanned page.</td></tr>
+<tr><td><b>Encoding</b></td><td>The rule by which a file stores characters. UTF-8 is the usual one.</td></tr>
+<tr><td><b>Plugin</b></td><td>A compiled program that Stata loads to do heavy computing.</td></tr>
+<tr><td><b>Seed</b></td><td>The starting number of a random draw. The same seed gives the same draw.</td></tr>
+<tr><td><b>Cache</b></td><td>A file that keeps answers already received, so that they are not asked for again.</td></tr>
 </table>

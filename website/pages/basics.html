@@ -1,5 +1,5 @@
 <h1>Text analysis from zero</h1>
-<p class="lead">The ideas behind the commands. Read this once; the other pages assume it.</p>
+<p class="lead">The ideas behind the commands, for readers who have never analysed text. The <a href="glossary.html">glossary</a> lists the terms.</p>
 
 <h2 id="stata">The little Stata you need</h2>
 <table>
@@ -19,41 +19,43 @@
 often called a <b>corpus</b>.</p>
 
 <h2 id="tokens">Tokens and words</h2>
-<p>A computer does not see words. <b>Tokenising</b> cuts a text into pieces called <b>tokens</b>:</p>
+<p>A computer sees a text as one long string of characters. To count words, it first has to find them. <b>Tokenising</b> cuts a text into pieces called <b>tokens</b>:</p>
 <pre class="plain">"The park lights have been off."   becomes   the | park | lights | have | been | off</pre>
-<p>Usually capital letters are removed and punctuation is dropped. You can then choose to simplify further:</p>
+<p>Usually capital letters are removed and punctuation is dropped. You can then choose to simplify further, so that the counts are not swamped by common words or split between forms of one word:</p>
 <table>
 <tr><th>Step</th><th>What it does</th><th>Why, and why not</th></tr>
 <tr><td>Remove <b>stop words</b></td><td>Drops very common words: the, of, have, been.</td><td>They rarely tell topics apart. But "not" matters for tone, so do not do it for sentiment.</td></tr>
-<tr><td><b>Stemming</b></td><td>Cuts words to a stem: lights &rarr; light, please &rarr; pleas.</td><td>Counts forms of a word together. Stems are not always real words.</td></tr>
+<tr><td><b>Stemming</b></td><td>Cuts word endings, leaving a stem: lights &rarr; light, please &rarr; pleas.</td><td>Counts forms of a word together. Stems are not always real words.</td></tr>
 <tr><td><b>n-grams</b></td><td>Also keeps runs of words: "park lights".</td><td>Catches phrases such as "not good". Makes the vocabulary much larger.</td></tr>
 </table>
 
 <h2 id="dtm">The document-term matrix</h2>
-<p>A table with one row per document, one column per different word, and counts in the cells:</p>
+<p>Statistics needs numbers, so the words are counted. The result is a table with one row per document, one column per different word, and counts in the cells:</p>
 <div class="tablewrap"><table><tr><th>document</th><th class="n">park</th><th class="n">lights</th><th class="n">bus</th><th class="n">pool</th></tr>
 <tr><td>anna</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td></tr>
 <tr><td>ben</td><td class="n">0</td><td class="n">0</td><td class="n">1</td><td class="n">0</td></tr>
 <tr><td>chris</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr></table></div>
 <p>It ignores word order, which is crude but very useful. Real matrices have thousands of columns and are mostly zeros, so
-<code>tx</code> keeps them outside your dataset, as a named <b>object</b>.</p>
+<code>tx</code> keeps them outside your dataset, as a named <b>object</b>: something <code>tx</code> holds in memory under a name you choose.</p>
 <p><b>tf-idf</b> is a way of weighting the counts: a word found in few documents counts for more than a word found everywhere.</p>
 
 <h2 id="methods">Ways of measuring something in text</h2>
+<p>Often you want one number or category per document, for example its tone or whether it is a complaint. Several methods do this. Some use a <b>model</b>: a program that has learned from many examples how to turn a text into a result.
+<b>Sentiment</b> means how positive or negative a text sounds.</p>
 <table>
 <tr><th>Method</th><th>How it decides</th><th>Good</th><th>Weak</th></tr>
 <tr><td><b>Dictionary</b></td><td>Counts words from a list you give.</td><td>Transparent, fast, repeatable.</td><td>Misses anything not on the list, and irony.</td></tr>
 <tr><td><b>Rule-based sentiment</b></td><td>A word list with rules for "not", "very", "!".</td><td>No training needed.</td><td>Built for short informal texts.</td></tr>
-<tr><td><b>Embeddings</b></td><td>A neural model turns each text into a list of numbers; texts with similar meaning get similar numbers.</td><td>Finds similarity without shared words.</td><td>The numbers themselves cannot be read.</td></tr>
-<tr><td><b>Classifier</b></td><td>A neural model trained on examples assigns a category.</td><td>Much better than word lists on texts like its training texts.</td><td>Only its own categories; can be confidently wrong.</td></tr>
-<tr><td><b>AI model (LLM)</b></td><td>You describe the categories in words; a large model reads each text.</td><td>Flexible, follows a codebook.</td><td>Slower, may cost money, can change between versions.</td></tr>
+<tr><td><b>Embeddings</b></td><td>A model turns each text into a list of numbers (its <b>embedding</b>); texts with similar meaning get similar numbers.</td><td>Finds similarity without shared words.</td><td>The numbers themselves cannot be read.</td></tr>
+<tr><td><b>Classifier</b></td><td>A model that has learned from labelled examples assigns a category.</td><td>Much better than word lists on texts like its training texts.</td><td>Only its own categories; can be confidently wrong.</td></tr>
+<tr><td><b>AI model (LLM)</b></td><td>You describe the categories in words; a large language model (LLM), such as Claude, reads each text.</td><td>Flexible, follows a <b>codebook</b> (your written rules).</td><td>Slower, may cost money, can change between versions.</td></tr>
 </table>
 
 <h2 id="error">The most important idea: machines make mistakes</h2>
 <p>Every method above is a measuring instrument with error. Before you believe a result:</p>
 <ol>
-<li>Draw a <b>random sample</b> of documents.</li>
-<li>Code it <b>by hand</b>. These are your <b>gold</b> codes. Have a second person code part of the sample: if two people often disagree, the codes are not yet a reliable standard.</li>
+<li>Draw a <b>random sample</b> of documents, so that what you find in the sample holds for all of them.</li>
+<li>Code it <b>by hand</b>: read each one and write down its category. These are your <b>gold</b> codes. Have a second person code part of the sample: if two people often disagree, the codes are not yet a reliable standard.</li>
 <li>Compare machine and hand: how often do they agree?</li>
 <li>Use the hand codes to <b>correct</b> your estimates.</li>
 </ol>

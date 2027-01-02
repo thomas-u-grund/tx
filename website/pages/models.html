@@ -1,23 +1,51 @@
 <h1>Local AI models</h1>
-<p class="lead">Neural models that run inside Stata on your own computer. No text leaves your machine and nothing costs money per use. On a Mac they need Apple silicon; they are also built for Linux and Windows, where they have had little testing (Linux) or none (Windows).</p>
+<p class="lead">Some commands of <code>tx</code> use artificial intelligence: they can judge what a text is about, or how similar two texts are, even when the words differ. They run inside Stata, on your own computer. Your texts are not sent anywhere, and there is nothing to pay. You need to do one thing first: download a model, that is, copy one file from the internet to your computer. This page explains what that means. On a Mac you need a computer with an Apple chip (M1 or later, called Apple silicon). <code>tx</code> is also built for Linux, where these models have had little testing, and Windows, where they have had none.</p>
 
-<h2 id="get">Getting a model: <code>tx setup</code></h2>
-<p>A <b>model</b> is a large file of numbers learned from data. <code>tx</code> reads BERT-family models in <b>GGUF</b> format. <code>tx setup</code> lists the ones it can download:</p>
+<h2 id="model">What is a model?</h2>
+<p>A <b>model</b> is the part of an AI system that has done the learning. Its makers showed a computer program a very large amount of text, and what it picked up is stored in one large file. <code>tx</code> reads that file and applies it to your texts. You do not teach it anything and you do not need to know how it works inside.</p>
+<p>There are different models for different jobs: one sorts texts into categories that you name, another measures how similar texts are, another tells which language a text is in. <code>tx</code> does not come with them, because the files are large (35 to 650 MB). You download the one you need, once.</p>
+
+<h2 id="whatis">What is Hugging Face?</h2>
+<p><a href="https://huggingface.co">Hugging Face</a> is the website the models come from. It is run by a company, and researchers, companies and other people put their models there for others to use, a bit like a public library. It is independent of <code>tx</code>.</p>
+<p><b>You do not have to visit the website or have an account.</b> <code>tx</code> fetches the file for you with one command.</p>
+
+<h2 id="first">Your first model, step by step</h2>
+<p>These lines get a model and let it sort some example texts. The commands need <code>tx install</code> to have been run once. Type these lines into Stata, one at a time. The second downloads a model of about 170 MB, so it takes a while on a slow connection.</p>
 <pre class="plain">tx setup
-tx setup granite_en, download
-tx embed, model(granite_en) name(v)</pre>
-<p>It states where the file comes from, its size and its licence, checks the file after the download, and continues an interrupted one when you run the command again. Your texts are not sent anywhere.</p>
+tx setup nli_en, download
+tx webuse reviews, clear
+tx classify, model(nli_en) categories("delivery" "price" "quality") generate(c_)
+list in 1/5</pre>
+<ol>
+<li><code>tx setup</code> shows the models you can download and which you already have.</li>
+<li><code>download</code> fetches the model and saves it on your computer. Do this once.</li>
+<li><code>tx webuse</code> opens a small set of example texts.</li>
+<li><code>tx classify</code> asks the model, for each text, how well each of your three categories fits. The model reads English.</li>
+<li><code>list</code> shows the result: new variables whose names start with <code>c_</code>, one probability (a number from 0 to 1, how sure the model is) for each category and the most probable one.</li>
+</ol>
+<p><b>Check before you trust it.</b> A model makes mistakes. Read a sample of texts and compare your own judgement with its answers (<a href="tutorial-trust.html">how to check</a>).</p>
+
+<h2 id="privacy">Does anything leave my computer?</h2>
+<table>
+<tr><th>What you do</th><th>What leaves your computer</th></tr>
+<tr><td>Download a model (<code>tx setup name, download</code>)</td><td>Only the request for the file. None of your texts.</td></tr>
+<tr><td>Use a downloaded model (<code>tx classify</code>, <code>tx embed</code>, ...)</td><td>Nothing.</td></tr>
+<tr><td><a href="llm.html">Ask an online service</a> (<code>tx llm</code> with <code>provider(anthropic)</code>, <code>openai</code> or <code>huggingface</code>)</td><td><b>Your texts.</b> This is a different thing: it needs an account and may cost money.</td></tr>
+</table>
+
+<h2 id="get">All models: <code>tx setup</code></h2>
+<p><code>tx setup</code> states where each file comes from, how large it is and under which licence you may use it. It checks the file after the download. If a download is interrupted, run the same command again and it continues.</p>
 {{models}}
-<p>The files are conversions that others publish on Hugging Face. The licence is that of the model's weights; the training data can have other terms. These downloads are new and have not all been tried.</p>
+<p>The files are copies of well-known models that others have put on <a href="#whatis">Hugging Face</a> in GGUF, the file format for models that <code>tx</code> reads. The licence in the table covers the model file; the texts the model learned from can have other terms. These downloads are new and have not all been tried.</p>
 <h2 id="choose">Choosing and using a model</h2>
-<p>The column of the table that says what a model is for also says which command takes it:</p>
+<p>The column of the table that says what a model is for also says which command takes it. Three words appear here. A <b>document vector</b> or <b>embedding</b> is a list of numbers that stands for the meaning of a text. A <b>classifier</b> sorts texts into categories. <b>Training</b> is showing a model examples so that it learns from them.</p>
 <table>
 <tr><th>Kind of model</th><th>Use it with</th></tr>
 <tr><td>document vectors (embedding)</td><td><code>tx embed</code>, then <code>tx topics</code> or <code>tx sim</code>; also the starting point of <code>tx finetune</code></td></tr>
 <tr><td>your own categories without training (zero-shot)</td><td><code>tx classify, categories()</code></td></tr>
 <tr><td>a classifier with its own categories</td><td><code>tx classify</code></td></tr>
 </table>
-<p>Give a model by the name you installed it under, or by the path of its file, in <code>model()</code>. Start with a small English one. Take a multilingual one if your texts are not all English, and a larger one only if the small one does not do well enough on texts you have checked by hand.</p>
+<p>Give a model by the name you installed it under, or by the path of its file, in <code>model()</code>. Start with a small English one. Take a multilingual one if your texts are not all English, and a larger one only if the small one does not do well enough on texts you have checked by hand. In the lines below, <code>installed</code> lists the models you have and <code>remove</code> deletes one.</p>
 <pre class="plain">tx setup e5_multi, download
 tx embed, model(e5_multi) name(v)
 
@@ -26,6 +54,8 @@ tx setup e5_multi, remove</pre>
 <p>Different models give different results. Report which one you used; <code>help tx setup</code> has the details.</p>
 
 <h2 id="own">A model that is not in the list</h2>
+<p><i>For advanced users. Beginners can skip this section if a model in the list above does your job.</i></p>
+<p>The words used here: BERT is a widely used design of language model; Python, git and pip are programming tools; a terminal is a window where you type commands to your computer instead of to Stata.</p>
 <p><code>tx</code> reads models of the <b>BERT family</b> (BERT, DistilBERT, RoBERTa and their sentence-embedding versions) in GGUF format. Chat models such as Llama or Mistral are not of this kind: for those, see <code>tx llm</code>.</p>
 <p><b>If someone already offers a GGUF file</b> of the model (look through <a href="https://huggingface.co/models?library=gguf">the GGUF models on Hugging Face</a>; most are chat models, so search for the model's name or for "bert"), download it in your browser and install it:</p>
 <pre class="plain">tx setup mymodel, from("path/to/mymodel.gguf")
@@ -42,6 +72,7 @@ python llama.cpp/convert_hf_to_gguf.py mymodel --outtype f16 --outfile mymodel.g
 {{log:models-setup}}
 
 <h2 id="embed">Meaning as numbers: <code>tx embed</code></h2>
+<p>The examples from here on are for looking further. Some use models installed from a file under names such as <code>minilm</code>. With a model from the list, put its name in <code>model()</code> instead; your numbers will differ.</p>
 <p>An <b>embedding</b> is a list of numbers (here 384) for each text. Texts that mean similar things get similar lists, even with different words.</p>
 {{log:models-embed}}
 <p>Which comments are closest in meaning to this one? <code>by_meaning</code> uses the embeddings, <code>by_words</code> counts shared words:</p>
@@ -52,7 +83,7 @@ python llama.cpp/convert_hf_to_gguf.py mymodel --outtype f16 --outfile mymodel.g
 <div class="note"><p><code>maxlength(256)</code> is right for this particular model, which was trained on short texts. Longer texts are cut off; <code>r(N_truncated)</code> says how many.</p></div>
 
 <h2 id="zeroshot">Your own categories, without training: <code>categories()</code></h2>
-<p>Name the categories and the model says how well each one fits each text. Nothing has to be coded by hand first (<b>zero-shot classification</b>):</p>
+<p>The first steps above did this with <code>nli_en</code>, which you can use here in place of <code>zeroshot</code>. The conversion described below is optional. Name the categories and the model says how well each one fits each text. Nothing has to be coded by hand first (<b>zero-shot classification</b>):</p>
 <pre class="plain">tx setup zeroshot, from(zeroshot.gguf)
 tx classify, model(zeroshot) generate(z_) categories("the economy" "war and peace" "education")
 tabulate z_class</pre>
@@ -72,7 +103,8 @@ tabulate z_class</pre>
 <div class="warn"><p><b>Topics are for exploring.</b> Another model, other settings or another seed can group the same texts differently. <code>stability()</code> repeats the run with other seeds and says how much the grouping changes: 1 means not at all. Try a few values of <code>minsize()</code>, and before using a topic as a measurement, check it against hand codes.</p></div>
 
 <h2 id="finetune">Your own categories, learnt: <code>tx finetune</code></h2>
-<p>With a few hundred documents coded by hand you can <b>fine-tune</b> a small AI model on your categories. Keep some coded documents out, to check the model and to correct regressions:</p>
+<p><i>Beginners can skip this on first reading.</i></p>
+<p>With a few hundred documents coded by hand (you have read each and written down its category) you can <b>fine-tune</b> a small AI model on your categories, which means training it a bit further on your examples. Keep some coded documents out, to check the model and to correct regressions:</p>
 <pre><code>tx finetune code if forcheck == 0, model(minilm) saving(mycodes.gguf) cluster(speaker) generate(used)
 tx classify text, model(mycodes.gguf) generate(ft_)
 tx explain text in 1/5, model(mycodes.gguf)</code></pre>

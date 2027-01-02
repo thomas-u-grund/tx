@@ -1,24 +1,24 @@
 <h1>Tutorial {{tut:topics}}: Topic models</h1>
-<p class="lead">Find themes without reading everything first, check how many, and see how they differ between groups and over time.</p>
+<p class="lead">What are all these texts about, and do different groups or periods talk about different things?</p>
 
 <div class="note"><p><b>Try it first.</b> <a href="try-topics.html">Name the topics yourself</a> from their words. No Stata needed.</p></div>
 
-<p>A <b>topic model</b> finds groups of words that tend to occur together, and says how much of each document belongs to each group.</p>
+<p>A <b>topic model</b> is a method that finds groups of words that tend to occur together (the topics), and says how much of each document belongs to each group. It does not know what the words mean; you name the topics.</p>
 
 <h2 id="use">What this is good for</h2>
 <p>You have more texts than anyone can read, and you want to know what they are about. A topic model proposes a set of themes and tells you how much of each document belongs to each. Treat what it finds as something to read and check, not as a measurement. Use it to explore open survey answers, to see how an agenda shifts over years, or to narrow down which documents to read.</p>
 
 <h2 id="number">How many topics?</h2>
-<p>The 120 comments of residents are invented. We built them from four subjects (buses, the library, the park, roads) and a few stock endings such as "and nobody answers our letters". Because we know the right answer, we can see what a topic model gets right and wrong. The stock endings say nothing about the subject, so we remove them first. Real texts have such padding too, and you have to find it by reading.</p>
+<p>The 120 comments of residents are invented. We built them from four subjects (buses, the library, the park, roads) and a few stock endings such as "and nobody answers our letters". Because we know the right answer, we can see what a topic model gets right and wrong. You have to tell the model how many topics to find, so we try several numbers first. The stock endings say nothing about the subject, so we remove them first. Real texts have such padding too, and you have to find it by reading.</p>
 {{log:t09-fit}}
 {{log:t09-searchk}}
-<figure><img src="t09-searchk.svg" alt="Four measures for two to six topics."><figcaption>Higher is better, except for perplexity.</figcaption></figure>
-<p>There is no true number of topics in real texts. <code>tx searchk</code> fits several and reports how well each predicts words it did not see (held-out, perplexity), how much the top words of a topic occur together (coherence) and how distinct the topics are (exclusivity). With <code>lda</code> it compares plain topic models, as fitted below; without it, structural topic models. Here four topics do best on held-out words, perplexity and coherence.</p>
-<p>Do not expect the table always to be this clear. With the other fitting method, <code>method(gibbs)</code>, which we use below, it barely separates the numbers:</p>
+<figure><img src="t09-searchk.svg" alt="Three measures for two to six topics."><figcaption>Higher is better in all three panels. Perplexity, where lower is better, is only in the table.</figcaption></figure>
+<p>There is no true number of topics in real texts. <code>tx searchk</code> fits several and reports, for each number: how well the model predicts words that were hidden from it (<b>held-out</b>, higher is better; <b>perplexity</b> says the same the other way round, lower is better), how much the top words of a topic occur together (<b>coherence</b>) and how distinct the topics are (<b>exclusivity</b>). With <code>lda</code> it compares plain topic models, as fitted below; without it, structural topic models, explained further down. Here four topics do best on held-out words, perplexity and coherence.</p>
+<p>Do not expect the table always to be this clear. With another way of fitting the model, <code>method(gibbs)</code>, which we use below, it barely separates the numbers:</p>
 {{log:t09-searchkgibbs}}
 
 <h2 id="lda">Fit and read</h2>
-<p><b>Latent Dirichlet allocation</b> (LDA, <code>tx lda</code>) is the simpler model that most published work uses. It has no covariates. Its setting <b>alpha</b> says how evenly a document is spread over the topics. For short texts, set <code>alpha()</code> low, so that each document belongs mostly to one topic.</p>
+<p><b>Latent Dirichlet allocation</b> (LDA, <code>tx lda</code>) is the simpler model that most published work uses. It has no covariates (other things you know about each document, such as the year). Its setting <b>alpha</b> says how evenly a document is spread over the topics. For short texts, set <code>alpha()</code> low, so that each document belongs mostly to one topic. In the output, read the top words of each topic. <code>seed()</code> fixes the random start, so that you get the same result again.</p>
 {{log:t09-lda}}
 {{log:t09-docs}}
 {{log:t09-plot}}
@@ -27,23 +27,24 @@
 <p><code>share</code> says how much of all the text belongs to a topic. In the longer list, <code>prob</code> ranks words by how common they are in the topic, <code>frex</code> by being both common and exclusive to it. The variables <code>topic1</code> to <code>topic4</code> give each comment's shares and add to 1.</p>
 
 <h2 id="seeds">Try several starting points</h2>
-<p>The fit above used <code>seed(3)</code>, and we picked it knowing the answer. Results depend on the seed. Here are seeds 1 to 10:</p>
+<p>A topic model starts from a random guess, so two runs can end differently. The fit above used <code>seed(3)</code>, and we picked it knowing the answer. Results depend on the seed. Here are seeds 1 to 10:</p>
 {{log:t09-seeds}}
 <p>Only the seeds that give 4 recover the four subjects. The others split a subject over two topics or mix two subjects, even though these comments are far simpler than real ones. With your own texts there is no such check. Fit several seeds, read the topics of each, and only build on topics that come back. Say in your paper how many seeds you tried.</p>
 
 <h2 id="alpha">When alpha is estimated</h2>
-<p>By default <code>tx lda</code> estimates alpha, and on short texts the estimate can go badly wrong: every topic then comes out alike. The example uses the US inaugural addresses cut into paragraphs (public domain).</p>
+<p>A trap to know about. By default <code>tx lda</code> estimates alpha, and on short texts the estimate can go badly wrong: every topic then comes out alike. Look at the top words in the output: The example uses the US inaugural addresses cut into paragraphs (public domain).</p>
 {{log:topicmodels-load}}
 {{log:topicmodels-lda}}
 <p>Holding alpha low repairs this:</p>
 {{log:topicmodels-ldaalpha}}
 
 <h2 id="biterm">Topics in short texts</h2>
+<p><i>Advanced. You can skip this on a first reading.</i></p>
 <p>A tweet or a survey answer has too few words for LDA. <code>method(biterm)</code> learns which words come in pairs over the whole collection, and reads each text's topics from its pairs.</p>
 <pre class="plain">tx lda, dtm(m) k(10) method(biterm)</pre>
 
 <h2 id="stm">Topics with covariates: <code>tx stm</code></h2>
-<p>The <b>structural topic model</b> also lets the mixture of topics depend on things you know about each document, here the period in which the speech was given.</p>
+<p>The <b>structural topic model</b> (STM) also lets the mixture of topics depend on things you know about each document, here the period in which the speech was given. Use it when your question is whether topics differ between groups or periods.</p>
 {{log:topicmodels-stm}}
 <p>The variables <code>topic1</code> to <code>topic6</code> hold each paragraph's share of each topic. The frame lists the words: <code>prob</code> are the most frequent in the topic, <code>frex</code> those that are both frequent and special to it.</p>
 {{log:topicmodels-words}}
@@ -51,22 +52,22 @@
 {{log:topicmodels-read}}
 
 <h3 id="effect">Do topics differ between groups? <code>tx effect</code></h3>
-<p>The shares are estimates, so a plain <code>regress</code> on them would look more certain than it should. <code>tx effect</code> takes the uncertainty into account. It reads like a regression table, one block per topic.</p>
+<p>Here we test whether the periods differ. The shares are estimates, so a plain <code>regress</code> on them would look more certain than it should. <code>tx effect</code> takes the uncertainty into account. It reads like a regression table, one block per topic.</p>
 {{log:topicmodels-effect}}
 <p>Each coefficient is the difference in the average share of a topic from the first period. Topic 1, about America, the world and freedom, takes up far more of a speech since 1945.</p>
 
 <h3 id="choose">How many structural topics?</h3>
-<p>Fit a few, compare <b>coherence</b> (do a topic's words occur together?) and <b>held-out</b> fit (how well are hidden words predicted?), higher being better for both, and then read.</p>
+<p>Fit a few, compare coherence and held-out fit (both explained above; higher is better), and then read.</p>
 {{log:topicmodels-choose}}
 
 <h3 id="year">A number as covariate, such as the year</h3>
-<p>These are a second set of topics, on whole addresses.</p>
+<p>A covariate can also be a number. These are a second set of topics, on whole addresses, with the year of the speech as covariate.</p>
 {{log:t09-stm}}
 {{log:t09-effect}}
-<p>A negative coefficient means the topic becomes less prominent over time, a positive one more. Topic 4 (<i>us, america, today</i>) grows. The coefficient on <code>year</code> is the change in that topic's share per year, so -0.0018 is about 18 points less over a century. It is a straight line, and a straight line does not stop at zero: for topic 3 it predicts a share slightly below 0 in 2025 (6.754 - 0.003434 x 2025). Read the coefficient as the average direction of change, not as a forecast of any year's share. The standard errors also do not cover the choice of the number of topics or the starting point. The shares are estimates from a model, so treat the result as a description of the corpus under that model. <code>tx plot effects</code> draws the coefficients of <code>tx effect</code>.</p>
+<p>A negative coefficient means the topic becomes less prominent over time, a positive one more. Topic 4 (<i>us, america, today</i>) grows. The coefficient on <code>year</code> is the change in that topic's share per year, so -0.0018 is about 18 points less over a century. It is a straight line, and a straight line does not stop at zero: for topic 3 it predicts a share of about -0.2 in 2025 (6.754 - 0.003434 x 2025), and a share cannot be negative. Read the coefficient as the average direction of change, not as a forecast of any year's share. The standard errors also do not cover the choice of the number of topics or the starting point. The shares are estimates from a model, so treat the result as a description of the corpus under that model. <code>tx plot effects</code> draws the coefficients of <code>tx effect</code>.</p>
 
 <h2 id="browse">Browse and map the topics</h2>
-<p><code>tx plot topics</code> draws the words of each topic, and <code>tx plot browser</code> writes a web page with the words of every topic and the documents most about it. The page holds the texts, so protect it like the texts.</p>
+<p><code>tx plot topics</code> draws the words of each topic, and <code>tx plot browser</code> writes a web page with the words of every topic and the documents most about it, so that you can click through and read. The page holds the texts, so protect it like the texts.</p>
 {{log:plots-load}}
 {{log:plots-topics}}
 <figure><img src="topicwords.svg" alt="Bar charts of the most probable words of four topics"><figcaption>The words of each topic.</figcaption></figure>

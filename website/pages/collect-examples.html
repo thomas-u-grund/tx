@@ -1,11 +1,12 @@
 <h1>Parliaments, government, news and research</h1>
-<p class="lead">A question, the command that collects the texts and a few lines of analysis, for the parliaments, government, news, research and organisation sources of <code>tx gleanly</code>. Social media and reviews are in <a href="collect-social.html">Tutorial {{tut:collect-social}}</a>. Copy the lines into a do-file and change the search words to yours.</p>
-<p><b>Keys:</b> where a source needs one, type <code>tx gleanly keys</code>, paste it in the file that opens and save: <a href="collect.html#keys">step by step</a> in Tutorial {{tut:collect}}.</p>
+<p class="lead">A question, the command that collects the texts and a few lines of analysis, for the parliaments, government, news, research and organisation sources of <code>tx gleanly</code>. Social media and reviews are in <a href="collect-social.html">Tutorial {{tut:collect-social}}</a>. Copy the lines into a do-file and change the search words to yours. You do not need to read it all: go to your source. Each collection line sends your search, and any key, to that service over the internet and brings the texts into Stata.</p>
+<p><b>Keys:</b> a key is a secret code that tells a service who is asking. Where a source needs one, type <code>tx gleanly keys</code>, paste it in the file that opens and save: <a href="collect.html#keys">step by step</a> in Tutorial {{tut:collect}}.</p>
 <p>The listings below are real output. Account names of private people are replaced (<code>pseudonymize</code>).</p>
 <div class="note"><p><b>Before you draw conclusions.</b> A search, a hashtag or a "latest" list is a sample that the service chooses, not everything that was written. Word counts, word lists, sentiment scores and topics are aids to reading: check them against the texts themselves.</p></div>
 <p>The examples were run on 27 December 2026 unless a note says otherwise. What you get depends on the day. Before you collect, read <a href="collect.html#bias">what your sample is</a> and <a href="collect.html#ethics">the rules</a>.</p>
 
 <h2 id="parl">Parliaments</h2>
+<p>The analysis lines use a few terms. <b>Stopwords</b> are very common words such as <i>the</i>, which are left out. <b>Stemming</b> cuts words to a common root. <b>Keyness</b> finds words one group uses more than others. A <b>topic model</b> (<code>tx lda</code>) proposes themes from words that occur together.</p>
 
 <h3 id="bundestag">German Bundestag</h3>
 <p><b>Which words does one party use far more than the others?</b> </p>
@@ -216,9 +217,9 @@
 <p>The sample is what the search returned, not all comments on that rule.</p>
 
 <h3 id="federalregister">Federal Register</h3>
-<p><b>What kinds of documents mention water?</b> Titles and summaries. <code>party</code> holds the type of document.</p>
+<p><b>What kinds of documents mention water?</b> Titles and summaries. <code>category</code> holds the type of document.</p>
 <pre class="plain">. tx gleanly federalregister, search(water) limit(300) clear
-. tabulate party
+. tabulate category
 . tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(2) replace
 . tx lda, dtm(m) k(5) seed(1) replace</pre>
 <p>What arrives, one text per row:</p>
@@ -311,8 +312,8 @@
 . keep if language == "English"
 . duplicates drop text, force
 . count
-. list party text, string(90)</pre>
-<p><code>party</code> holds the country of the news site. When we ran this, few English headlines were left, too few for word counts, so read them.</p>
+. list category text, string(90)</pre>
+<p><code>category</code> holds the country of the news site. When we ran this, few English headlines were left, too few for word counts, so read them.</p>
 
 <h3 id="rss">RSS and Atom</h3>
 <p><b>What is in today's news feed?</b> Any feed address works. Run it daily with append to build a corpus.</p>

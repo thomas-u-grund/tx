@@ -6,25 +6,25 @@
 <tr><th>Message or symptom</th><th>What to do</th></tr>
 <tr><td><code>tx: unknown subcommand</code></td><td>Check the spelling. For <code>setup, embed, classify</code> and <code>llm</code>, run <code>tx install</code>.</td></tr>
 <tr><td>a command asks you to run <code>tx set</code></td><td>Declare the identifier: <code>tx set textvar, id(idvar)</code>.</td></tr>
-<tr><td>the identifier is not unique</td><td><code>duplicates report idvar</code>, or make one: <code>generate long id = _n</code> before sorting anything.</td></tr>
-<tr><td>the plugin cannot be loaded</td><td>It was not built for your computer, or an old copy is loaded. Build again, reinstall with <code>replace</code>, restart Stata.</td></tr>
-<tr><td>text changed since the tokens were made</td><td>Run <code>tx token</code> or <code>tx dtm</code> again with <code>replace</code>.</td></tr>
-<tr><td>strange characters in the text</td><td>The file was read with the wrong encoding. Use <code>encoding(utf-8)</code> in <code>import delimited</code>, or see <code>help unicode</code>.</td></tr>
+<tr><td>the identifier is not unique (two rows have the same value)</td><td><code>duplicates report idvar</code>, or make one: <code>generate long id = _n</code> before sorting anything.</td></tr>
+<tr><td>the plugin (the compiled part of <code>tx</code>) cannot be loaded</td><td>It was not built for your computer, or an old copy is loaded. Reinstall with <code>replace</code> and restart Stata. If you compiled it yourself, build it again.</td></tr>
+<tr><td>text changed since the tokens were made</td><td>Tokens are the words <code>tx</code> cut your texts into. Run <code>tx token</code> or <code>tx dtm</code> again with <code>replace</code>.</td></tr>
+<tr><td>strange characters in the text</td><td>The file was read with the wrong encoding, the rule for storing characters as bytes. Use <code>encoding(utf-8)</code> in <code>import delimited</code>, or see <code>help unicode</code>.</td></tr>
 <tr><td>a CSV gives too many rows</td><td>Line breaks inside texts: add <code>bindquotes(strict) maxquotedrows(unlimited)</code>.</td></tr>
-<tr><td>language model: environment variable not set</td><td>Use <code>keyfile()</code>.</td></tr>
-<tr><td>language model: no answer from the server</td><td>With ollama, check that it is running and that you have downloaded the model.</td></tr>
+<tr><td>language model: environment variable not set</td><td>The AI service needs your API key (a password for programs). Save it in a text file and name the file in <code>keyfile()</code>.</td></tr>
+<tr><td>language model: no answer from the server</td><td>With Ollama (a free program that runs AI models on your computer), check that it is running and that you have downloaded the model.</td></tr>
 </table>
 
 <h2 id="limits">Current limits</h2>
 <ul>
-<li>Mostly English. Stop words, stems, lemmas and part-of-speech tags also cover eleven other languages; sentiment, names, parsing and spelling are English only.</li>
-<li>Used mainly on macOS; the tests also pass on Linux and Windows. The Break key has not been tested.</li>
-<li>Local AI models: BERT family only; on a Mac, Apple silicon only.</li>
+<li>Mostly English. Stopwords (very common words), stems (words with endings cut), lemmas (dictionary forms) and part-of-speech tags (noun, verb and so on) also cover eleven other languages. Sentiment, names, parsing (the grammar of a sentence) and spelling are English only.</li>
+<li>Used mainly on macOS. On Windows the tests passed before <code>tx view</code> was added; the full tests last passed on Linux on 2 January 2027, and neither has had much practical use. The Break key has not been tested.</li>
+<li>Local AI models: only models of the BERT family, a common kind of language model; on a Mac, Apple silicon only.</li>
 <li>Claude and OpenAI have been imitated in tests, not called.</li>
-<li>PDF files: macOS 13 or later, or Windows; scanned pages give no text without the OCR add-on (Mac with Apple silicon).</li>
-<li><code>tx plot dendrogram</code> and <code>heatmap</code> take at most 200 documents.</li>
-<li><code>tx topics</code> takes much longer as documents grow: about 3 minutes for 100,000 on a recent Mac, after embedding.</li>
-<li><code>tx dsl</code> covers linear and logistic regression and does not cross-fit a second prediction model.</li>
+<li>PDF files: macOS 13 or later, or Windows; scanned pages give no text without the OCR add-on, which reads text off a picture (Mac with Apple silicon).</li>
+<li><code>tx plot dendrogram</code> (a tree of which texts are alike) and <code>heatmap</code> (a coloured table) take at most 200 documents.</li>
+<li><code>tx topics</code> takes much longer as documents grow: about 3 minutes for 100,000 on a recent Mac, after embedding (turning each text into numbers that stand for its meaning).</li>
+<li><code>tx dsl</code> covers linear and logistic regression and, unlike some versions of the method it uses, does not train a second prediction model of its own (no "cross-fitting").</li>
 <li>A public beta: syntax and results may still change. Report problems in the <a href="https://github.com/thomas-u-grund/tx/issues">issues on GitHub</a>.</li>
 </ul>
 
@@ -32,10 +32,10 @@
 <h3>Does tx change my data?</h3>
 <p>It adds variables only where you ask (<code>generate()</code>, <code>tx stats</code>, <code>tx sentiment</code>). It does not overwrite existing ones unless you say <code>replace</code>.</p>
 <h3>How large can a corpus be?</h3>
-<p>Word matrices are not limited by Stata's maximum number of variables. 100,000 documents of 100 words were processed in seconds in our tests. <code>tx sim</code> with <code>frame()</code> over more than 20,000 documents needs <code>force</code>, because the work grows with the square of the number.</p>
+<p>Word matrices (tables that count each word in each document) are not limited by Stata's maximum number of variables. 100,000 documents of 100 words were processed in seconds in our tests. <code>tx sim</code> with <code>frame()</code> over more than 20,000 documents needs <code>force</code>, because the work grows with the square of the number.</p>
 <h3>Is my text sent anywhere?</h3>
-<p>Only by <code>tx llm code</code> with a remote provider. All other commands work entirely on your computer.</p>
+<p>Your texts are sent only by <code>tx llm code</code> and <code>tx llm extract</code>, when the AI model runs at a company (this includes Ollama's cloud models). The other commands analyse your texts on your computer.</p>
 <h3>Are results reproducible?</h3>
-<p>Counting methods give the same result every time. Set <code>seed()</code> for samples. Keep the cache file for AI models.</p>
+<p>Counting methods give the same result every time. For random samples, set <code>seed()</code>, the starting number of the random draw. For AI models, keep the cache file, which stores the answers received.</p>
 <h3>Where do the examples' data come from?</h3>
 <p>The inaugural addresses are public domain texts, taken from the R package quanteda. Everything else is invented or simulated. The <a href="examples/measure.do">do-files</a> are with the site: <a href="examples/make_data.py">data generator</a>, <a href="examples/start.do">start</a>, <a href="examples/prepare.do">prepare</a>, <a href="examples/describe.do">describe</a>, <a href="examples/validate.do">validate</a>, <a href="examples/models.do">models</a>, <a href="examples/llm.do">llm</a>.</p>

@@ -1,56 +1,57 @@
 <h1>Tutorial {{tut:similar-texts}}: Similar and copied texts</h1>
-<p class="lead">Find form letters and borrowed passages, find the closest document, and draw a map.</p>
+<p class="lead">Which texts are copies of each other, which are most alike, and can you see that in a picture?</p>
 
 <h2 id="use">What this is good for</h2>
 <p>Which texts are copies of one another? Which speech is closest to this one? Which documents form a cluster? These questions come up when you study consultation campaigns, plagiarism, how newspapers reuse press releases, or how a party's language moves towards another's.</p>
 
 <h2 id="dup">Copied and near-copied texts: <code>tx dup</code></h2>
-<p>Public consultations collect many copies of the same letter. The 14 comments on a library closure here are invented, some copied from a template with small changes. The default asks for 90% overlap of 5-word runs:</p>
+<p>Public consultations collect many copies of the same letter. The 14 comments on a library closure here are invented, some copied from a template with small changes. The command compares every run of 5 words in a row, and by default calls two texts copies when 90% of these runs are shared. Look at the column <code>copy</code>:</p>
 {{log:t07-look}}
 {{log:measure-dup}}
-<p>That finds only the nearly exact copies. One changed word alters up to five of the runs, so in a short text small edits lower the overlap a lot. A lower <code>threshold()</code> finds the edited copies too:</p>
+<p>That finds only the nearly exact copies. One changed word alters up to five of the runs, so in a short text small edits lower the overlap a lot. A lower <code>threshold()</code> finds the edited copies too. <code>threshold(.7)</code> asks for 70%:</p>
 {{log:t07-dup}}
 <p>Six of the 14 comments are versions of one letter. Higher thresholds find only near-exact copies, lower ones also catch rewritten ones, along with more texts that merely use the same stock phrases. <code>copy</code> numbers the groups and is missing for documents without a duplicate. Read the groups before you delete anything. To keep one of each:</p>
 {{log:measure-dupdrop}}
 <p>Whether copies count once or each time depends on your question; write down which you chose.</p>
 
 <h2 id="reuse">Borrowed passages: <code>tx reuse</code></h2>
-<p>Which texts copy from which, and what exactly? <code>tx reuse</code> finds the passages two documents have in common, also when some words were changed, dropped or added, and lists them side by side.</p>
+<p>Which texts copy from which, and what exactly? <code>tx reuse</code> finds the passages two documents have in common, also when some words were changed, dropped or added, and lists them side by side. Here at least 10 words must be shared (<code>minimum(10)</code>); look at the two passages in each row. <code>tx token</code> first cuts the texts into single words (tokens).</p>
 <pre class="plain">tx token, name(t)
 tx reuse, tokens(t) frame(same) minimum(10)
 frame same: list id1 id2 matched passage1 passage2</pre>
 
 <h2 id="sim">The closest documents: <code>tx sim</code></h2>
-<p>Which speeches use words most like Biden's in 2021? A similarity of 1 means the same mix of words (so his speech matches itself), 0 means no word in common.</p>
+<p>Which speeches use words most like Biden's in 2021? A similarity of 1 means the same mix of words (so his speech matches itself), 0 means no word in common. To compare, <code>tx dtm</code> first counts the words of each speech in a table (the document-term matrix). <code>stem</code> cuts words to their stem, so that <i>nation</i> and <i>nations</i> count as one.</p>
 {{log:t07-sim}}
-<p>The score runs from 0 to 1. <i>tfidf</i> weighting gives more weight to words that only some documents use.</p>
+<p><i>tfidf</i> weighting gives more weight to words that only some documents use, because words everybody uses say little about a particular text.</p>
 <p>Only the order of the scores is easy to interpret: the document is identical to itself (1), and the others follow from most to least alike. A score of 0.3 is not "30 percent the same". Here similarity is about shared vocabulary; two texts can take opposite positions on the same subject and still be close.</p>
 
 <p>Or list the closest neighbours of every document at once:</p>
 {{log:measure-simframe}}
-<p><code>weighting(tfidf)</code> gives rare words more weight. <code>measure(jaccard)</code> only asks which words occur, not how often. There are other similarities (<code>correlation</code>, <code>dice</code>) and distances (<code>euclidean</code>, <code>manhattan</code>, <code>hellinger</code>, <code>jensenshannon</code>). With a distance, smaller means closer:</p>
+<p>The rest of this section is advanced; you can skip it. <code>measure(jaccard)</code> only asks which words occur, not how often. There are other similarities (<code>correlation</code>, <code>dice</code>) and distances (<code>euclidean</code>, <code>manhattan</code>, <code>hellinger</code>, <code>jensenshannon</code>). With a distance, smaller means closer:</p>
 {{log:measure-simdist}}
-<p>With word vectors, <code>measure(wmd)</code> and <code>measure(rwmd)</code> give the word mover's distance, which can find two texts close even when they share no word.</p>
+<p>With word vectors (lists of numbers that record which words are used alike), <code>measure(wmd)</code> and <code>measure(rwmd)</code> give the word mover's distance, which can find two texts close even when they share no word.</p>
 
 <h2 id="dendrogram">Which documents are alike: a tree</h2>
+<p>A <b>dendrogram</b> is a tree that joins the two most alike documents first, then the next, until all are joined. It shows groups at a glance.</p>
 {{log:plots-load}}
 {{log:plots-dendrogram}}
 <figure><img src="dendrogram.svg" alt="Dendrogram of the inaugural addresses since 1945"><figcaption>Addresses joined low down use similar words. <code>tx plot heatmap</code> shows the same similarities as a grid.</figcaption></figure>
 
 <h2 id="map">A map</h2>
-<p><code>tx map</code> gives every row two coordinates, so that rows with similar numbers are close. The numbers can be dimensions of the word matrix, topic shares, document embeddings (<code>emb()</code>) or word vectors. Here: reduce the word matrix to ten dimensions, then place the documents so that similar ones lie close.</p>
+<p><code>tx map</code> gives every row two coordinates, so that rows with similar numbers are close. The word matrix has thousands of columns, too many to plot. So we first reduce it to ten summary numbers per speech (<code>tx lsa</code>, latent semantic analysis), then <code>tx map</code> places the speeches so that similar ones lie close (the method is called t-SNE). The numbers you map could also come from other methods, such as topic shares or document embeddings (<code>emb()</code>), which you can ignore for now.</p>
 {{log:t07-map}}
 <figure><img src="t07-map.svg" alt="Addresses since 1900. Only closeness has a meaning: the axes and the orientation do not."><figcaption>Addresses since 1900. Only closeness has a meaning: the axes and the orientation do not.</figcaption></figure>
-<p>A map is a way to look, not a measurement. It squeezes many dimensions into two and has to distort some distances to do so. Trust neighbours more than gaps between far-off groups, and draw it again with another <code>perplexity()</code> before you build an argument on a pattern.</p>
+<p>A map is a way to look, not a measurement. It squeezes many dimensions into two and has to distort some distances to do so. Trust neighbours more than gaps between far-off groups, and draw it again with another <code>perplexity()</code> (roughly, how many neighbours each point looks at) before you build an argument on a pattern.</p>
 
 <h2 id="ca">Documents and words together: <code>tx ca</code></h2>
-<p><b>Correspondence analysis</b> places documents and words in one picture. A document lies towards the words that it uses more than others do.</p>
+<p><b>Correspondence analysis</b> places documents and words in one picture, so that you can see which words go with which documents. A document lies towards the words that it uses more than others do.</p>
 {{log:t07-ca}}
 <figure><img src="t07-ca.svg" alt="Addresses since 1945 and the words that contribute most."><figcaption>Addresses since 1945 and the words that contribute most.</figcaption></figure>
-<p>The two dimensions hold less than a fifth of the differences (see the column <i>share of inertia</i>), so much is not in the picture. Read positions as hints and go back to the texts.</p>
+<p>The two dimensions hold less than a fifth of the differences (see the column <i>share of inertia</i>; inertia is the total amount of difference in the table), so much is not in the picture. Read positions as hints and go back to the texts.</p>
 
 <h2 id="strdist">Strings that are nearly the same: <code>tx strdist</code></h2>
-<p>Names spelled in several ways, titles with typos, entries to be matched between two datasets: <code>tx strdist</code> measures how far apart two strings are, letter by letter (Jaro-Winkler by default, also Levenshtein and others).</p>
+<p>This last section is about short entries such as names, not long texts. Names spelled in several ways, titles with typos, entries to be matched between two datasets: <code>tx strdist</code> measures how far apart two strings are, letter by letter (by default with a score called Jaro-Winkler; others can be chosen).</p>
 <pre class="plain">tx strdist firm1 firm2, generate(d)
 tx strdist firm, frame(register) match(name) generate(d) lower</pre>
 <p>The second line finds, for each firm, the closest name in another frame and puts it in <code>d_match</code>. Look at the matches before you merge on them.</p>

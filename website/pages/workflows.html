@@ -1,19 +1,20 @@
 <h1>Workflows, start to finish</h1>
-<p class="lead">Pick the job closest to yours. Each recipe is a do-file skeleton: replace the file and variable names with yours.</p>
+<p class="lead">Pick the job closest to yours. Each recipe is an outline of a do-file (a text file of Stata commands): replace the file and variable names with yours. New to the words used here? See <a href="basics.html">the basics</a> and the <a href="glossary.html">glossary</a>.</p>
 
 <h2 id="choose">Which method should I use?</h2>
 <table>
 <tr><th>If&hellip;</th><th>start with</th></tr>
 <tr><td>you do not yet know what is in the texts</td><td>recipe A</td></tr>
-<tr><td>you want to see what subjects there are, without a list</td><td><a href="models.html#topics"><code>tx topics</code></a></td></tr>
+<tr><td>you want to see what subjects there are, without giving a list of words</td><td><a href="models.html#topics"><code>tx topics</code></a></td></tr>
 <tr><td>a list of words captures your concept</td><td><code>tx dict</code> (recipe B)</td></tr>
-<tr><td>you want tone in short informal English</td><td><code>tx sentiment</code></td></tr>
-<tr><td>your concept needs judgement ("is this a threat?")</td><td>an AI model (recipe C)</td></tr>
+<tr><td>you want tone (sentiment: positive or negative) in short informal English</td><td><code>tx sentiment</code></td></tr>
+<tr><td>your concept needs judgement ("is this a threat?")</td><td>an AI model, a program that reads each text following your instructions (recipe C)</td></tr>
 <tr><td>you have open answers or submissions, maybe copied</td><td>recipe D</td></tr>
 </table>
-<p>Whatever you choose, finish with a hand-coded random sample (recipes B and C).</p>
+<p>Every method makes mistakes. Whatever you choose, finish by coding a random sample by hand and comparing (recipes B and C).</p>
 
 <h2 id="a">A. Get to know a corpus</h2>
+<p>A corpus is your collection of texts. Before measuring anything, check how long the texts are, which words are frequent, which are typical of one group (keyness) and how they are used in context. <code>tx dtm</code> builds the word matrix (counts of each word in each text); stopwords are very common words such as <i>the</i>; <code>tx token</code> cuts the texts into words (tokens).</p>
 <pre class="plain">import delimited using mytexts.csv, clear varnames(1) encoding(utf-8) bindquotes(strict)
 tx set body, id(docid)
 
@@ -28,6 +29,7 @@ tx kwic "climate*", tokens(w)              // read words in context</pre>
 <p>Worked example: <a href="tutorial-counting.html">Tutorial {{tut:counting}}</a>.</p>
 
 <h2 id="b">B. A dictionary measure you can defend</h2>
+<p>A dictionary is your own list of words that stand for a concept. The list can miss things or count the wrong ones, so you read the hits and compare with your own coding. The last step, a corrected regression, allows for the remaining mistakes.</p>
 <div class="flow"><span>write the list</span><i>&rarr;</i><span>count</span><i>&rarr;</i><span>read hits in context</span><i>&rarr;</i><span>hand-code a sample</span><i>&rarr;</i><span>validate</span><i>&rarr;</i><span>corrected regression</span></div>
 <pre class="plain">tx set body, id(docid)
 tx dict using concept.csv, generate(n_)          // concept.csv: lines like  threat,attack*
@@ -46,6 +48,7 @@ tx dsl logit machine x1 x2, gold(hand)</pre>
 <p>Worked example: <a href="tutorial-trust.html">Tutorial {{tut:trust}}</a>.</p>
 
 <h2 id="c">C. Coding with an AI model</h2>
+<p>A codebook is a text file with your rules: the categories and how to decide between them. <code>llama3.1</code> below is a free model run on your computer by the program Ollama. <code>dryrun</code> sends nothing and reports what would be sent; <code>cache()</code> keeps the answers, so that a second run does not ask again.</p>
 <div class="flow"><span>codebook</span><i>&rarr;</i><span>hand-code a sample</span><i>&rarr;</i><span>try on the sample</span><i>&rarr;</i><span>revise codebook</span><i>&rarr;</i><span>code everything</span><i>&rarr;</i><span>validate on a <b>fresh</b> sample</span></div>
 <pre class="plain">tx set body, id(docid)
 
@@ -72,6 +75,7 @@ tx dsl logit is_yes x1 x2, gold(hand_yes)</pre>
 <p>Worked example: <a href="llm.html">Coding with AI models</a>.</p>
 
 <h2 id="d">D. Open answers and public comments</h2>
+<p>Campaigns and double submissions give near-identical texts, so find them first (<code>tx dup</code>). The optional last step uses embeddings, numbers that stand for the meaning of a text, to find answers that say similar things in other words.</p>
 <pre class="plain">tx set comment, id(id)
 tx dup, generate(copy) threshold(.7)       // campaign templates, double submissions
 bysort copy: generate copies = cond(missing(copy), 1, _N)
@@ -87,9 +91,9 @@ gsort -like17</pre>
 
 <h2 id="report">What to report in a paper</h2>
 <ul>
-<li>How documents were selected and cleaned, with the tokenising options (<code>tx describe</code> prints them).</li>
+<li>How documents were selected and cleaned, with the tokenising options (how the texts were cut into words; <code>tx describe</code> prints them).</li>
 <li>The dictionary, codebook or model, with version and date (<code>tx llm code</code> stores them with the variable).</li>
 <li>How the validation sample was drawn, its size, who coded it, and agreement between coders.</li>
-<li>Precision, recall and F1, also by the groups you compare.</li>
-<li>Corrected estimates, and the do-file, cache file and seed.</li>
+<li>Precision (share of the flagged texts that are right), recall (share of the right texts that were found) and F1 (the two combined), also by the groups you compare.</li>
+<li>Corrected estimates, and the do-file, cache file and seed (the starting number of the random draw).</li>
 </ul>

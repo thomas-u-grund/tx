@@ -1,22 +1,23 @@
 <h1>Tutorial {{tut:vectors}}: Word vectors</h1>
-<p class="lead">Which words are used like which, and what word vectors make of combinations.</p>
+<p class="lead">Which words are used in the same way as a word you care about?</p>
 
 <h2 id="use">What this is good for</h2>
-<p>Which words does a group use in the way it uses <i>freedom</i>? Word vectors answer this. They are used to study how concepts are framed and to find candidate terms for a dictionary. Which words appear <i>side by side</i> is a different question, one for text networks.</p>
+<p>Which words does a group use in the way it uses <i>freedom</i>? Word vectors answer this. They are used to study how concepts are framed and to find candidate terms for a dictionary. Which words appear <i>side by side</i> is a different question, answered by text networks. The examples need a lot more text than they have, so read this page to learn the idea and the commands.</p>
 
 <h2 id="vectors">Vectors from your own texts: <code>tx vectors</code></h2>
-<p>A <b>word vector</b> is a list of numbers that describes the company a word keeps. Words with similar company get similar vectors.</p>
+<p>A <b>word vector</b> is a list of numbers that describes the company a word keeps. Words with similar company, that is, with the same kinds of words around them, get similar vectors. So <i>vectors</i> let the computer compare words by how they are used.</p>
 <div class="warn"><p><b>Word vectors need a lot of text, thousands of documents at least.</b> The 60 speeches used here are far too few. With so little, the closest words change with the seed, with the settings and with a few texts added or removed. The lists below show how the commands work. Do not read them as what these presidents meant by a word.</p></div>
+<p>First <code>tx vectors</code> learns a vector for each word; then <code>tx similar</code> lists the words whose vectors are closest to a chosen word.</p>
 {{log:t12-vectors}}
 {{log:t12-similar}}
 <p>Some neighbours look sensible (<i>freedom, ballot, ideal</i>; <i>economy, expenditure</i>), others do not, and with this little text we cannot tell which are chance.</p>
-<p>Nothing is downloaded here: the vectors are learnt from your own texts, so they describe how these authors use words, not how English does in general. The number next to each neighbour is a cosine similarity, 1 for the word itself. <code>map</code> also stores two coordinates for each word for plotting.</p>
+<p>Nothing is downloaded here: the vectors are learnt from your own texts, so they describe how these authors use words, not how English does in general. The number next to each neighbour is a cosine similarity, a score of how alike two vectors are: 1 for the word itself, near 0 for unrelated. <code>map</code> also stores two coordinates for each word for plotting.</p>
 
-<p><code>tx similar</code> can also add and subtract words. This example is on the addresses cut into paragraphs:</p>
+<p><code>tx similar</code> can also add and subtract words, for instance to ask what is close to one word once another is taken away. This example is on the addresses cut into paragraphs:</p>
 {{log:topicmodels-load}}
 {{log:topicmodels-vectors}}
 <div class="warn"><p>Good word vectors need a lot of text. This collection is small, so read the neighbours as hints about these speeches, not about the English language.</p></div>
-<p><code>tx vectors, method(glove)</code> makes GloVe vectors, and <code>tx analogy</code> tests vectors.</p>
+<p>For advanced users: <code>tx vectors, method(glove)</code> makes GloVe vectors (another well-known way of learning them), and <code>tx analogy</code> tests vectors.</p>
 
 <h2 id="picture">A picture of the words</h2>
 <p><code>map</code> places every word in two dimensions, so that words used alike tend to lie near one another.</p>
@@ -25,25 +26,30 @@
 <p>Treat the picture as a way to get ideas, not as a result. The axes have no meaning, distances between far-off words say little, and 60 speeches are very little text for learning vectors.</p>
 
 <h2 id="compose">Putting words together: <code>tx compose</code></h2>
+<p><i>Advanced. You can skip this on a first reading.</i></p>
 <p>Word vectors can be added up into the vector of a phrase. Sixty speeches are very little text for word vectors, so read the lists below as an illustration of the commands, not as findings.</p>
 {{log:t16-vectors}}
 {{log:t16-compose}}
-<p><code>method(predication)</code> first looks for words that the first word suggests in the light of the second.</p>
+<p>Another way to combine two words, <code>method(predication)</code>, first looks for words that the first word suggests in the light of the second.</p>
 {{log:t16-predication}}
 <p>Look at the numbers. In the first list the closest words differ only in the third and fourth decimal places, and in the second all but the first are nearly equal. Such an order means nothing. Word vectors need thousands of documents, and we have 60.</p>
 
 <h2 id="asym">One-way similarity</h2>
+<p><i>Advanced. You can skip this on a first reading.</i></p>
 <p><code>tx compose</code> also has measures of how far one word lies <em>within</em> another (option <code>asymmetric</code>). We show no example: they are made for vectors without negative values, such as counts, and the vectors from <code>tx vectors</code> have negative values. On those the numbers have no clear meaning.</p>
 
 <h2 id="choices">Choosing an answer</h2>
+<p><i>Advanced. You can skip this on a first reading.</i></p>
+<p>Which of several phrases is closest to a target phrase?</p>
 {{log:t16-choices}}
 <p>Each choice gets a cosine with the target; the largest is the answer. Here all three are close to zero, so none is a good match, and picking the highest would be over-reading. With vectors from 60 speeches even a clear winner would not be trustworthy.</p>
 
 <h2 id="embedreg">Does a word mean something different to different people? <code>tx embedreg</code></h2>
+<p><i>Advanced. You can skip this on a first reading.</i></p>
 <p>Every time a word is used, the words around it show what is meant. <code>tx embedreg</code> turns each use into a vector and regresses the vectors on what you know about the documents: here, whether government is talked about differently since 1945. This is embedding regression (Rodriguez, Spirling and Stewart).</p>
 <pre class="plain">generate modern = year &gt;= 1945
 tx token, name(w) stopwords(english)
 tx vectors, tokens(w) frame(v)
 tx embedreg government, tokens(w) vectors(v) by(modern) frame(near)
 frame near: list, sepby(at)</pre>
-<p>The table gives for each variable a <b>norm</b>, how far apart the uses are, with a standard error, a confidence interval and a permutation p-value. The frame lists the words that mark each side. The example collection is small; vectors trained on much more text, loaded into a frame, will do better than ones trained on your own.</p>
+<p>The table gives for each variable a <b>norm</b>, how far apart the uses are, with a standard error, a confidence interval and a permutation p-value (how often shuffling the groups at random gives a gap this large). The frame lists the words that mark each side. The example collection is small; vectors trained on much more text, loaded into a frame, will do better than ones trained on your own.</p>
