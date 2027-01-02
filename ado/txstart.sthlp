@@ -2,17 +2,17 @@
 {* *! version 0.9.0  31dec2026}{...}
 
 {phang}
-{help tx:TX-4} {hline 2} Getting started
+{help tx:TX-3} {hline 2} Getting started
 
 {title:Contents}
 
 {col 14}Section{col 27}Topic
 {col 14}{hline 52}
-{help txstart##first:{col 14}{bf:[TX-4.1]}{col 27}{bf:A first session}}
-{help txstart##own:{col 14}{bf:[TX-4.2]}{col 27}{bf:Your own texts}}
-{help txstart##ideas:{col 14}{bf:[TX-4.3]}{col 27}{bf:Three ideas to know}}
-{help txstart##code:{col 14}{bf:[TX-4.4]}{col 27}{bf:Coding by hand and checking a machine}}
-{help txstart##next:{col 14}{bf:[TX-4.5]}{col 27}{bf:Where to look next}}
+{help txstart##first:{col 14}{bf:[TX-3.1]}{col 27}{bf:A first session}}
+{help txstart##own:{col 14}{bf:[TX-3.2]}{col 27}{bf:Your own texts}}
+{help txstart##ideas:{col 14}{bf:[TX-3.3]}{col 27}{bf:Three ideas to know}}
+{help txstart##code:{col 14}{bf:[TX-3.4]}{col 27}{bf:Coding by hand and checking a machine}}
+{help txstart##next:{col 14}{bf:[TX-3.5]}{col 27}{bf:Where to look next}}
 
 
 {marker first}{...}
@@ -59,7 +59,7 @@ Texts in a spreadsheet or CSV file: {helpb import excel} or {helpb import delimi
 
 {pstd}
 A folder with one file per document: {helpb tx_import:tx import}. PDF files need a Mac
-or Windows (see {helpb txinstall:[TX-5]}).
+or Windows (see {helpb txinstall:[TX-2]}).
 
 {marker ideas}{...}
 {title:Three ideas to know}
@@ -88,7 +88,7 @@ model, and {helpb tx_validate:tx validate} says how often they agree with you.
 
 {p2colset 5 38 40 2}{...}
 {p2col:What the words mean}{helpb txintro:[TX-1] Introduction}{p_end}
-{p2col:Everything tx can do}{helpb txtopical:[TX-2] Commands by topic}{p_end}
+{p2col:Everything tx can do}{helpb txtopical:[TX-4] Commands by topic}{p_end}
 {p2col:Tutorials with results and graphs}{browse "https://txcommands.org/tutorials.html":txcommands.org/tutorials}{p_end}
 {p2col:Example datasets}{helpb tx_webuse:tx webuse}{p_end}
 {p2colreset}{...}

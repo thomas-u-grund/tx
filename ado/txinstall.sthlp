@@ -2,7 +2,23 @@
 {* *! version 0.9.0  31dec2026}{...}
 
 {phang}
-{help tx:TX-5} {hline 2} Installation
+{help tx:TX-2} {hline 2} Installation
+
+{title:Installing}
+
+{pstd}
+Type in Stata. The compiled plugins come with it, so there is nothing to build.
+
+{p 8 12 2}{cmd:. net install tx, from("https://txcommands.org/net/") replace}{p_end}
+{p 8 12 2}{cmd:. tx install}{p_end}
+
+{pstd}
+The second line gets everything and adds the menu {bf:User > Text analysis} (see {helpb tx_menu:tx menu};
+{cmd:tx install, nomenu} leaves it out). Type it again to update. Taggers and lemmas for other languages come with
+{cmd:tx install, languages(german french)} or {cmd:languages(all)}. See {helpb tx_install:tx install}. Then check that
+the plugin loads:
+
+{p 8 12 2}{stata "tx version":. tx version}{p_end}
 
 {title:Requirements}
 
@@ -26,25 +42,9 @@ also built for Linux and Windows{p_end}
 22.04) the installation and first steps have been checked, and the full tests last passed on the version of
 28 December 2026. It has had little practical use on either. The paid AI services have only been imitated in tests.
 
-{title:Installing}
-
-{pstd}
-Type in Stata. The compiled plugins come with it, so there is nothing to build.
-
-{p 8 12 2}{cmd:. net install tx, from("https://txcommands.org/net/") replace}{p_end}
-{p 8 12 2}{cmd:. tx install}{p_end}
-
-{pstd}
-The second line gets everything and adds the menu {bf:User > Text analysis} (see {helpb tx_menu:tx menu};
-{cmd:tx install, nomenu} leaves it out). Type it again to update. Taggers and lemmas for other languages come with
-{cmd:tx install, languages(german french)} or {cmd:languages(all)}. See {helpb tx_install:tx install}. Then check that
-the plugin loads:
-
-{p 8 12 2}{stata "tx version":. tx version}{p_end}
-
 {title:Also see}
 
-{pstd}{helpb txstart:[TX-4] Getting started}, {helpb tx_setup:tx setup},
+{pstd}{helpb txstart:[TX-3] Getting started}, {helpb tx_setup:tx setup},
 {browse "https://txcommands.org/install.html":the installation page on the website}
 
 {hline}

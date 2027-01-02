@@ -2,22 +2,22 @@
 {* *! version 0.9.0  31dec2026}{...}
 
 {phang}
-{help tx:TX-2} {hline 2} Commands by topic
+{help tx:TX-4} {hline 2} Commands by topic
 
 
 {title:Contents}
 
 {col 14}Section{col 31}Topic
 {col 14}{hline 56}
-{help txtopical##load:{col 14}{bf:[TX-2.1]}{col 31}{bf:Load and prepare text}}
-{help txtopical##describe:{col 14}{bf:[TX-2.2]}{col 31}{bf:Describe}}
-{help txtopical##measure:{col 14}{bf:[TX-2.3]}{col 31}{bf:Measure}}
-{help txtopical##topicmodels:{col 14}{bf:[TX-2.4]}{col 31}{bf:Topic models}}
-{help txtopical##predict:{col 14}{bf:[TX-2.5]}{col 31}{bf:Scale, classify and predict}}
-{help txtopical##vectors:{col 14}{bf:[TX-2.6]}{col 31}{bf:Word vectors and networks}}
-{help txtopical##pictures:{col 14}{bf:[TX-2.7]}{col 31}{bf:Pictures}}
-{help txtopical##coding:{col 14}{bf:[TX-2.8]}{col 31}{bf:Coding and validation}}
-{help txtopical##objects:{col 14}{bf:[TX-2.9]}{col 31}{bf:Stored objects and utilities}}
+{help txtopical##load:{col 14}{bf:[TX-4.1]}{col 31}{bf:Load and prepare text}}
+{help txtopical##describe:{col 14}{bf:[TX-4.2]}{col 31}{bf:Describe}}
+{help txtopical##measure:{col 14}{bf:[TX-4.3]}{col 31}{bf:Measure}}
+{help txtopical##topicmodels:{col 14}{bf:[TX-4.4]}{col 31}{bf:Topic models}}
+{help txtopical##predict:{col 14}{bf:[TX-4.5]}{col 31}{bf:Scale, classify and predict}}
+{help txtopical##coding:{col 14}{bf:[TX-4.6]}{col 31}{bf:Coding and validation}}
+{help txtopical##vectors:{col 14}{bf:[TX-4.7]}{col 31}{bf:Word vectors and networks}}
+{help txtopical##pictures:{col 14}{bf:[TX-4.8]}{col 31}{bf:Pictures}}
+{help txtopical##objects:{col 14}{bf:[TX-4.9]}{col 31}{bf:Stored objects and utilities}}
 
 
 {marker load}{...}
@@ -107,6 +107,18 @@
 {p2colreset}{...}
 
 
+{marker coding}{...}
+{title:Coding and validation}
+
+{p2colset 5 24 26 2}{...}
+{p2col:{helpb tx_gold:tx gold}}Hand coding: draw documents, code them in the browser, read the codes back{p_end}
+{p2col:{helpb tx_llm:tx llm}}Code documents with an AI model{p_end}
+{p2col:{helpb tx_validate:tx validate}}Agreement of machine codes with hand codes{p_end}
+{p2col:{helpb tx_ppi:tx ppi}}Regression with machine-coded outcomes, corrected by prediction-powered inference{p_end}
+{p2col:{helpb tx_dsl:tx dsl}}Regression with machine-coded outcomes, corrected by design-based supervised learning{p_end}
+{p2colreset}{...}
+
+
 {marker vectors}{...}
 {title:Word vectors and networks}
 
@@ -128,18 +140,6 @@
 {p2colset 5 24 26 2}{...}
 {p2col:{helpb tx_plot:tx plot}}Pictures of texts{p_end}
 {p2col:{helpb tx_map:tx map}}A two-dimensional map of documents or words{p_end}
-{p2colreset}{...}
-
-
-{marker coding}{...}
-{title:Coding and validation}
-
-{p2colset 5 24 26 2}{...}
-{p2col:{helpb tx_gold:tx gold}}Hand coding: draw documents, code them in the browser, read the codes back{p_end}
-{p2col:{helpb tx_llm:tx llm}}Code documents with an AI model{p_end}
-{p2col:{helpb tx_validate:tx validate}}Agreement of machine codes with hand codes{p_end}
-{p2col:{helpb tx_ppi:tx ppi}}Regression with machine-coded outcomes, corrected by prediction-powered inference{p_end}
-{p2col:{helpb tx_dsl:tx dsl}}Regression with machine-coded outcomes, corrected by design-based supervised learning{p_end}
 {p2colreset}{...}
 
 

@@ -1,6 +1,6 @@
 {smcl}
 {* *! version 0.9.0  31dec2026}{...}
-{helpb txtopical##topicmodels:[TX-2.4] Topic models}
+{helpb txtopical##topicmodels:[TX-4.4] Topic models}
 
 {title:Title}
 

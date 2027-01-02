@@ -1,6 +1,6 @@
 {smcl}
 {* *! version 0.9.0  31dec2026}{...}
-{helpb txtopical##objects:[TX-2.9] Stored objects and utilities}
+{helpb txtopical##objects:[TX-4.9] Stored objects and utilities}
 
 {title:Title}
 
@@ -36,7 +36,7 @@ again when used (your data and estimation results are not touched). An open dial
 or type {cmd:discard}; if after an update a command says the plugin in memory does not match, restart Stata.
 
 {pstd}
-{cmd:tx} itself must be installed once first; see {helpb txinstall:[TX-5] Installation}.
+{cmd:tx} itself must be installed once first; see {helpb txinstall:[TX-2] Installation}.
 
 {title:Stored results}
 

@@ -1,6 +1,6 @@
 {smcl}
 {* *! version 0.9.0  31dec2026}{...}
-{helpb txtopical##coding:[TX-2.8] Coding and validation}
+{helpb txtopical##coding:[TX-4.6] Coding and validation}
 
 {title:Title}
 

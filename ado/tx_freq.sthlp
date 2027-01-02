@@ -1,6 +1,6 @@
 {smcl}
 {* *! version 0.9.0  31dec2026}{...}
-{helpb txtopical##describe:[TX-2.2] Describe}
+{helpb txtopical##describe:[TX-4.2] Describe}
 
 {title:Title}
 

@@ -1,6 +1,6 @@
 {smcl}
 {* *! version 0.9.0  31dec2026}{...}
-{helpb txtopical##measure:[TX-2.3] Measure}
+{helpb txtopical##measure:[TX-4.3] Measure}
 
 {title:Title}
 

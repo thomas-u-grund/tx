@@ -2,7 +2,7 @@
 {* *! version 0.9.0  31dec2026}{...}
 
 {phang}
-{help tx:TX-3} {hline 2} Commands in alphabetical order
+{help tx:TX-5} {hline 2} Commands in alphabetical order
 
 
 {p2colset 5 24 26 2}{...}

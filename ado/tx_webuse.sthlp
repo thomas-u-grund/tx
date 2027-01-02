@@ -1,6 +1,6 @@
 {smcl}
 {* *! version 0.9.0  31dec2026}{...}
-{helpb txtopical##load:[TX-2.1] Load and prepare text}
+{helpb txtopical##load:[TX-4.1] Load and prepare text}
 
 {title:Title}
 

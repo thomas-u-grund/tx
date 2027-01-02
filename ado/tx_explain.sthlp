@@ -1,6 +1,6 @@
 {smcl}
 {* *! version 0.9.0  31dec2026}{...}
-{helpb txtopical##predict:[TX-2.5] Scale, classify and predict}
+{helpb txtopical##predict:[TX-4.5] Scale, classify and predict}
 
 {title:Title}
 

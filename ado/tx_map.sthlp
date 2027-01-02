@@ -1,6 +1,6 @@
 {smcl}
 {* *! version 0.9.0  31dec2026}{...}
-{helpb txtopical##pictures:[TX-2.7] Pictures}
+{helpb txtopical##pictures:[TX-4.8] Pictures}
 
 {title:Title}
 

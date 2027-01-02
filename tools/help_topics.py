@@ -8,9 +8,9 @@ TOPICS = [
     ("measure", "Measure", ["dict", "dictlearn", "sentiment", "sim", "strdist", "reuse", "dup", "annotate", "geocode", "tagger", "assoc"]),
     ("topicmodels", "Topic models", ["lda", "stm", "effect", "searchk", "newdocs", "permtest", "rtm", "nubbi", "hlda", "lsa", "ca", "topics"]),
     ("predict", "Scale, classify and predict", ["scale", "train", "predict", "setup", "embed", "classify", "explain", "finetune"]),
+    ("coding", "Coding and validation", ["gold", "llm", "validate", "ppi", "dsl"]),
     ("vectors", "Word vectors and networks", ["vectors", "similar", "compose", "analogy", "embedreg", "network", "blockmodel", "discourse"]),
     ("pictures", "Pictures", ["plot", "map"]),
-    ("coding", "Coding and validation", ["gold", "llm", "validate", "ppi", "dsl"]),
     ("objects", "Stored objects and utilities", ["dir", "describe", "drop", "save", "use", "version", "install", "menu"]),
 ]
 

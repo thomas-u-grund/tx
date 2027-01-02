@@ -11,10 +11,10 @@ ver, date = open("VERSION").read().split()[:2]
 longdate = datetime.datetime.strptime(date, "%d%b%Y").strftime("%-d %B %Y")
 FOOT = "{hline}\n{pstd}{it:tx version %s, %s} ({help tx_version:check your installed version}){p_end}{* txfooter}\n" % (ver, longdate)
 OVERVIEW = [("txintro", "[TX-1]", "Introduction", "what text analysis does, the words used, how tx works"),
-            ("txtopical", "[TX-2]", "Commands by topic", ""),
-            ("txalphabetical", "[TX-3]", "Commands in alphabetical order", ""),
-            ("txstart", "[TX-4]", "Getting started", "a first session you can click through"),
-            ("txinstall", "[TX-5]", "Installation", "packages, requirements, files")]
+            ("txinstall", "[TX-2]", "Installation", "packages, requirements, files"),
+            ("txstart", "[TX-3]", "Getting started", "a first session you can click through"),
+            ("txtopical", "[TX-4]", "Commands by topic", ""),
+            ("txalphabetical", "[TX-5]", "Commands in alphabetical order", "")]
 missing = sorted(os.path.basename(p)[3:-6] for p in glob.glob("ado/tx_*.sthlp"))
 listed = sorted(c for _, _, cs in TOPICS for c in cs)
 if missing != listed:
@@ -92,7 +92,7 @@ for number, (key, topic, commands) in enumerate(TOPICS, 1):
         text = re.sub(r"\{hline\}\n\{pstd\}\{it:tx version [^\n]*\{\* txfooter\}\n?", "", text)
         parts = re.split(r"(?=\{title:)", text)
         parts = [p for p in parts if not re.match(r"\{title:(Examples?|Also see|Names in the syntax)\}", p)]
-        head = "{smcl}\n{* *! version %s  %s}{...}\n{helpb txtopical##%s:[TX-2.%d] %s}\n\n" % (ver, date, key, number, topic)
+        head = "{smcl}\n{* *! version %s  %s}{...}\n{helpb txtopical##%s:[TX-4.%d] %s}\n\n" % (ver, date, key, number, topic)
         body = head + names(command, "".join(parts[1:]).rstrip() + "\n")
         lines = EXAMPLES[command]
         body += "\n\n{title:Examples}\n\n"
@@ -113,15 +113,15 @@ def page(filename, number, heading, body):
 
 topical = "\n{title:Contents}\n\n{col 14}Section{col 31}Topic\n{col 14}{hline 56}\n"
 for number, (key, topic, _) in enumerate(TOPICS, 1):
-    topical += "{help txtopical##%s:{col 14}{bf:[TX-2.%d]}{col 31}{bf:%s}}\n" % (key, number, topic)
+    topical += "{help txtopical##%s:{col 14}{bf:[TX-4.%d]}{col 31}{bf:%s}}\n" % (key, number, topic)
 for number, (key, topic, commands) in enumerate(TOPICS, 1):
     topical += "\n\n{marker %s}{...}\n{title:%s}\n\n{p2colset 5 24 26 2}{...}\n" % (key, topic)
     topical += "".join("{p2col:{helpb tx_%s:%s}}%s{p_end}\n" % (c, name(c), title_of(c)) for c in commands)
     topical += "{p2colreset}{...}\n"
-page("txtopical", "[TX-2]", "Commands by topic", topical)
+page("txtopical", "[TX-4]", "Commands by topic", topical)
 alpha = "\n{p2colset 5 24 26 2}{...}\n" + "".join(
     "{p2col:{helpb tx_%s:%s}}%s{p_end}\n" % (c, name(c), title_of(c)) for c in listed) + "{p2colreset}{...}\n"
-page("txalphabetical", "[TX-3]", "Commands in alphabetical order", alpha)
+page("txalphabetical", "[TX-5]", "Commands in alphabetical order", alpha)
 
 # every example that needs nothing but tx runs in the tests
 do = ["* every example of the help files that needs nothing but tx and txdata; written by tools/make_help.py",

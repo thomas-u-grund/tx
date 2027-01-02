@@ -1,6 +1,6 @@
 {smcl}
 {* *! version 0.9.0  31dec2026}{...}
-{helpb txtopical##vectors:[TX-2.6] Word vectors and networks}
+{helpb txtopical##vectors:[TX-4.7] Word vectors and networks}
 
 {title:Title}
 
