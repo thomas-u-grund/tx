@@ -108,9 +108,9 @@ program define tx_view, rclass
     else display as text "name a file with " as result "using" as text " to keep the page"
     if "`noopen'" == "" & "`c(mode)'" != "batch" {
         mata: st_local("full", pathisabs(st_local("using")) ? st_local("using") : pathjoin(pwd(), st_local("using")))
-        if (c(os) == "MacOSX" | strpos(c(machine_type), "Mac") == 1) shell open `"`full'"'
-        else if "`c(os)'" == "Windows" winexec cmd /c start "" `"`full'"'
-        else shell xdg-open `"`full'"' &
+        if (c(os) == "MacOSX" | strpos(c(machine_type), "Mac") == 1) shell open "`full'"
+        else if "`c(os)'" == "Windows" winexec cmd /c start "" "`full'"
+        else shell xdg-open "`full'" &
     }
     return scalar N = `n'
     return local filename `"`using'"'

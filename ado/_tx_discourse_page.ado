@@ -65,9 +65,9 @@ program define _tx_disc_code, rclass
     display as text "(the page holds the texts; keep it as you keep them)"
     if "`noopen'" == "" & "`c(mode)'" != "batch" {
         mata: st_local("full", pathisabs(st_local("using")) ? st_local("using") : pathjoin(pwd(), st_local("using")))
-        if (c(os) == "MacOSX" | strpos(c(machine_type), "Mac") == 1) shell open `"`full'"'
-        else if "`c(os)'" == "Windows" winexec cmd /c start "" `"`full'"'
-        else shell xdg-open `"`full'"' &
+        if (c(os) == "MacOSX" | strpos(c(machine_type), "Mac") == 1) shell open "`full'"
+        else if "`c(os)'" == "Windows" winexec cmd /c start "" "`full'"
+        else shell xdg-open "`full'" &
     }
     return scalar N = `n'
     return local filename `"`using'"'
