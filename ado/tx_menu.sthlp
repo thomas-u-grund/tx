@@ -12,7 +12,7 @@
 
 {p2colset 5 30 32 2}{...}
 {p2col:{opt perm:anently}}also add the menu at every start of Stata{p_end}
-{p2col:{opt replace}}add the menu again, for instance after it was cleared{p_end}
+{p2col:{opt replace}}add the menu again, after {cmd:window menu clear}; without clearing first, everything is listed twice{p_end}
 {p2colreset}{...}
 
 {title:Description}

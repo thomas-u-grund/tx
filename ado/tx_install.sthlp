@@ -28,7 +28,8 @@ the folder {cmd:gleanly/stata} beside that of {cmd:tx}; when {opt from()} is a G
 {pstd}
 It also adds the menu {bf:User > Text analysis}, now and at every start of Stata, as {helpb tx_menu:tx menu, permanently} does:
 one line ({cmd:capture noisily tx menu}) in the {it:profile.do} of your PERSONAL folder, or in the one Stata runs, added
-once, with a message naming the file. This happens with {opt from()} and {opt languages()} too. {opt nomenu} skips it.
+once, with a message naming the file. This happens with {opt from()} and {opt languages()} too. {opt nomenu} skips it. A menu that is already there is left as it is,
+because Stata cannot replace one; what an update changes in the menu shows when Stata is next started.
 
 {pstd}
 No {cmd:discard} and no restart are needed afterwards: the programs of {cmd:tx} that Stata holds in memory are dropped and read

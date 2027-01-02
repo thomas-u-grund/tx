@@ -77,8 +77,9 @@ program define tx_install, rclass
     if "`failed'" != "" display as error "not installed (see the messages above): `failed'"
     // no discard or restart needed: the programs of tx in memory are dropped, to be read again when used
     _tx_install_forget
-    // the menu, now and at every start of Stata
-    if "`menu'" != "nomenu" & strpos(" `done' ", " txmenu ") capture noisily tx_menu, permanently replace
+    // the menu, now and at every start of Stata; without replace, as Stata can only add to its menu: a second
+    // call would list everything twice
+    if "`menu'" != "nomenu" & strpos(" `done' ", " txmenu ") capture noisily tx_menu, permanently
     display as text "ready: see {help tx}"
     return local from `"`from'"'
     return local failed "`failed'"
