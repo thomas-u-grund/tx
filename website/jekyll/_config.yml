@@ -1,7 +1,7 @@
 title: tx
 description: >-
   Text analysis for Stata: read and prepare text, count words and dictionaries, sentiment, topic models,
-  scaling, classification, hand coding, language models and corrected regressions.
+  scaling, classification, hand coding, AI models and corrected regressions.
 
 theme: just-the-docs
 plugins:

@@ -4,7 +4,7 @@
 
 {title:Title}
 
-{p 4 8 2}{cmd:tx llm code} {hline 2} Code documents with a language model
+{p 4 8 2}{cmd:tx llm code} {hline 2} Code documents with an AI model
 
 {title:Syntax}
 

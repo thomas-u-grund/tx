@@ -37,6 +37,7 @@ are useful when they are checked against what a person would say after reading.
 {p2col:{it:dictionary}}lists of words that stand for categories{p_end}
 {p2col:{it:topic model}}finds groups of words that occur together, and how much of each document belongs to each group{p_end}
 {p2col:{it:embedding}, {it:vector}}a list of numbers that stands for the meaning of a word or a document{p_end}
+{p2col:{it:AI model}}a program that has learned from very much text; large ones (LLMs, such as Claude or Llama) follow instructions{p_end}
 {p2col:{it:supervised}}learned from examples coded by hand; {it:unsupervised} methods need none{p_end}
 {p2colreset}{...}
 
@@ -46,14 +47,16 @@ are useful when they are checked against what a person would say after reading.
 {p2colset 5 48 50 2}{...}
 {p2col:{it:Question}}{it:Commands}{p_end}
 {p2line}
+{p2col:What do the texts actually say?}{helpb tx_view:view}, {helpb tx_kwic:kwic}{p_end}
 {p2col:What is talked about?}{helpb tx_freq:freq}, {helpb tx_lda:lda}, {helpb tx_stm:stm}, {helpb tx_topics:topics}{p_end}
 {p2col:How do groups differ?}{helpb tx_keyness:keyness}, {helpb tx_stm:stm}, {helpb tx_effect:effect}{p_end}
 {p2col:Where do documents stand, from left to right?}{helpb tx_scale:scale}, {helpb tx_ca:ca}{p_end}
 {p2col:How often does my concept occur?}{helpb tx_dict:dict}, {helpb tx_sentiment:sentiment}{p_end}
 {p2col:Which category is each document? I can code some.}{helpb tx_gold:gold}, {helpb tx_train:train}, {helpb tx_predict:predict}{p_end}
-{p2col:Which category? A model should read them.}{helpb tx_llm:llm code}, {helpb tx_classify:classify}{p_end}
+{p2col:Which category? An AI model should read them.}{helpb tx_llm:llm code}, {helpb tx_classify:classify}{p_end}
 {p2col:Which documents are alike or copied?}{helpb tx_sim:sim}, {helpb tx_dup:dup}, {helpb tx_map:map}{p_end}
 {p2col:What does a word mean in these texts?}{helpb tx_kwic:kwic}, {helpb tx_vectors:vectors}, {helpb tx_similar:similar}{p_end}
+{p2col:Who and where is mentioned?}{helpb tx_annotate:annotate}, {helpb tx_geocode:geocode}{p_end}
 {p2col:Who says what, and who agrees?}{helpb tx_discourse:discourse}, {helpb tx_network:network}{p_end}
 {p2colreset}{...}
 

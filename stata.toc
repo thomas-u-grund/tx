@@ -1,5 +1,5 @@
 v 3
-d tx: text analysis (development version)
+d tx: text analysis (beta)
 p tx  Text analysis for Stata
 p txhelp help files of tx
 p txmenu menu and dialog boxes of tx

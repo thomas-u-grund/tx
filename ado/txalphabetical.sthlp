@@ -28,10 +28,10 @@
 {p2col:{helpb tx_embed:tx embed}}Turn documents into vectors{p_end}
 {p2col:{helpb tx_embedreg:tx embedreg}}Does a word mean something different from one group to another?{p_end}
 {p2col:{helpb tx_exercise:tx exercise}}Language exercises from a text: cloze, C-test, jumbled words{p_end}
-{p2col:{helpb tx_explain:tx explain}}Which words drove a language model's classification{p_end}
+{p2col:{helpb tx_explain:tx explain}}Which words drove an AI model's classification{p_end}
 {p2col:{helpb tx_export:tx export}}Copy tokens or word counts into a frame or into the data{p_end}
 {p2col:{helpb tx_find:tx find}}Search each document for words, phrases or patterns{p_end}
-{p2col:{helpb tx_finetune:tx finetune}}Fine-tune a language model on your hand codes{p_end}
+{p2col:{helpb tx_finetune:tx finetune}}Fine-tune an AI model on your hand codes{p_end}
 {p2col:{helpb tx_freq:tx freq}}Most frequent terms{p_end}
 {p2col:{helpb tx_geocode:tx geocode}}Coordinates for place names{p_end}
 {p2col:{helpb tx_gleanly:tx gleanly}}Collect posts, comments, reviews, speeches, documents, news and research abstracts{p_end}
@@ -43,7 +43,7 @@
 {p2col:{helpb tx_kwic:tx kwic}}Keywords in context{p_end}
 {p2col:{helpb tx_language:tx language}}Which language each document is in{p_end}
 {p2col:{helpb tx_lda:tx lda}}Latent Dirichlet allocation{p_end}
-{p2col:{helpb tx_llm:tx llm}}Code documents with a language model{p_end}
+{p2col:{helpb tx_llm:tx llm}}Code documents with an AI model{p_end}
 {p2col:{helpb tx_lsa:tx lsa}}Latent semantic analysis{p_end}
 {p2col:{helpb tx_map:tx map}}A two-dimensional map of documents or words{p_end}
 {p2col:{helpb tx_menu:tx menu}}Menu and dialog boxes{p_end}

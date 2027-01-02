@@ -4,7 +4,7 @@
 
 {title:Title}
 
-{p 4 8 2}{cmd:tx explain} {hline 2} Which words drove a language model's classification
+{p 4 8 2}{cmd:tx explain} {hline 2} Which words drove an AI model's classification
 
 {title:Syntax}
 

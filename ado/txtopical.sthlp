@@ -102,8 +102,8 @@
 {p2col:{helpb tx_setup:tx setup}}Download and install models{p_end}
 {p2col:{helpb tx_embed:tx embed}}Turn documents into vectors{p_end}
 {p2col:{helpb tx_classify:tx classify}}Classify documents with a fine-tuned model{p_end}
-{p2col:{helpb tx_explain:tx explain}}Which words drove a language model's classification{p_end}
-{p2col:{helpb tx_finetune:tx finetune}}Fine-tune a language model on your hand codes{p_end}
+{p2col:{helpb tx_explain:tx explain}}Which words drove an AI model's classification{p_end}
+{p2col:{helpb tx_finetune:tx finetune}}Fine-tune an AI model on your hand codes{p_end}
 {p2colreset}{...}
 
 
@@ -136,7 +136,7 @@
 
 {p2colset 5 24 26 2}{...}
 {p2col:{helpb tx_gold:tx gold}}Hand coding: draw documents, code them in the browser, read the codes back{p_end}
-{p2col:{helpb tx_llm:tx llm}}Code documents with a language model{p_end}
+{p2col:{helpb tx_llm:tx llm}}Code documents with an AI model{p_end}
 {p2col:{helpb tx_validate:tx validate}}Agreement of machine codes with hand codes{p_end}
 {p2col:{helpb tx_ppi:tx ppi}}Regression with machine-coded outcomes, corrected by prediction-powered inference{p_end}
 {p2col:{helpb tx_dsl:tx dsl}}Regression with machine-coded outcomes, corrected by design-based supervised learning{p_end}

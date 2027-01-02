@@ -25,6 +25,10 @@
 {p 8 12 2}{stata "describe":. describe}{p_end}
 {p 8 12 2}{stata "list docid president party in -5/l":. list docid president party in -5/l}{p_end}
 
+{pstd}Read the speeches in your browser, with sentiment and names marked. You can select words there and give them a code
+({helpb tx_view:tx view}):{p_end}
+{p 8 12 2}{stata "tx view speech, show(year president) sentiment names":. tx view speech, show(year president) sentiment names}{p_end}
+
 {pstd}How long and how readable is each speech?{p_end}
 {p 8 12 2}{stata "tx stats, words flesch replace":. tx stats, words flesch replace}{p_end}
 {p 8 12 2}{stata "twoway scatter tx_flesch year":. twoway scatter tx_flesch year}{p_end}
@@ -55,7 +59,7 @@ Texts in a spreadsheet or CSV file: {helpb import excel} or {helpb import delimi
 
 {pstd}
 A folder with one file per document: {helpb tx_import:tx import}. PDF files need a Mac
-(see {helpb txinstall:[TX-5]}).
+or Windows (see {helpb txinstall:[TX-5]}).
 
 {marker ideas}{...}
 {title:Three ideas to know}
@@ -76,7 +80,7 @@ A folder with one file per document: {helpb tx_import:tx import}. PDF files need
 {p 8 12 2}{cmd:. tx gold import using coding_codes.csv, generate(hand)}{p_end}
 
 {pstd}
-Then {helpb tx_train:tx train} learns the category from those codes, or {helpb tx_llm:tx llm code} asks a language
+Then {helpb tx_train:tx train} learns the category from those codes, or {helpb tx_llm:tx llm code} asks an AI
 model, and {helpb tx_validate:tx validate} says how often they agree with you.
 
 {marker next}{...}
@@ -85,6 +89,7 @@ model, and {helpb tx_validate:tx validate} says how often they agree with you.
 {p2colset 5 38 40 2}{...}
 {p2col:What the words mean}{helpb txintro:[TX-1] Introduction}{p_end}
 {p2col:Everything tx can do}{helpb txtopical:[TX-2] Commands by topic}{p_end}
+{p2col:Tutorials with results and graphs}{browse "https://txcommands.org/tutorials.html":txcommands.org/tutorials}{p_end}
 {p2col:Example datasets}{helpb tx_webuse:tx webuse}{p_end}
 {p2colreset}{...}
 

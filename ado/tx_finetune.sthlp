@@ -4,7 +4,7 @@
 
 {title:Title}
 
-{p 4 8 2}{cmd:tx finetune} {hline 2} Fine-tune a language model on your hand codes
+{p 4 8 2}{cmd:tx finetune} {hline 2} Fine-tune an AI model on your hand codes
 
 {title:Syntax}
 
@@ -37,7 +37,7 @@
 
 {pstd}
 Learns {it:classvar}, numeric or string with 2 to 200 values, from the texts of the documents for which it is not
-missing, by changing the weights of a language model: fine-tuning, as done with BERT in Python (Devlin et al. 2019),
+missing, by changing the weights of an AI model: fine-tuning, as done with BERT in Python (Devlin et al. 2019),
 here inside tx. A new layer for your classes is put on the encoder, and both are trained by AdamW with a warm-up and a
 linearly falling rate, weight decay 0.01, dropout 0.1 before the new layer and gradients limited to length 1. The
 result is a model file that {helpb tx classify} and {helpb tx explain} use; its variables are named after your value
