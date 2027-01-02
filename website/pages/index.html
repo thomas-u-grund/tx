@@ -46,6 +46,24 @@ tx found in them, and lets you code passages by hand, that is, mark them with la
 . tx view speech, show(year president) sentiment names</pre>
 <p><a href="tx-view-demo.html"><b>Try it here</b></a> with the inaugural speeches, or read <a href="reference/view.html">how tx view works</a>.</p>
 
+</div></div>
+<div class="bandfull tint"><div class="wrap">
+<h2 id="ai">Let an AI model sort your texts</h2>
+<p>You name the categories. A <b>model</b>, a program that has learned from a very large amount of text, reads each of your texts and says how well each category fits. It runs on your own computer: your texts are not sent anywhere, and there is nothing to pay. Nothing has to be coded by hand first.</p>
+<pre class="plain">. tx setup nli_en, download
+. tx webuse reviews, clear
+. tx classify, model(nli_en) categories("delivery" "price" "quality") generate(c_)</pre>
+<p>The first line fetches the model, once (167 MB). The second opens 15 product reviews that we made up for trying things out. This is what the model says about the first three:</p>
+<table>
+<tr><th>Review</th><th>delivery</th><th>price</th><th>quality</th></tr>
+<tr><td>Absolutely wonderful kettle. It boils fast and looks great ...</td><td>0.18</td><td>0.15</td><td><b>0.67</b></td></tr>
+<tr><td>Stopped working after two weeks. A complete waste of money.</td><td>0.15</td><td><b>0.54</b></td><td>0.31</td></tr>
+<tr><td>The box contains the kettle, a manual and a spare filter.</td><td><b>0.38</b></td><td>0.27</td><td>0.35</td></tr>
+</table>
+<p>The numbers are probabilities that add up to 1. The third review is about none of the three, and the scores are close: a model always picks one, so read a sample yourself before you rely on it.</p>
+<p><a class="btn btn-primary" href="models.html#first">Try it step by step</a> <a class="btn" href="models.html#whatis">Where do models come from?</a></p>
+</div></div>
+<div class="bandfull"><div class="wrap">
 <h2 id="made">Made with tx</h2>
 <div class="gallery made">
 <figure>{{svg:t04-cloud-green.svg|Word cloud of the inaugural addresses}}<figcaption><code>tx plot cloud</code>: the words of Democratic and Republican presidents</figcaption></figure>

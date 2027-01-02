@@ -23,12 +23,13 @@ tx install</pre>
 
 <h2 id="examples">Example datasets</h2>
 <p><code>tx webuse</code> lists the ready-made datasets and loads one, with the text variable and the identifier (a variable with a different value in every row) already declared, much like Stata's <code>webuse</code>. Each is a <code>.txdta</code> file; you can save your own data and objects in one file the same way with <code>tx save</code> <i>name</i><code>, data</code>.</p>
+<p>The list shows what each dataset is. Those called invented were made up for <code>tx</code>. The example then loads <code>reviews</code>: 15 invented product reviews, one per row, with the text in <code>review</code>, the rating from 1 to 5 in <code>stars</code> and the item in <code>product</code>.</p>
 {{log:start-webuse}}
 
 <h2 id="first">The first ten minutes</h2>
 <p><b>1. Check that it works</b>, so that a failed installation shows now and not later. The line will name your own system.</p>
 {{log:start-version}}
-<p><b>2. Load some data.</b> The examples use the US inaugural addresses (public domain texts). Each row is one speech.</p>
+<p><b>2. Load some data.</b> We leave the reviews and use longer, real texts: the US inaugural addresses, the speeches presidents gave when they took office, 1789 to 2025 (public domain texts). Each row is one speech; <code>speech</code> holds the text, and <code>year</code>, <code>president</code> and <code>party</code> describe it.</p>
 {{log:start-first}}
 <p>To get your own data in, use <code>import delimited</code> (CSV), <code>import excel</code>, or <a href="tutorial-your-texts.html#folder"><code>tx import</code></a> for a folder of text files.</p>
 <p><b>3. Declare the text and the identifier.</b> <code>tx</code> has to know which variable holds the text and which one tells the rows apart, so that results go to the right text. This is done once and saved with the dataset.</p>

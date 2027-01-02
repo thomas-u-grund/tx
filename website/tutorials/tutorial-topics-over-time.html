@@ -17,7 +17,7 @@ economy,debt</pre>
 <pre class="plain">tx lda, dtm(m) seedwords(themes.csv) residual(3)</pre>
 <p>The topics come in the order of your file and carry its names. There are two methods; the default is fine to start with. <code>method(seeded)</code>, the default, is seeded LDA. <code>method(keyword)</code> is the keyword-assisted model of Eshima, Imai and Sasaki, which also reports in <code>r(keyword_share)</code> how much of each topic came from the words you listed. It follows the R package <code>keyATM</code>.</p>
 <p><b>Check guided topics.</b> A seed word does not make a topic about that word. <code>tx lda</code> warns when none of the seed words of a topic is among its ten most probable words, and when one topic takes most of the text. No warning is not proof: try other seeds too. On small collections whose topics share many words, the keyword method can fail, and <code>keyATM</code> fails there as well.</p>
-<p>The example treats each sentence as one document and adds four residual topics:</p>
+<p>The example uses real texts, the inaugural addresses, the speeches US presidents gave when they took office, 1789 to 2025 (public domain). It treats each sentence of <code>speech</code> as one document, so that one row is one sentence, keeps its <code>year</code> and its speech (<code>docid</code>), and adds four residual topics:</p>
 {{log:t17-seeded}}
 <p>Check first that each named topic is about what you named it: here the top words of the first three topics are about the economy, war and freedom. The seed words push them there, so this check cannot fail by much; also read sentences that score high. Seed words are a theoretical choice, so list them in your paper.</p>
 <p>To see how attention moved, average the topic shares by period:</p>
@@ -55,7 +55,7 @@ tx lda, dtm(m) seedwords(themes.txt) method(keyword) time(year) states(3)</pre>
 
 <h2 id="content">Do groups word a topic differently? <code>content()</code></h2>
 <p><i>Advanced. You can skip this on a first reading.</i></p>
-<p>Two groups can talk about the same subject in different words. <code>prevalence()</code> asks <em>how much</em> each group talks about a topic; <code>content()</code> asks <em>which words</em> it uses when it does. Here: speeches before and since 1945, cut into paragraphs.</p>
+<p>Two groups can talk about the same subject in different words. <code>prevalence()</code> asks <em>how much</em> each group talks about a topic; <code>content()</code> asks <em>which words</em> it uses when it does. Here: speeches before and since 1945, cut into paragraphs. The data are the inaugural addresses again, this time read from a file made for these pages (<code>paragraphs.csv</code>, not part of <code>tx webuse</code>). One row is one paragraph, in <code>paragraph</code>; we make the variable <code>modern</code> from <code>year</code>. The next three sections go on with these paragraphs.</p>
 {{log:beyond-load}}
 {{log:beyond-content}}
 <p><b>How to read it.</b> The first table gives the topics overall. The frame then lists, for one topic at a time, the most probable words <code>all</code> together and in each group. In topic 1, both periods speak of peace and nations; before 1945 <em>must</em> and <em>nation</em> rank high, since 1945 <em>new</em> and <em>freedom</em>. Look for such differences in every topic you report, and go back to the documents before you interpret them.</p>

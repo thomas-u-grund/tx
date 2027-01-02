@@ -6,6 +6,7 @@
 
 <h2 id="kwic">Keywords in context</h2>
 <p>A list of <b>keywords in context</b> shows every place a word occurs, with the words before and after it. Read down the list and ask whether the word means what you assumed. First <code>tx token</code> cuts the texts into <b>tokens</b>, that is, single words and numbers in their order.</p>
+<p>Most of this page uses 60 real texts: the inaugural addresses, the speeches US presidents gave when they took office, 1789 to 2025 (public domain). One row is one speech: <code>speech</code> is its text, and <code>year</code> lets us restrict a search to recent speeches.</p>
 {{log:t05-kwic}}
 <p>A star matches any ending:</p>
 {{log:t05-pattern}}
@@ -36,7 +37,7 @@
 
 <h2 id="summarize">The most central sentence</h2>
 <p><code>tx summarize</code> picks the sentences of a document that are most like its other sentences. It quotes; it does not rewrite. Use it to get a first idea of a long text.</p>
-<p>The example uses the inaugural addresses cut into paragraphs.</p>
+<p>Here we switch to the same speeches cut into paragraphs, so that one row is one paragraph, because shorter units suit this and later steps better. They are read from a file made for these pages, <code>paragraphs.csv</code> (1,867 rows; <code>tx webuse</code> does not include it). <code>paragraph</code> holds the text, <code>year</code> the year of the speech. The last lines keep only the paragraphs of 1961.</p>
 {{log:beyond-load}}
 {{log:beyond-summarize}}
 

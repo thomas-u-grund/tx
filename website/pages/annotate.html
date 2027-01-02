@@ -1,6 +1,6 @@
 <h1>Tutorial {{tut:annotate}}: Lemmas, tagging, names and other languages</h1>
 <p class="lead">What can you find out about each single word: its dictionary form, its language, whether it is misspelled, and what job it does in the sentence? Then the same for German and French.</p>
-<p>The first examples use the invented public comments.</p>
+<p>The first examples use 14 invented comments to a council on a plan to close a public library. One row is one comment: <code>comment</code> is its text and <code>id</code> its number. They are read from a file, <code>comments.csv</code>, with the same content as <code>tx webuse comments</code>.</p>
 {{log:annotate-load}}
 
 <h2 id="lemma">Lemmas</h2>
@@ -19,6 +19,7 @@
 
 <h2 id="spell">Spelling</h2>
 <p><code>tx spell</code> lists words that are not in its word lists and suggests the closest listed one. It changes nothing. Use it to find typing slips in survey answers; read the suggestions, because names are often flagged too.</p>
+<p>Here we leave the comments: to show spelling mistakes, this example types in two invented sentences that have some. One row is one sentence, in <code>answer</code>.</p>
 {{log:annotate-spell}}
 
 <h2 id="tagger">Parts of speech: what kind of word is it?</h2>
@@ -29,6 +30,7 @@
 <p>Elsewhere <code>tx</code> lowercases words and drops punctuation. A tagger needs both: a capital hints at a name, and a comma shows where a phrase ends. So make the tokens with <code>nolower punct</code>.</p>
 <h3>Step 3: tag</h3>
 <p><code>tx annotate</code> makes a frame with one row per word: which document and sentence it is in, its place, the word, its tag and its lemma. Your dataset is not changed.</p>
+<p>The tagger examples go back to the 14 invented comments and load them again.</p>
 {{log:annotate-tagger}}
 <p>Read it downwards: <em>I</em> is a pronoun, <em>writing</em> a verb whose dictionary form is <em>write</em>, <em>plan</em> a noun, <em>Mill</em> part of a name.</p>
 <h3>The tags</h3>
@@ -82,7 +84,7 @@ frame ann: list position token tag head relation in 1/12</pre>
 <p>English only. On the test text of the same collection it gets the head right for 84 words in 100, and head and relation for 81: check a sample of your own text before you count on it.</p>
 
 <h2 id="names">Who and where: names</h2>
-<p>This answers which people, places and organisations your texts talk about. A <b>name recogniser</b> marks the people, places and organisations a text mentions. <code>entities()</code> puts one row for each mention into a frame:</p>
+<p>This answers which people, places and organisations your texts talk about. A <b>name recogniser</b> marks the people, places and organisations a text mentions. <code>entities()</code> puts one row for each mention into a frame. Names are better shown with real texts, so this example switches to them: the inaugural addresses, the speeches US presidents gave when they took office, 1789 to 2025 (public domain), one speech per row with its text in <code>speech</code>.</p>
 <pre class="plain">tx webuse inaugural, clear
 tx token, name(w) nolower punct replace
 tx annotate, tokens(w) entities(who) replace
@@ -103,7 +105,7 @@ frame who: list in 1/15</pre>
 . tx token, name(stems) language(german) stopwords(german) lemma</pre>
 <p>On text they had not learnt from, the taggers get 92 to 98 words in 100 right and the lemmas 82 to 97; Finnish is hardest. A rare word can get a wrong lemma. The Italian treebank is small: check Italian on your own text. Parsing and name recognition are English only.</p>
 <h3 id="german">Example: German</h3>
-<p>Five invented German sentences.</p>
+<p>Five invented German sentences about houses, rents and a school, typed in directly. One row is one sentence: <code>text</code> holds it and <code>docid</code> numbers it.</p>
 {{log:t14-data}}
 <p>The languages of a dataset are not detected for you in this example. If yours are mixed, keep a variable that says which is which and run the commands separately with <code>if</code>.</p>
 <h3 id="stem">Stop words and stems</h3>
@@ -121,6 +123,7 @@ frame who: list in 1/15</pre>
 {{log:t14-nouns}}
 <p>Each word gets a part of speech: <code>NOUN</code>, <code>VERB</code>, <code>ADJ</code> and so on. Nouns are often what a text is about, adjectives and verbs how it judges. Counting by part of speech lets you ask these separately.</p>
 <h3 id="french">The same in French</h3>
+<p>For French we replace them with one invented sentence about children eating apples in a garden.</p>
 {{log:t14-french}}
 <p>Taggers and lemmas were learnt from a few thousand sentences each. They are good, not perfect.</p>
 <p>Only the language option changes. Results in two languages are not directly comparable word by word: compare categories you have coded or defined in each language, not raw terms.</p>

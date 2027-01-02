@@ -5,7 +5,7 @@
 <p>Which texts are copies of one another? Which speech is closest to this one? Which documents form a cluster? These questions come up when you study consultation campaigns, plagiarism, how newspapers reuse press releases, or how a party's language moves towards another's.</p>
 
 <h2 id="dup">Copied and near-copied texts: <code>tx dup</code></h2>
-<p>Public consultations collect many copies of the same letter. The 14 comments on a library closure here are invented, some copied from a template with small changes. The command compares every run of 5 words in a row, and by default calls two texts copies when 90% of these runs are shared. Look at the column <code>copy</code>:</p>
+<p>Public consultations collect many copies of the same letter. The example is 14 invented comments to a council on a plan to close a public library, some copied from a template with small changes. One row is one comment: <code>comment</code> is its text and <code>id</code> its number. The command compares every run of 5 words in a row, and by default calls two texts copies when 90% of these runs are shared. Look at the column <code>copy</code>:</p>
 {{log:t07-look}}
 {{log:measure-dup}}
 <p>That finds only the nearly exact copies. One changed word alters up to five of the runs, so in a short text small edits lower the overlap a lot. A lower <code>threshold()</code> finds the edited copies too. <code>threshold(.7)</code> asks for 70%:</p>
@@ -22,6 +22,7 @@ frame same: list id1 id2 matched passage1 passage2</pre>
 
 <h2 id="sim">The closest documents: <code>tx sim</code></h2>
 <p>Which speeches use words most like Biden's in 2021? A similarity of 1 means the same mix of words (so his speech matches itself), 0 means no word in common. To compare, <code>tx dtm</code> first counts the words of each speech in a table (the document-term matrix). <code>stem</code> cuts words to their stem, so that <i>nation</i> and <i>nations</i> count as one.</p>
+<p>For this section and the rest of the page up to the last one we leave the comments and use longer, real texts: the inaugural addresses, the speeches US presidents gave when they took office, 1789 to 2025 (public domain). One row is one speech, with its text in <code>speech</code> and with <code>year</code>, <code>president</code> and <code>party</code>.</p>
 {{log:t07-sim}}
 <p><i>tfidf</i> weighting gives more weight to words that only some documents use, because words everybody uses say little about a particular text.</p>
 <p>Only the order of the scores is easy to interpret: the document is identical to itself (1), and the others follow from most to least alike. A score of 0.3 is not "30 percent the same". Here similarity is about shared vocabulary; two texts can take opposite positions on the same subject and still be close.</p>

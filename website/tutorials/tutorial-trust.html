@@ -3,7 +3,7 @@
 
 <h2 id="use">What this is good for</h2>
 <p>An automatic measure is a number or category that the computer gives each text. <b>Hand codes</b> are the ones you give after reading the text yourself. Any automatic measure, whether a word list, a classifier (a program that learned categories from examples) or an AI model (a large file or service that has learned from much text), makes mistakes. If the mistakes are more frequent in one group than another, your regression can give the wrong answer, even the wrong sign, with a small standard error. This tutorial shows how to find out, and what to do.</p>
-<div class="note"><p><b>The example is simulated</b>, built to show the problem clearly: 2,000 invented customer messages. Premium customers complain more often (the truth, which in real research you do not know) but word their complaints politely. The question: do premium customers complain more?</p></div>
+<div class="note"><p><b>The example is simulated</b>, built to show the problem clearly: 2,000 invented customer messages. One row is one message: <code>message</code> is its text, <code>premium</code> says whether the writer is a premium customer, and <code>truth</code> whether it is a complaint. Premium customers complain more often (the truth, which in real research you do not know) but word their complaints politely. The question: do premium customers complain more?</p></div>
 
 <h2 id="measure">A simple machine measure</h2>
 <p>We call a message a complaint when it contains one of six words. Any method could stand here: a classifier or an AI model.</p>

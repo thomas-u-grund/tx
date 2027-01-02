@@ -7,6 +7,7 @@
 
 <h2 id="tokens">Tokens</h2>
 <p>A <b>token</b> is a word or number as it stands in the text. A computer has to cut each text into tokens before it can count anything. <code>tx token</code> does this and stores the result under a name of your choice, outside your dataset.</p>
+<p>This page starts with 60 real texts: the inaugural addresses, the speeches US presidents gave when they took office, 1789 to 2025 (public domain). One row is one speech, with its text in <code>speech</code>.</p>
 {{log:t03-token}}
 <p>To look at it, copy it into a frame, a second dataset in Stata's memory that leaves yours as it is:</p>
 {{log:t03-look}}
@@ -36,7 +37,7 @@
 <p>Without the option, the list says nothing about politics. With it, <i>people</i> and <i>government</i> lead. Look at your stopword list before you trust it: for some questions <i>we</i> and <i>our</i> are the interesting words.</p>
 <p>A <b>document-term matrix</b>, built by <code>tx dtm</code>, is the table behind most methods: one row per document, one column per word, the number of occurrences in the cell. "Empty cells" says how many words a typical document does not use at all, usually the great majority. <code>docfreq</code> in the list is the number of documents that contain the word.</p>
 <h3 id="removed">What a removed word leaves behind</h3>
-<p>Here are three invented letters, one file each, read with <code>tx import</code> and declared with <code>tx set text, id(filename)</code>. One version of the tokens is plain, one has English stop words removed and words stemmed.</p>
+<p>Here we switch to very short texts, so that every token can be seen. These are three invented letters (on park lights, a bus timetable and a swimming pool), one file each, read with <code>tx import</code> and declared with <code>tx set text, id(filename)</code>. One version of the tokens is plain, one has English stop words removed and words stemmed.</p>
 {{log:prepare-token}}
 {{log:prepare-tokens_look}}
 <p>Note the gaps in <code>position</code> in the second list: the removed words leave their places, and stems such as <i>pleas</i> are not dictionary words.</p>
@@ -69,7 +70,7 @@
 <figure><img src="t03-tree.svg" alt="What follows we must in the inaugural addresses."><figcaption>What follows <i>we must</i> in the inaugural addresses.</figcaption></figure>
 
 <h2 id="export">Your own analysis on the counts</h2>
-<p><code>tx dtm</code> can also build the matrix straight from the texts, with the same options as <code>tx token</code>. To run your own analysis on the counts, export them. <code>mindocfreq(3)</code> below keeps words that occur in at least 3 documents, <code>maxdocprop(.9)</code> drops words found in more than 90% of them, and "empty cells" is the share of zeros. Each exported row is one word in one document:</p>
+<p><code>tx dtm</code> can also build the matrix straight from the texts, with the same options as <code>tx token</code>. To run your own analysis on the counts, export them. <code>mindocfreq(3)</code> below keeps words that occur in at least 3 documents, <code>maxdocprop(.9)</code> drops words found in more than 90% of them, and "empty cells" is the share of zeros. Each exported row is one word in one document. Here we are back with the inaugural addresses, not the letters:</p>
 {{log:prepare-dtm}}
 {{log:prepare-export}}
 

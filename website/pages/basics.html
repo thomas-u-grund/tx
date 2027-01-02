@@ -19,7 +19,7 @@
 often called a <b>corpus</b>.</p>
 
 <h2 id="tokens">Tokens and words</h2>
-<p>A computer sees a text as one long string of characters. To count words, it first has to find them. <b>Tokenising</b> cuts a text into pieces called <b>tokens</b>:</p>
+<p>A computer sees a text as one long string of characters. To count words, it first has to find them. <b>Tokenising</b> cuts a text into pieces called <b>tokens</b>. Take one invented sentence from a resident:</p>
 <pre class="plain">"The park lights have been off."   becomes   the | park | lights | have | been | off</pre>
 <p>Usually capital letters are removed and punctuation is dropped. You can then choose to simplify further, so that the counts are not swamped by common words or split between forms of one word:</p>
 <table>
@@ -30,7 +30,7 @@ often called a <b>corpus</b>.</p>
 </table>
 
 <h2 id="dtm">The document-term matrix</h2>
-<p>Statistics needs numbers, so the words are counted. The result is a table with one row per document, one column per different word, and counts in the cells:</p>
+<p>Statistics needs numbers, so the words are counted. The result is a table with one row per document, one column per different word, and counts in the cells. Here is a small invented example with three texts, one each from Anna, Ben and Chris, and four of the words:</p>
 <div class="tablewrap"><table><tr><th>document</th><th class="n">park</th><th class="n">lights</th><th class="n">bus</th><th class="n">pool</th></tr>
 <tr><td>anna</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td></tr>
 <tr><td>ben</td><td class="n">0</td><td class="n">0</td><td class="n">1</td><td class="n">0</td></tr>

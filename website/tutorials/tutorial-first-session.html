@@ -10,7 +10,7 @@
 <p>The version line tells you that Stata found <code>tx</code>, on which kind of computer it runs, and how many processor threads (tasks it can run at once) it uses. Quote the version in your paper: numbers from text analysis can change when a method is improved.</p>
 
 <h2 id="load">2. Load some texts</h2>
-<p>A <b>corpus</b> is a set of documents. Here each <b>document</b> is one inaugural address of a US president, and each is one row of a Stata dataset. The text sits in the variable <code>speech</code>.</p>
+<p>A <b>corpus</b> is a set of documents. Here each <b>document</b> is one inaugural address of a US president, and each is one row of a Stata dataset. The text sits in the variable <code>speech</code>. The speeches are real, public domain texts from 1789 to 2025. <code>docid</code> names each one by year and president; <code>year</code>, <code>president</code> and <code>party</code> describe it.</p>
 {{log:t01-load}}
 {{log:t01-look}}
 <p><code>tx webuse</code> loads an example dataset, as <code>webuse</code> does in Stata. <code>describe</code> shows that nothing here is special: a few ordinary variables about each speech (year, president, party) and one long string variable of type <code>strL</code>, Stata's type for long text, that holds the whole speech. Those other variables are what you will later compare the texts by.</p>

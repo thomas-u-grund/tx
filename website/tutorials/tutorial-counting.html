@@ -8,7 +8,7 @@
 
 
 <h2 id="stats">Length, diversity, readability: <code>tx stats</code></h2>
-<p>Before measuring anything, look at the corpus, so that you know how long the texts are and notice odd ones. <code>tx stats</code> adds one variable per measure to your data. The examples use the inaugural addresses, the speeches US presidents give when they take office. In the summary table, look at the minimum and maximum: they show how much the speeches differ.</p>
+<p>Before measuring anything, look at the corpus, so that you know how long the texts are and notice odd ones. <code>tx stats</code> adds one variable per measure to your data. The examples use 60 real texts, the inaugural addresses, the speeches US presidents gave when they took office, 1789 to 2025 (public domain, as collected in the R package quanteda). One row is one speech: <code>speech</code> is its text, <code>docid</code> names it by year and president, and <code>year</code>, <code>president</code> and <code>party</code> describe it. In the summary table, look at the minimum and maximum: they show how much the speeches differ.</p>
 {{log:describe-load}}
 {{log:describe-stats}}
 <table>
@@ -30,6 +30,7 @@
 
 <h2 id="freq">Frequent words by group</h2>
 <p>Next we ask which words each party uses most. First, <code>tx dtm</code> builds a <b>document-term matrix</b>: a table with one row per document, one column per word, and in each cell how often that document uses that word. Most methods start from it. Very common words such as <i>the</i> and <i>of</i> (<b>stop words</b>) are left out. Compare the two lists in the output.</p>
+<p>From here to the end of the page we load the speeches afresh. For the comparison by party we keep only those by Democratic and Republican presidents.</p>
 {{log:t04-freq}}
 <p>The two lists look almost the same. Frequency alone rarely shows what differs.</p>
 <p><code>by(party)</code> counts within each group. The shared words at the top are what this kind of text is about, a genre more than a position. In the lists of <code>tx freq</code>, <code>count</code> is the total number of occurrences and <code>docfreq</code> the number of documents that use the word.</p>

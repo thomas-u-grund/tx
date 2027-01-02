@@ -2,6 +2,7 @@
 <p class="lead">A question, the command that collects the texts and a few lines of analysis, for the parliaments, government, news, research and organisation sources of <code>tx gleanly</code>. Social media and reviews are in <a href="collect-social.html">Tutorial {{tut:collect-social}}</a>. Copy the lines into a do-file and change the search words to yours. You do not need to read it all: go to your source. Each collection line sends your search, and any key, to that service over the internet and brings the texts into Stata.</p>
 <p><b>Keys:</b> a key is a secret code that tells a service who is asking. Where a source needs one, type <code>tx gleanly keys</code>, paste it in the file that opens and save: <a href="collect.html#keys">step by step</a> in Tutorial {{tut:collect}}.</p>
 <p>The listings below are real output. Account names of private people are replaced (<code>pseudonymize</code>).</p>
+<p>No data come with this page: each command collects real texts from the service named, and each source below starts with a line on what those texts are.</p>
 <div class="note"><p><b>Before you draw conclusions.</b> A search, a hashtag or a "latest" list is a sample that the service chooses, not everything that was written. Word counts, word lists, sentiment scores and topics are aids to reading: check them against the texts themselves.</p></div>
 <p>The examples were run on 27 December 2026 unless a note says otherwise. What you get depends on the day. Before you collect, read <a href="collect.html#bias">what your sample is</a> and <a href="collect.html#ethics">the rules</a>.</p>
 
@@ -9,6 +10,7 @@
 <p>The analysis lines use a few terms. <b>Stopwords</b> are very common words such as <i>the</i>, which are left out. <b>Stemming</b> cuts words to a common root. <b>Keyness</b> finds words one group uses more than others. A <b>topic model</b> (<code>tx lda</code>) proposes themes from words that occur together.</p>
 
 <h3 id="bundestag">German Bundestag</h3>
+<p>The texts are speeches in the German parliament, in German. One row is one speech; <code>text</code> holds it and <code>party</code> the speaker&rsquo;s party.</p>
 <p><b>Which words does one party use far more than the others?</b> </p>
 <pre class="plain">. tx gleanly bundestag, latest sittings(3) clear
 . tabulate party
@@ -29,6 +31,7 @@
      +------------------------------------------------------------------------------------------------------+</pre>
 
 <h3 id="hansard">UK Parliament</h3>
+<p>The texts are contributions in the two chambers of the UK Parliament, the Commons and the Lords. One row is one contribution, in <code>text</code>; the lines add <code>house</code> to say which chamber.</p>
 <p><b>How is housing debated in the Commons and in the Lords?</b> Collect each House for the same period. Collecting takes a few minutes.</p>
 <pre class="plain">. tx gleanly hansard, search(housing) house(commons) since(2026-10-01) until(2026-12-20) limit(150) clear
 . generate str8 house = "Commons"
@@ -54,6 +57,7 @@
      +-----------------------------------------------------------------------------------+</pre>
 
 <h3 id="riksdag">Swedish Riksdag</h3>
+<p>The texts are speeches in the Swedish parliament, in Swedish. One row is one speech, in <code>text</code>.</p>
 <p><b>What words come up in the newest debates?</b> Collecting takes a few minutes. Take out the form of address, and use Swedish stopwords and stems.</p>
 <pre class="plain">. tx gleanly riksdag, latest limit(100) clear
 . replace text = ustrregexra(text, "fru talman|herr talman", " ", 1)
@@ -76,6 +80,7 @@
      +-------------------------------------------------------------------------------------------------------+</pre>
 
 <h3 id="europarl">European Parliament</h3>
+<p>The texts are speeches in the plenary (the full meetings) of the European Parliament. One row is one speech; <code>text</code> holds it and <code>author</code> the speaker.</p>
 <p><b>What themes did the plenary take up?</b> Leave out empty records and the words of the chair.</p>
 <pre class="plain">. tx gleanly europarl, latest sittings(2) limit(300) clear
 . drop if text == "" | inlist(author, "President", "Predsedajúci", "Przewodniczący", "Elnök")
@@ -98,12 +103,14 @@
      +--------------------------------------------------------------------------------------+</pre>
 
 <h3 id="congress">US Congressional Record</h3>
+<p>The texts are sections of the Congressional Record, the daily record of the US Congress. One row is one section, in <code>text</code>.</p>
 <p><b>How often is China mentioned, and in which words?</b> Needs a free key from api.data.gov. Not yet run against the service. <code>limit()</code> takes only part of a sitting, so this is not a count for the whole sitting.</p>
 <pre class="plain">. tx gleanly congress, latest sittings(2) limit(100) clear
 . tx token, name(w) replace
 . tx kwic "china", tokens(w) top(10)</pre>
 
 <h3 id="canada">Canada</h3>
+<p>The texts are what was said in debates of the Canadian House of Commons. One row is one turn of a speaker, in <code>text</code>, with the speaker in <code>author</code>.</p>
 <p><b>Which phrases come up in the latest debates in the House of Commons?</b> Speeches come through openparliament.ca, in English or French. Drop very short turns, such as <i>Agreed</i>, and the Chair.</p>
 <pre class="plain">. tx gleanly canada, latest limit(300) clear
 . drop if wordcount(text) &lt; 30 | author == "The Chair"
@@ -125,6 +132,7 @@
      +--------------------------------------------------------------------------------------+</pre>
 
 <h3 id="austria">Austria</h3>
+<p>The texts are speeches in the Nationalrat, the Austrian parliament, in German. One row is one speech, in <code>text</code>, with the speaker&rsquo;s <code>party</code>.</p>
 <p><b>Which words mark the speeches of one party in the Nationalrat?</b> Look at tabulate first and put the party you want in target(). Collecting takes a few minutes.</p>
 <pre class="plain">. tx gleanly austria, latest limit(300) clear
 . tabulate party
@@ -145,6 +153,7 @@
      +-----------------------------------------------------------------------------------------------+</pre>
 
 <h3 id="switzerland">Switzerland</h3>
+<p>The texts are speeches in the two councils of the Swiss parliament, in German, French or Italian. One row is one speech, in <code>text</code>, and <code>language</code> says which language.</p>
 <p><b>How is climate policy discussed in the councils?</b> The Swiss service refused requests on 27 December 2026, so this example is untested. Keep one language.</p>
 <pre class="plain">. tx gleanly switzerland, search(Klima) limit(300) clear
 . keep if language == "de"
@@ -155,6 +164,7 @@
 . tx collocations, tokens(c) top(15)</pre>
 
 <h3 id="norway">Norway</h3>
+<p>The texts are what was said in the Storting, the Norwegian parliament, in Norwegian. One row is one text, in <code>text</code>.</p>
 <p><b>What was on the agenda of the latest sittings?</b> Only the current session.</p>
 <pre class="plain">. tx gleanly norway, latest sittings(2) limit(300) clear
 . tx dtm, name(m) stopwords(norwegian) numbers(drop) mindocfreq(2) replace
@@ -174,6 +184,7 @@
      +--------------------------------------------------------------------------------------------+</pre>
 
 <h3 id="finland">Finland</h3>
+<p>The texts are speeches in the plenary of the Eduskunta, the Finnish parliament. One row is one speech, in <code>text</code>, and <code>language</code> says which language.</p>
 <p><b>Which words come up most in the plenary?</b> Finnish words take many endings, so stem them.</p>
 <pre class="plain">. tx gleanly finland, latest limit(200) clear
 . keep if language == "fi"
@@ -196,6 +207,7 @@
      +------------------------------------------------------------------------------------+</pre>
 
 <h3 id="parlamint">ParlaMint</h3>
+<p>The texts are parliamentary speeches from the ParlaMint collection. One row is one speech; the lines use its <code>text</code>, <code>date</code> and <code>party</code>.</p>
 <p><b>How does the language of parliament change over the years?</b> Download a country corpus first and name its folder. Not yet run against the service. <code>limit()</code> keeps only the newest texts, so set it higher than the size of the corpus, or restrict with <code>since()</code> and <code>until()</code>.</p>
 <pre class="plain">. tx gleanly parlamint, folder(ParlaMint-GB.txt) limit(10000000) clear
 . generate year = year(dofc(date))
@@ -207,6 +219,7 @@
 <h2 id="gov">Government and politics</h2>
 
 <h3 id="regulations">regulations.gov</h3>
+<p>The texts are comments that people sent to US authorities on planned rules. One row is one comment, in <code>text</code>.</p>
 <p><b>How many comments on one document repeat a form letter?</b> Needs a free key from api.data.gov. Not yet run against the service. A search returns comments on many rules; keep those on one (<code>replyto</code> holds the document commented on).</p>
 <pre class="plain">. tx gleanly regulations, search(water) limit(500) clear
 . bysort replyto: generate n = _N
@@ -217,6 +230,7 @@
 <p>The sample is what the search returned, not all comments on that rule.</p>
 
 <h3 id="federalregister">Federal Register</h3>
+<p>The texts are entries in the Federal Register, where the US government publishes rules and notices. One row is one document: its title and summary.</p>
 <p><b>What kinds of documents mention water?</b> Titles and summaries. <code>category</code> holds the type of document.</p>
 <pre class="plain">. tx gleanly federalregister, search(water) limit(300) clear
 . tabulate category
@@ -237,6 +251,7 @@
      +------------------------------------------------------------------------------------------------+</pre>
 
 <h3 id="ungd">UN General Debate</h3>
+<p>The texts are speeches of states in the General Debate of the United Nations. One row is one speech, in <code>text</code>; only the year of <code>date</code> is meaningful.</p>
 <p><b>Which themes do states raise, and how has their share moved?</b> Download the corpus from the Harvard Dataverse first. Not yet run against the service.</p>
 <pre class="plain">. tx gleanly ungd, folder(UNGDC) since(2000-01-01) limit(5000) clear
 . generate period = cond(year(dofc(date)) &lt; 2013, 1, 2)
@@ -246,6 +261,7 @@
 <p>Name the topics from their words and from speeches, and check other seeds, before reading anything into a change.</p>
 
 <h3 id="manifesto">Manifesto Project</h3>
+<p>The texts are election programmes of political parties. The lines cut them into sentences, so that one row is one sentence, with the programme in <code>title</code>.</p>
 <p><b>How much do two party programmes talk about welfare?</b> Needs a free account and key. Not yet run against the service. Two programmes are too few for scaling, so look at sentences with welfare words.</p>
 <pre class="plain">. tx gleanly manifesto, party(41320_202109 41521_202109) clear
 . tx reshape, unit(sentence) frame(s)
@@ -256,6 +272,7 @@
 <p>This says how often a programme mentions these words, not which position it takes. Read the sentences for that.</p>
 
 <h3 id="centralbanks">Central bank speeches</h3>
+<p>The texts are speeches by central bankers, from the Bank for International Settlements (BIS). One row is one speech, in <code>text</code>; the lines cut them into sentences.</p>
 <p><b>How often do sentences about inflation use words of worry?</b> The speeches of the current year are downloaded from the BIS. A tone score for whole speeches would not tell what the speaker is worried about, so look at sentences.</p>
 <pre class="plain">. tx gleanly centralbanks, latest limit(200) clear
 . tx reshape, unit(sentence) frame(s)
@@ -282,6 +299,7 @@
      +------------------------------------------------------------------------------------------------+</pre>
 
 <h3 id="petitions">Petitions</h3>
+<p>The texts are petitions to the UK Parliament. One row is one petition, with its <code>title</code>, its <code>text</code> and, in <code>likes</code>, the number of signatures.</p>
 <p><b>What do citizens ask Parliament to do about libraries?</b> </p>
 <pre class="plain">. tx gleanly petitions, search(library) limit(200) clear
 . count
@@ -307,6 +325,7 @@
 <h2 id="newsres">News and research</h2>
 
 <h3 id="gdelt">GDELT</h3>
+<p>The texts are headlines of news stories from around the world. One row is one headline, in <code>text</code>.</p>
 <p><b>What do English headlines say about an election?</b> Headlines only. GDELT turns away frequent requests; wait and try again. Keep one language and drop repeated headlines.</p>
 <pre class="plain">. tx gleanly gdelt, search(election) limit(100) clear
 . keep if language == "English"
@@ -316,6 +335,7 @@
 <p><code>category</code> holds the country of the news site. When we ran this, few English headlines were left, too few for word counts, so read them.</p>
 
 <h3 id="rss">RSS and Atom</h3>
+<p>The texts are the entries of a news feed, here from the BBC. One row is one entry, with its <code>title</code> and <code>text</code>.</p>
 <p><b>What is in today's news feed?</b> Any feed address works. Run it daily with append to build a corpus.</p>
 <pre class="plain">. clear
 . capture use news, clear
@@ -338,6 +358,7 @@
      +------------------------------------------------------------------------------------------------+</pre>
 
 <h3 id="openalex">OpenAlex</h3>
+<p>The texts are abstracts (short summaries) of research publications. One row is one abstract, in <code>text</code>.</p>
 <p><b>What has research on populism been about?</b> Keep one language.</p>
 <pre class="plain">. tx gleanly openalex, search(populism) limit(300) clear
 . keep if language == "en"
@@ -359,6 +380,7 @@
      +-------------------------------------------------------------------------------------+</pre>
 
 <h3 id="crossref">Crossref</h3>
+<p>The texts are abstracts (short summaries) of research publications. One row is one abstract, in <code>text</code>.</p>
 <p><b>Which phrases recur in abstracts on social capital?</b> </p>
 <pre class="plain">. tx gleanly crossref, search(social capital) limit(200) clear
 . tx summarize text, keywords frame(keys) replace
@@ -378,6 +400,7 @@
      +------------------------------------------------------------------------------------------------+</pre>
 
 <h3 id="arxiv">arXiv</h3>
+<p>The texts are abstracts of preprints, research papers shared before a journal has published them. One row is one abstract, with its <code>title</code>.</p>
 <p><b>Which preprints resemble a chosen one?</b> The search also returns preprints that have little to do with the phrase, so look at the titles.</p>
 <pre class="plain">. tx gleanly arxiv, search(text as data) limit(200) clear
 . tx dtm, name(m) stopwords(english) numbers(drop) mindocfreq(2) replace
@@ -403,6 +426,7 @@
      +------------------------------------------------------------------------------------------------+</pre>
 
 <h3 id="pubmed">PubMed</h3>
+<p>The texts are abstracts of biomedical research articles. One row is one article, with its <code>title</code> and the abstract in <code>text</code>.</p>
 <p><b>How often do abstracts on loneliness name certain health outcomes?</b> </p>
 <pre class="plain">. tx gleanly pubmed, search(loneliness) limit(200) clear
 . drop if text == ""
@@ -430,12 +454,14 @@
 <h2 id="orgs">Communities and organisations</h2>
 
 <h3 id="podcast">Podcasts</h3>
+<p>The texts are transcripts of podcast episodes, the spoken words written down. One row is one episode, in <code>text</code>.</p>
 <p><b>What is talked about in the episodes of a show?</b> Put the address of a feed that offers transcripts in place of the dots. Not yet run against the service.</p>
 <pre class="plain">. tx gleanly podcast, feed(https://...) limit(20) clear
 . tx summarize text, sentences(3) generate(summary)
 . list date title summary, string(80)</pre>
 
 <h3 id="sec">SEC filings</h3>
+<p>The texts are company reports filed with the SEC, the US authority that oversees stock markets. One row is one filing, in <code>text</code>.</p>
 <p><b>How does a company describe its risks from one year to the next?</b> The SEC wants your name and email address with each request. Not yet run against the service.</p>
 <pre class="plain">. tx gleanly sec, company(AAPL) limit(3) clear
 . tx token, name(w) replace
@@ -446,6 +472,7 @@
 <p>The list shows passages that two filings share. What is new in a filing is what is not on it.</p>
 
 <h3 id="courtlistener">CourtListener</h3>
+<p>The texts are excerpts of decisions of US courts. One row is one excerpt, in <code>text</code>.</p>
 <p><b>In what contexts do US courts speak of privacy?</b> Needs a free token. Excerpts, not whole opinions. Not yet run against the service.</p>
 <pre class="plain">. tx gleanly courtlistener, search(privacy) limit(100) clear
 . tx token, name(w) replace

@@ -13,6 +13,7 @@
 
 <h2 id="zero">2. Categories without training: <code>tx classify</code></h2>
 <p>To classify is to put each text in a category. Here you do not have to show the model any examples first. This is called <b>zero-shot</b> classification. Write the categories in plain words, and a <code>template()</code> that turns each into a sentence.</p>
+<p>We sort 120 invented comments of residents about buses, the library, the park and roads. One row is one comment: <code>comment</code> is its text, <code>id</code> its number. Steps 2 to 4 use them; they are read from a file, <code>residents.csv</code>, with the same content as <code>tx webuse residents</code>.</p>
 {{log:t22-zero}}
 <p>The model always picks one of your categories, also when none fits. Check a sample by hand before you count.</p>
 
@@ -30,13 +31,14 @@
 <h2 id="finetune">5. Train on your own codes: <code>tx finetune</code></h2>
 <p><i>Beginners can skip this on first reading.</i></p>
 <p>When your own categories need more than a few words, show the model examples. Code a random sample by hand (read each text and record its category), then train the model further on your codes. Here 400 of 2,000 messages are coded. It runs on the processor and takes a few minutes at most for this size.</p>
+<p>Here we switch to 2,000 invented customer messages, because they come with the right answer. One row is one message: <code>message</code> is its text and <code>truth</code> says whether it is a complaint. We copy <code>truth</code> into <code>hand</code> for the 400 drawn messages, as if you had coded them.</p>
 {{log:t22-finetune}}
 {{log:t22-apply}}
 <div class="warn"><p><b>Do not expect 100%.</b> These messages are made from a small set of phrases. With real texts, such a figure would suggest that the answer leaked into the text. Check a model on documents that played no part in training or in choosing it before you use the codes in a regression.</p></div>
 
 <h2 id="places">6. Places on a map: <code>tx annotate</code> and <code>tx geocode</code></h2>
 <p><i>An extra; skip it if your texts have no places in them.</i></p>
-<p>To draw a map you need the place names and their coordinates. First find the names of places in speeches of the UK Parliament.</p>
+<p>To draw a map you need the place names and their coordinates. First find the names of places in speeches of the UK Parliament. These are real texts: a random 3,000 contributions that mention housing, 2019 to 2026, under the Open Parliament Licence v3.0. One row is one contribution, <code>text</code> holds what was said and <code>doc</code> identifies it. To save time we use the first 400 rows.</p>
 {{log:t22-places}}
 <p><code>tx</code> brings no list of places. <a href="https://www.geonames.org/">GeoNames</a> offers one free (licence CC BY 4.0: name it when you use the coordinates). Such a list of places with their coordinates is called a gazetteer.</p>
 {{log:t22-gazetteer}}
@@ -46,6 +48,6 @@
 <p><b>Check the frequent names.</b> <i>Kensington</i> is placed near latitude 53, which is the one in Liverpool; the speakers very likely mean the one in London. The file holds towns only, so <i>England</i> or <i>Scotland</i> are not placed as countries. Correct such cases by hand before you count or map.</p>
 
 <h2 id="other">7. Other languages and typing errors</h2>
-<p>These two commands help you look at texts before you use a model made for one language.</p>
+<p>These two commands help you look at texts before you use a model made for one language. The example is four invented sentences about rent and complaints, typed in directly: English with spelling mistakes, German and French. One row is one sentence, in <code>text</code>.</p>
 {{log:t22-other}}
 <p><code>tx language</code> looks for common small words, so very short texts are often wrong. <code>tx spell</code> suggests corrections and changes nothing.</p>

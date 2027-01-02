@@ -30,6 +30,8 @@
 <pre class="plain">ollama pull llama3.1:8b-instruct-q4_0</pre>
 <p>This is the model used on this page: a download of about 5&nbsp;GB, needed only once. <code>ollama ls</code> lists the models you have; <code>ollama rm</code> <i>name</i> deletes one. A smaller model such as <code>llama3.2</code> (2&nbsp;GB) is quicker to try, and usually less accurate.</p>
 
+<p>The examples from here on use 15 invented product reviews of a kettle, a lamp and a chair (<code>tx webuse reviews, clear</code> loads them). One row is one review: <code>review</code> is its text and <code>stars</code> the rating from 1 to 5.</p>
+
 <p><b>3. Try three documents</b> before you code thousands, with your codebook (see <a href="#codebook">below</a>) and the model name exactly as <code>ollama ls</code> shows it:</p>
 <pre class="plain">tx llm code review in 1/3, provider(ollama) model(llama3.1:8b-instruct-q4_0) codebook(tone.txt) categories(positive negative neutral) generate(try)
 list review try in 1/3</pre>
@@ -56,6 +58,7 @@ list review try in 1/3</pre>
 
 <h2 id="dry">Step 2: a dry run</h2>
 <p>Check what would happen before it happens, above all with a paid service. <code>dryrun</code> sends nothing and tells you what would be sent. The token count (roughly, pieces of words; the unit of billing) is a rough estimate.</p>
+<p>The four steps use the 15 invented reviews again, here read from a file, <code>reviews.csv</code>. The model gets the text in <code>review</code>, not the stars, so we can compare its answers with them later.</p>
 {{log:llm-dry}}
 
 <h2 id="code">Step 3: code</h2>

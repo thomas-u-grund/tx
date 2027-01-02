@@ -9,6 +9,8 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 
 <p>This tutorial is for social scientists who are new to text as data. It covers posts, comments and reviews from a range of sources, each with a question and the lines that answer it, and how to clean such texts. It builds on <a href="collect.html">Tutorial {{tut:collect}}</a>, which explains the command, the variables, what your sample is and the rules for using it; read that first. To <b>collect</b> here means to have Stata ask a service for texts over the internet: the service receives your request, and any key you use, and the texts come back to your computer. A <b>key</b>, <b>token</b> or <b>app password</b> is a secret code that tells the service who is asking. The code and output were run on 28 December 2026. What you get on another day will differ: posts are added, edited and deleted.</p>
 
+<p>The texts on this page are real ones that people wrote on public pages; only the five posts in the cleaning section are invented. In every source one row is one text. The variables used most are <code>text</code> (what was written), <code>author</code>, <code>date</code> and <code>likes</code>.</p>
+
 <ul>
 <li>Posts and discussions: <a href="#bluesky">Bluesky</a>, <a href="#mastodon">Mastodon</a>, <a href="#hackernews">Hacker News</a>, <a href="#lemmy">Lemmy</a>, <a href="#youtube">YouTube</a>, <a href="#discourse">Discourse</a></li>
 <li>Work and reference: <a href="#github">GitHub</a>, <a href="#stackexchange">Stack Exchange</a>, <a href="#wikipedia">Wikipedia talk pages</a></li>
@@ -24,6 +26,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 <h2 id="bluesky">Bluesky</h2>
 <table><tr><th>Who writes there</th><td>A public service for short posts, built on an open technical standard (the AT Protocol). Individuals and organisations; who is there is not representative of any population.</td></tr><tr><th>One row is</th><td>a post or reply</td></tr><tr><th>Key or login</th><td>None to read an account or a thread. Search, hashtags and your home timeline need a login.</td></tr><tr><th>Terms</th><td><a href="https://bsky.social/about/support/tos">Terms of Service</a>: users keep the rights to their posts. The terms we read do not address research. The developer guidelines did not load for us.</td></tr></table>
 <p>A thread is one post with all the replies below it. Give the ordinary <code>https://bsky.app/...</code> link of the post, or the <code>at://</code> form shown here, made of the handle and the last part of the web address.</p>
+<p>The rows are one real thread: a post by the account bsky.app and the replies to it.</p>
 <div class="pair">
 <div><figure class="shot"><a href="social-bluesky.jpg"><img src="social-bluesky.jpg" alt="A Bluesky post with a quoted post and three replies"></a><figcaption><a href="https://bsky.app/profile/bsky.app/post/3n25midjy722x">bsky.app/profile/bsky.app/post/3n25midjy722x</a>. Captured 28 December 2026.</figcaption></figure></div>
 <div>{{log:social-bluesky}}</div>
@@ -44,6 +47,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 
 <h2 id="mastodon">Mastodon</h2>
 <table><tr><th>Who writes there</th><td>Many independently run servers that exchange posts. Each has its own rules and its own mix of people.</td></tr><tr><th>One row is</th><td>a post or reply</td></tr><tr><th>Key or login</th><td>None for hashtags, accounts and threads on most servers. A token for your home timeline and for servers that ask.</td></tr><tr><th>Terms</th><td>Each server has its own terms; read those of the server you ask. The <a href="https://docs.joinmastodon.org/api/rate-limits/">documented default limit</a> is 300 requests in 5 minutes.</td></tr></table>
+<p>The rows are one real thread: a post about newsletters by the account @Mastodon and the replies to it.</p>
 <div class="pair">
 <div><figure class="shot"><a href="social-mastodon.jpg"><img src="social-mastodon.jpg" alt="A Mastodon post about newsletters and a reply"></a><figcaption><a href="https://mastodon.social/@Mastodon/116929144390213579">mastodon.social/@Mastodon/116929144390213579</a>. Captured 28 December 2026.</figcaption></figure></div>
 <div>{{log:social-mastodon}}</div>
@@ -65,6 +69,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 
 <h2 id="hackernews">Hacker News</h2>
 <table><tr><th>Who writes there</th><td>A news discussion site run by Y Combinator. Its subjects are mostly technology and start-ups.</td></tr><tr><th>One row is</th><td>the story, or one comment</td></tr><tr><th>Key or login</th><td>None.</td></tr><tr><th>Terms</th><td>The <a href="https://github.com/HackerNews/API">official API</a> (the access offered to programs) says there is currently no rate limit (a cap on how often you may ask). The <a href="https://www.ycombinator.com/legal/">legal page</a> forbids robots and scraping on the website: do not copy the pages by program.</td></tr></table>
+<p>The rows are one real discussion: a story about the service Ansible Galaxy being down, and the comments on it.</p>
 {{log:social-hn}}
 <p>To compare, open <a href="https://news.ycombinator.com/item?id=51079983">news.ycombinator.com/item?id=51079983</a>.</p>
 <table><tr><th>On the page</th><th>In Stata</th></tr><tr><td>headline</td><td><code>text</code> of the first row, and <code>title</code></td></tr><tr><td>points under the headline</td><td><code>likes</code>, story only</td></tr><tr><td>name above a comment</td><td><code>author</code></td></tr><tr><td>indentation</td><td><code>replyto</code></td></tr><tr><td>"5 hours ago"</td><td><code>date</code>, exact and in UTC</td></tr><tr><td>points of a comment</td><td>not shown on the site, empty in the data</td></tr></table>
@@ -84,6 +89,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 <h2 id="lemmy">Lemmy</h2>
 <table><tr><th>Who writes there</th><td>Link-sharing communities, similar in form to Reddit, on independently run servers that are connected with one another.</td></tr><tr><th>One row is</th><td>the post, or one comment</td></tr><tr><th>Key or login</th><td>None.</td></tr><tr><th>Terms</th><td>Set by each server. The <a href="https://join-lemmy.org/docs/contributors/04-api.html">API reference</a> mentions rate limits without giving numbers.</td></tr></table>
 <p><code>limit()</code> and <code>maxtime()</code> (in minutes) bound what you ask of a server that someone else runs.</p>
+<p>The rows are one real thread: a question about using an image under a CC-BY-SA licence in a blog post, and five comments.</p>
 {{log:social-lemmy}}
 <p><b>No picture:</b> the two Lemmy sites we tried to open showed a check against automated visitors, and we did not try to get past it. To compare, open <a href="https://programming.dev/post/61310370">programming.dev/post/61310370</a> yourself: the question is the first row, each of the five comments is one row, the score beside each is <code>likes</code>.</p>
 <p>A community: <code>tx gleanly lemmy, community(opensource@lemmy.ml) limit(200) clear</code>.</p>
@@ -119,6 +125,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 
 <h2 id="discourse">Discourse forums</h2>
 <table><tr><th>Who writes there</th><td>The software behind many support and community forums. Each forum has its own members.</td></tr><tr><th>One row is</th><td>one post in a topic</td></tr><tr><th>Key or login</th><td>None for public topics.</td></tr><tr><th>Terms</th><td>Set by each forum. The <a href="https://meta.discourse.org/tos">terms of meta.discourse.org</a>, used here, say users may not automate access to the forum, except to index it for a public search engine. <b>Ask the operator before you collect from a forum.</b></td></tr></table>
+<p>The rows are the posts of one real forum topic, about trying an experimental footer navigation on mobile phones.</p>
 {{log:social-discourse}}
 <p>To compare, open <a href="https://meta.discourse.org/t/try-the-experimental-mobile-footer-navigation/417307">meta.discourse.org/t/try-the-experimental-mobile-footer-navigation/417307</a>.</p>
 <table><tr><th>On the page</th><th>In Stata</th></tr><tr><td>name above a post</td><td><code>author</code></td></tr><tr><td>post text</td><td><code>text</code></td></tr><tr><td>quoted box</td><td>part of <code>text</code>, with the quoted name</td></tr><tr><td>date at the right</td><td><code>date</code></td></tr><tr><td>number beside the heart</td><td>not collected: <code>likes</code> is empty</td></tr></table>
@@ -133,6 +140,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 
 <h2 id="github">GitHub</h2>
 <table><tr><th>Who writes there</th><td>Developers and users of software projects. Issues are reports and requests, not the opinions of a population.</td></tr><tr><th>One row is</th><td>the issue or pull request, or one comment on it</td></tr><tr><th>Key or login</th><td>Optional token for a higher limit.</td></tr><tr><th>Terms</th><td>Without a token <a href="https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api">60 requests an hour</a>. The <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">acceptable use policy</a> allows research on public, non-personal information if the publications are open access.</td></tr></table>
+<p>The rows are one real issue of the R package quanteda, about a function called <code>fcm()</code>: the issue and its comments.</p>
 <div class="pair">
 <div><figure class="shot"><a href="social-github.jpg"><img src="social-github.jpg" alt="A GitHub issue with two comments"></a><figcaption><a href="https://github.com/quanteda/quanteda/issues/2458">github.com/quanteda/quanteda/issues/2458</a>. Captured 28 December 2026.</figcaption></figure></div>
 <div>{{log:social-github}}</div>
@@ -149,6 +157,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 
 <h2 id="stackexchange">Stack Exchange</h2>
 <table><tr><th>Who writes there</th><td>A network of question-and-answer sites; Stack Overflow is for programming. Votes and moderation decide what stays visible.</td></tr><tr><th>One row is</th><td>the question, one answer, or one comment under either</td></tr><tr><th>Key or login</th><td>None; a key raises the daily limit.</td></tr><tr><th>Terms</th><td>Contributions are licensed CC BY-SA: name the source and author if you reproduce them. We could not read the terms with our tool; read <a href="https://stackoverflow.com/legal/terms-of-service">them</a> yourself.</td></tr></table>
+<p>The rows are one real question on Stack Overflow, about assigning a maximum value, with what was written under it.</p>
 <div class="pair">
 <div><figure class="shot"><a href="social-stackexchange.jpg"><img src="social-stackexchange.jpg" alt="A Stack Overflow question with one comment"></a><figcaption><a href="https://stackoverflow.com/questions/78375764">stackoverflow.com/questions/78375764</a>. Question under CC BY-SA. Captured 28 December 2026.</figcaption></figure></div>
 <div>{{log:social-se}}</div>
@@ -167,6 +176,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 
 <h2 id="wikipedia">Wikipedia talk pages</h2>
 <table><tr><th>Who writes there</th><td>Editors discussing an article. A small group, often with long experience.</td></tr><tr><th>One row is</th><td>one signed comment</td></tr><tr><th>Key or login</th><td>None.</td></tr><tr><th>Terms</th><td><a href="https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use">Terms of Use</a>: text under CC BY-SA 4.0 (attribute it); no automated use that is abusive or burdens the service.</td></tr></table>
+<p>The rows are the signed comments on the talk page of the Wikipedia article about Stata.</p>
 <div class="pair">
 <div><figure class="shot"><a href="social-wikipedia.jpg"><img src="social-wikipedia.jpg" alt="The talk page of the Wikipedia article on Stata"></a><figcaption><a href="https://en.wikipedia.org/wiki/Talk:Stata">en.wikipedia.org/wiki/Talk:Stata</a>, text under CC BY-SA 4.0. Captured 28 December 2026.</figcaption></figure></div>
 <div>{{log:social-wiki}}</div>
@@ -184,6 +194,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 <h2 id="steam">Steam reviews</h2>
 <table><tr><th>Who writes there</th><td>Owners and players of a game who chose to write a review.</td></tr><tr><th>One row is</th><td>one review</td></tr><tr><th>Key or login</th><td>None.</td></tr><tr><th>Terms</th><td>The <a href="https://store.steampowered.com/subscriber_agreement/">Subscriber Agreement</a> forbids scripts and bots on Steam in general terms; the <a href="https://steamcommunity.com/dev/apiterms">Web API terms</a> concern keyed use. Neither mentions research. Ask your institution.</td></tr></table>
 <p>Give the number in the store address (949230 is Cities: Skylines II) or the address itself. Reviews come newest first, in English unless you set <code>language()</code>.</p>
+<p>The rows are 20 real reviews of the game Cities: Skylines II. <code>rating</code> is 1 where the writer recommends the game and 0 where not.</p>
 {{log:social-steam}}
 <p>To compare, open <a href="https://steamcommunity.com/app/949230/reviews/?browsefilter=mostrecent&filterLanguage=english">steamcommunity.com/app/949230/reviews/?browsefilter=mostrecent&amp;filterLanguage=english</a>.</p>
 <table><tr><th>On the page</th><th>In Stata</th></tr><tr><td>review text</td><td><code>text</code></td></tr><tr><td>Recommended / Not Recommended</td><td><code>rating</code> 1 / 0</td></tr><tr><td>"Posted: ..." (Steam time)</td><td><code>date</code> in UTC, which can be the next day</td></tr><tr><td>"1 person found this review helpful"</td><td><code>likes</code></td></tr><tr><td>hours on record</td><td>not collected</td></tr><tr><td>name below</td><td><code>author</code></td></tr></table>
@@ -192,6 +203,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 
 <h2 id="manifold">Manifold</h2>
 <table><tr><th>Who writes there</th><td>A prediction market with play money.</td></tr><tr><th>One row is</th><td>one comment under a market</td></tr><tr><th>Key or login</th><td>None for reading.</td></tr><tr><th>Terms</th><td>The <a href="https://docs.manifold.markets/api">API documentation</a>: at most 500 requests a minute, no scraping other than through the API; academic research is named as permitted under its heading on AI training data.</td></tr></table>
+<p>The rows are real comments under one market, on whether US inflation will be 3% or more.</p>
 <div class="pair">
 <div><figure class="shot"><a href="social-manifold.jpg"><img src="social-manifold.jpg" alt="Three comments under a Manifold market"></a><figcaption><a href="https://manifold.markets/Tyler31/will-us-inflation-be-3-or-more-in-2">manifold.markets/Tyler31/will-us-inflation-be-3-or-more-in-2</a>. Captured 28 December 2026.</figcaption></figure></div>
 <div>{{log:social-manifold}}</div>
@@ -211,6 +223,7 @@ figure.shot figcaption{font-size:.85em;opacity:.8}
 <p><i>This part goes further than collecting. Beginners can return to it after the tutorials on counting.</i></p>
 <p><b>Question:</b> among the newest reviews of Cities: Skylines II on Steam, which words and themes set the reviews that do not recommend it apart from those that do? This describes these reviews. It does not measure the quality of the game or what all players think.</p>
 <h3>Collect</h3>
+<p>The data are the 2,000 newest reviews of the game on the day of collection, real texts by players. One row is one review: <code>text</code> is what was written, <code>rating</code> is 1 for recommended and 0 for not, and <code>date</code> says when.</p>
 {{log:social-steam2000}}
 <h3>Look before you count</h3>
 {{log:social-an1}}

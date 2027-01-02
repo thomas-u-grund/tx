@@ -6,7 +6,7 @@
 
 <h2 id="fit">Wordfish: <code>tx scale</code></h2>
 <p><b>Wordfish</b> finds the dimension (the line) along which word use differs most, without being told anything. It does not know what the dimension means; you have to read the texts at both ends. In long series of speeches it is often time, not politics.</p>
-<p>We fit it to the inaugural addresses since 1945. First <code>tx dtm</code> counts the words of each speech in a table (the document-term matrix); then <code>tx scale</code> gives each speech a position. The list and the plot show them in order.</p>
+<p>We fit it to the inaugural addresses since 1945: real speeches that US presidents gave on taking office (public domain). One row is one speech, with its text in <code>speech</code> and with <code>year</code>, <code>president</code> and <code>party</code>. First <code>tx dtm</code> counts the words of each speech in a table (the document-term matrix); then <code>tx scale</code> gives each speech a position. The list and the plot show them in order.</p>
 {{log:t08-scale}}
 {{log:t08-list}}
 {{log:t08-plot}}
@@ -34,11 +34,11 @@ tx scale, dtm(m) learn(sent) high(good great peace) low(bad war danger) generate
 
 <h2 id="dims">More dimensions: LSA and correspondence analysis</h2>
 <p><i>Advanced. You can skip this on a first reading.</i></p>
-<p>One line is not always enough. Latent semantic analysis (<code>tx lsa</code>) and correspondence analysis (<code>tx ca</code>, see <a href="tutorial-similar-texts.html">Tutorial {{tut:similar-texts}}</a>) summarise the word counts in several such lines, called dimensions. The examples use the addresses cut into paragraphs. In the output of <code>tx ca</code>, <i>share of inertia</i> says how much of the total difference each dimension holds.</p>
+<p>One line is not always enough. Latent semantic analysis (<code>tx lsa</code>) and correspondence analysis (<code>tx ca</code>, see <a href="tutorial-similar-texts.html">Tutorial {{tut:similar-texts}}</a>) summarise the word counts in several such lines, called dimensions. The first two examples use all the addresses cut into paragraphs, read from a file made for these pages (<code>paragraphs.csv</code>, not part of <code>tx webuse</code>): one row is one paragraph, in <code>paragraph</code>, with its <code>year</code>. In the output of <code>tx ca</code>, <i>share of inertia</i> says how much of the total difference each dimension holds.</p>
 {{log:beyond-load}}
 {{log:beyond-lsa}}
 {{log:beyond-ca}}
-<p>A picture of correspondence analysis, here for the addresses since 1945:</p>
+<p>A picture of correspondence analysis, here for the addresses since 1945. We go back to whole speeches, one row each, so that every dot is one address:</p>
 {{log:plots-load}}
 {{log:plots-ca}}
 <figure><img src="ca.svg" alt="Correspondence analysis of the addresses since 1945 and their most frequent words"><figcaption>Dots are addresses, the other labels words. Those that lie in the same direction from the middle go together.</figcaption></figure>

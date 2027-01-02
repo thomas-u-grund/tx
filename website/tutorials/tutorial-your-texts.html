@@ -6,25 +6,30 @@
 
 <h2 id="csv">A table with one text per row</h2>
 <p>Survey answers usually come as a CSV file (plain text with values separated by commas) or an Excel file. Use Stata's own <code>import delimited</code> and <code>import excel</code>. When texts contain commas, quotes or line breaks, give the two options <code>bindquotes(strict)</code> and <code>maxquotedrows(unlimited)</code>.</p>
+<p>So that you can follow along, the first lines write a small file, <code>answers.csv</code>, with three invented survey answers about a bus service. One row is one answer: <code>answer</code> is the text and <code>respondent</code> says who gave it.</p>
 {{log:t02-csv}}
 <p>The two options matter. Without <code>bindquotes(strict)</code>, a line break inside an answer starts a new row, and you get more "respondents" than you interviewed. After importing, check that the number of rows equals the number of texts you expect, and list a few long ones. <code>encoding(utf-8)</code> says how the file stores its characters; the usual way, UTF-8, keeps accents and umlauts intact; if they look broken, the file uses another encoding.</p>
 
 <h2 id="folder">A folder with one file per text: <code>tx import</code></h2>
 <p><code>tx import</code> reads the files of a folder into one row each. The file name is a natural identifier. By default it takes only files ending in <code>.txt</code>, which should be saved as UTF-8 (the usual default). For other kinds, name them with <code>pattern()</code>, for example <code>pattern("*.pdf")</code> for PDF files (macOS 13 or later for now) or <code>pattern("*.docx")</code> for Word files. It also takes a JSON, JSON-lines or XML file (formats that programs and websites use to exchange data), in which every record becomes one row.</p>
+<p>The example makes two invented letters to a council, one file each, and reads the folder. In the result, one row is one file: <code>text</code> holds the letter and <code>filename</code> the name of the file.</p>
 {{log:t02-folder}}
 <p>The file name becomes a variable. It pays to name files so that the name carries information, such as the author and the year, because you can then cut it apart with Stata's string functions and use the pieces in your analysis.</p>
 
 <h3 id="pdf">PDF files and scanned pages</h3>
 <p>All pages of a PDF file make one document, and a word broken at the end of a line is put together again.</p>
+<p>The example reads two short invented PDF files, the minutes of council meetings in March and April.</p>
 {{log:prepare-pdf}}
 <p>A <b>scanned</b> page is a picture and gives no text on its own. For scanned pages and pictures of text, add the option <code>ocr</code> (with a matching <code>pattern()</code>): the computer then reads the letters off the picture. This is called optical character recognition (OCR). It needs the package <code>txocr</code>, reads English only and works on Apple silicon Macs for now. It makes mistakes, so check some of the result against the originals.</p>
 <p>Two more things to check. Page headers, footnotes and page numbers come along with the text. In pages with two columns the order can be wrong. Look at a few documents before you count words. Files that cannot be read stay empty and are counted in <code>r(N_failed)</code>.</p>
 
 <h3 id="json">JSON and XML</h3>
+<p>The example file, <code>answers.jsonl</code>, holds two invented answers, one per line, with an <code>id</code>, a <code>group</code> and the text in <code>answer</code>.</p>
 {{log:prepare-jsonl}}
 
 <h2 id="sentences">Smaller units</h2>
 <p>Often the sensible unit is smaller than the document, because one long document can deal with many subjects. <code>tx reshape</code> puts sentences (<code>unit(sentence)</code>), paragraphs (<code>unit(paragraph)</code>) or chunks of a fixed length (<code>unit(chunk) size(200)</code>) into a new <b>frame</b> (a second dataset in memory), ready for the other commands, and leaves your data as they are. <code>by(varlist)</code> goes the other way and puts the texts of a group together.</p>
+<p>We cut up longer, real texts here: the inaugural addresses, the speeches US presidents gave when they took office, 1789 to 2025 (public domain), one speech per row with its text in <code>speech</code>.</p>
 {{log:t02-sentences}}
 <p>The unit you choose changes the results. A topic model (a program that finds themes from words that occur together) on whole speeches finds broad themes of an era; on sentences it finds what is said in one breath. Sentences and paragraphs suit hand coding (a person gives each piece a category), because a coder can judge one in a few seconds. The variables of the original document, such as year and party, travel with every piece, so you can still compare groups. Remember that pieces of the same document are not independent observations: cluster your standard errors on the document, so that Stata allows for pieces of one text being alike.</p>
 
@@ -35,7 +40,7 @@ tx stats question1
 tx sentiment question2, generate(q2_)</pre>
 
 <h2 id="check">Look at what you loaded</h2>
-<p>After an import, plot the length of each text. Empty files, cut-off cells and texts that ran together show up as odd points.</p>
+<p>After an import, plot the length of each text. Empty files, cut-off cells and texts that ran together show up as odd points. The picture shows the inaugural addresses, one point per speech.</p>
 {{log:t02-lengths}}
 <figure><img src="t02-lengths.svg" alt="Words in each inaugural address. The long one of 1841 and the very short one of 1793 are real."><figcaption>Words in each inaugural address. The long one of 1841 and the very short one of 1793 are real.</figcaption></figure>
 

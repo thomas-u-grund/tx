@@ -8,12 +8,13 @@
 <p>A <b>word vector</b> is a list of numbers that describes the company a word keeps. Words with similar company, that is, with the same kinds of words around them, get similar vectors. So <i>vectors</i> let the computer compare words by how they are used.</p>
 <div class="warn"><p><b>Word vectors need a lot of text, thousands of documents at least.</b> The 60 speeches used here are far too few. With so little, the closest words change with the seed, with the settings and with a few texts added or removed. The lists below show how the commands work. Do not read them as what these presidents meant by a word.</p></div>
 <p>First <code>tx vectors</code> learns a vector for each word; then <code>tx similar</code> lists the words whose vectors are closest to a chosen word.</p>
+<p>The texts are real: the inaugural addresses, the speeches US presidents gave when they took office, 1789 to 2025 (public domain). One row is one speech, and <code>speech</code> holds its text. Most of the page uses them.</p>
 {{log:t12-vectors}}
 {{log:t12-similar}}
 <p>Some neighbours look sensible (<i>freedom, ballot, ideal</i>; <i>economy, expenditure</i>), others do not, and with this little text we cannot tell which are chance.</p>
 <p>Nothing is downloaded here: the vectors are learnt from your own texts, so they describe how these authors use words, not how English does in general. The number next to each neighbour is a cosine similarity, a score of how alike two vectors are: 1 for the word itself, near 0 for unrelated. <code>map</code> also stores two coordinates for each word for plotting.</p>
 
-<p><code>tx similar</code> can also add and subtract words, for instance to ask what is close to one word once another is taken away. This example is on the addresses cut into paragraphs:</p>
+<p><code>tx similar</code> can also add and subtract words, for instance to ask what is close to one word once another is taken away. This example is on the addresses cut into paragraphs, read from a file made for these pages (<code>paragraphs.csv</code>, not part of <code>tx webuse</code>): one row is one paragraph, in <code>paragraph</code>. After it we return to whole speeches.</p>
 {{log:topicmodels-load}}
 {{log:topicmodels-vectors}}
 <div class="warn"><p>Good word vectors need a lot of text. This collection is small, so read the neighbours as hints about these speeches, not about the English language.</p></div>
