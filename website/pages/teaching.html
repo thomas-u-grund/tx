@@ -1,71 +1,92 @@
 <h1>Exercises</h1>
-<p class="lead">For a class or for practice. Try each question before you open the solution. All but the last use the example data.</p>
+<p class="lead">For a class or for practice. Try each question before you open the solution.</p>
+<h2 id="data">The data</h2>
+<p>The questions use the example datasets, which come with <code>tx install</code>. Each question says which one it uses, and each solution loads it, so you can start anywhere. To look at a dataset first, type for example <code>tx webuse inaugural, clear</code> and then <code>browse</code>.</p>
+<table>
+<tr><th>Dataset</th><th>What it is</th><th>Texts</th><th>Questions</th></tr>
+<tr><td><code>inaugural</code></td><td>Inaugural addresses of US presidents, 1789 to 2025</td><td class="n">60</td><td>1&ndash;8, 11, 17</td></tr>
+<tr><td><code>reviews</code></td><td>Invented product reviews with star ratings</td><td class="n">15</td><td>9</td></tr>
+<tr><td><code>comments</code></td><td>Invented comments to a council</td><td class="n">14</td><td>10</td></tr>
+<tr><td><code>residents</code></td><td>Invented comments of residents on local matters</td><td class="n">120</td><td>12, 16</td></tr>
+<tr><td><code>housing_sample</code></td><td>Contributions in the UK Parliament that mention housing, 2019 to 2026</td><td class="n">3,000</td><td>13, project</td></tr>
+<tr><td><code>messages</code></td><td>Invented customer messages, marked as complaint or not</td><td class="n">2,000</td><td>14, 15</td></tr>
+<tr><td><code>statements</code></td><td>Invented claims of actors in an energy debate, already coded</td><td class="n">90</td><td>18</td></tr>
+</table>
+<p>Question 19 collects its own data from the internet. More on each dataset: <a href="datasets.html">Example datasets</a>.</p>
 <p><a href="#counting">Counting</a> · <a href="#comparing">Comparing</a> · <a href="#measuring">Measuring</a> · <a href="#topics">Topics</a> · <a href="#checking">Checking</a> · <a href="#models">Local AI models</a> · <a href="#names">Names and networks</a> · <a href="#collecting">Collecting</a></p>
 <h2 id="counting">Counting</h2>
-<p>1. Which five words are most frequent in the inaugural addresses once stopwords are removed?</p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
-tx dtm, name(m) stopwords(english)
+<p><b>1. Which five words are most frequent in the inaugural addresses once stopwords are removed?</b><br>Counting words is the first look at any collection. It also shows how much the result depends on what you remove. <span class="fs-2">Data: <code>inaugural</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
+tx dtm, name(m) stopwords(english) replace
 tx freq, dtm(m) top(5)</pre><p><b>What you should find.</b> people, government, us, can and must.</p></details>
-<p>2. Find every use of <i>climate</i> with six words on either side. When does it first appear?</p><details><summary>Solution</summary><pre class="plain">tx token, name(w)
+<p><b>2. Find every use of <i>climate</i> with six words on either side. When does it first appear?</b><br>A count does not say what a word meant where it was used. Reading it in context does. <span class="fs-2">Data: <code>inaugural</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
+tx token, name(w) replace
 tx kwic "climate", tokens(w) window(6) n(50)</pre><p><b>What you should find.</b> The word first appears in 1817 (Monroe) and means the weather of a region for a long time. Only 2013 and 2021 use it for climate change. A search finds a word, not a meaning.</p></details>
-<p>3. Draw how often each word occurs against its rank. How many words occur only once?</p><details><summary>Solution</summary><pre class="plain">tx plot zipf, dtm(m)
+<p><b>3. Draw how often each word occurs against its rank. How many words occur only once?</b><br>The answer explains why word matrices are mostly empty, and why rare words are usually cut before a model is fitted. <span class="fs-2">Data: <code>inaugural</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
+tx dtm, name(m) stopwords(english) replace
+tx plot zipf, dtm(m)
 tx freq, dtm(m) top(100000) frame(all)
 frame all: count if count == 1</pre><p><b>What you should find.</b> 3,978 of the 9,420 words occur only once.</p></details>
-<p>4. What do presidents say after <i>we will</i>?</p><details><summary>Solution</summary><pre class="plain">tx plot wordtree "we will", tokens(w) depth(3)</pre><p><b>What you should find.</b> <i>We will</i> occurs 202 times in 27 speeches. The tree shows its most frequent continuations.</p></details>
+<p><b>4. What do presidents say after <i>we will</i>?</b><br><i>We will</i> is how a speaker makes promises. What follows it shows what is being promised. <span class="fs-2">Data: <code>inaugural</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
+tx token, name(w) replace
+tx plot wordtree "we will", tokens(w) depth(3)</pre><p><b>What you should find.</b> <i>We will</i> occurs 202 times in 27 speeches. The tree shows its most frequent continuations.</p></details>
 <h2 id="comparing">Comparing</h2>
-<p>5. Which words are typical of the addresses since 1945, compared with those before?</p><details><summary>Solution</summary><pre class="plain">generate post = year &gt;= 1945
-tx dtm, name(m2) stopwords(english) numbers(drop)
+<p><b>5. Which words are typical of the addresses since 1945, compared with those before?</b><br>Most research questions compare two groups. Here: did presidents start to talk about different things after the war? <span class="fs-2">Data: <code>inaugural</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
+generate post = year &gt;= 1945
+tx dtm, name(m2) stopwords(english) numbers(drop) replace
 tx keyness, dtm(m2) by(post) target(1) reference(0) top(15)</pre><p><b>What you should find.</b> <i>America</i>, <i>us</i>, <i>world</i> and <i>Americans</i> head the list of the later speeches.</p></details>
-<p>6. Have the addresses become shorter? Draw it.</p><details><summary>Solution</summary><pre class="plain">tx stats, words
+<p><b>6. Have the addresses become shorter? Draw it.</b><br>Length matters before any comparison: a long speech has more of almost every word. <span class="fs-2">Data: <code>inaugural</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
+tx stats, words
 twoway scatter tx_words year</pre><p><b>What you should find.</b> There is no steady trend. Speeches of the 19th century vary a lot, and several are very long; since 1945 they are more alike in length.</p></details>
-<p>7. Place the addresses since 1945 and their words in one picture. Which speeches stand apart?</p><details><summary>Solution</summary><pre class="plain">keep if year &gt;= 1945
-tx dtm, name(m3) stopwords(english) numbers(drop) mindocfreq(5)
-tx ca, dtm(m3) frame(cw) generate(axis)
+<p><b>7. Place the addresses since 1945 and their words in one picture. Which speeches stand apart?</b><br>With thousands of words you cannot compare speeches one by one. A map shows which are alike, and the words that set them apart. <span class="fs-2">Data: <code>inaugural</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
+keep if year &gt;= 1945
+tx dtm, name(m3) stopwords(english) numbers(drop) mindocfreq(5) replace
+tx ca, dtm(m3) frame(cw) generate(axis) replace
 tx plot ca, frame(cw) generate(axis) label(docid) top(15)</pre><p><b>What you should find.</b> Trump (2017, 2025) sits apart on one side, Truman and Eisenhower on the other, Nixon (1973) at the top. The two dimensions hold less than a fifth of the differences, so read the picture with care.</p></details>
 <h2 id="measuring">Measuring</h2>
-<p>8. Write a dictionary for <i>freedom</i> and <i>order</i>, and compare the parties.</p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
+<p><b>8. Write a dictionary for <i>freedom</i> and <i>order</i>, and compare the parties.</b><br>When you already know what you are looking for, you can write it down as a list of words. The list is then your definition, and others can question it. <span class="fs-2">Data: <code>inaugural</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
 file open f using freedom_order.csv, write replace
 file write f "freedom,free*" _n "freedom,liberty" _n "order,order" _n "order,law*" _n
 file close f
 tx dict using freedom_order.csv, generate(fo_) proportion
 tabstat fo_freedom fo_order, by(party)</pre><p><b>What you should find.</b> Republicans use both word lists more than Democrats, and <i>order</i> more than twice as often. A list this short is a sketch of a concept, not a measure of it.</p></details>
-<p>9. Do the sentiment scores of the reviews agree with the stars? Which review is scored worst?</p><details><summary>Solution</summary><pre class="plain">tx webuse reviews, clear
+<p><b>9. Do the sentiment scores of the reviews agree with the stars? Which review is scored worst?</b><br>Before you trust a score, compare it with something you know. Here the stars say how satisfied the writer was. <span class="fs-2">Data: <code>reviews</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse reviews, clear
 tx sentiment review
 correlate stars sent_compound
 gsort sent_compound
 list review stars sent_compound in 1</pre><p><b>What you should find.</b> They agree well here (correlation 0.93). The worst is "The screws were missing and support was rude". The reviews are invented and plain; real ones agree less.</p></details>
-<p>10. Some comments to the council copy one letter. Find them.</p><details><summary>Solution</summary><pre class="plain">tx webuse comments, clear
+<p><b>10. Some comments to the council copy one letter. Find them.</b><br>Campaigns send the same letter many times. Counted as separate voices, copies distort any result. <span class="fs-2">Data: <code>comments</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse comments, clear
 tx dup, generate(copy) threshold(.8)
 sort copy
 list if !missing(copy), noobs string(60)</pre><p><b>What you should find.</b> Four comments are copies of the letter about closing the library.</p></details>
-<p>11. Place the addresses since 1945 on one line by their words. Read the two ends: what does the line stand for?</p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
+<p><b>11. Place the addresses since 1945 on one line by their words. Read the two ends: what does the line stand for?</b><br>Can texts be ordered on one line without saying beforehand what the line means? You then have to find out what it measures. <span class="fs-2">Data: <code>inaugural</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
 keep if year &gt;= 1945
-tx dtm, name(m4) stopwords(english) numbers(drop) mindocfreq(3)
-tx scale, dtm(m4) generate(position) se(position_se) frame(wf)
+tx dtm, name(m4) stopwords(english) numbers(drop) mindocfreq(3) replace
+tx scale, dtm(m4) generate(position) se(position_se) frame(wf) replace
 sort position
 list docid position, noobs</pre><p><b>What you should find.</b> Truman and Eisenhower are at one end, Trump and Biden at the other. The line mostly separates periods and their language, not left and right.</p></details>
 <h2 id="topics">Topics</h2>
-<p>12. Fit four topics to the comments of residents. Name them after reading the comments that score highest.</p><details><summary>Solution</summary><pre class="plain">tx webuse residents, clear
-tx dtm, name(m5) stopwords(english) numbers(drop) stem
-tx lda, dtm(m5) k(4) method(gibbs) alpha(0.1) seed(1) generate(topic) frame(tw)
+<p><b>12. Fit four topics to the comments of residents. Name them after reading the comments that score highest.</b><br>A council cannot read thousands of comments one by one. A topic model proposes themes; naming them is your work. <span class="fs-2">Data: <code>residents</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse residents, clear
+tx dtm, name(m5) stopwords(english) numbers(drop) stem replace
+tx lda, dtm(m5) k(4) method(gibbs) alpha(0.1) seed(1) generate(topic) frame(tw) replace
 frame tw: list topic rank prob if rank &lt;= 5, noobs sepby(topic)
 gsort -topic1
 list comment in 1/3, noobs string(70)</pre><p><b>What you should find.</b> The four themes are parks and greens, libraries, streets and flooding, and buses.</p></details>
-<p>13. In the speeches on housing, do members of the two largest parties give different room to some topic?</p><details><summary>Solution</summary><pre class="plain">tx webuse housing_sample, clear
+<p><b>13. In the speeches on housing, do members of the two largest parties give different room to some topic?</b><br>A typical question in political research: do parties put their weight on different things when they discuss the same subject? <span class="fs-2">Data: <code>housing_sample</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse housing_sample, clear
 keep if kind == 1 &amp; inlist(party, "Con", "Lab")
 generate byte labour = party == "Lab"
 tx set text, id(doc)
-tx dtm, name(m6) stopwords(english) numbers(drop) mindocfreq(5) drop(hon noble friend lord lady member gentleman)
-tx stm, dtm(m6) k(8) prevalence(i.labour) name(s6) seed(1) frame(tw6)
+tx dtm, name(m6) stopwords(english) numbers(drop) mindocfreq(5) drop(hon noble friend lord lady member gentleman) replace
+tx stm, dtm(m6) k(8) prevalence(i.labour) name(s6) seed(1) frame(tw6) replace
 tx effect i.labour, model(s6) seed(1)</pre><p><b>What you should find.</b> Labour members give more of a speech to topic 5 (about six points) and less to topics 1 (planning and local authorities) and 6. Read speeches before you name the topics. The standard errors ignore that one member gives many speeches.</p></details>
 <h2 id="checking">Checking</h2>
-<p>14. Draw 100 customer messages per premium group, code them in the browser, and train a classifier on your codes.</p><details><summary>Solution</summary><pre class="plain">tx webuse messages, clear
+<p><b>14. Draw 100 customer messages per premium group, code them in the browser, and train a classifier on your codes.</b><br>This is the usual way to code many texts: code a few hundred by hand, let a classifier learn from them, and check it. <span class="fs-2">Data: <code>messages</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse messages, clear
 tx gold sample, n(100) by(premium) generate(gold) seed(1)
-tx gold code using c.html if gold, categories(complaint other)
+tx gold code using c.html if gold, categories(complaint other) replace
 * code the messages in the browser, save the file, then:
 tx gold import using c_codes.csv, generate(hand)
-tx dtm, name(m7) stopwords(english) stem
-tx train hand, dtm(m7) name(c) cv(5)</pre><p><b>What you should find.</b> The share right is 1.000 because these messages are invented from few phrases. Do not expect this from real texts.</p></details>
-<p>15. A word list says which messages are complaints. Do premium customers complain more? Answer with the word list alone, then correct it with 300 hand codes. (The variable <code>truth</code> stands in for your coding.)</p><details><summary>Solution</summary><pre class="plain">tx webuse messages, clear
+tx dtm, name(m7) stopwords(english) stem replace
+tx train hand, dtm(m7) name(c) cv(5) replace</pre><p><b>What you should find.</b> The share right is 1.000 because these messages are invented from few phrases. Do not expect this from real texts.</p></details>
+<p><b>15. A word list says which messages are complaints. Do premium customers complain more? Answer with the word list alone, then correct it with 300 hand codes. (The variable <code>truth</code> stands in for your coding.)</b><br>An automatic measure can be wrong for one group more than for another. Then even the direction of a difference can be wrong. <span class="fs-2">Data: <code>messages</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse messages, clear
 generate byte auto = 0
 foreach w in refund broken crash terrible useless angry {
     replace auto = 1 if strpos(lower(message), "`w'")
@@ -76,26 +97,26 @@ regress auto premium, vce(robust)
 tx ppi regress auto premium, gold(hand) nocompare</pre><p><b>What you should find.</b> With the word list alone, premium customers seem to complain 13 points <i>less</i>. Corrected with hand codes they complain about 12 points <i>more</i>. The word list misses their way of complaining.</p></details>
 <h2 id="models">Local AI models</h2>
 <p>Needs the model packages and downloads a model (167 MB).</p>
-<p>16. Sort the comments of residents into categories that you name, without coding any by hand. Check ten of them.</p><details><summary>Solution</summary><pre class="plain">tx setup nli_en, download
+<p><b>16. Sort the comments of residents into categories that you name, without coding any by hand. Check ten of them.</b><br>AI models can code without training data. That saves work, but it does not spare you the checking. <span class="fs-2">Data: <code>residents</code></span></p><details><summary>Solution</summary><pre class="plain">tx setup nli_en, download
 tx webuse residents, clear
 tx classify, model(nli_en) categories("roads" "buses" "parks" "libraries") template("This comment is about {}.") generate(z_)
 list comment z_class in 1/10, noobs string(70)</pre><p><b>What you should find.</b> The model puts the 120 comments into all four categories in similar numbers. Check a sample by hand: it always picks one, also when none fits.</p></details>
 <h2 id="names">Names and networks</h2>
-<p>17. Which places are named most often in the inaugural addresses since 1945?</p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
+<p><b>17. Which places are named most often in the inaugural addresses since 1945?</b><br>Who and where a text talks about is often the question itself, for example which countries a government attends to. <span class="fs-2">Data: <code>inaugural</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse inaugural, clear
 keep if year &gt;= 1945
-tx token, name(w8) nolower punct
+tx token, name(w8) nolower punct replace
 tx annotate, tokens(w8) tagger(english) entities(ents) replace
 frame ents: keep if kind == "place"
 frame ents: contract name
 frame ents: gsort -_freq name
 frame ents: list in 1/10, noobs</pre><p><b>What you should find.</b> <i>America</i> by far, then <i>United States</i> and its long form. The same country appears under several names, which you would join before counting.</p></details>
-<p>18. In the energy debate, which actors agree with one another most?</p><details><summary>Solution</summary><pre class="plain">tx webuse statements, clear
+<p><b>18. In the energy debate, which actors agree with one another most?</b><br>Political conflict is often about who takes the same side as whom. A network of shared positions shows the camps. <span class="fs-2">Data: <code>statements</code></span></p><details><summary>Solution</summary><pre class="plain">tx webuse statements, clear
 tx discourse, actor(actor) concept(claim) agree(agrees) network(subtract) frame(ties) replace
 frame ties: gsort -weight
 frame ties: list in 1/5, noobs</pre><p><b>What you should find.</b> The Climate Alliance with the Greens, and the Coal Lobby with the Miners&rsquo; Union.</p></details>
 <h2 id="collecting">Collecting</h2>
 <p>Needs an internet connection.</p>
-<p>19. Collect 100 petitions to the UK Parliament that mention <i>school</i>. How many of them are really about schools? Save the data with the date of the collection.</p><details><summary>Solution</summary><pre class="plain">tx gleanly petitions, search(school) limit(100) clear
+<p><b>19. Collect 100 petitions to the UK Parliament that mention <i>school</i>. How many of them are really about schools? Save the data with the date of the collection.</b><br>Data you collect yourself must be checked: a search word finds texts that mention a subject, not texts about it. <span class="fs-2">Data: you collect them</span></p><details><summary>Solution</summary><pre class="plain">tx gleanly petitions, search(school) limit(100) clear
 tx set text, id(id)
 tx find "school*" "pupil*" "teacher*", generate(onschool)
 tabulate onschool
