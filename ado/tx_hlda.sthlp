@@ -2,6 +2,8 @@
 {* *! version 0.9.0  31dec2026}{...}
 {helpb txtopical##topicmodels:[TX-4.4] Topic models}
 
+{pstd}{* txweb}On the web: {browse "https://txcommands.org/reference/hlda.html":this command}. Worked examples with results: {browse "https://txcommands.org/tutorial-topics-over-time.html":Tutorial 14, More on topic models}.{p_end}
+
 {title:Title}
 
 {p 4 8 2}{cmd:tx hlda} {hline 2} A hierarchy of topics
@@ -19,14 +21,76 @@
 {title:Description}
 
 {pstd}
-Hierarchical latent Dirichlet allocation (Blei and others 2010). Topics form a tree of {opt depth()} levels (default 3): general words at the root, more special ones further down. The number of topics is not chosen in advance. Each document follows one path from the root; {it:stub}1, {it:stub}2, ... (default {cmd:node}) hold the topics of its path and {it:stub}share1, ... the share of its words at each level.
+{cmd:tx hlda} answers the question: how are the themes of a collection nested? It fits hierarchical latent Dirichlet
+allocation (Blei and others 2010). The topics form a tree of {opt depth()} levels: general words at the {it:root}, more
+special ones further down. The number of topics is not chosen in advance. Each document follows one path from the root to the
+bottom, and its words are spread over the topics of that path.
+
+{title:When to use it}
 
 {pstd}
-The frame has one row per topic: {it:node}, {it:parent} (0 for the root), {it:level}, {it:documents} and {it:words}. {opt gamma()} (default 1) is how readily new branches start; {opt eta()} (0.1) how many words a topic spreads over; {opt alpha()} (10) how evenly a document uses its levels. The result depends on {opt seed()}, and several seeds are worth comparing. Stop words are best removed, though the root tends to collect what is common.
+Use it to explore the structure of a collection, when you suspect broad themes with narrower ones inside. The tree is only one
+description and can change with the seed. For a flat set of topics use {helpb tx_lda:tx lda} or {helpb tx_stm:tx stm}.
+
+{title:Options}
+
+{phang}{opt dtm(matrix)} the word matrix. Required.{p_end}
+{phang}{opt frame(name)} a new frame with one row per topic. Required.{p_end}
+{phang}{opt depth(#)} levels of the tree, 2 to 10. Default 3.{p_end}
+{phang}{opt gen:erate(stub)} the new variables: {it:stub}1, {it:stub}2, ... for the topics of a document's path and
+{it:stub}share1, ... for the share of its words at each level. Default {cmd:node}.{p_end}
+{phang}{opt gamma(#)} how readily new branches start. Default 1. Larger values give more branches.{p_end}
+{phang}{opt eta(#)} how many words a topic spreads over. Default 0.1.{p_end}
+{phang}{opt alpha(#)} how evenly a document uses its levels. Default 10.{p_end}
+{phang}{opt maxit:er(#)} sweeps of the sampler. Default 500.{p_end}
+{phang}{opt seed(#)} the seed. Default 1. The result depends on it.{p_end}
+{phang}{opt top(#)} words per topic in the frame. Default 8.{p_end}
+{phang}{opt replace} replaces variables and frame.{p_end}
+
+{title:How to read the output}
+
+{pstd}
+On screen: the numbers of documents, words and topics. The frame has one row per topic:
+
+{p2colset 5 20 22 2}{...}
+{p2col:{it:node}}the topic's number; {it:stub}1, {it:stub}2, ... refer to it{p_end}
+{p2col:{it:parent}}the node above it; 0 for the root{p_end}
+{p2col:{it:level}}1 for the root{p_end}
+{p2col:{it:documents}}how many documents pass through the topic{p_end}
+{p2col:{it:words}}its most probable words{p_end}
+{p2colreset}{...}
+
+{pstd}
+Read a branch from the top: a node on level 2 with its children on level 3. Nodes with very few documents are usually not
+worth reading.
+
+{title:A worked example}
+
+{pstd}
+The commands under {it:Examples} below use 120 invented comments of residents. The tree has 23 topics. The root holds general
+words ({it:say}, {it:months}, {it:neighbours}, {it:also}, {it:people}). On level 2 there are five branches: one about the bus
+(30 comments), one about the library (30), one about pavements and streets (30), and two about parks and playgrounds (16 and
+14). The third level splits them further, for example the library into closing times and new books.
+
+{pstd}
+Several third-level nodes hold a single comment. That is what the model does with leftovers; do not interpret them.
+
+{title:What commonly goes wrong}
+
+{phang}{bf:Stop words fill the root.} Remove them in {helpb tx dtm}. The root tends to collect what is common.{p_end}
+{phang}{bf:One seed is trusted.} Compare several values of {opt seed()} and see which branches come back.{p_end}
+{phang}{bf:Many tiny nodes.} Try a smaller {opt gamma()}, and look at {it:documents}.{p_end}
+
+{title:Technical details}
+
+{pstd}
+Fitted by sampling with a nested Chinese restaurant process: a document picks a path, branching into a new topic with a
+probability that grows with {opt gamma()}, and its words are assigned to the levels of the path. {it:stub}share{it:l} is the
+share of the document's words at level {it:l}.
 
 {title:Stored results}
 
-{p 4 4 2}{cmd:r(N)}, {cmd:r(N_terms)}, {cmd:r(N_nodes)}
+{pstd}{cmd:r(N)}, {cmd:r(N_terms)}, {cmd:r(N_nodes)}{p_end}
 
 
 {title:Examples}

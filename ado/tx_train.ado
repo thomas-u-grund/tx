@@ -7,16 +7,17 @@ program define tx_train, rclass
         SMOOTH(numlist >0) LAMbda(numlist >0) COST(numlist >0) MTRY(numlist integer >=0) TREES(integer 500) ///
         LEAF(integer 1) MAXDepth(integer 0) noBOOTstrap CV(integer 0) CVPredict(name) SEED(integer 1) ///
         FRAME(name) REPLACE ALpha(real 0) K(numlist integer >0) DIStance(string) DISTWeight ///
-        ROUNDs(numlist integer >0) ETA(real .3) MINWeight(real 1) SEEDS(string)]
+        ROUNDs(numlist integer >0) ETA(real .3) MINWeight(real 1) SEEDWords(string)]
+    local seeds : copy local seedwords
     * semi-supervised: the classes are those of a seed word list, no hand-coded variable
     if `"`seeds'"' != "" {
         if "`varlist'`method'`weighting'`unit'`prior'`bernoulli'`lambda'`cost'`mtry'`k'`rounds'`cvpredict'`distance'`distweight'" != "" | `cv' | `alpha' {
-            display as error "with seeds(), give only dtm(), name(), smooth(), frame() and replace"
+            display as error "with seedwords(), give only dtm(), name(), smooth(), frame() and replace"
             exit 198
         }
         if "`smooth'" == "" local smooth 1
         if `: word count `smooth'' > 1 {
-            display as error "with seeds(), smooth() takes one value"
+            display as error "with seedwords(), smooth() takes one value"
             exit 198
         }
         if `"`seeds'"' == "geography" {
@@ -61,7 +62,7 @@ program define tx_train, rclass
         exit
     }
     if "`varlist'" == "" {
-        display as error "name the variable with the classes, or give seeds()"
+        display as error "name the variable with the classes, or give seedwords()"
         exit 100
     }
     if "`method'" == "" local method nb
@@ -192,6 +193,8 @@ program define tx_train, rclass
     local k `r(N_classes)'
     local nterms `r(N_terms)'
     local chosen `r(chosen)'
+    // 0.10000000000000001 is 0.1
+    if real("`chosen'") < . local chosen = strofreal(real("`chosen'"), "%12.0g")
     local fit `r(fit)'
     local oob `r(oob)'
     if `cv' {

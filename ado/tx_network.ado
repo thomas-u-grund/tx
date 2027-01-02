@@ -3,10 +3,15 @@
 *   tx network, dtm(name) frame(name) [words force replace]
 program define tx_network, rclass
     version 17.0
-    syntax, DTM(name) FRAME(name) [WORDS FORCE REPLACE]
+    syntax [if] [in], DTM(name) FRAME(name) [WORDS FORCE REPLACE]
     _tx_frame `frame', `replace'
     _tx_object `dtm', kind(dtm)
     local path `"`r(path)'"'
+    if `"`if'`in'"' != "" {
+        tempfile part
+        _tx_subset `if' `in', path(`"`path'"') saving(`"`part'"')
+        local path `"`part'"'
+    }
     local words = "`words'" != ""
     local force = "`force'" != ""
     _tx_core, request(network) args(`"`path'"' `words' `force')

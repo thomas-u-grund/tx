@@ -3,7 +3,7 @@
 *   tx export, tokens(name) | dtm(name)  frame(name) [replace]
 program define tx_export, rclass
     version 17.0
-    syntax [, FRAME(name) GENerate(name) VARiables(name) DTM(name) TOKens(name) TFIDF REPLACE]
+    syntax [if] [in] [, FRAME(name) GENerate(name) VARiables(name) DTM(name) TOKens(name) TFIDF REPLACE]
     if ("`frame'" != "") + ("`generate'" != "") + ("`variables'" != "") != 1 {
         display as error "give one of frame(), generate() and variables()"
         exit 198
@@ -28,18 +28,23 @@ program define tx_export, rclass
     if "`dtm'" != "" _tx_object `dtm', kind(dtm)
     else _tx_object `tokens', kind(tokens)
     local path `"`r(path)'"'
+    if `"`if'`in'"' != "" {
+        tempfile part
+        _tx_subset `if' `in', path(`"`path'"') saving(`"`part'"')
+        local path `"`part'"'
+    }
     if "`frame'" == "" {
         * into the data: documents are matched by their identifier, and the text must be unchanged
         _tx_source `"`path'"'
         local id `r(id)'
         local text `r(text)'
         * stops where a text is no longer the one the object was made from
-        tempvar in
-        quietly generate byte `in' = 0
-        _tx_core `text' `id' `in', request(indtm) args(`"`path'"')
+        tempvar mark
+        quietly generate byte `mark' = 0
+        _tx_core `text' `id' `mark', request(indtm) args(`"`path'"')
         tempname long
-        if "`dtm'" != "" quietly tx_export, dtm(`dtm') frame(`long') `tfidf'
-        else quietly tx_export, tokens(`tokens') frame(`long')
+        if "`dtm'" != "" quietly tx_export `if' `in', dtm(`dtm') frame(`long') `tfidf'
+        else quietly tx_export `if' `in', tokens(`tokens') frame(`long')
         if "`generate'" != "" {
             if "`replace'" == "" confirm new variable `generate'
             if inlist("`generate'", "`id'", "`text'") {

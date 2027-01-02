@@ -31,7 +31,7 @@ file write h "category,term" _n "a,t1x3" _n "a,t1x5" _n "a,t1x8" _n "b,t2x3" _n 
 file close h
 
 foreach method in seeded keyword {
-    tx lda, dtm(m) seeds(seeds.csv) residual(2) method(`method') generate(s) replace
+    tx lda, dtm(m) seedwords(seeds.csv) residual(2) method(`method') generate(s) replace
     assert r(k) == 4 & "`r(topics)'" == "a b other1 other2"
     quietly generate double share1 = g1 / total
     quietly generate double share2 = g2 / total
@@ -41,21 +41,21 @@ foreach method in seeded keyword {
     assert r(rho) > .95
     drop share1 share2
     * the same seed gives the same result
-    tx lda, dtm(m) seeds(seeds.csv) residual(2) method(`method') generate(again) replace
+    tx lda, dtm(m) seedwords(seeds.csv) residual(2) method(`method') generate(again) replace
     assert again1 == s1
 }
 assert r(keyword_share)[1, 1] > 0 & r(keyword_share)[3, 1] == 0
 
-capture tx lda, dtm(m) seeds(seeds.csv) k(3)
+capture tx lda, dtm(m) seedwords(seeds.csv) k(3)
 assert _rc == 198
 capture tx lda, dtm(m) residual(2) k(3)
 assert _rc == 198
-capture tx stm, dtm(m) seeds(seeds.csv) k(3)
+capture tx stm, dtm(m) seedwords(seeds.csv) k(3)
 assert _rc
 file open h using none.csv, write replace
 file write h "category,term" _n "z,nothinglikethis" _n
 file close h
-capture tx lda, dtm(m) seeds(none.csv) residual(2) replace
+capture tx lda, dtm(m) seedwords(none.csv) residual(2) replace
 assert _rc == 198
 assert "$TX_SEEDS$TX_GUIDE" == ""
 * covariates in the prior: documents whose z is high use the first topic more; the slopes differ by about 2
@@ -78,7 +78,7 @@ file open f using seeds.txt, write replace
 file write f "economy" _tab "tax" _n "economy" _tab "budget" _n "conflict" _tab "war" _n "conflict" _tab "army" _n
 file close f
 foreach m in keyword seeded {
-    tx lda, dtm(mm) seeds(seeds.txt) method(`m') prevalence(z) generate(`m') replace seed(2)
+    tx lda, dtm(mm) seedwords(seeds.txt) method(`m') prevalence(z) generate(`m') replace seed(2)
     matrix b = r(prevalence)
     assert b[1, 2] - b[2, 2] > 1.5 & b[1, 2] - b[2, 2] < 2.5
     quietly correlate `m'1 pmoney
@@ -86,7 +86,7 @@ foreach m in keyword seeded {
 }
 capture tx lda, dtm(mm) k(2) prevalence(z) replace
 assert _rc == 198
-capture tx lda, dtm(mm) seeds(seeds.txt) prevalence(z) nooptimize replace
+capture tx lda, dtm(mm) seedwords(seeds.txt) prevalence(z) nooptimize replace
 * 40 years; the economy is talked about a lot before 2000 and little after
 clear
 set seed 5
@@ -105,13 +105,13 @@ tx dtm, name(dm) replace
 file open f using seeds.txt, write replace
 file write f "economy" _tab "tax" _n "economy" _tab "budget" _n "conflict" _tab "war" _n "conflict" _tab "army" _n
 file close f
-tx lda, dtm(dm) seeds(seeds.txt) method(keyword) time(year) states(2) generate(t) seed(2)
+tx lda, dtm(dm) seedwords(seeds.txt) method(keyword) time(year) states(2) generate(t) seed(2)
 matrix s = r(states)
 matrix a = r(state_alpha)
 assert s[20, 1] == 1999 & s[20, 2] == 1 & s[21, 2] == 2
 assert a[1, 1] > 3 * a[1, 2] & a[2, 2] > 3 * a[2, 1]
-tx lda, dtm(dm) seeds(seeds.txt) method(keyword) time(year) states(4) generate(t) replace
-capture noisily tx lda, dtm(dm) seeds(seeds.txt) method(keyword) time(year) states(50) generate(t) replace
+tx lda, dtm(dm) seedwords(seeds.txt) method(keyword) time(year) states(4) generate(t) replace
+capture noisily tx lda, dtm(dm) seedwords(seeds.txt) method(keyword) time(year) states(50) generate(t) replace
 assert _rc == 198
 capture tx lda, dtm(dm) k(2) time(year) states(2) replace
 assert _rc == 198
@@ -120,7 +120,7 @@ generate doc = ceil(_n / 8)
 tx lda, dtm(dm) k(2) sequence(doc) generate(q) seed(3) replace
 assert abs(q1 + q2 - 1) < 1e-6
 tx lda, dtm(dm) k(2) sequence(doc) gamma(0) generate(q) seed(3) replace
-tx lda, dtm(dm) seeds(seeds.txt) sequence(doc) generate(q) replace
+tx lda, dtm(dm) seedwords(seeds.txt) sequence(doc) generate(q) replace
 capture tx lda, dtm(dm) k(2) sequence(doc) method(vem) replace
 assert _rc == 198
 * The words are sampled with the alpha that is re-estimated and reported. Documents drawn from the LDA model with alpha
@@ -163,7 +163,7 @@ tx set text, id(id)
 tx dtm, name(sparse)
 foreach m in gibbs keyword {
     if "`m'" == "gibbs" tx lda, dtm(sparse) k(5) method(gibbs) generate(t) replace
-    else tx lda, dtm(sparse) seeds(planted.csv) method(keyword) generate(t) replace
+    else tx lda, dtm(sparse) seedwords(planted.csv) method(keyword) generate(t) replace
     matrix A = r(alphas)
     * the keyword model weighs words, which lowers its alphas: keyATM 0.5.5 finds .053 to .061 on these texts
     forvalues j = 1/5 {
@@ -223,7 +223,7 @@ forvalues j = 1/3 {
     file write f "k`j',t`j'x1" _n "k`j',t`j'x2" _n "k`j',t`j'x3" _n
 }
 file close f
-tx lda, dtm(shared) seeds(shared.csv) residual(1) method(keyword) generate(t) replace
+tx lda, dtm(shared) seedwords(shared.csv) residual(1) method(keyword) generate(t) replace
 assert "`r(lost)'" == ""
 matrix A = r(alphas)
 forvalues j = 1/4 {
@@ -242,7 +242,7 @@ file write f "economy" _tab "tax*" _n "economy" _tab "trade" _n "economy" _tab "
 file write f "war" _tab "war" _n "war" _tab "arm*" _n "war" _tab "enemy" _n "war" _tab "militar*" _n "war" _tab "peace" _n
 file write f "freedom" _tab "freedom" _n "freedom" _tab "liberty" _n "freedom" _tab "free" _n
 file close f
-tx lda, dtm(sp) seeds(themes.txt) residual(4) method(keyword) generate(t) replace
+tx lda, dtm(sp) seedwords(themes.txt) residual(4) method(keyword) generate(t) replace
 assert strpos("`r(lost)'", "economy")
 * on their sentences the keyword model collapses into one topic
 tx reshape, unit(sentence) frame(sent)
@@ -250,7 +250,7 @@ frame change sent
 tx set
 tx dtm, name(se) stopwords(english) numbers(drop) mindocfreq(5)
 log using collapse.log, text replace name(collapse)
-tx lda, dtm(se) seeds(themes.txt) residual(4) method(keyword) generate(t) replace
+tx lda, dtm(se) seedwords(themes.txt) residual(4) method(keyword) generate(t) replace
 log close collapse
 assert strpos(fileread("collapse.log"), "warning: one topic holds")
 frame change default

@@ -37,17 +37,31 @@ program define tx_permtest, rclass
         }
         tempvar stub
         local stub = substr("`stub'", 1, 20) + "_"
+        if `r' == 0 local first "`stub'"
         quietly tx_stm if `touse', dtm(`dtm') k(`k') prevalence(`shuffled' `controls') maxiter(`maxiter') generate(`stub')
         if `r' == 0 local n = r(N)
+        // each fit numbers its topics as it likes: pair every topic of the first fit with the one of this fit
+        // whose shares go most closely with it across the documents, each used once
+        local these
+        local those
+        forvalues j = 1/`k' {
+            local these `these' `first'`j'
+            local those `those' `stub'`j'
+        }
+        if `r' == 0 numlist "1/`k'"
+        if `r' == 0 local match `r(numlist)'
+        else mata: st_local("match", _tx_match("`these'", "`those'", "`touse'"))
         tempname difference
         matrix `difference' = J(`k', 1, .)
         forvalues j = 1/`k' {
-            quietly summarize `stub'`j' if `shuffled' == 1, meanonly
+            local m : word `j' of `match'
+            quietly summarize `stub'`m' if `shuffled' == 1, meanonly
             local a = r(mean)
-            quietly summarize `stub'`j' if `shuffled' == 0, meanonly
+            quietly summarize `stub'`m' if `shuffled' == 0, meanonly
             matrix `difference'[`j', 1] = `a' - r(mean)
-            drop `stub'`j'
         }
+        // the first fit stays: later ones are matched to it
+        if `r' > 0 drop `those'
         if `r' == 0 matrix `observed' = `difference'
         else {
             forvalues j = 1/`k' {
@@ -74,6 +88,69 @@ end
 
 version 17.0
 mata:
+// For every column of from, the number of the column of to paired with it: the pairing, each used once, with the
+// largest sum of correlations across the documents (the Hungarian method).
+string scalar _tx_match(string scalar from, string scalar to, string scalar touse)
+{
+    real matrix both, score
+    real scalar k
+
+    k = cols(tokens(from))
+    both = correlation(st_data(., tokens(from + " " + to), touse))
+    score = both[|1, k + 1 \ k, 2 * k|]
+    _editmissing(score, -1)
+    return(invtokens(strofreal(_tx_assign(score))))
+}
+
+real rowvector _tx_assign(real matrix score)
+{
+    real rowvector u, v, p, way, least, used, column
+    real scalar n, i, i0, j, j0, j1, delta, now
+
+    n = rows(score)
+    // position 1 of u, v, p stands for "none": row i is kept at i + 1, column j at j + 1
+    u = v = p = way = J(1, n + 1, 0)
+    for (i = 1; i <= n; i++) {
+        p[1] = i
+        j0 = 1
+        least = J(1, n + 1, .)
+        used = J(1, n + 1, 0)
+        do {
+            used[j0] = 1
+            i0 = p[j0]
+            delta = .
+            for (j = 2; j <= n + 1; j++) {
+                if (used[j]) continue
+                now = -score[i0, j - 1] - u[i0 + 1] - v[j]
+                if (now < least[j]) {
+                    least[j] = now
+                    way[j] = j0
+                }
+                if (least[j] < delta) {
+                    delta = least[j]
+                    j1 = j
+                }
+            }
+            for (j = 1; j <= n + 1; j++) {
+                if (used[j]) {
+                    u[p[j] + 1] = u[p[j] + 1] + delta
+                    v[j] = v[j] - delta
+                }
+                else least[j] = least[j] - delta
+            }
+            j0 = j1
+        } while (p[j0] != 0)
+        do {
+            j1 = way[j0]
+            p[j0] = p[j1]
+            j0 = j1
+        } while (j0 > 1)
+    }
+    column = J(1, n, .)
+    for (j = 2; j <= n + 1; j++) column[p[j]] = j - 1
+    return(column)
+}
+
 // the treatment of the documents, handed out in the order of the random numbers
 void _tx_shuffle(string scalar from, string scalar order, string scalar to, string scalar touse)
 {

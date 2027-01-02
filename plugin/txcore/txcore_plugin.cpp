@@ -316,9 +316,18 @@ ST_retcode offer(tx::Table table, std::vector<std::pair<std::string, std::string
 }
 
 // Variables: one per column of the pending table, in order, in a frame with that many observations.
-// fill <column>: that column alone, into the one variable given; the table is freed with the last column.
+// fill <column> <file>: that column alone, into the one variable given; the table is freed with the last column.
+// The variable is a str244 in every row. A longer value is cut there and written whole to the file, as a line
+// "observation bytes" followed by the value, for the ado file to put in once the column is a strL. Making the
+// variable as wide as the longest value instead takes gigabytes when one word is very long.
+constexpr std::size_t kShort = 244;
 ST_retcode fill_request(int argc, char* argv[]) {
     const std::size_t only = argc > 1 ? std::strtoull(argv[1], nullptr, 10) : 0;
+    std::ofstream longer;
+    if (only && argc > 2) {
+        longer.open(argv[2], std::ios::binary);
+        if (!longer) return 603;
+    }
     for (std::size_t c = 0; c < pending.columns.size(); ++c) {
         if (only && c + 1 != only) continue;
         const tx::Column& column = pending.columns[c];
@@ -327,6 +336,10 @@ ST_retcode fill_request(int argc, char* argv[]) {
             const ST_int obs = static_cast<ST_int>(i + 1);
             if (column.is_text) {
                 std::string s = column.text[i].substr(0, clipped(column.text[i], 2045));
+                if (longer.is_open() && s.size() > kShort) {
+                    longer << obs << ' ' << s.size() << '\n' << s;
+                    s.resize(clipped(s, kShort));
+                }
                 auto b = buffer(s);
                 if (SF_sstore(var, obs, b.data())) return 498;
             } else {
@@ -338,6 +351,7 @@ ST_retcode fill_request(int argc, char* argv[]) {
         std::vector<std::string>().swap(pending.columns[c].text);
         std::vector<double>().swap(pending.columns[c].number);
     }
+    if (longer.is_open() && !longer.flush()) return 693;
     if (!only || only == pending.columns.size()) pending = tx::Table();
     return 0;
 }
@@ -756,6 +770,75 @@ ST_retcode indtm_request(int argc, char* argv[]) {
     for (ST_int j : obs)
         if (SF_vstore(3, j, 1)) return 498;
     return report({{"N", std::to_string(obs.size())}});
+}
+
+// subset <dtm or tokens> <file>; variables text, id of the selected observations: a copy of the object that holds
+// their documents only, in the order of the object. Words that no document of the copy has are left out.
+ST_retcode subset_request(int argc, char* argv[]) {
+    if (argc != 3) return 198;
+    std::vector<ST_int> obs;
+    std::vector<std::size_t> at;
+    std::string keep;
+    auto chosen = [&](const tx::Docs& docs) -> ST_retcode {
+        if (ST_retcode rc = match_docs(docs, obs, at, true)) return rc;
+        keep.assign(docs.ids.size(), 0);
+        for (std::size_t d : at) keep[d] = 1;
+        if (obs.empty()) {
+            error("none of the selected observations is a document of the object");
+            return 2000;
+        }
+        return 0;
+    };
+    // the new number of each word, given the first time a kept document uses it
+    constexpr std::uint32_t unused = 0xFFFFFFFEu;
+    std::vector<std::uint32_t> as;
+    auto renumber = [&](std::uint32_t w, const std::vector<std::string>& from, std::vector<std::string>& to) {
+        if (as[w] == unused) {
+            as[w] = static_cast<std::uint32_t>(to.size());
+            to.push_back(from[w]);
+        }
+        return as[w];
+    };
+    if (tx::kind_of(argv[1]) == "dtm") {
+        tx::Dtm m, out;
+        tx::load(m, argv[1]);
+        if (ST_retcode rc = chosen(m.docs)) return rc;
+        out.options = m.options;
+        out.first.push_back(0);
+        // words are numbered in order of first appearance, as in a matrix made of these documents alone
+        as.assign(m.terms.size(), unused);
+        for (std::size_t d = 0; d < m.docs.ids.size(); ++d) {
+            if (!keep[d]) continue;
+            out.docs.ids.push_back(m.docs.ids[d]);
+            out.docs.hashes.push_back(m.docs.hashes[d]);
+            for (std::uint64_t i = m.first[d]; i < m.first[d + 1]; ++i) {
+                out.term.push_back(renumber(m.term[i], m.terms, out.terms));
+                out.count.push_back(m.count[i]);
+            }
+            out.first.push_back(out.term.size());
+        }
+        tx::save(out, argv[2]);
+    } else {
+        tx::Tokens t, out;
+        tx::load(t, argv[1]);
+        if (ST_retcode rc = chosen(t.docs)) return rc;
+        out.options = t.options;
+        out.first.push_back(0);
+        as.assign(t.types.size(), unused);
+        for (std::size_t d = 0; d < t.docs.ids.size(); ++d) {
+            if (!keep[d]) continue;
+            out.docs.ids.push_back(t.docs.ids[d]);
+            out.docs.hashes.push_back(t.docs.hashes[d]);
+            for (std::uint64_t i = t.first[d]; i < t.first[d + 1]; ++i) {
+                out.type.push_back(t.type[i] == tx::kGap ? tx::kGap : renumber(t.type[i], t.types, out.types));
+                out.start.push_back(t.start[i]);
+                out.sentence.push_back(t.sentence[i]);
+            }
+            out.first.push_back(out.type.size());
+        }
+        tx::save(out, argv[2]);
+    }
+    return report({{"N_selected", std::to_string(obs.size())}});
 }
 
 // expand <tokens> <seeds> <window> <mincount> <minpairs> <top> <file>; variables text, id of the documents used.
@@ -4368,6 +4451,7 @@ STDLL stata_call(int argc, char* argv[]) {
         if (request == "check" && argc == 1) return check_request();
         if (request == "token") return token_request(argc, argv);
         if (request == "dtm") return dtm_request(argc, argv);
+        if (request == "subset") return subset_request(argc, argv);
         if (request == "export") return export_request(argc, argv);
         if (request == "indtm") return indtm_request(argc, argv);
         if (request == "network") return network_request(argc, argv);

@@ -17,13 +17,37 @@ program define _tx_table
         foreach c of local columns {
             local ++i
             local w : word `i' of `widths'
-            if `w' quietly generate str`w' `c' = ""
+            local wide = `big' & `w' > 244
+            if `wide' quietly generate str244 `c' = ""
+            else if `w' quietly generate str`w' `c' = ""
             else quietly generate double `c' = .
             if `big' {
-                _tx_core `c', request(fill) args(`i')
-                if `w' > 244 quietly recast strL `c'
+                tempfile longer
+                _tx_core `c', request(fill) args(`i' `"`longer'"')
+                if `wide' {
+                    quietly recast strL `c'
+                    mata: _tx_long("`c'", st_local("longer"))
+                }
             }
         }
         if !`big' _tx_core `columns', request(fill)
     }
+end
+
+version 17.0
+mata:
+// The values the plugin had to cut, each as a line "observation bytes" and the value itself.
+void _tx_long(string scalar variable, string scalar path)
+{
+    real scalar h
+    real rowvector at
+    string matrix line
+
+    h = fopen(path, "r")
+    while ((line = fget(h)) != J(0, 0, "")) {
+        at = strtoreal(tokens(line))
+        st_sstore(at[1], variable, fread(h, at[2]))
+    }
+    fclose(h)
+}
 end

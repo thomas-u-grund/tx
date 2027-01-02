@@ -26,8 +26,16 @@ program define tx_exercise, rclass
         display as error "key() goes with cloze and ctest"
         exit 198
     }
+    if "`type'" == "jumble" & `offset' {
+        display as error "offset() goes with cloze and ctest"
+        exit 198
+    }
     if "`key'" == "`generate'" {
         display as error "generate() and key() need different names"
+        exit 198
+    }
+    if "`type'" != "cloze" & `"`macval(gap)'"' != "" {
+        display as error "gap() goes with cloze"
         exit 198
     }
     if `"`macval(gap)'"' == "" local gap "_______"
@@ -90,18 +98,21 @@ string scalar _tx_gaps(string scalar text, string scalar type, real scalar every
     string scalar gap, string scalar answers, real scalar gaps)
 {
     string rowvector parts, out, keys
-    string scalar before, word, tail, ends
+    string scalar before, word, tail, ends, last
     real scalar sentences, sentence, counted, n, keep, chosen, k, q
 
     // the text is split once: taking word after word off the front copies the rest each time, which takes hours
     // for a long document
-    ends = "[.!?]+[\x22'’”)\]]*\s"
+    // no sentence ends with the full stop of Mr., Dr. and the like
+    // A match starts only where a run of stops starts, and takes it whole: otherwise a long run of dots is
+    // gone through once from every dot, which takes hours
+    ends = "(?<!\b(?:Mr|Mrs|Ms|Dr|Prof|St))(?<![.!?])[.!?]++[\x22'’”)\]]*+\s"
     parts = ustrsplit(text, ends + "+")
     sentences = cols(parts) - 1
     if (cols(parts)) sentences = sentences + (ustrtrim(parts[cols(parts)]) != "")
 
     // each part after the first is a word, char(2) and what follows it
-    parts = ustrsplit(ustrregexra(subinstr(subinstr(text, char(1), ""), char(2), ""), "\p{L}+(?:['’\-]\p{L}+)*",
+    parts = ustrsplit(ustrregexra(subinstr(subinstr(text, char(1), ""), char(2), ""), "(?<![\p{L}\p{N}])\p{L}+(?:['’\-]\p{L}+)*",
         char(1) + char(36) + "0" + char(2)), char(1))
     if (!cols(parts)) return(text)
     out = J(1, cols(parts), "")
@@ -109,12 +120,14 @@ string scalar _tx_gaps(string scalar text, string scalar type, real scalar every
     out[1] = tail = parts[1]
     sentence = 1
     counted = 0
+    last = ""
     for (k = 2; k <= cols(parts); k++) {
         before = tail
         q = strpos(parts[k], char(2))
         word = substr(parts[k], 1, q - 1)
         tail = substr(parts[k], q + 1, .)
-        if (ustrregexm(before, ends)) sentence++
+        if (ustrregexm(last + before, ends)) sentence++
+        last = word
         if (type == "jumble") {
             counted++
             if (mod(counted, every) == 0 & ustrlen(word) >= 4) {

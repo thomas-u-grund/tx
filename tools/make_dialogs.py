@@ -127,7 +127,7 @@ d("lda", "Topic model (LDA)", [DTM, "Number of topics|k|n", "Method|method|c:vem
   "Frame with the top words|frame|frame", NAME, "Words per topic|top|n", SEED, REPLACE],
   ["alpha|alpha|n", "eta|eta|n", "Most iterations|maxiter|n", "Tolerance|tolerance|n", "Hold out words to check fit|heldout|ck",
    "Burn-in (gibbs)|burnin|n", "Repeat to check stability|stability|n", "Outcome variable (supervised)|response|v",
-   "New variable: fitted outcome|fitted|vn", "Seed word file (seeded)|seeds|fo", "Extra topics without seeds|residual|n",
+   "New variable: fitted outcome|fitted|vn", "Seed word file (seeded)|seedwords|fo", "Extra topics without seeds|residual|n",
    "Covariates of topic use|prevalence|vl", "Order of sentences|sequence|v", "Time|time|v", "Number of states|states|n"])
 d("stm", "Structural topic model", [DTM, "Number of topics|k|n*", "Covariates of topic use|prevalence|vl", "Covariate of topic words|content|v",
   TOPICVARS, "Frame with the top words|frame|frame", NAME, "Words per topic|top|n", SEED, REPLACE],

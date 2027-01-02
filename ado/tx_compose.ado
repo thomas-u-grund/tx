@@ -5,8 +5,8 @@
 *   tx compose "question", vectors(frame) choices("answer" "answer" ...)
 program define tx_compose, rclass
     version 17.0
-    syntax anything(name=query id="words"), VECtors(name) [METHod(string) Weights(numlist min=2 max=3) LAMbda(real 2) ///
-        ACTivate(integer 20) K(integer 3) TOP(integer 10) Zscore(real 0) WITH(string) ASYMmetric THREShold(real 0) ///
+    syntax anything(name=query id="words"), VECtors(name) [METHod(string) Weights(numlist min=2 max=3) LAMbda(real -9) ///
+        ACTivate(integer -9) K(integer -9) TOP(integer 10) Zscore(real 0) WITH(string) ASYMmetric THREShold(real 0) ///
         CHOices(string asis) FRAME(name) REPLACE]
     if "`method'" == "" local method add
     local methods add weighted multiply combined dilation convolution predication
@@ -14,6 +14,17 @@ program define tx_compose, rclass
         display as error "method() is one of: `methods'"
         exit 198
     }
+    if `lambda' != -9 & "`method'" != "dilation" {
+        display as error "lambda() goes with method(dilation)"
+        exit 198
+    }
+    if (`activate' != -9 | `k' != -9) & "`method'" != "predication" {
+        display as error "activate() and k() go with method(predication)"
+        exit 198
+    }
+    if `lambda' == -9 local lambda 2
+    if `activate' == -9 local activate 20
+    if `k' == -9 local k 3
     if `activate' < 1 | `k' < 0 | `k' > `activate' | `top' < 1 | `zscore' < 0 {
         display as error "activate() and top() positive, k() from 0 to activate(), zscore() not negative"
         exit 198

@@ -2,10 +2,29 @@
 """make_help.py: give every help file the same layout and write the overview pages. Safe to run again.
 The text of a command's help file is edited by hand; its breadcrumb, examples, "Also see" and version line, and the
 pages txtopical, txalphabetical and tests/stata/test_examples.do, come from here and tools/help_topics.py."""
-import glob, os, re, sys, datetime
+import ast, glob, os, re, sys, datetime
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, "tools")
-from help_topics import TOPICS, EXAMPLES
+from help_topics import TOPICS, EXAMPLES, ON_WEB
+
+SITE = "https://txcommands.org/"
+# the numbers and titles of the tutorials, as the website has them
+web = {t.targets[0].id: ast.literal_eval(t.value) for t in ast.parse(open("website/build.py", encoding="utf-8").read()).body
+       if isinstance(t, ast.Assign) and getattr(t.targets[0], "id", "") in ("SERIES", "TUTORIALS", "OTHER")}
+NUMBER = {slug: i for i, slug in enumerate((s for _, pages in web["SERIES"] for s in pages), 1)}
+TITLE = dict([("tutorial-" + s, t) for s, t, _ in web["TUTORIALS"]], **{s: v[0] for s, v in web["OTHER"].items()})
+
+
+def on_web(command):
+    """The paragraph at the top of a help file that leads to the website."""
+    link = lambda page, text: '{browse "%s%s":%s}' % (SITE, page, text)
+    said = [link(p + ".html", "Tutorial %d, %s" % (NUMBER[p], TITLE[p].replace(":", ","))) for p in ON_WEB.get(command, [])]
+    text = "{pstd}{* txweb}On the web: " + link("reference/%s.html" % command, "this command")
+    if command == "view":
+        text += "; " + link("tx-view-demo.html", "try the viewer")
+    if said:
+        text += ". Worked examples with results: " + "; ".join(said)
+    return text + ".{p_end}\n\n"
 
 ver, date = open("VERSION").read().split()[:2]
 longdate = datetime.datetime.strptime(date, "%d%b%Y").strftime("%-d %B %Y")
@@ -93,7 +112,7 @@ for number, (key, topic, commands) in enumerate(TOPICS, 1):
         parts = re.split(r"(?=\{title:)", text)
         parts = [p for p in parts if not re.match(r"\{title:(Examples?|Also see|Names in the syntax)\}", p)]
         head = "{smcl}\n{* *! version %s  %s}{...}\n{helpb txtopical##%s:[TX-4.%d] %s}\n\n" % (ver, date, key, number, topic)
-        body = head + names(command, "".join(parts[1:]).rstrip() + "\n")
+        body = head + on_web(command) + names(command, "".join(parts[1:]).rstrip() + "\n")
         lines = EXAMPLES[command]
         body += "\n\n{title:Examples}\n\n"
         if any(l.startswith("!") for l in lines):

@@ -4,10 +4,14 @@
 *   tx summarize [varname] [if] [in], keywords frame(name) [maxwords(#) mincount(#) language(name) replace]
 program define tx_summarize, rclass
     version 17.0
-    syntax [varlist(default=none max=1)] [if] [in] [, SENTences(integer 3) FRAME(name) GENerate(name) ///
-        THREShold(real 0.1) DAMPing(real 0.85) KEYwords MAXWords(integer 2) MINCount(integer 2) LANGuage(string) REPLACE]
+    syntax [varlist(default=none max=1)] [if] [in] [, SENTences(integer -9) FRAME(name) GENerate(name) ///
+        THREShold(real -9) DAMPing(real -9) KEYwords MAXWords(integer 2) MINCount(integer 2) LANGuage(string) REPLACE]
     local textvar `varlist'
     if "`keywords'" != "" {
+        if `sentences' != -9 | `threshold' != -9 | `damping' != -9 {
+            display as error "sentences(), threshold() and damping() do not go with keywords"
+            exit 198
+        }
         if "`frame'" == "" | "`generate'" != "" {
             display as error "keywords goes with frame(), not generate()"
             exit 198
@@ -42,6 +46,9 @@ program define tx_summarize, rclass
         display as error "maxwords(), mincount() and language() go with keywords"
         exit 198
     }
+    if `sentences' == -9 local sentences 3
+    if `threshold' == -9 local threshold 0.1
+    if `damping' == -9 local damping 0.85
     if `sentences' < 1 | `threshold' < 0 | `threshold' >= 1 | `damping' < 0 | `damping' >= 1 {
         display as error "sentences() must be positive, threshold() and damping() at least 0 and below 1"
         exit 198

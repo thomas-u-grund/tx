@@ -2,6 +2,30 @@
 An example line starting with "!" needs something a fresh installation lacks (a model file, a server, another package,
 your own file): it is shown but not run by the tests."""
 
+# The tutorials of the website that show each command at work, the best first (page names as in website/build.py).
+ON_WEB = {c: p.split(",") for c, p in (x.split(":") for x in """
+webuse:tutorial-first-session  import:tutorial-your-texts  gleanly:collect,collect-examples
+set:tutorial-your-texts,tutorial-first-session  reshape:tutorial-your-texts,tutorial-topics-over-time
+token:tutorial-words  dtm:tutorial-words  export:tutorial-words  language:annotate  spell:annotate
+normalize:collect-social  exercise:tutorial-exercises  freq:tutorial-counting  kwic:tutorial-kwic,tutorial-counting
+find:tutorial-petitions  keyness:tutorial-counting,tutorial-study  collocations:tutorial-kwic
+stats:tutorial-counting,tutorial-your-texts  summarize:tutorial-kwic  dict:tutorial-dictionaries
+dictlearn:tutorial-classify  sentiment:tutorial-dictionaries  sim:tutorial-similar-texts  strdist:tutorial-similar-texts
+reuse:tutorial-similar-texts  dup:tutorial-similar-texts  annotate:annotate  geocode:tutorial-local-models
+tagger:annotate  assoc:tutorial-classify  lda:tutorial-topics,tutorial-topics-over-time
+stm:tutorial-topics,tutorial-topics-over-time  effect:tutorial-topics,tutorial-study  searchk:tutorial-topics
+newdocs:tutorial-topics-over-time  permtest:tutorial-topics-over-time  rtm:tutorial-topics-over-time
+hlda:tutorial-topics-over-time  nubbi:tutorial-discourse  lsa:tutorial-similar-texts,tutorial-scaling
+ca:tutorial-scaling,tutorial-similar-texts  topics:models  scale:tutorial-scaling  train:tutorial-classify
+predict:tutorial-classify  setup:models,tutorial-local-models  embed:models  classify:models,tutorial-local-models
+explain:tutorial-local-models,models  finetune:models,tutorial-local-models  gold:tutorial-classify,tutorial-trust
+llm:llm,workflows  validate:tutorial-trust,tutorial-classify  ppi:tutorial-trust  dsl:tutorial-trust,workflows
+vectors:tutorial-vectors  similar:tutorial-vectors  compose:tutorial-vectors  analogy:tutorial-vectors
+embedreg:tutorial-vectors  network:tutorial-discourse  blockmodel:tutorial-discourse  discourse:tutorial-discourse
+plot:tutorial-counting,tutorial-topics  map:tutorial-similar-texts,tutorial-topics  dir:tutorial-words
+describe:tutorial-words  drop:tutorial-words  save:tutorial-your-texts  use:tutorial-your-texts
+""".split())}
+
 TOPICS = [
     ("load", "Load and prepare text", ["webuse", "import", "gleanly", "set", "reshape", "token", "dtm", "export", "language", "spell", "normalize", "exercise"]),
     ("describe", "Describe", ["view", "freq", "kwic", "find", "keyness", "collocations", "stats", "summarize", "coherence"]),
@@ -27,16 +51,18 @@ EXAMPLES = {
     "webuse": ["tx webuse", "tx webuse inaugural, clear"],
     "import": ['!tx import "letters", clear', "!tx set text, id(filename)"],
     "set": [SPEECH, "tx set speech, id(docid)", "tx set"],
-    "exercise": [SPEECH, "tx exercise, type(ctest) generate(test) key(answers) replace", "list answers in 1"],
+    "exercise": [SPEECH, "tx reshape, unit(paragraph) frame(parts) replace",
+                 "frame parts: tx exercise speech in 2, type(ctest) generate(test) key(answers)", "frame parts: list test answers in 2"],
     "gleanly": ["!tx gleanly mastodon, hashtag(stata) server(mastodon.social) clear", "!tx gleanly hackernews, search(stata) limit(300) clear",
                 "!tx gleanly bundestag, latest sittings(2) clear", "!tx gleanly keys"],
     "compose": [SPEECH, "tx token, name(w) stopwords(english) replace", "tx vectors, tokens(w) frame(v) replace",
-                "tx compose american people, vectors(v)", "tx compose american people, vectors(v) method(predication)",
-                "tx compose liberty freedom, vectors(v) asymmetric"],
-    "blockmodel": ["!tx blockmodel from to, k(3) frame(nodes)"],
+                "tx compose american people, vectors(v)", "tx compose american people, vectors(v) method(predication)"],
+    "blockmodel": ["tx webuse statements, clear", "tx discourse, actor(actor) concept(claim) agree(agrees) frame(ties) replace",
+                   "frame ties: tx blockmodel from to, k(3) frame(nodes) undirected replace"],
     "nubbi": ["!tx nubbi, dtm(m) entities(country other) k(10) frame(countries) pairs(relations)"],
     "geocode": ["!tx geocode name, gazetteer(cities15000.txt)", "!tx plot map geo_lon geo_lat if geo_n > 0, label(name)"],
-    "normalize": ["tx webuse messages, clear", "tx normalize message, generate(clean) replace"],
+    "normalize": ["clear", "set obs 2", 'generate str80 text = cond(_n == 1, "sooooo good :) #win", "OMG that was bad :( lol")',
+                  "tx normalize text, generate(clean) replace", "list text clean"],
     "reshape": [SPEECH, "tx reshape, unit(sentence) frame(s) replace", "frame s: describe"],
     "token": [SPEECH, "tx token, name(words) stopwords(english) stem replace"],
     "dtm": [SPEECH, "tx dtm, name(m) stopwords(english) numbers(drop) stem replace", "tx dtm, name(rare) mindocfreq(5) maxdocprop(.8) replace"],
@@ -49,7 +75,8 @@ EXAMPLES = {
     "find": [SPEECH, 'tx find "freedom" "liberty", generate(f)', 'tx find "nuclear *", frame(m) replace', "frame m: list docid match in 1/8"],
     "view": ["tx webuse inaugural, clear", "tx view speech, show(year president)"],
     "kwic": WORDS + ['tx kwic "freedom", tokens(w) n(10)'],
-    "keyness": MATRIX + ['tx keyness, dtm(m) by(party) target("Democratic") reference("Republican")'],
+    "keyness": MATRIX + ['tx keyness, dtm(m) by(party) target("Democratic") reference("Republican") frame(k) replace',
+                          "tx plot keyness, frame(k)", "tx token, name(w) replace", 'tx kwic "democracy", tokens(w) n(5)'],
     "collocations": WORDS + ["tx collocations, tokens(w) mincount(20) top(15)"],
     "stats": [SPEECH, "tx stats, words sentences flesch replace", "list president year tx_words tx_sentences tx_flesch in -5/l"],
     "summarize": [SPEECH, "tx summarize, sentences(2) generate(short) replace", "list president year short in -2/l"],
@@ -64,14 +91,15 @@ EXAMPLES = {
     "dup": ["tx webuse comments, clear", "tx dup, generate(copy) threshold(.7) replace", "list copy comment, sepby(copy)"],
     "annotate": [SPEECH, "!tx token, name(w) nolower punct replace", "!tx annotate, tokens(w) tagger(english) frame(ann) replace",
                  "!frame ann: tabulate tag",
-                 "!tx annotate, tokens(w) tagger(english) nounphrases(np) replace", "!frame np: contract phrase, sort",
+                 "!tx annotate, tokens(w) tagger(english) nounphrases(np) replace", "!frame np: contract phrase", "!frame np: gsort -_freq",
+                 "!frame np: list in 1/10",
                  "!tx annotate, tokens(w) parse frame(dep) replace", "!frame dep: list position token head relation in 1/12",
                  "!tx annotate, tokens(w) entities(who) replace", "!frame who: contract name kind, freq(n)", "!frame who: gsort -n"],
     "tagger": ["!tx tagger train using en_ewt-ud-train.conllu, saving(ewt.txtagger)", "!tx tagger test using en_ewt-ud-test.conllu, tagger(ewt.txtagger)"],
     "assoc": ["tx webuse residents, clear", "tx dtm, name(m) stopwords(english) replace",
               "tx assoc, dtm(m) support(.05) confidence(.6) frame(rules) replace", "frame rules: list in 1/10"],
     "lda": MATRIX + ["tx lda, dtm(m) k(6) frame(words) replace", "frame words: list if rank <= 5, sepby(topic)",
-            "!tx lda, dtm(m) seeds(themes.csv) residual(3) replace"],
+            "!tx lda, dtm(m) seedwords(themes.csv) residual(3) replace"],
     "stm": MATRIX + ["tx stm, dtm(m) k(5) prevalence(c.year) name(s) frame(words) replace", "frame words: list if rank <= 5, sepby(topic)"],
     "effect": MATRIX + ["tx stm, dtm(m) k(5) prevalence(c.year) name(s) replace", "tx effect c.year, model(s)"],
     "searchk": MATRIX + ["tx searchk, dtm(m) k(3 5 7) frame(fits) replace", "tx plot searchk, frame(fits)"],
@@ -98,7 +126,7 @@ EXAMPLES = {
     "classify": ["!tx classify, model(sst2) generate(s_)",
                  '!tx classify, model(zeroshot) generate(z_) categories("the economy" "war and peace")'],
     "vectors": VECTORS + ["tx similar freedom, vectors(v) top(8)"],
-    "similar": VECTORS + ["tx similar government, vectors(v) top(8)", "tx similar peace - war, vectors(v)"],
+    "similar": VECTORS + ["tx similar government, vectors(v) top(8) mincount(50)", "tx similar peace - war, vectors(v) mincount(50)"],
     "strdist": [SPEECH, "tx strdist president party, method(lv) generate(d)",
                "tx strdist president, to(Washingten) generate(s) similarity", "list president d s in 1/5"],
     "reuse": [SPEECH, "tx token, name(t) replace", "tx reuse, tokens(t) frame(same) minimum(10) replace",

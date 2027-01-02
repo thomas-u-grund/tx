@@ -1,6 +1,6 @@
 . * the same with two other seeds
 . forvalues s = 2/3 {
-  2.     quietly tx lda, dtm(u) seeds(words.txt) residual(4) generate(z) seed(`s') replace
+  2.     quietly tx lda, dtm(u) seedwords(words.txt) residual(4) generate(z) seed(`s') replace
   3.     table period, statistic(mean z1 z2 z3) nformat(%5.3f)
   4.     drop z1-z7
   5. }

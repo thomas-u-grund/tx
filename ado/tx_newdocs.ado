@@ -31,6 +31,9 @@ program define tx_newdocs, rclass
     local known = `r(known)'
     local perplexity = `r(perplexity)'
     forvalues j = 1/`k' {
+        // with replace, documents outside if and in keep what the variable held
+        capture confirm numeric variable `generate'`j', exact
+        if !_rc quietly replace `t`j'' = `generate'`j' if !`touse'
         _tx_dropvar `generate'`j'
         rename `t`j'' `generate'`j'
         label variable `generate'`j' "topic `j' (from model `model')"

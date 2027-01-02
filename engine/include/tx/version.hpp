@@ -5,7 +5,7 @@
 namespace tx {
 
 // Raise when the request or result layout between ado files and plugin changes.
-constexpr int kProtocol = 16;
+constexpr int kProtocol = 17;
 constexpr const char* kVersion = "0.9.0";
 
 std::string platform();

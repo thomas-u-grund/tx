@@ -5,7 +5,7 @@
 program define _tx_core, rclass
     version 17.0
     syntax [varlist(default=none)] [if] [in], Request(string) [ARGS(string asis)]
-    local expected 16
+    local expected 17
 
     capture findfile txcore.plugin
     if _rc {

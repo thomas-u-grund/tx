@@ -23,6 +23,7 @@ f ado/_tx_frame.ado
 f ado/_tx_labels.ado
 f ado/_tx_matrix.ado
 f ado/_tx_source.ado
+f ado/_tx_subset.ado
 f ado/_tx_table.ado
 f ado/tx_describe.ado
 f ado/tx_annotate.ado

@@ -31,7 +31,7 @@ text variable: speech
 . tx dtm, name(u) stopwords(english) numbers(drop) mindocfreq(5)
 dtm u: 5451 documents, 2629 terms,  99.6% empty cells (from speech)
 
-. tx lda, dtm(u) seeds(words.txt) residual(4) generate(d) frame(st) seed(1)
+. tx lda, dtm(u) seedwords(words.txt) residual(4) generate(d) frame(st) seed(1)
 documents: 5420   words: 2629   iterations: 1000   (from speech)
 
   topic  share  words

@@ -54,7 +54,7 @@ BEGIN
   TEXT tx_1_8 20 225 245 ., label("New variable: fitted outcome")
   EDIT ed_1_8 270 222 310 ., option(fitted)
   TEXT tx_1_9 20 251 245 ., label("Seed word file (seeded)")
-  FILE fi_1_9 270 248 310 ., label("Browse...") option(seeds)
+  FILE fi_1_9 270 248 310 ., label("Browse...") option(seedwords)
   TEXT tx_1_10 20 277 245 ., label("Extra topics without seeds")
   EDIT ed_1_10 270 274 310 ., option(residual)
   TEXT tx_1_11 20 303 245 ., label("Covariates of topic use")

@@ -62,7 +62,7 @@ program define tx_rtm, rclass
         label variable `generate'`j' `"topic `j': `words`j''"'
     }
     display as text "documents: " as result `n' as text "   words: " as result `terms' as text "   links: " as result `nlinks'
-    if `dropped' display as text "(" as result `dropped' as text " links name a document that is not used)"
+    if `dropped' display as text "(" as result `dropped' as text " links left out: a document not used, or linked to itself)"
     display as text _newline "  topic   link weight  words"
     forvalues j = 1/`k' {
         display as result %7.0f `j' %14.3f `weight'[`j', 1] `"  `words`j''"'

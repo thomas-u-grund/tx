@@ -1,4 +1,4 @@
-* tx train, seeds(): classes from a few words each
+* tx train, seedwords(): classes from a few words each
 args repo
 clear all
 set more off
@@ -20,7 +20,7 @@ tx dtm, name(m)
 file open h using seeds.csv, write replace
 file write h "France,paris" _n "France,seine" _n "Germany,berlin" _n "Spain,madrid" _n
 file close h
-tx train, seeds(seeds.csv) dtm(m) name(s) frame(w)
+tx train, seedwords(seeds.csv) dtm(m) name(s) frame(w)
 assert r(N_classes) == 2 & r(N_seeded) == 4
 assert r(N_terms) == 16
 frame w: assert _N == 32
@@ -28,11 +28,11 @@ tx predict where, model(s) dtm(m) probability(p)
 assert where == "France" if inlist(_n, 1, 2, 5)
 assert where == "Germany" if inlist(_n, 3, 4, 6)
 assert where == "" in 7
-tx train, seeds(geography) dtm(m) name(g) replace
+tx train, seedwords(geography) dtm(m) name(g) replace
 tx predict code, model(g) dtm(m)
 assert code == "FR" in 1
 assert code == "DE" in 3
-capture tx train, seeds(seeds.csv) dtm(m) name(s) method(nb) replace
+capture tx train, seedwords(seeds.csv) dtm(m) name(s) method(nb) replace
 assert _rc == 198
 capture tx train, dtm(m) name(s) replace
 assert _rc == 100

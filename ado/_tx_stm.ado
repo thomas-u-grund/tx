@@ -6,9 +6,10 @@ program define _tx_stm, rclass
     * the command as typed, from tx lda or tx stm, for the record of a saved model
     mata: st_local("cmdline", st_global("TX_P_TYPED"))
     macro drop TX_P_TYPED
-    syntax [if] [in], DTM(name) [K(integer 0) SEEDS(string) RESIDual(integer 0) SEEDWeight(real -9) PREValence(varlist fv numeric) GENerate(name) FRAME(name) ///
+    syntax [if] [in], DTM(name) [K(integer 0) SEEDWords(string) RESIDual(integer 0) SEEDWeight(real -9) PREValence(varlist fv numeric) GENerate(name) FRAME(name) ///
         NAME(name) TOP(integer 10) MAXITer(integer 0) TOLerance(real 0) HELDout SEED(integer 1) REPLACE ALpha(real 0) ///
         METHod(string) BURNin(integer -9) ETA(real -1) NOOPTimize RESPonse(varname numeric) FITted(name) STABility(integer 0) CONTent(varname) KAPpa(string) GAMMAPrior(string) SIGMAprior(real 0) INIT(string) SEQuence(varname) GAMMA(real 0.5) TIME(varname numeric) STATEs(integer 0)]
+    local seeds : copy local seedwords
     * -9: not given. eta() is -1 when not given, filled in below
     local burned = `burnin' != -9
     local etagiven = `eta' != -1
@@ -22,7 +23,7 @@ program define _tx_stm, rclass
             exit 198
         }
         if "`time'" != "" & (`"`seeds'"' == "" | "`method'" != "keyword" | `states' < 2) {
-            display as error "time() needs seeds(), method(keyword) and states() of 2 or more"
+            display as error "time() needs seedwords(), method(keyword) and states() of 2 or more"
             exit 198
         }
         if `gamma' < 0 | `gamma' > 1 {
@@ -66,17 +67,17 @@ program define _tx_stm, rclass
     local guide
     if `"`seeds'"' != "" {
         if "`mode'" != "lda" {
-            display as error "seeds() belongs to tx lda"
+            display as error "seedwords() belongs to tx lda"
             exit 198
         }
         confirm file `"`seeds'"'
         local guide = cond("`method'" == "", "seeded", "`method'")
         if !inlist("`guide'", "seeded", "keyword") {
-            display as error "with seeds(), method() is seeded or keyword"
+            display as error "with seedwords(), method() is seeded or keyword"
             exit 198
         }
         if `k' | "`response'" != "" | `stability' | `residual' < 0 | `seedweight' <= 0 {
-            display as error "with seeds(), leave out k(), response() and stability(); residual() is 0 or more, seedweight() positive"
+            display as error "with seedwords(), leave out k(), response() and stability(); residual() is 0 or more, seedweight() positive"
             exit 198
         }
         _tx_core, request(categories) args(`"`seeds'"')
@@ -88,7 +89,7 @@ program define _tx_stm, rclass
         local method gibbs
     }
     else if `residual' | "`method'" == "seeded" | "`method'" == "keyword" {
-        display as error "residual() and method(seeded) or method(keyword) need seeds()"
+        display as error "residual() and method(seeded) or method(keyword) need seedwords()"
         exit 198
     }
     if "`method'" == "biterm" {
@@ -122,8 +123,12 @@ program define _tx_stm, rclass
         display as error "eta() and burnin() need sampling: tx lda with method(gibbs); they do nothing with method(vem)"
         exit 198
     }
+    if `gibbs' & `tolerance' {
+        display as error "tolerance() belongs to method(vem); sampling runs for maxiter() iterations"
+        exit 198
+    }
     if `weighted' & `"`seeds'"' == "" {
-        display as error "seedweight() needs seeds()"
+        display as error "seedweight() needs seedwords()"
         exit 198
     }
     if "`mode'" == "stm" & (`gibbs' | "`response'`fitted'" != "" | `stability' | "`nooptimize'" != "") {
@@ -383,6 +388,16 @@ program define _tx_stm, rclass
         local name : word `j' of `seednames'
         if "`name'" == "" local name `j'
         label variable `generate'`j' `"topic `name': `words`j''"'
+    }
+
+    // a model with more topics, fitted before, leaves variables that would pass for topics of this one
+    if "`replace'" != "" {
+        forvalues j = `=`k' + 1'/500 {
+            capture confirm variable `generate'`j', exact
+            if _rc continue, break
+            if substr("`: variable label `generate'`j''", 1, 6) != "topic " continue, break
+            _tx_dropvar `generate'`j'
+        }
     }
 
     // how the topics' proportions go together across documents

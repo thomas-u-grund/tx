@@ -54,7 +54,7 @@ merge 1:1 id using coded, keepusing(hand) nogenerate</pre>
 
 <h2 id="methods">Methods and tuning: <code>tx train</code></h2>
 <p>There are six methods: naive Bayes (<code>nb</code>), logistic regression (<code>logit</code>, with <code>alpha()</code> for elastic net and lasso), a linear support vector machine (<code>svm</code>), a random forest (<code>forest</code>), boosted trees (<code>boost</code>) and nearest neighbours (<code>knn</code>). Give several values of a setting and <code>cv()</code> picks one.</p>
-<p>No time to code by hand? <code>tx train, seeds(mywords.csv)</code> learns from a few words per class, and <code>seeds(geography)</code> tells which country a text is about.</p>
+<p>No time to code by hand? <code>tx train, seedwords(mywords.csv)</code> learns from a few words per class, and <code>seedwords(geography)</code> tells which country a text is about.</p>
 <p>The comparison below uses the same kind of messages; this time we pretend to have read the first 300, and <code>cv(10)</code> splits them into ten parts.</p>
 {{log:learn-load}}
 {{log:learn-train}}

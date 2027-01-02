@@ -104,7 +104,12 @@ program define tx_view, rclass
     display as result `n' as text " documents in " as result `"`using'"'
     display as text "(the page holds the texts and works without the internet; notes and codes stay in the browser until you press " ///
         as result "Export codes" as text ")"
-    if "`temporary'" == "" display as text "after exporting: " as result `"tx gold import using "`stem'.csv", frame(coded)"'
+    // the page puts the name of the coder into the name of the file it saves
+    local who = ustrregexra(`"`coder'"', "[^A-Za-z0-9_-]", "")
+    local saves "`stem'"
+    if "`who'" != "" local saves "`stem'_`who'"
+    if "`temporary'" == "" display as text "after exporting (the file is where your browser puts downloads): " ///
+        as result `"tx gold import using "`saves'.csv", frame(coded)"'
     else display as text "name a file with " as result "using" as text " to keep the page"
     if "`noopen'" == "" & "`c(mode)'" != "batch" {
         mata: st_local("full", pathisabs(st_local("using")) ? st_local("using") : pathjoin(pwd(), st_local("using")))

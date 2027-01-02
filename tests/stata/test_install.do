@@ -14,7 +14,7 @@ which tx
 tx version
 return list
 assert "`r(version)'" == "0.9.0"
-assert r(protocol) == 16
+assert r(protocol) == 17
 assert r(threads) >= 1
 
 * a second call reuses the loaded plugin

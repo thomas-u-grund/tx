@@ -107,12 +107,14 @@ program define tx_dictlearn, rclass
     local kind = cond("`logit'" != "", "logit", "linear")
     frame `wide' {
         local chosen = cond("`selection'" == "", "selection(cv)", "`selection'")
-        capture noisily quietly lasso `kind' `y' txw1-txw`p', `chosen' rseed(`seed')
+        capture quietly lasso `kind' `y' txw1-txw`p', `chosen' rseed(`seed')
         * cross-validation finds no best penalty when the words separate the outcome ever better
         if _rc == 430 & "`selection'" == "" {
             display as text "(using selection(plugin) instead)"
             capture noisily quietly lasso `kind' `y' txw1-txw`p', selection(plugin) rseed(`seed')
         }
+        // any other failure: run again so that lasso says why
+        else if _rc quietly lasso `kind' `y' txw1-txw`p', `chosen' rseed(`seed')
         if _rc exit _rc
         local n = e(N)
         tempname b

@@ -4,8 +4,8 @@
 <h2 id="use">What this is good for</h2>
 <p>Once a first topic model works (<a href="tutorial-topics.html">Tutorial {{tut:topics}}</a>), you may want to name the topics yourself, use the order of sentences or time, ask whether topics would come back, how groups word them, or what to do with new documents.</p>
 
-<h2 id="seeded">Topics you name yourself: <code>seeds()</code></h2>
-<p>Often you know which themes you are after. List a few words for each in a file, one line per word, and <code>tx lda</code> builds one topic around each list: <code>seeds()</code> gives those words extra weight in their topic. <code>residual()</code> adds topics without seed words, so that everything else has somewhere to go.</p>
+<h2 id="seeded">Topics you name yourself: <code>seedwords()</code></h2>
+<p>Often you know which themes you are after. List a few words for each in a file, one line per word, and <code>tx lda</code> builds one topic around each list: <code>seedwords()</code> gives those words extra weight in their topic. <code>residual()</code> adds topics without seed words, so that everything else has somewhere to go.</p>
 <pre class="plain">category,term
 war,war
 war,army
@@ -13,7 +13,7 @@ war,enemy*
 economy,tax*
 economy,trade
 economy,debt</pre>
-<pre class="plain">tx lda, dtm(m) seeds(themes.csv) residual(3)</pre>
+<pre class="plain">tx lda, dtm(m) seedwords(themes.csv) residual(3)</pre>
 <p>The topics come in the order of your file and carry its names. There are two methods. <code>method(seeded)</code>, the default, is seeded LDA. <code>method(keyword)</code> is the keyword-assisted model of Eshima, Imai and Sasaki, which also reports in <code>r(keyword_share)</code> how much of each topic came from the words you listed. It follows the R package <code>keyATM</code>.</p>
 <p><b>Check guided topics.</b> A seed word does not make a topic about that word. <code>tx lda</code> warns when none of the seed words of a topic is among its ten most probable words, and when one topic takes most of the text. No warning is not proof: try other seeds too. On small collections whose topics share many words, the keyword method can fail, and <code>keyATM</code> fails there as well.</p>
 <p>The example uses sentences as the unit, with four residual topics:</p>
@@ -34,8 +34,8 @@ economy,debt</pre>
 <h2 id="breaks">Break points and covariates of guided topics</h2>
 <p>With <code>method(keyword)</code>, <code>time()</code> and <code>states()</code> are meant to find when the mix of topics changed, the break points, by themselves. We do not show it: on these speeches neither gives reliable topics (the seed words of some topics are not among their top words, or one topic swallows the rest, and other seeds give other topics), so the periods could not be read as periods of those topics. <code>tx</code> warns in both cases. <code>prevalence()</code> lets covariates of a document shift how much it uses each topic, with either method, and <code>r(prevalence)</code> holds the coefficients. There, a coefficient acts on the model's prior for one topic, and a topic's share depends on all the priors together, so the sign of a coefficient does not tell you whether the share goes up or down.</p>
 
-<pre class="plain">tx lda, dtm(m) seeds(themes.txt) method(keyword) prevalence(year) replace
-tx lda, dtm(m) seeds(themes.txt) method(keyword) time(year) states(3)</pre>
+<pre class="plain">tx lda, dtm(m) seedwords(themes.txt) method(keyword) prevalence(year) replace
+tx lda, dtm(m) seedwords(themes.txt) method(keyword) time(year) states(3)</pre>
 
 <h2 id="sequence">Sentences that follow each other: <code>sequence()</code></h2>
 <p>Cut the speeches into sentences. A sentence then leans towards the topics of the one before it in the same speech.</p>

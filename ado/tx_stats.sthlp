@@ -2,6 +2,8 @@
 {* *! version 0.9.0  31dec2026}{...}
 {helpb txtopical##describe:[TX-4.2] Describe}
 
+{pstd}{* txweb}On the web: {browse "https://txcommands.org/reference/stats.html":this command}. Worked examples with results: {browse "https://txcommands.org/tutorial-counting.html":Tutorial 8, Describe, count and compare}; {browse "https://txcommands.org/tutorial-your-texts.html":Tutorial 2, Bring in your own texts}.{p_end}
+
 {title:Title}
 
 {p 4 8 2}{cmd:tx stats} {hline 2} Length, diversity and readability of each document
@@ -17,28 +19,46 @@
 {title:Description}
 
 {pstd}
-Adds one variable per statistic; the default is {it:words sentences flesch} with prefix {cmd:tx_}. {it:fk} is the
-Flesch-Kincaid grade level, {it:ttr} the ratio of different words to words, and {opt mattr(#)} its average over a
-moving window of # words. Words are words and numbers. Syllables follow the CMU Pronouncing
-Dictionary (first pronunciation), and a spelling rule for words that are not in it. A document without words
-has missing values.
+{cmd:tx stats} answers the question: how long is each text, how varied are its words, and how hard is it to read? It adds
+one variable per statistic to your data; the default is {it:words sentences flesch}, with prefix {cmd:tx_}. Words are
+words and numbers. A document without words has missing values.
+
+{title:When to use it}
 
 {pstd}
-Syllables and all readability formulas were made for English (a few, noted below, for German). For other languages in Latin
-letters their values are computed but do not mean what they mean for English. For a document mostly in another script
-(Cyrillic, Greek, Arabic, Chinese and so on) they are missing. Chinese and Japanese are not cut into words, so their word
-counts and measures of vocabulary mean little either.
+Use it early, to describe your documents and to find unusually short or long ones, and whenever length or difficulty is a
+variable in your analysis. It says nothing about what a text is about; for that see {helpb tx_freq:tx freq} or
+{helpb tx_dict:tx dict}.
+
+{title:Options}
 
 {pstd}
-Further measures of reading difficulty: {opt fog}, {opt smog}, {opt ari} (automated readability index),
-{opt cole:man} (Coleman-Liau), {opt lix}, {opt rix} and {opt for:cast}. A long word has more than 6 letters and a
-polysyllable 3 or more syllables.
+{it:textvar} is the text to measure; without it, the text declared with {helpb tx_set:tx set}. The data must be tx set.
+Name as many statistics as you like; if you name any, only those are made.
 
-{pstd}
-Further measures of vocabulary: {opt cttr}, {opt her:dan} (C), {opt gui:raud} (R), {opt maas}, {opt yule:k} (K),
-{opt sim:pson} (D), {opt hap:ax} (words used once), {opt ent:ropy} (bits), {opt mtld} and {opt hdd}. {it:hdd} draws
-42 words and is missing for shorter documents. Most of these depend on the length of the document; MATTR, MTLD and
-HD-D are meant to depend on it less.
+{phang}{opt words}, {opt sentences}, {opt syllables} count words, sentences and syllables.{p_end}
+{phang}{opt flesch} is Flesch reading ease: higher means easier. {opt fk} is the Flesch-Kincaid grade level: higher means
+harder.{p_end}
+{phang}{opt ttr} is the type-token ratio, the number of different words divided by the number of words.{p_end}
+{phang}{opt mattr(#)} is that ratio averaged over a moving window of # words; 50 is a common choice.{p_end}
+{phang}{opt msttr(#)} is the mean type-token ratio of consecutive segments of # words. If you give both {opt mattr()} and
+{opt msttr()}, use the same number.{p_end}
+{phang}{opt fog}, {opt smog}, {opt ari} (automated readability index), {opt cole:man} (Coleman-Liau), {opt lix},
+{opt rix} and {opt for:cast} are further measures of reading difficulty. A long word has more than 6 letters and a
+polysyllable 3 or more syllables.{p_end}
+{phang}{opt cttr}, {opt her:dan} (C), {opt gui:raud} (R), {opt maas}, {opt yule:k} (K), {opt sim:pson} (D), {opt hap:ax}
+(words used once), {opt ent:ropy} (bits), {opt mtld} and {opt hdd} are further measures of vocabulary. {it:hdd} draws 42
+words and is missing for shorter documents.{p_end}
+{phang}{opt meas:ures(names)} takes further measures by name; see below.{p_end}
+{phang}{opt fam:iliar(filename)} is a file of words that readers are taken to know, separated by spaces or lines. The
+Dale-Chall and Spache formulas need it and count the words that are not on it. Their authors' word lists are not part of
+{cmd:tx}; use the one you have the right to use.{p_end}
+{phang}{opt tok:ens(tokens)} counts the words and sentences of stored tokens instead of splitting the text anew. The
+tokens must be made without {opt punct}, {opt stem}, {opt lemma}, {opt stopwords()}, {opt ngrams()} and options that
+drop, join or change words.{p_end}
+{phang}{opt gen:erate(prefix)} is the start of the new variable names; default {cmd:tx_}.{p_end}
+{phang}{opt replace} overwrites variables of those names. Documents left out by {it:if} or {it:in} then have missing
+values.{p_end}
 
 {title:More measures: measures()}
 
@@ -61,10 +81,41 @@ HD-D are meant to depend on it less.
 {p2col:{cmd:spache spacheold}}Spache; need {opt familiar()}{p_end}
 {p2colreset}{...}
 
+{title:How to read the output}
+
 {pstd}
-{opt familiar(filename)} is a file of words that readers are taken to know, separated by spaces or lines. The Dale-Chall
-and Spache formulas count the words that are not on it. Their authors' word lists are not part of {cmd:tx}; use the one
-you have the right to use. {opt msttr(#)} is the mean type-token ratio of consecutive segments of # words.
+Stata reports the number of documents and the mean of each new variable. Flesch reading ease is usually between 0 and
+100, though it can fall outside; the Flesch-Kincaid grade and most other grade measures stand for years of school.
+
+{title:A worked example}
+
+{pstd}
+The commands under {it:Examples} below measure the 60 inaugural addresses. On average they have 2,343 words in 91
+sentences, with a reading ease of 43.8. The last five are much easier than that: between 54 (Obama, 2013) and 74
+(Biden, 2021). Biden used 227 short sentences for 2,372 words, Obama in 2009 only 112 for 2,390. In these speeches the
+reading ease rises strongly with the year. The first addresses have very long sentences: Washington in 1789 used 1,430
+words in 24 sentences and scores 4.7.
+
+{title:What commonly goes wrong}
+
+{phang}{bf:Vocabulary measures compared across lengths.} Longer texts repeat more words, so {it:ttr} falls with length.
+Most measures of vocabulary depend on length; {it:mattr}, {it:mtld} and {it:hdd} are meant to depend on it less.{p_end}
+{phang}{bf:Formulas used outside English.} Syllables and all readability formulas were made for English (a few, noted
+above, for German). For other languages in Latin letters their values are computed but do not mean what they mean for
+English. For a document mostly in another script (Cyrillic, Greek, Arabic, Chinese and so on) they are missing.{p_end}
+{phang}{bf:Chinese and Japanese.} They are not cut into words, so their word counts and measures of vocabulary mean
+little.{p_end}
+{phang}{bf:Readability taken as quality.} The formulas count sentence and word length. They do not know whether a text
+is clear.{p_end}
+{phang}{bf:Messy texts.} Lists, headings and missing full stops change the sentence count and so the scores. Look at very
+high and very low values.{p_end}
+
+{title:Technical details}
+
+{pstd}
+Flesch is 206.835 - 1.015 (words / sentences) - 84.6 (syllables / words); Flesch-Kincaid is 0.39 (words / sentences) +
+11.8 (syllables / words) - 15.59. Syllables follow the CMU Pronouncing Dictionary (first pronunciation), and a spelling
+rule for words that are not in it; a number counts as one syllable.
 
 {pstd}
 The results agree closely with {cmd:textstat_readability()} and {cmd:textstat_lexdiv()} of the R package

@@ -3,6 +3,14 @@
 ## [0.9.0] - 2026-12-31
 A beta: syntax and results may still change. (Test copies before this date called themselves 1.0.0.) The Stata tests pass on macOS. Before `tx view` was added they also passed on Windows; on Linux the installation and first steps were checked, and the full tests last passed there on the version of 28 December. `tx view` has been tried on macOS only.
 
+Since 2 January 2027 (commands that used the old forms need changing):
+
+- Changed: `seeds()` of `tx lda` and `tx train` is now `seedwords()`, as in `tx dictlearn`.
+- Changed: options that did nothing are now errors: `q()` and `p()` of `tx strdist`, `sentences()`, `threshold()` and `damping()` with `tx summarize, keywords`, `lambda()`, `activate()` and `k()` of `tx compose`, `gap()` of `tx exercise` without cloze, `top()` of `tx sim` without `frame()`, and `tolerance()` with sampling.
+- New: `if` and `in` in `tx collocations`, `spell`, `assoc`, `network`, `vectors`, `export` and `annotate`.
+- Fixed: `tx permtest` compared topics of different fits by their number only; they are now matched.
+- Fixed: one very long word no longer makes large result tables take gigabytes, and `tx exercise` no longer takes hours on a long run of full stops.
+
 - New: `tx view` opens the texts in the browser, marks search words, dictionary categories, sentiment, names, keyness and topics, and lets you code passages by hand; codes come back with `tx gold import`, and the page exports REFI-QDA projects (`.qdpx`) for MAXQDA, NVivo and ATLAS.ti.
 - New: install from `https://txcommands.org/net/`.
 - New: `tx llm` and PDF import (package `txpdf`) are built for Windows too (`txpdf.pkg` installs `txpdfium.dll` there).

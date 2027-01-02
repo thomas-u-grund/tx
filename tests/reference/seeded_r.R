@@ -1,4 +1,4 @@
-# tx lda with seeds() against seededlda and keyATM. The samplers draw differently, so the topics are compared, not the digits.
+# tx lda with seedwords() against seededlda and keyATM. The samplers draw differently, so the topics are compared, not the digits.
 # Run: Rscript seeded_r.R repo stata workdir
 suppressMessages({library(quanteda); library(seededlda); library(keyATM)})
 args <- commandArgs(TRUE); repo <- args[1]; stata <- args[2]; work <- args[3]
@@ -17,8 +17,8 @@ write.csv(data.frame(key = 1:D, text = text), "data.csv", row.names = FALSE)
 seeds <- setNames(lapply(groups, function(g) paste0(g, c("a", "b"))), groups)
 writeLines(unlist(lapply(groups, function(g) paste0(g, ",", seeds[[g]]))), "seeds.csv")
 run(c("import delimited using data.csv, clear varnames(1)", "tx set text, id(key)", "tx dtm, name(m)",
-  "tx lda, dtm(m) seeds(seeds.csv) method(seeded) generate(s) seed(1)",
-  "tx lda, dtm(m) seeds(seeds.csv) method(keyword) generate(k) seed(1) maxiter(1500)",
+  "tx lda, dtm(m) seedwords(seeds.csv) method(seeded) generate(s) seed(1)",
+  "tx lda, dtm(m) seedwords(seeds.csv) method(keyword) generate(k) seed(1) maxiter(1500)",
   "format s* k* %20.12g", "export delimited using out.csv, replace datafmt"))
 out <- read.csv("out.csv")
 m <- dfm(tokens(text))

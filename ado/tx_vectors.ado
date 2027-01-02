@@ -4,7 +4,7 @@
 *       maxiter(#) negative(#) rate(#) sample(#) docvectors(stub) map seed(#) replace]
 program define tx_vectors, rclass
     version 17.0
-    syntax, TOKens(name) FRAME(name) [DIM(integer 100) Window(integer -1) MINCount(integer -1) MAP SEED(integer 1) REPLACE ///
+    syntax [if] [in], TOKens(name) FRAME(name) [DIM(integer 100) Window(integer -1) MINCount(integer -1) MAP SEED(integer 1) REPLACE ///
         METHod(string) MAXITer(integer -1) NEGative(integer 5) RATE(real .05) SAMPle(real .001) ///
         DOCVectors(name)]
     if "`method'" == "" local method ppmi
@@ -39,6 +39,11 @@ program define tx_vectors, rclass
     _tx_frame `frame', `replace'
     _tx_object `tokens', kind(tokens)
     local path `"`r(path)'"'
+    if `"`if'`in'"' != "" {
+        tempfile part
+        _tx_subset `if' `in', path(`"`path'"') saving(`"`part'"')
+        local path `"`part'"'
+    }
     local map = "`map'" != ""
     local data
     local new

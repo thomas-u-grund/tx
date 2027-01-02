@@ -22,7 +22,7 @@ tx reshape, unit(sentence) frame(sent) replace
 frame change sent
 tx set
 tx dtm, name(u) stopwords(english) numbers(drop) mindocfreq(5)
-tx lda, dtm(u) seeds(words.txt) residual(4) generate(d) frame(st) seed(1)
+tx lda, dtm(u) seedwords(words.txt) residual(4) generate(d) frame(st) seed(1)
 frame st: list topic rank prob if rank <= 6 & topic <= 3, noobs sepby(topic)
 *@ periods
 * d1, d2 and d3 are the shares of economy, war and freedom in each sentence
@@ -34,7 +34,7 @@ regress d1 year, vce(cluster docid)
 *@ seeds
 * the same with two other seeds
 forvalues s = 2/3 {
-    quietly tx lda, dtm(u) seeds(words.txt) residual(4) generate(z) seed(`s') replace
+    quietly tx lda, dtm(u) seedwords(words.txt) residual(4) generate(z) seed(`s') replace
     table period, statistic(mean z1 z2 z3) nformat(%5.3f)
     drop z1-z7
 }
@@ -50,7 +50,7 @@ tx reshape, unit(sentence) frame(sent) replace
 frame change sent
 tx set
 tx dtm, name(u) stopwords(english) numbers(drop) mindocfreq(5) replace
-tx lda, dtm(u) seeds(words.txt) residual(4) generate(d) seed(1)
+tx lda, dtm(u) seedwords(words.txt) residual(4) generate(d) seed(1)
 generate period = cond(year < 1865, 1, cond(year < 1933, 2, 3))
 label define period 1 "1789-1861" 2 "1865-1929" 3 "1933-2025", replace
 label values period period

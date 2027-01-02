@@ -2,6 +2,8 @@
 {* *! version 0.9.0  31dec2026}{...}
 {helpb txtopical##objects:[TX-4.9] Stored objects and utilities}
 
+{pstd}{* txweb}On the web: {browse "https://txcommands.org/reference/drop.html":this command}. Worked examples with results: {browse "https://txcommands.org/tutorial-words.html":Tutorial 3, From text to words}.{p_end}
+
 {title:Title}
 
 {p 4 8 2}{cmd:tx drop} {hline 2} Remove stored objects
@@ -13,7 +15,22 @@
 {title:Description}
 
 {pstd}
-Removes the stored objects of these names (tokens, matrices, vectors, models, classifiers) and their records.
+{cmd:tx drop} removes stored objects (tokens, word matrices, document vectors, topic models, classifiers) and their
+records. Use it to free space or to start again. Your dataset and your frames are not touched. To keep an object for
+later, save it first with {helpb tx_save:tx save}.
+
+{title:Options}
+
+{phang}{it:name} one or more names of objects. If a name stands for objects of several kinds, all of them are removed.
+All names are checked before anything is erased: if one is not found, nothing is removed.{p_end}
+
+{phang}{cmd:_all} removes every stored object.{p_end}
+
+{title:A worked example}
+
+{pstd}
+The commands under {it:Examples} build a word matrix {cmd:m} and drop it. {helpb tx_dir:tx dir} then no longer lists it.
+Nothing is printed, and there is no way to undo it; build the object again with the command that made it.
 
 
 {title:Examples}

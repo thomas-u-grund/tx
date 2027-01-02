@@ -6,13 +6,23 @@
 program define tx_strdist, rclass
     version 17.0
     syntax varlist(string min=1 max=2) [if] [in], GENerate(name) [METHod(string) TO(string) FRAME(name) MATCH(name) ///
-        Q(integer 2) P(real .1) SIMilarity LOWer IDvar(name) REPLACE]
+        Q(integer -9) P(real -9) SIMilarity LOWer IDvar(name) REPLACE]
     if "`method'" == "" local method jw
     local methods lv osa dl hamming lcs qgram cosine jaccard jw soundex
     if !`: list method in methods' {
         display as error "method() is one of `methods'"
         exit 198
     }
+    if `q' != -9 & !inlist("`method'", "qgram", "cosine", "jaccard") {
+        display as error "q() goes with method(qgram), cosine and jaccard"
+        exit 198
+    }
+    if `p' != -9 & "`method'" != "jw" {
+        display as error "p() goes with method(jw)"
+        exit 198
+    }
+    if `q' == -9 local q 2
+    if `p' == -9 local p .1
     if `q' < 1 | `p' < 0 | `p' > .25 {
         display as error "q() must be at least 1 and p() between 0 and 0.25"
         exit 198

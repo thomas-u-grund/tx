@@ -36,6 +36,12 @@ if _rc local failed `failed' assoc
 frame reset
 capture tx drop _all
 clear all
+capture noisily tx webuse statements, clear
+if _rc local failed `failed' blockmodel
+capture noisily tx discourse, actor(actor) concept(claim) agree(agrees) frame(ties) replace
+if _rc local failed `failed' blockmodel
+capture noisily frame ties: tx blockmodel from to, k(3) frame(nodes) undirected replace
+if _rc local failed `failed' blockmodel
 
 * ca
 frame reset
@@ -94,8 +100,6 @@ if _rc local failed `failed' compose
 capture noisily tx compose american people, vectors(v)
 if _rc local failed `failed' compose
 capture noisily tx compose american people, vectors(v) method(predication)
-if _rc local failed `failed' compose
-capture noisily tx compose liberty freedom, vectors(v) asymmetric
 if _rc local failed `failed' compose
 
 * describe
@@ -240,9 +244,11 @@ capture tx drop _all
 clear all
 capture noisily tx webuse inaugural, clear
 if _rc local failed `failed' exercise
-capture noisily tx exercise, type(ctest) generate(test) key(answers) replace
+capture noisily tx reshape, unit(paragraph) frame(parts) replace
 if _rc local failed `failed' exercise
-capture noisily list answers in 1
+capture noisily frame parts: tx exercise speech in 2, type(ctest) generate(test) key(answers)
+if _rc local failed `failed' exercise
+capture noisily frame parts: list test answers in 2
 if _rc local failed `failed' exercise
 
 * explain
@@ -352,7 +358,13 @@ capture noisily tx webuse inaugural, clear
 if _rc local failed `failed' keyness
 capture noisily tx dtm, name(m) stopwords(english) numbers(drop) stem replace
 if _rc local failed `failed' keyness
-capture noisily tx keyness, dtm(m) by(party) target("Democratic") reference("Republican")
+capture noisily tx keyness, dtm(m) by(party) target("Democratic") reference("Republican") frame(k) replace
+if _rc local failed `failed' keyness
+capture noisily tx plot keyness, frame(k)
+if _rc local failed `failed' keyness
+capture noisily tx token, name(w) replace
+if _rc local failed `failed' keyness
+capture noisily tx kwic "democracy", tokens(w) n(5)
 if _rc local failed `failed' keyness
 
 * kwic
@@ -458,9 +470,15 @@ if _rc local failed `failed' newdocs
 frame reset
 capture tx drop _all
 clear all
-capture noisily tx webuse messages, clear
+capture noisily clear
 if _rc local failed `failed' normalize
-capture noisily tx normalize message, generate(clean) replace
+capture noisily set obs 2
+if _rc local failed `failed' normalize
+capture noisily generate str80 text = cond(_n == 1, "sooooo good :) #win", "OMG that was bad :( lol")
+if _rc local failed `failed' normalize
+capture noisily tx normalize text, generate(clean) replace
+if _rc local failed `failed' normalize
+capture noisily list text clean
 if _rc local failed `failed' normalize
 
 * nubbi
@@ -658,9 +676,9 @@ capture noisily tx token, name(w) stopwords(english) replace
 if _rc local failed `failed' similar
 capture noisily tx vectors, tokens(w) frame(v) replace
 if _rc local failed `failed' similar
-capture noisily tx similar government, vectors(v) top(8)
+capture noisily tx similar government, vectors(v) top(8) mincount(50)
 if _rc local failed `failed' similar
-capture noisily tx similar peace - war, vectors(v)
+capture noisily tx similar peace - war, vectors(v) mincount(50)
 if _rc local failed `failed' similar
 
 * spell

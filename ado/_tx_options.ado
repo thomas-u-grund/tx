@@ -6,6 +6,10 @@ program define _tx_options, rclass
         SKIP(numlist integer >=0 <=20) CHARacters(integer 0) MINLength(integer 0) MAXLength(integer 0) ///
         KEEP(string asis) DROP(string asis) PHRases(string asis) SUBstitute(string asis)]
 
+    if `characters' & ("`numbers'" == "drop" | "`urls'" == "drop") {
+        display as error "numbers(drop) and urls(drop) do not go with characters()"
+        exit 198
+    }
     foreach o in numbers urls {
         if "``o''" == "" local `o' keep
         if !inlist("``o''", "keep", "drop") {
@@ -54,7 +58,7 @@ program define _tx_options, rclass
     }
     if `characters' & ("`stem'`lemma'`skip'`punct'" != "" | `"`keep'`drop'`phrases'`substitute'"' != "" | `"`stop'"' != "none" ///
         | "`ngrams'" != "1" | `minlength' | `maxlength') {
-        display as error "characters() makes runs of letters; only nolower, numbers(), urls() and hyphens() go with it"
+        display as error "characters() makes runs of letters; only nolower and hyphens() go with it"
         exit 198
     }
     if "`skip'" != "" & "`ngrams'" == "1" {

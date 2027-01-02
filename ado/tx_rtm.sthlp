@@ -2,6 +2,8 @@
 {* *! version 0.9.0  31dec2026}{...}
 {helpb txtopical##topicmodels:[TX-4.4] Topic models}
 
+{pstd}{* txweb}On the web: {browse "https://txcommands.org/reference/rtm.html":this command}. Worked examples with results: {browse "https://txcommands.org/tutorial-topics-over-time.html":Tutorial 14, More on topic models}.{p_end}
+
 {title:Title}
 
 {p 4 8 2}{cmd:tx rtm} {hline 2} Topics of documents that link to one another
@@ -17,14 +19,76 @@
 {title:Description}
 
 {pstd}
-The relational topic model of Chang and Blei (2009): documents that are linked, by citation, reply or hyperlink, tend to share topics. {opt links()} names a frame with one link per observation: two variables, by default {it:from} and {it:to}, that hold the values of the document identifier. Direction is ignored.
+{cmd:tx rtm} answers the question: what do linked documents have in common? It fits the {it:relational topic model} of
+Chang and Blei (2009): documents that are linked, by citation, reply or hyperlink, tend to share topics. The model learns
+the topics from the words and the links together, and for each topic how much sharing it raises the chance of a link.
+
+{title:When to use it}
 
 {pstd}
-Fitted by Gibbs sampling with the exponential link function; {cmd:r(weight)} says how much two documents sharing a topic raises the probability of a link. {opt alpha()} is 0.1 and {opt eta()} 0.01 by default. {opt negatives()} is the number of pretend pairs without a link that keeps the estimates finite (default: the number of links). {opt suggest()} lists, for each document, the {opt top()} unlinked documents it is likeliest to be linked with; it compares every pair.
+Use it for collections with links between documents, such as articles that cite each other or posts that answer each
+other, when you want topics that account for the links, or want to find documents that are likely to belong together but
+are not linked. Without links, use {helpb tx_lda:tx lda} or {helpb tx_stm:tx stm}. For links between persons or
+organisations named in the text, see {helpb tx_nubbi:tx nubbi}.
+
+{title:Options}
+
+{phang}{opt dtm(matrix)} the word matrix of the documents. Required.{p_end}
+{phang}{opt k(#)} number of topics, 2 to 500 and no more than the documents with words. Required.{p_end}
+{phang}{opt link:s(frame)} a frame with one link per observation. Required.{p_end}
+{phang}{opt from(var)} {opt to(var)} the variables of that frame that hold the document identifiers of the two ends.
+Defaults {cmd:from} and {cmd:to}.{p_end}
+{phang}{opt gen:erate(stub)} topic shares go to {it:stub}1, {it:stub}2, ... Default {cmd:topic}.{p_end}
+{phang}{opt sug:gest(frame)} a new frame listing, for each document, the unlinked documents it is likeliest to be linked
+with. It compares every pair, and takes at most 20,000 documents.{p_end}
+{phang}{opt top(#)} how many suggestions per document. Default 5.{p_end}
+{phang}{opt maxit:er(#)} sweeps of the sampler. Default 1000, at least 10.{p_end}
+{phang}{opt alpha(#)} how evenly a document is spread over topics. Default 0.1.{p_end}
+{phang}{opt eta(#)} prior of the words in a topic. Default 0.01.{p_end}
+{phang}{opt neg:atives(#)} number of pretend pairs without a link that keeps the estimates finite. Default the number of
+links.{p_end}
+{phang}{opt seed(#)} the seed. Default 1. The result depends on it.{p_end}
+{phang}{opt replace} replaces variables and the suggest frame.{p_end}
+
+{title:How to read the output}
+
+{pstd}
+On screen: the documents, words and links used, and for each topic its {it:link weight} and six most probable words. A
+higher weight means that two documents sharing the topic are more likely to be linked; a negative weight, less likely. A
+note counts links that are left out because an end names a document that is not used, or both ends name the same document.
+The variables {cmd:topic1}, ... hold the shares of each document; documents without words are missing.
+
+{pstd}
+The frame of {opt suggest()} has {it:docid}, {it:other}, {it:rank} (1 is the likeliest) and {it:probability}. Read the
+probabilities as a ranking of candidates, not as measured chances.
+
+{title:A worked example}
+
+{pstd}
+The command under {it:Examples} assumes a word matrix {it:m} of your documents and a frame {it:cites} with the variables
+{it:from} and {it:to}, holding the identifiers of citing and cited documents. It fits ten topics and writes the most likely
+missing links to the frame {it:s}.
+
+{title:What commonly goes wrong}
+
+{phang}{bf:The identifiers do not match.} The values of {it:from} and {it:to} must be those of the identifier variable of
+the documents. Check the number of links in the output.{p_end}
+{phang}{bf:Direction is expected.} A link from A to B is the same as from B to A, and repeated links count once.{p_end}
+{phang}{bf:Suggested links are taken as missing links.} They are documents with similar topics. Read them.{p_end}
+{phang}{bf:One seed is trusted.} Fit with several values of {opt seed()}.{p_end}
+
+{title:Technical details}
+
+{pstd}
+Fitted by Gibbs sampling with the exponential link function: the probability of a link between two documents is
+exp(intercept + the sum over topics of the weight times the two documents' shares), at most 1. The intercept and weights are
+the closed-form estimates of the paper, updated during sampling. The shares of a document are (words assigned to the topic +
+alpha) / (words + {it:k} alpha).
 
 {title:Stored results}
 
-{p 4 4 2}{cmd:r(N)}, {cmd:r(N_terms)}, {cmd:r(N_links)}, {cmd:r(intercept)}; matrix {cmd:r(weight)}
+{pstd}{cmd:r(N)}, {cmd:r(N_terms)}, {cmd:r(N_links)}, {cmd:r(intercept)}; matrix {cmd:r(weight)}, one row per
+topic{p_end}
 
 
 {title:Examples}

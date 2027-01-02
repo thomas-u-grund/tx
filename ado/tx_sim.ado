@@ -5,7 +5,7 @@
 *   tx sim, dtm(name) frame(name) [top(#) min(#)]      nearest neighbours of every document
 program define tx_sim, rclass
     version 17.0
-    syntax [if] [in] [, DTM(name) EMB(name) TO(string) GENerate(name) FRAME(name) TOP(integer 5) MIN(string) MAX(string) ///
+    syntax [if] [in] [, DTM(name) EMB(name) TO(string) GENerate(name) FRAME(name) TOP(integer -9) MIN(string) MAX(string) ///
         WEIGHTing(string) MEASure(string) VECtors(name) FORCE REPLACE]
     if ("`dtm'" != "") == ("`emb'" != "") {
         display as error "give either dtm() or emb()"
@@ -45,6 +45,11 @@ program define tx_sim, rclass
         display as error "min() and max() go with frame()"
         exit 198
     }
+    if "`frame'" == "" & `top' != -9 {
+        display as error "top() goes with frame()"
+        exit 198
+    }
+    if `top' == -9 local top 5
     if `distance' local min = cond("`max'" == "", "1e300", "`max'")
     else if "`min'" == "" local min 0
     capture confirm number `min'

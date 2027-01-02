@@ -528,7 +528,7 @@ and Australian word list.  It is under the following copyright:
   SUCH DAMAGE.
 
 newsmap (https://github.com/koheiw/newsmap): the English geographical seed words (tx_geo_en.csv) and the method of
-tx train, seeds()
+tx train, seedwords()
 ----------------------------------------------------------
 MIT License. Copyright (c) 2018 Kohei Watanabe.
 

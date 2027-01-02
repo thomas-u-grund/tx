@@ -2,7 +2,7 @@
 * One row per token with its lemma and, with a tagger, its tag; with parse, the word it depends on; with entities(), the people, places and organisations.
 program define tx_annotate, rclass
     version 17.0
-    syntax, TOKens(name) [FRAME(name) NOUNphrases(name) TAGger(string) PARSE ENTities(name) HYPHenate REPLACE]
+    syntax [if] [in], TOKens(name) [FRAME(name) NOUNphrases(name) TAGger(string) PARSE ENTities(name) HYPHenate REPLACE]
     if "`parse'" != "" {
         if `"`tagger'"' == "" local tagger english
         if `"`tagger'"' != "english" | "`frame'" == "" {
@@ -40,6 +40,11 @@ program define tx_annotate, rclass
     }
     _tx_object `tokens', kind(tokens)
     local path `"`r(path)'"'
+    if `"`if'`in'"' != "" {
+        tempfile part
+        _tx_subset `if' `in', path(`"`path'"') saving(`"`part'"')
+        local path `"`part'"'
+    }
     local model -
     local parser -
     local recogniser -

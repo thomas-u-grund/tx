@@ -75,7 +75,7 @@ file open h using seeds.csv, write replace
 file write h "category,term" _n "wateralone,solitary" _n "money,bank1" _n "money,bank2" _n
 file close h
 log using seeds.log, text replace name(s)
-quietly tx lda, dtm(d) seeds(seeds.csv) residual(2) seedweight(.000001) seed(1) generate(s) replace
+quietly tx lda, dtm(d) seedwords(seeds.csv) residual(2) seedweight(.000001) seed(1) generate(s) replace
 log close s
 mata: x = invtokens(cat("seeds.log")')
 mata: assert(ustrregexm(x, "no seed word of +wateralone"))

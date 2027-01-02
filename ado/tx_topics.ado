@@ -65,6 +65,11 @@ program define tx_topics, rclass
     marksample touse, novarlist
 
     if `"`model'"' != "" {
+        capture which tx_embed
+        if _rc {
+            display as error "model() needs the package txnn, which is not installed: type tx install"
+            exit 199
+        }
         _tx_object _tx_topics, kind(emb) new replace
         local object `"`r(path)'"'
         tx_embed `text' if `touse', model(`"`model'"') name(_tx_topics) replace maxlength(`maxlength') truncation(`truncation') `cpu'

@@ -97,7 +97,7 @@ When you use a method, cite its authors too; the help file of the command names 
 {title:Third-party software}
 
 {pstd}
-The licences of the software included are in {cmd:tx_thirdparty.txt}, installed with the package.
+The licences of the software included are in {browse "https://github.com/thomas-u-grund/tx/blob/main/ado/tx_thirdparty.txt":tx_thirdparty.txt}, installed with the package.
 
 {hline}
 {pstd}{it:tx version 0.9.0, 31 December 2026} ({help tx_version:check your installed version}){p_end}{* txfooter}
