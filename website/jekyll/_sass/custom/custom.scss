@@ -506,3 +506,9 @@ html.search-active .main { position: static !important; }
 .walk .it.tile { display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 0.75em; font-weight: 700; white-space: nowrap; }
 /* on phones the picture sits below the command and has a question above it: a little more room */
 @media (max-width: 640px) { .walk .stage, .walk .wend { height: 38rem; } }
+
+.main-content ul.sources { list-style: none; padding: 0; margin: 1.6rem 0 0.6rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.1rem 0.1rem; }
+.main-content ul.sources li { margin: 0; width: 5.1rem; text-align: center; line-height: 1.25; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; font-size: 0.82rem; color: #4a4a55; }
+.main-content ul.sources li::before { content: none; }
+.main-content ul.sources svg { width: 2rem; height: 2rem; fill: #0b5d1e; }
+.main-content p.tm { text-align: center; font-size: 0.75rem; color: #77777f; margin: 0 0 1.4rem; }
